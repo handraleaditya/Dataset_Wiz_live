@@ -1,0 +1,78 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow p-6 max-w-3xl mx-auto">
+    <h2 class="text-2xl font-semibold mb-6">Dataset Selection</h2>
+    
+    <!-- Upload Form -->
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+        {% csrf_token %}
+        
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Dataset Name</label>
+            <input type="text" name="name" required
+                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+        </div>
+        
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Description (optional)</label>
+            <textarea name="description" rows="3"
+                      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+        </div>
+        
+        <div>
+            <label class="block text-sm font-medium text-gray-700">CSV File</label>
+            <input type="file" name="file" accept=".csv" required
+                   class="mt-1 block w-full text-sm text-gray-500
+                          file:mr-4 file:py-2 file:px-4
+                          file:rounded-md file:border-0
+                          file:text-sm file:font-semibold
+                          file:bg-indigo-50 file:text-indigo-700
+                          hover:file:bg-indigo-100">
+        </div>
+        
+        <div class="flex justify-end">
+            <button type="submit"
+                    class="inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                Upload Dataset
+            </button>
+        </div>
+    </form>
+    
+    <!-- Existing Datasets -->
+    <div class="mt-8">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Available Datasets</h3>
+        <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 rounded-lg">
+            <table class="min-w-full divide-y divide-gray-300">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">Name</th>
+                        <th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Dimensions</th>
+                        <th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Uploaded</th>
+                        <th class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 bg-white">
+                    {% for dataset in datasets %}
+                    <tr>
+                        <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
+                            {{ dataset.name }}
+                        </td>
+                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                            {{ dataset.n_rows }} × {{ dataset.n_columns }}
+                        </td>
+                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                            {{ dataset.uploaded_at|date:"M d, Y" }}
+                        </td>
+                        <td class="whitespace-nowrap px-3 py-4 text-sm">
+                            <a href="{% url 'visualize' dataset.id %}"
+                               class="text-indigo-600 hover:text-indigo-900">Visualize</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
