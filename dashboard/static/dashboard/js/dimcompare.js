@@ -231,14 +231,19 @@ class DimCompare {
 // Add this to your initialization function
 function initDimCompare(datasetId) {
     const viz = new DimCompare('#vizContainer');
+    let isInitialVisualization = true;
     
     // Add event listeners for controls
-    d3.select('#dimMethod').on('change', updateVisualization);
+    d3.select('#dimMethod').on('change', () => {
+        if (!isInitialVisualization) updateVisualization(false);
+    });
+    
     d3.select('#nClusters').on('change', () => {
-        if (!d3.select('#autoDetectClusters').property('checked')) {
-            updateVisualization();
+        if (!isInitialVisualization && !d3.select('#autoDetectClusters').property('checked')) {
+            updateVisualization(false);
         }
     });
+    
     d3.select('#viewMode').on('change', () => viz.render());
     
     // Auto-detect clusters checkbox handler
@@ -247,35 +252,56 @@ function initDimCompare(datasetId) {
         const manualControl = d3.select('#manualClusterControl');
         const autoInfo = d3.select('#autoClusterInfo');
         
-        // Toggle visibility of controls
         manualControl.style('opacity', isAutoDetect ? '0.5' : '1')
             .style('pointer-events', isAutoDetect ? 'none' : 'auto');
         autoInfo.classed('hidden', !isAutoDetect);
         
-        // If auto-detect is enabled, disable manual input
         d3.select('#nClusters').property('disabled', isAutoDetect);
         
-        updateVisualization();
+        if (!isInitialVisualization) updateVisualization(false);
     });
     
-    // Handle feature selection
+    // Handle feature selection - no immediate update
     const featureCheckboxes = document.querySelectorAll('input[name="features"]');
     featureCheckboxes.forEach(checkbox => {
-        checkbox.addEventListener('change', updateVisualization);
+        checkbox.addEventListener('change', () => {
+            if (!isInitialVisualization) {
+                const selectedCount = document.querySelectorAll('input[name="features"]:checked').length;
+                // Update button state based on selection
+                const vizButton = document.getElementById('vizButton');
+                vizButton.disabled = selectedCount < 3 || selectedCount > 5;
+                vizButton.classList.toggle('opacity-50', vizButton.disabled);
+            }
+        });
+    });
+
+    // Visualization button handler
+    document.getElementById('vizButton').addEventListener('click', () => {
+        const result = updateVisualization(true);
+        if (result) {
+            isInitialVisualization = false;
+            updateButtonText();
+        }
     });
     
-    function updateVisualization() {
-        const method = d3.select('#dimMethod').property('value');
-        const isAutoDetect = d3.select('#autoDetectClusters').property('checked');
-        const nClusters = isAutoDetect ? null : parseInt(d3.select('#nClusters').property('value'));
+    function updateButtonText() {
+        const button = document.getElementById('vizButton');
+        button.textContent = isInitialVisualization ? 'Visualize Data' : 'Update Visualization';
+    }
+    
+    function updateVisualization(checkFeatures = true) {
         const selectedFeatures = Array.from(document.querySelectorAll('input[name="features"]:checked'))
             .map(cb => cb.value);
             
-        // Ensure 3-5 features are selected
-        if (selectedFeatures.length < 3 || selectedFeatures.length > 5) {
+        // Only check feature count if checkFeatures is true (i.e., when button is clicked)
+        if (checkFeatures && (selectedFeatures.length < 3 || selectedFeatures.length > 5)) {
             alert('Please select 3-5 features for the glyphs');
-            return;
+            return false;
         }
+        
+        const method = d3.select('#dimMethod').property('value');
+        const isAutoDetect = d3.select('#autoDetectClusters').property('checked');
+        const nClusters = isAutoDetect ? null : parseInt(d3.select('#nClusters').property('value'));
         
         // Show loading state
         document.getElementById('loadingIndicator').classList.remove('hidden');
@@ -297,7 +323,6 @@ function initDimCompare(datasetId) {
         })
         .then(response => response.json())
         .then(data => {
-            // Update cluster information if auto-detected
             if (isAutoDetect && data.cluster_info) {
                 d3.select('#detectedClusters').text(data.cluster_info.optimal_k);
                 d3.select('#silhouetteScore')
@@ -307,7 +332,6 @@ function initDimCompare(datasetId) {
             
             viz.updateData(data);
             
-            // Hide loading state
             document.getElementById('loadingIndicator').classList.add('hidden');
             document.getElementById('vizContainer').classList.remove('hidden');
         })
@@ -316,11 +340,12 @@ function initDimCompare(datasetId) {
             document.getElementById('loadingIndicator').classList.add('hidden');
             alert('An error occurred while updating the visualization');
         });
+        
+        return true;
     }
-    
-    // Initial visualization
-    updateVisualization();
 }
+
+// Rest of your DimCompare class and other code remains the same
 // CSRF token helper
 function getCookie(name) {
     let cookieValue = null;
