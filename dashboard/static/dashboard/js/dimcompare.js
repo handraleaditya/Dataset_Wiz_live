@@ -35,40 +35,19 @@ class DimCompare {
     }
     
     updateData(data) {
-        // Check if data is valid
         if (!data || !data.points || !Array.isArray(data.points) || data.points.length === 0) {
             console.error('Invalid or empty data received:', data);
             return;
         }
         
-        console.log('Received data:', data);  // Debug log
         this.data = data;
         this.updateScales();
         this.render();
     }
     
     updateScales() {
-        // Ensure we have valid points data
-        if (!this.data.points || this.data.points.length === 0) {
-            console.error('No valid points data for scaling');
-            return;
-        }
-        
-        // Safely extract x and y values
-        const xValues = this.data.points.map(d => d.x);
-        const yValues = this.data.points.map(d => d.y);
-        
-        // Check if we have valid values
-        if (xValues.length === 0 || yValues.length === 0) {
-            console.error('No valid coordinates found in data');
-            return;
-        }
-        
-        const xExtent = d3.extent(xValues);
-        const yExtent = d3.extent(yValues);
-        
-        console.log('X extent:', xExtent);  // Debug log
-        console.log('Y extent:', yExtent);  // Debug log
+        const xExtent = d3.extent(this.data.points, d => d.x);
+        const yExtent = d3.extent(this.data.points, d => d.y);
         
         // Add padding to the scales
         const xPad = (xExtent[1] - xExtent[0]) * 0.1;
@@ -81,8 +60,7 @@ class DimCompare {
         this.yScale = d3.scaleLinear()
             .domain([yExtent[0] - yPad, yExtent[1] + yPad])
             .range([this.height - this.margin.top - this.margin.bottom, 0]);
-    
-}
+    }
     
     render() {
         const viewMode = d3.select('#viewMode').property('value');
@@ -103,10 +81,93 @@ class DimCompare {
         } else {
             this.renderDensity();
         }
-        
-        this.renderClusterGlyphs();
+
+        // Always render glyphs after the main visualization
+        this.renderGlyphs();
+    }
+
+    renderGlyphs() {
+        // Calculate cluster centroids
+        const clusters = d3.group(this.data.points, d => d.cluster);
+        const centroids = Array.from(clusters, ([cluster, points]) => {
+            return {
+                cluster: parseInt(cluster),
+                x: d3.mean(points, d => d.x),
+                y: d3.mean(points, d => d.y),
+                features: this.calculateClusterFeatures(points)
+            };
+        });
+
+        // Glyph dimensions
+        const glyphWidth = 80;
+        const glyphHeight = 100;
+        const barWidth = 10;
+        const featureNames = Object.keys(this.data.points[0].features);
+
+        // Create glyphs
+        const glyphs = this.g.selectAll('.glyph')
+            .data(centroids)
+            .enter()
+            .append('g')
+            .attr('class', 'glyph')
+            .attr('transform', d => 
+                `translate(${this.xScale(d.x) - glyphWidth/2},${this.yScale(d.y) - glyphHeight/2})`);
+
+        // Add glyph background
+        glyphs.append('rect')
+            .attr('width', glyphWidth)
+            .attr('height', glyphHeight)
+            .attr('fill', 'white')
+            .attr('stroke', d => colors[d.cluster])
+            .attr('rx', 5)
+            .attr('opacity', 0.9);
+
+        // Add bars for each feature
+        featureNames.forEach((feature, i) => {
+            glyphs.append('rect')
+                .attr('x', i * (barWidth + 5) + 10)
+                .attr('y', d => {
+                    const value = d.features[feature];
+                    return value >= 0 ? 
+                        glyphHeight/2 - (value/100 * glyphHeight/2) : 
+                        glyphHeight/2;
+                })
+                .attr('width', barWidth)
+                .attr('height', d => {
+                    const value = d.features[feature];
+                    return Math.abs(value/100 * glyphHeight/2);
+                })
+                .attr('fill', d => colors[d.cluster]);
+
+            // Add feature labels
+            glyphs.append('text')
+                .attr('x', i * (barWidth + 5) + 10 + barWidth/2)
+                .attr('y', glyphHeight - 5)
+                .attr('text-anchor', 'middle')
+                .attr('font-size', '8px')
+                .text(feature.substring(0, 3));  // Show first 3 characters
+        });
     }
     
+    calculateClusterFeatures(clusterPoints) {
+        const features = Object.keys(clusterPoints[0].features);
+        const otherPoints = this.data.points.filter(p => 
+            !clusterPoints.includes(p));
+
+        const differences = {};
+        features.forEach(feature => {
+            const clusterMean = d3.mean(clusterPoints, d => d.features[feature]);
+            const otherMean = d3.mean(otherPoints, d => d.features[feature]);
+            
+            if (otherMean !== 0) {
+                differences[feature] = ((clusterMean - otherMean) / Math.abs(otherMean)) * 100;
+            } else {
+                differences[feature] = clusterMean === 0 ? 0 : 100;
+            }
+        });
+
+        return differences;
+    }
     renderScatter() {
         const points = this.g.selectAll('.point')
             .data(this.data.points)
@@ -162,106 +223,43 @@ class DimCompare {
             .attr('fill', d => densityColor(d.value))
             .attr('opacity', 0.7);
     }
-    
-    renderClusterGlyphs() {
-        const glyphWidth = 80;
-        const glyphHeight = 100;
-        const barWidth = 10;
-        
-        // Calculate cluster centroids
-        const centroids = d3.group(this.data.points, d => d.cluster);
-        const clusterCentroids = Array.from(centroids, ([cluster, points]) => {
-            return {
-                cluster: parseInt(cluster),
-                x: d3.mean(points, d => d.x),
-                y: d3.mean(points, d => d.y),
-                stats: this.data.cluster_stats.find(s => s.cluster === parseInt(cluster))
-            };
-        });
-        
-        // Create glyphs
-        const glyphs = this.g.selectAll('.glyph')
-            .data(clusterCentroids)
-            .enter().append('g')
-            .attr('class', 'glyph')
-            .attr('transform', d => 
-                `translate(${this.xScale(d.x) - glyphWidth/2},${this.yScale(d.y) - glyphHeight/2})`);
-                
-        // Draw glyph background
-        glyphs.append('rect')
-            .attr('width', glyphWidth)
-            .attr('height', glyphHeight)
-            .attr('fill', 'white')
-            .attr('stroke', d => colors[d.cluster])
-            .attr('rx', 5)
-            .attr('opacity', 0.9);
-            
-        // Draw bars for each feature
-        const features = this.data.features;
-        const featureScale = d3.scaleLinear()
-            .domain([-100, 100])  // Percentage difference
-            .range([glyphHeight/2, -glyphHeight/2]);
-            
-        features.forEach((feature, i) => {
-            glyphs.append('rect')
-                .attr('x', i * (barWidth + 5) + 10)
-                .attr('y', d => {
-                    const diff = d.stats.differences[feature];
-                    return glyphHeight/2 + (diff < 0 ? 0 : featureScale(diff));
-                })
-                .attr('width', barWidth)
-                .attr('height', d => {
-                    const diff = d.stats.differences[feature];
-                    return Math.abs(featureScale(diff) - featureScale(0));
-                })
-                .attr('fill', d => colors[d.cluster]);
-                
-            // Add feature labels
-            glyphs.append('text')
-                .attr('x', i * (barWidth + 5) + 10 + barWidth/2)
-                .attr('y', glyphHeight - 5)
-                .attr('text-anchor', 'middle')
-                .attr('font-size', '8px')
-                .text(feature.substring(0, 3));  // Show first 3 characters
-        });
-    }
 }
 
-// Initialization function
-// Add this to your initialization function
 function initDimCompare(datasetId) {
     const viz = new DimCompare('#vizContainer');
     let isInitialVisualization = true;
     
-    // Add event listeners for controls
-    d3.select('#dimMethod').on('change', () => {
-        if (!isInitialVisualization) updateVisualization(false);
+    // Auto-detect clusters checkbox handler
+    d3.select('#autoDetectClusters').on('change', function() {
+        const isAutoDetect = d3.select(this).property('checked');
+        const clusterInput = d3.select('#nClusters');
+        
+        if (isAutoDetect) {
+            // Temporarily disable the input while detecting
+            clusterInput.property('disabled', true);
+            if (!isInitialVisualization) {
+                updateVisualization(false);
+            }
+        } else {
+            clusterInput.property('disabled', false);
+        }
     });
     
+    // Number of clusters input handler
     d3.select('#nClusters').on('change', () => {
-        if (!isInitialVisualization && !d3.select('#autoDetectClusters').property('checked')) {
+        if (!isInitialVisualization) {
             updateVisualization(false);
         }
     });
     
-    d3.select('#viewMode').on('change', () => viz.render());
-    
-    // Auto-detect clusters checkbox handler
-    d3.select('#autoDetectClusters').on('change', function() {
-        const isAutoDetect = d3.select(this).property('checked');
-        const manualControl = d3.select('#manualClusterControl');
-        const autoInfo = d3.select('#autoClusterInfo');
-        
-        manualControl.style('opacity', isAutoDetect ? '0.5' : '1')
-            .style('pointer-events', isAutoDetect ? 'none' : 'auto');
-        autoInfo.classed('hidden', !isAutoDetect);
-        
-        d3.select('#nClusters').property('disabled', isAutoDetect);
-        
-        if (!isInitialVisualization) updateVisualization(false);
+    // View mode handler
+    d3.select('#viewMode').on('change', () => {
+        if (!isInitialVisualization) {
+            viz.render();
+        }
     });
     
-    // Handle feature selection - no immediate update
+    // Feature selection handler
     const featureCheckboxes = document.querySelectorAll('input[name="features"]');
     featureCheckboxes.forEach(checkbox => {
         checkbox.addEventListener('change', () => {
@@ -323,15 +321,20 @@ function initDimCompare(datasetId) {
         })
         .then(response => response.json())
         .then(data => {
-            if (isAutoDetect && data.cluster_info) {
-                d3.select('#detectedClusters').text(data.cluster_info.optimal_k);
-                d3.select('#silhouetteScore')
-                    .text(data.cluster_info.silhouette_score.toFixed(3));
-                d3.select('#nClusters').property('value', data.cluster_info.optimal_k);
+            if (data.error) {
+                throw new Error(data.error);
+            }
+            
+            if (isAutoDetect && data.detected_clusters) {
+                // Update the input with detected number
+                d3.select('#nClusters')
+                    .property('value', data.detected_clusters)
+                    .property('disabled', false);
             }
             
             viz.updateData(data);
             
+            // Hide loading state
             document.getElementById('loadingIndicator').classList.add('hidden');
             document.getElementById('vizContainer').classList.remove('hidden');
         })
@@ -345,7 +348,6 @@ function initDimCompare(datasetId) {
     }
 }
 
-// Rest of your DimCompare class and other code remains the same
 // CSRF token helper
 function getCookie(name) {
     let cookieValue = null;
