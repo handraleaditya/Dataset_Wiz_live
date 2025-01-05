@@ -9,4 +9,7 @@ urlpatterns = [
     path('', views.upload_dataset, name='upload'),
     path('visualize/<int:dataset_id>/', views.visualize, name='visualize'),
     path('api/dimcompare/<int:dataset_id>/', views.compute_dimcompare, name='compute_dimcompare'),
+    path('api/bardar/<int:dataset_id>/', views.compute_bardar, name='compute_bardar'),
+
+
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

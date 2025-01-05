@@ -58,7 +58,6 @@
     </div>
 
         <!-- Feature Selection -->
-        <!-- Feature Selection -->
         <div class="mb-6">
             <label class="block text-sm font-medium text-gray-700 mb-2">Select Features for Glyphs (3-5)</label>
             <div id="featureSelection" class="grid grid-cols-4 gap-4">
@@ -70,6 +69,22 @@
                 </label>
                 {% endfor %}
             </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="inline-flex items-center">
+                <input type="checkbox" id="showGlyphs" checked
+                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                <span class="ml-2 text-sm text-gray-700">Show Cluster Glyphs</span>
+            </label>
+        </div>
+
+        <div class="mb-4 mr-4 inline-flex">
+            <label class="inline-flex items-center">
+                <input type="checkbox" id="showHulls" checked
+                       class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                <span class="ml-2 text-sm text-gray-700">Show Cluster Hulls</span>
+            </label>
         </div>
 
         <!-- Visualization Button -->
@@ -92,20 +107,124 @@
         </div>
 
         <!-- Visualization Container -->
-        <div id="vizContainer" class="viz-container h-96"></div>
+        <div id="vizContainer" class="viz-container h-[800px] w-full" style="position: relative;"></div>
+        <div id="bardarContainer" class="viz-container h-[800px]  w-full hidden"></div>
+
+        <button id="resetZoom" 
+        class="ml-2 px-3 py-1 bg-gray-100 hover:bg-gray-200 text-sm text-gray-700 rounded-md 
+               border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+    Reset Zoom
+</button>
     </div>
-
-
+                 
 
 {% endblock %}
 
 
 {% block scripts %}
 <script src="{% static 'dashboard/js/dimcompare.js' %}"></script>
+<script src="{% static 'dashboard/js/bardar.js' %}"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const datasetId = {{ dataset.id }};
         initDimCompare(datasetId);
     });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const datasetId = {{ dataset.id }};
+        let dimcompareViz = null;
+        let bardarViz = null;
+
+        // Initialize DimCompare
+        dimcompareViz = new DimCompare('#vizContainer');
+        initDimCompare(datasetId);
+
+        // Initialize BarDar
+        bardarViz = new BarDar('#bardarContainer');
+
+        function updateBarDar() {
+            fetch(`/api/bardar/${datasetId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    n_clusters: parseInt(document.getElementById('nClusters').value || 5)
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                bardarViz.updateData(data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while updating the BarDar visualization');
+            });
+        }
+
+        // Handle visualization switching
+        document.getElementById('vizType').addEventListener('change', function() {
+            const vizType = this.value;
+            const dimcompareControls = document.getElementById('dimcompareControls');
+            const vizContainer = document.getElementById('vizContainer');
+            const bardarContainer = document.getElementById('bardarContainer');
+
+            if (vizType === 'dimcompare') {
+                dimcompareControls.classList.remove('hidden');
+                vizContainer.classList.remove('hidden');
+                bardarContainer.classList.add('hidden');
+            } else {
+                dimcompareControls.classList.add('hidden');
+                vizContainer.classList.add('hidden');
+                bardarContainer.classList.remove('hidden');
+                // Update BarDar when switching to it
+                updateBarDar();
+            }
+        });
+
+        // Optional: Update BarDar when number of clusters changes
+        document.getElementById('nClusters').addEventListener('change', function() {
+            if (document.getElementById('vizType').value === 'bardar') {
+                updateBarDar();
+            }
+        });
+    });
+</script>
+
+<script>
+    // OLD INIT MAYBE DELTE
+function initBarDar(datasetId) {
+    const viz = new BarDar('#bardarContainer');
+    
+    // Initial fetch
+    fetch(`/api/bardar/${datasetId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify({
+            n_clusters: parseInt(d3.select('#nClusters').property('value'))
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            throw new Error(data.error);
+        }
+        viz.updateData(data);
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while updating the visualization');
+    });
+}
 </script>
 {% endblock %}

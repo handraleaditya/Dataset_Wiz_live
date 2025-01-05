@@ -16,6 +16,11 @@ import json
 import traceback  # For detailed error tracking
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.csrf import csrf_exempt
+from django.contrib import messages
+
+
+from sklearn.metrics import silhouette_score, calinski_harabasz_score, davies_bouldin_score
+
 
 
 
@@ -27,23 +32,21 @@ def visualize(request, dataset_id):
 
 def upload_dataset(request):
     if request.method == 'POST':
-        dataset = Dataset(
-            name=request.POST['name'],
-            description=request.POST['description'],
-            file=request.FILES['file']
-        )
-        
-        # Read CSV and store metadata
-        df = pd.read_csv(request.FILES['file'])
-        dataset.n_rows, dataset.n_columns = df.shape
-        dataset.columns = {
-            'numeric': df.select_dtypes(include=[np.number]).columns.tolist(),
-            'categorical': df.select_dtypes(exclude=[np.number]).columns.tolist()
-        }
-        dataset.save()
-        
+        try:
+            dataset = Dataset(
+                name=request.POST['name'],
+                description=request.POST.get('description', ''),
+                file=request.FILES['file']
+            )
+            dataset.save()
+            messages.success(request, 'Dataset uploaded successfully!')
+            return redirect('visualize', dataset_id=dataset.id)
+        except Exception as e:
+            messages.error(request, f'Error uploading dataset: {str(e)}')
+    
     datasets = Dataset.objects.all().order_by('-uploaded_at')
     return render(request, 'dashboard/upload.html', {'datasets': datasets})
+
 
 def visualize(request, dataset_id):
     dataset = get_object_or_404(Dataset, pk=dataset_id)
@@ -70,17 +73,16 @@ def compute_dimcompare(request, dataset_id):
         
         # Process and standardize data
         numeric_df = df[dataset.columns['numeric']]
-        scaled_data = StandardScaler().fit_transform(numeric_df)
         
-        # Determine number of clusters
-        if auto_detect:
-            n_clusters = find_optimal_clusters(scaled_data)
-        else:
-            n_clusters = int(data.get('n_clusters', 5))
-            
-        # Perform clustering
-        kmeans = KMeans(n_clusters=n_clusters, random_state=42)
-        clusters = kmeans.fit_predict(scaled_data)
+        # Handle missing values
+        # First, fill NaN with mean for each column
+        for column in numeric_df.columns:
+            column_mean = numeric_df[column].mean()
+            numeric_df[column] = numeric_df[column].fillna(column_mean)
+        
+        # Now standardize the data
+        scaler = StandardScaler()
+        scaled_data = scaler.fit_transform(numeric_df)
         
         # Perform dimensionality reduction
         if method == 'pca':
@@ -92,28 +94,160 @@ def compute_dimcompare(request, dataset_id):
             
         reduced_data = reducer.fit_transform(scaled_data)
         
-        # Prepare response data
+        # Handle clustering
+        if auto_detect:
+            # Use improved cluster detection with selected features
+            cluster_info = find_optimal_clusters(scaled_data)
+            n_clusters = cluster_info['optimal_k']
+        else:
+            n_clusters = int(data.get('n_clusters', 5))
+            
+        # Perform clustering
+        kmeans = KMeans(n_clusters=n_clusters, random_state=42)
+        clusters = kmeans.fit_predict(scaled_data)
+        
+        # Calculate cluster statistics
+        cluster_stats = []
+        for cluster in range(n_clusters):
+            cluster_mask = clusters == cluster
+            cluster_data = numeric_df[cluster_mask]
+            other_data = numeric_df[~cluster_mask]
+            
+            differences = {}
+            for feature in selected_features:
+                if feature in numeric_df.columns:
+                    cluster_mean = float(cluster_data[feature].mean())
+                    other_mean = float(other_data[feature].mean())
+                    if other_mean != 0:
+                        diff_percent = ((cluster_mean - other_mean) / abs(other_mean)) * 100
+                    else:
+                        diff_percent = 0 if cluster_mean == 0 else 100
+                    differences[feature] = float(diff_percent)
+            
+            cluster_stats.append({
+                'cluster': int(cluster),
+                'size': int(cluster_mask.sum()),
+                'differences': differences
+            })
+        
+        # Prepare point data
+        points = []
+        for i in range(len(reduced_data)):
+            point_features = {}
+            for feature in selected_features:
+                if feature in numeric_df.columns:
+                    val = numeric_df.iloc[i][feature]
+                    # Handle any remaining NaN values (shouldn't happen, but just in case)
+                    if pd.isna(val):
+                        val = numeric_df[feature].mean()
+                    point_features[feature] = float(val)
+            
+            points.append({
+                'x': float(reduced_data[i, 0]),
+                'y': float(reduced_data[i, 1]),
+                'cluster': int(clusters[i]),
+                'features': point_features
+            })
+        
         response_data = {
-            'points': [
-                {
-                    'x': float(reduced_data[i, 0]),
-                    'y': float(reduced_data[i, 1]),
-                    'cluster': int(clusters[i]),
-                    'features': {
-                        feature: float(numeric_df.iloc[i][feature])
-                        for feature in selected_features
-                        if feature in numeric_df.columns
-                    }
-                }
-                for i in range(len(reduced_data))
-            ],
-            'detected_clusters': n_clusters if auto_detect else None
+            'points': points,
+            'cluster_stats': cluster_stats,
+            'features': selected_features
         }
+        
+        if auto_detect:
+            response_data['detected_clusters'] = n_clusters
         
         return JsonResponse(response_data)
         
     except Exception as e:
         print(f"Error in compute_dimcompare: {str(e)}")
+        print(traceback.format_exc())
+        return JsonResponse({
+            'error': str(e),
+            'traceback': traceback.format_exc()
+        }, status=500)
+    
+
+
+
+
+
+# bardar cahrt
+@api_view(['POST'])
+def compute_bardar(request, dataset_id):
+    try:
+        dataset = get_object_or_404(Dataset, pk=dataset_id)
+        df = pd.read_csv(dataset.file.path)
+        
+        # Get numeric data and handle NaN values
+        numeric_df = df[dataset.columns['numeric']]
+        for column in numeric_df.columns:
+            numeric_df[column] = numeric_df[column].fillna(numeric_df[column].mean())
+        
+        # Standardize the data
+        scaled_data = StandardScaler().fit_transform(numeric_df)
+        
+        # Number of clusters from request (default to 5)
+        n_clusters = int(request.data.get('n_clusters', 5))
+        
+        # Initialize dimensionality reduction methods
+        methods = {
+            'pca': PCA(n_components=2),
+            'tsne': TSNE(n_components=2, random_state=42),
+            'mds': MDS(n_components=2, random_state=42)
+        }
+        
+        # Calculate metrics for each method
+        results = {}
+        for method_name, reducer in methods.items():
+            # Reduce dimensions
+            reduced_data = reducer.fit_transform(scaled_data)
+            
+            # Perform clustering
+            kmeans = KMeans(n_clusters=n_clusters, random_state=42)
+            clusters = kmeans.fit_predict(reduced_data)
+            
+            # Calculate metrics
+            try:
+                silhouette = silhouette_score(reduced_data, clusters)
+                calinski = calinski_harabasz_score(reduced_data, clusters)
+                davies = davies_bouldin_score(reduced_data, clusters)
+                
+                results[method_name] = {
+                    'silhouette': float(silhouette),
+                    'calinski': float(calinski),
+                    'davies': float(davies)
+                }
+            except Exception as e:
+                print(f"Error calculating metrics for {method_name}: {str(e)}")
+                results[method_name] = {
+                    'silhouette': 0,
+                    'calinski': 0,
+                    'davies': 0
+                }
+        
+        # Calculate areas for the bar chart
+        for method_name, metrics in results.items():
+            # Normalize metrics to 0-1 scale
+            normalized_metrics = {
+                'silhouette': (metrics['silhouette'] + 1) / 2,  # silhouette is between -1 and 1
+                'calinski': metrics['calinski'] / max(r['calinski'] for r in results.values()),
+                'davies': 1 - (metrics['davies'] / max(r['davies'] for r in results.values()))  # Lower is better for Davies-Bouldin
+            }
+            
+            # Calculate area (simplified as average of normalized metrics)
+            results[method_name]['area'] = float(np.mean(list(normalized_metrics.values())))
+            results[method_name]['normalized_metrics'] = normalized_metrics
+        
+        return JsonResponse({
+            'metrics': results,
+            'methods': list(methods.keys()),
+            'metric_names': ['silhouette', 'calinski', 'davies']
+        })
+        
+    except Exception as e:
+        print(f"Error in compute_bardar: {str(e)}")
         print(traceback.format_exc())
         return JsonResponse({
             'error': str(e),
