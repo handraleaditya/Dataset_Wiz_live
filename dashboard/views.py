@@ -18,6 +18,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.csrf import csrf_exempt
 from django.contrib import messages
 
+from scipy.spatial.distance import pdist, squareform
 
 from sklearn.metrics import silhouette_score, calinski_harabasz_score, davies_bouldin_score
 
@@ -170,6 +171,42 @@ def compute_dimcompare(request, dataset_id):
     
 
 
+def calculate_dunn_index(data, labels):
+    """
+    Calculate the Dunn Index for clustering evaluation.
+    Higher values indicate better clustering.
+    """
+    # Convert data to distance matrix
+    dist_matrix = squareform(pdist(data))
+    
+    n_clusters = len(np.unique(labels))
+    
+    if n_clusters <= 1:
+        return 0
+        
+    # Calculate minimum inter-cluster distance
+    min_inter_cluster = float('inf')
+    max_intra_cluster = 0
+    
+    for i in range(n_clusters):
+        # Get points in cluster i
+        cluster_i = np.where(labels == i)[0]
+        
+        # Calculate maximum intra-cluster distance for cluster i
+        if len(cluster_i) > 1:
+            intra_dist = dist_matrix[np.ix_(cluster_i, cluster_i)]
+            max_intra_cluster = max(max_intra_cluster, np.max(intra_dist))
+        
+        # Calculate minimum inter-cluster distance
+        for j in range(i + 1, n_clusters):
+            cluster_j = np.where(labels == j)[0]
+            inter_dist = dist_matrix[np.ix_(cluster_i, cluster_j)]
+            min_inter_cluster = min(min_inter_cluster, np.min(inter_dist))
+    
+    if max_intra_cluster == 0:
+        return 0
+        
+    return min_inter_cluster / max_intra_cluster
 
 
 
@@ -181,69 +218,90 @@ def compute_bardar(request, dataset_id):
         df = pd.read_csv(dataset.file.path)
         
         # Get numeric data and handle NaN values
-        numeric_df = df[dataset.columns['numeric']]
+        numeric_df = df[dataset.columns['numeric']].copy()
         for column in numeric_df.columns:
-            numeric_df[column] = numeric_df[column].fillna(numeric_df[column].mean())
+            numeric_df.loc[:, column] = numeric_df[column].fillna(numeric_df[column].mean())
         
         # Standardize the data
         scaled_data = StandardScaler().fit_transform(numeric_df)
         
-        # Number of clusters from request (default to 5)
         n_clusters = int(request.data.get('n_clusters', 5))
         
-        # Initialize dimensionality reduction methods
+        # Calculate metrics for each method
         methods = {
             'pca': PCA(n_components=2),
             'tsne': TSNE(n_components=2, random_state=42),
             'mds': MDS(n_components=2, random_state=42)
         }
         
-        # Calculate metrics for each method
         results = {}
+        all_scores = {
+            'silhouette': [], 
+            'calinski': [], 
+            'davies': [],
+            'dunn': []
+        }
+        
+        # First pass to collect all scores
         for method_name, reducer in methods.items():
-            # Reduce dimensions
             reduced_data = reducer.fit_transform(scaled_data)
-            
-            # Perform clustering
             kmeans = KMeans(n_clusters=n_clusters, random_state=42)
             clusters = kmeans.fit_predict(reduced_data)
             
-            # Calculate metrics
-            try:
-                silhouette = silhouette_score(reduced_data, clusters)
-                calinski = calinski_harabasz_score(reduced_data, clusters)
-                davies = davies_bouldin_score(reduced_data, clusters)
-                
-                results[method_name] = {
-                    'silhouette': float(silhouette),
-                    'calinski': float(calinski),
-                    'davies': float(davies)
-                }
-            except Exception as e:
-                print(f"Error calculating metrics for {method_name}: {str(e)}")
-                results[method_name] = {
-                    'silhouette': 0,
-                    'calinski': 0,
-                    'davies': 0
-                }
+            silhouette = silhouette_score(reduced_data, clusters)
+            calinski = calinski_harabasz_score(reduced_data, clusters)
+            davies = davies_bouldin_score(reduced_data, clusters)
+            dunn = calculate_dunn_index(reduced_data, clusters)
+            
+            all_scores['silhouette'].append(silhouette)
+            all_scores['calinski'].append(calinski)
+            all_scores['davies'].append(davies)
+            all_scores['dunn'].append(dunn)
         
-        # Calculate areas for the bar chart
-        for method_name, metrics in results.items():
-            # Normalize metrics to 0-1 scale
-            normalized_metrics = {
-                'silhouette': (metrics['silhouette'] + 1) / 2,  # silhouette is between -1 and 1
-                'calinski': metrics['calinski'] / max(r['calinski'] for r in results.values()),
-                'davies': 1 - (metrics['davies'] / max(r['davies'] for r in results.values()))  # Lower is better for Davies-Bouldin
+        # Second pass to normalize scores
+        for method_name, reducer in methods.items():
+            reduced_data = reducer.fit_transform(scaled_data)
+            kmeans = KMeans(n_clusters=n_clusters, random_state=42)
+            clusters = kmeans.fit_predict(reduced_data)
+            
+            silhouette = silhouette_score(reduced_data, clusters)
+            calinski = calinski_harabasz_score(reduced_data, clusters)
+            davies = davies_bouldin_score(reduced_data, clusters)
+            dunn = calculate_dunn_index(reduced_data, clusters)
+            
+            # Store raw metrics
+            raw_metrics = {
+                'silhouette': float(silhouette),
+                'calinski': float(calinski),
+                'davies': float(davies),
+                'dunn': float(dunn)
             }
             
-            # Calculate area (simplified as average of normalized metrics)
-            results[method_name]['area'] = float(np.mean(list(normalized_metrics.values())))
-            results[method_name]['normalized_metrics'] = normalized_metrics
+            # Normalize scores between 0 and 1
+            normalized_metrics = {
+                'silhouette': (silhouette - min(all_scores['silhouette'])) / 
+                             (max(all_scores['silhouette']) - min(all_scores['silhouette'])),
+                'calinski': (calinski - min(all_scores['calinski'])) / 
+                           (max(all_scores['calinski']) - min(all_scores['calinski'])),
+                'davies': 1 - (davies - min(all_scores['davies'])) /  # Invert davies as lower is better
+                         (max(all_scores['davies']) - min(all_scores['davies'])),
+                'dunn': (dunn - min(all_scores['dunn'])) /
+                       (max(all_scores['dunn']) - min(all_scores['dunn']))
+            }
+            
+            # Calculate area (average of normalized scores)
+            area = float(np.mean(list(normalized_metrics.values())))
+            
+            results[method_name] = {
+                'raw_metrics': raw_metrics,
+                'normalized_metrics': normalized_metrics,
+                'area': area
+            }
         
         return JsonResponse({
             'metrics': results,
             'methods': list(methods.keys()),
-            'metric_names': ['silhouette', 'calinski', 'davies']
+            'metric_names': ['silhouette', 'calinski', 'davies', 'dunn']
         })
         
     except Exception as e:

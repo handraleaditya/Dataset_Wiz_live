@@ -3,17 +3,34 @@
 
 {% block content %}
 <div class="bg-white rounded-lg shadow p-6">
-    <div class="mb-6 flex justify-between items-center">
+    
+
+    <!-- Header with dataset name -->
+    <div class="mb-6">
         <h2 class="text-2xl font-semibold">{{ dataset.name }}</h2>
-        <div class="space-x-4">
-            <select id="vizType" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                <option value="dimcompare">DimCompare</option>
-                <option value="bardar">BarDar Chart</option>
-            </select>
-        </div>
     </div>
 
-    <!-- DimCompare Controls -->
+
+    <div class="border-b border-gray-200 mb-6">
+        <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+            <button id="dimcompareTab" 
+                    class="tab-button border-indigo-500 text-indigo-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
+                    onclick="switchTab('dimcompare')">
+                DimCompare
+            </button>
+            <button id="bardarTab"
+                    class="tab-button border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
+                    onclick="switchTab('bardar')">
+                BarDar Chart
+            </button>
+        </nav>
+    </div>
+
+    <!-- DimCompare Section -->
+    <div id="dimcompareSection">
+        <!-- DimCompare Controls -->
+        <div id="dimcompareControls" class="mb-6">
+            <!-- DimCompare Controls -->
     <div id="dimcompareControls" class="mb-6 grid grid-cols-3 gap-4">
         <div>
             <label class="block text-sm font-medium text-gray-700">Dimension Reduction</label>
@@ -108,14 +125,32 @@
 
         <!-- Visualization Container -->
         <div id="vizContainer" class="viz-container h-[800px] w-full" style="position: relative;"></div>
-        <div id="bardarContainer" class="viz-container h-[800px]  w-full hidden"></div>
+        <!-- <div id="bardarContainer" class="viz-container h-[800px]  w-full hidden"></div> -->
 
-        <button id="resetZoom" 
-        class="ml-2 px-3 py-1 bg-gray-100 hover:bg-gray-200 text-sm text-gray-700 rounded-md 
-               border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-    Reset Zoom
-</button>
+         
     </div>
+        </div>
+        <!-- <div id="vizContainer" class="viz-container h-[800px] w-full"></div> -->
+    </div>
+
+   <!-- BarDar Section -->
+<div id="bardarSection" class="hidden">
+    <!-- Loading Indicator for BarDar -->
+    <div id="bardarLoadingIndicator" class="hidden flex items-center justify-center p-4">
+        <div class="inline-flex items-center px-4 py-2 font-semibold leading-6 text-sm shadow rounded-md text-white bg-indigo-500">
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Processing...
+        </div>
+    </div>
+    
+    <!-- BarDar Visualization Container -->
+    <div id="bardarContainer" class="viz-container h-[800px] w-full p-4" style="position: relative;"></div>
+</div>
+
+    
                  
 
 {% endblock %}
@@ -124,86 +159,17 @@
 {% block scripts %}
 <script src="{% static 'dashboard/js/dimcompare.js' %}"></script>
 <script src="{% static 'dashboard/js/bardar.js' %}"></script>
-
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const datasetId = {{ dataset.id }};
-        initDimCompare(datasetId);
-    });
-</script>
+    let dimcompareViz = null;
+    let bardarViz = null;
+    const datasetId = {{ dataset.id }};
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const datasetId = {{ dataset.id }};
-        let dimcompareViz = null;
-        let bardarViz = null;
-
-        // Initialize DimCompare
-        dimcompareViz = new DimCompare('#vizContainer');
-        initDimCompare(datasetId);
-
-        // Initialize BarDar
-        bardarViz = new BarDar('#bardarContainer');
-
-        function updateBarDar() {
-            fetch(`/api/bardar/${datasetId}/`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRFToken': getCookie('csrftoken')
-                },
-                body: JSON.stringify({
-                    n_clusters: parseInt(document.getElementById('nClusters').value || 5)
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.error) {
-                    throw new Error(data.error);
-                }
-                bardarViz.updateData(data);
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('An error occurred while updating the BarDar visualization');
-            });
-        }
-
-        // Handle visualization switching
-        document.getElementById('vizType').addEventListener('change', function() {
-            const vizType = this.value;
-            const dimcompareControls = document.getElementById('dimcompareControls');
-            const vizContainer = document.getElementById('vizContainer');
-            const bardarContainer = document.getElementById('bardarContainer');
-
-            if (vizType === 'dimcompare') {
-                dimcompareControls.classList.remove('hidden');
-                vizContainer.classList.remove('hidden');
-                bardarContainer.classList.add('hidden');
-            } else {
-                dimcompareControls.classList.add('hidden');
-                vizContainer.classList.add('hidden');
-                bardarContainer.classList.remove('hidden');
-                // Update BarDar when switching to it
-                updateBarDar();
-            }
-        });
-
-        // Optional: Update BarDar when number of clusters changes
-        document.getElementById('nClusters').addEventListener('change', function() {
-            if (document.getElementById('vizType').value === 'bardar') {
-                updateBarDar();
-            }
-        });
-    });
-</script>
-
-<script>
-    // OLD INIT MAYBE DELTE
-function initBarDar(datasetId) {
-    const viz = new BarDar('#bardarContainer');
     
-    // Initial fetch
+
+    function updateBarDar() {
+    const nClusters = parseInt(document.getElementById('nClusters').value || 5);
+    console.log('Fetching BarDar data with nClusters:', nClusters);
+
     fetch(`/api/bardar/${datasetId}/`, {
         method: 'POST',
         headers: {
@@ -211,20 +177,97 @@ function initBarDar(datasetId) {
             'X-CSRFToken': getCookie('csrftoken')
         },
         body: JSON.stringify({
-            n_clusters: parseInt(d3.select('#nClusters').property('value'))
+            n_clusters: nClusters
         })
     })
     .then(response => response.json())
     .then(data => {
+        console.log('Received BarDar data:', data);
         if (data.error) {
             throw new Error(data.error);
         }
-        viz.updateData(data);
+        
+        // Hide loading indicator
+        document.getElementById('bardarLoadingIndicator').classList.add('hidden');
+        
+        // Ensure container is visible
+        const container = document.getElementById('bardarContainer');
+        container.classList.remove('hidden');
+        
+        // Update visualization
+        bardarViz.updateData(data);
     })
     .catch(error => {
-        console.error('Error:', error);
-        alert('An error occurred while updating the visualization');
+        console.error('Error in updateBarDar:', error);
+        document.getElementById('bardarLoadingIndicator').classList.add('hidden');
+        alert('An error occurred while updating the BarDar visualization');
     });
 }
+
+function switchTab(tab) {
+    // Update tab styles
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.classList.remove('border-indigo-500', 'text-indigo-600');
+        button.classList.add('border-transparent', 'text-gray-500');
+    });
+    document.getElementById(`${tab}Tab`).classList.add('border-indigo-500', 'text-indigo-600');
+    document.getElementById(`${tab}Tab`).classList.remove('border-transparent', 'text-gray-500');
+
+    // Show/hide sections
+    if (tab === 'dimcompare') {
+        document.getElementById('dimcompareSection').classList.remove('hidden');
+        document.getElementById('bardarSection').classList.add('hidden');
+    } else {
+        document.getElementById('dimcompareSection').classList.add('hidden');
+        document.getElementById('bardarSection').classList.remove('hidden');
+        
+        // Show loading indicator
+        document.getElementById('bardarLoadingIndicator').classList.remove('hidden');
+        
+        // Initialize or update BarDar
+        if (!bardarViz) {
+            console.log('Initializing new BarDar visualization...');
+            const container = document.getElementById('bardarContainer');
+            console.log('BarDar container:', container);
+            console.log('Container dimensions:', container.getBoundingClientRect());
+            bardarViz = new BarDar('#bardarContainer');
+        }
+        
+        // Update the visualization
+        console.log('Updating BarDar visualization...');
+        updateBarDar();
+    }
+}
+    // Add CSRF token helper if not already defined
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize DimCompare
+        dimcompareViz = new DimCompare('#vizContainer');
+        initDimCompare(datasetId);
+
+        // Start with DimCompare tab active
+        switchTab('dimcompare');
+
+        // Optional: Update BarDar when number of clusters changes
+        document.getElementById('nClusters').addEventListener('change', function() {
+            if (document.getElementById('bardarSection').classList.contains('hidden') === false) {
+                updateBarDar();
+            }
+        });
+    });
 </script>
 {% endblock %}
