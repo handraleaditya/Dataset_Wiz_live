@@ -13,7 +13,7 @@ class DimCompare {
         this.initZoom();
         this.initSVG();
         this.initTooltip();
-        this.initAxes();  // Add this new method call
+        this.initAxes();
     }
 
     initAxes() {
@@ -24,7 +24,7 @@ class DimCompare {
     
     initZoom() {
         this.zoom = d3.zoom()
-            .scaleExtent([0.5, 5])  // Min and max zoom scale
+            .scaleExtent([0.5, 5])
             .on('zoom', (event) => {
                 this.g.attr('transform', event.transform);
                 
@@ -34,14 +34,8 @@ class DimCompare {
                 
                 // Update points and glyphs with new scale
                 this.updateScaledElements(event.transform);
-
-                //Hull toggle handler
-                d3.select('#showHulls').on('change', () => {
-                    this.render();  // Re-render when hull visibility changes
-                });
             });
     }
-    
     initSVG() {
         // Clear any existing SVG
         this.container.selectAll('svg').remove();
@@ -72,14 +66,37 @@ class DimCompare {
             .attr('r', 4 / transform.k)
             .attr('stroke-width', 1 / transform.k);
 
-        // Update glyphs
+        // Calculate opacity based on zoom level
+        const opacityScale = d3.scaleLinear()
+            .domain([1.5, 2.5]) // Start fading at 1.5x zoom, fully transparent at 2.5x
+            .range([1, 0])
+            .clamp(true);
+        
+        // Update glyphs with zoom-dependent opacity
         this.g.selectAll('.glyph')
+            .style('opacity', opacityScale(transform.k))
             .attr('transform', d => {
-                const x = transform.applyX(this.xScale(d.x)) - 60;  // 60 is half of glyphWidth
-                const y = transform.applyY(this.yScale(d.y)) - 60;  // 60 is half of glyphHeight
-                return `translate(${x},${y})`;
+                const glyphWidth = 120;
+                const glyphHeight = 120;
+                
+                // Get the current scaled coordinates
+                const scaledX = this.xScale(d.x);
+                const scaledY = this.yScale(d.y);
+                
+                // Use moderate scaling that caps earlier
+                const scaleFactor = Math.max(0.5, Math.min(1.2, transform.k));
+                const scaledWidth = glyphWidth * scaleFactor;
+                const scaledHeight = glyphHeight * scaleFactor;
+                
+                // Center the glyph and scale all elements
+                return `translate(${scaledX - (scaledWidth/2)},${scaledY - (scaledHeight/2)}) scale(${scaleFactor})`;
             });
+
+        // Update stroke widths
+        this.g.selectAll('.glyph rect')
+            .attr('stroke-width', 1 / Math.max(0.5, Math.min(1.2, transform.k)));
     }
+                        
     
     initTooltip() {
         // Remove any existing tooltip
@@ -234,6 +251,10 @@ class DimCompare {
     }
 
     renderGlyphs() {
+        // Clear existing glyphs
+        this.g.selectAll('.glyph').remove();
+        
+        // Group points by cluster and calculate centroids
         const clusters = d3.group(this.data.points, d => d.cluster);
         const centroids = Array.from(clusters, ([cluster, points]) => {
             return {
@@ -256,7 +277,6 @@ class DimCompare {
             .append('g')
             .attr('class', 'glyph')
             .attr('transform', d => {
-                // Center the glyph exactly on the cluster centroid
                 const x = this.xScale(d.x) - glyphWidth/2;
                 const y = this.yScale(d.y) - glyphHeight/2;
                 return `translate(${x},${y})`;
@@ -285,6 +305,7 @@ class DimCompare {
             .attr('stroke', '#ccc')
             .attr('stroke-width', 1);
 
+        // Add feature bars and labels
         featureNames.forEach((feature, i) => {
             const featureGroup = glyphs.append('g')
                 .attr('class', `feature-${i}`);
@@ -298,6 +319,7 @@ class DimCompare {
                 
                 const barLength = Math.abs(value) / 100 * maxBarLength;
 
+                // Draw bar
                 const bar = g.append('rect')
                     .attr('x', centerX - barWidth/2)
                     .attr('y', isPositive ? centerY - barLength : centerY)
@@ -307,7 +329,9 @@ class DimCompare {
                     .attr('opacity', 0.8)
                     .style('cursor', 'pointer');
 
+                // Add feature label
                 g.append('text')
+                    .attr('class', 'glyph-text feature-label')
                     .attr('x', centerX)
                     .attr('y', centerY + maxBarLength + 10)
                     .attr('text-anchor', 'middle')
@@ -316,7 +340,9 @@ class DimCompare {
                     .style('writing-mode', 'vertical-rl')
                     .text(feature);
 
+                // Add value tooltip
                 const tooltip = g.append('text')
+                    .attr('class', 'glyph-text value-tooltip')
                     .attr('x', centerX)
                     .attr('y', isPositive ? centerY - barLength - 3 : centerY + barLength + 10)
                     .attr('text-anchor', 'middle')
@@ -326,6 +352,7 @@ class DimCompare {
                     .text(`${value >= 0 ? '+' : ''}${value.toFixed(0)}%`)
                     .style('opacity', 0);
 
+                // Add hover interactions
                 bar.on('mouseover', () => {
                     tooltip.style('opacity', 1);
                     bar.attr('opacity', 1);
@@ -337,7 +364,9 @@ class DimCompare {
             });
         });
 
+        // Add cluster size label
         glyphs.append('text')
+            .attr('class', 'glyph-text size-label')
             .attr('x', glyphWidth/2)
             .attr('y', glyphHeight - 5)
             .attr('text-anchor', 'middle')

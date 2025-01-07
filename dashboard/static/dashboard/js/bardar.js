@@ -15,17 +15,24 @@ class BarDar {
         this.chartWidth = this.width - this.margin.left - this.margin.right;
         this.chartHeight = this.height - this.margin.top - this.margin.bottom;
         
-        // Set colors to match MetricFlow
         this.colors = {
-            'pca': '#4361ee',    // Blue
-            'mds': '#2ecc71',    // Green
-            'tsne': '#ff9f1c'    // Orange
+            'pca': '#4361ee',
+            'mds': '#2ecc71',
+            'tsne': '#ff9f1c'
         };
 
         this.metrics = ['silhouette', 'calinski', 'davies', 'dunn'];
         this.methodOrder = ['pca', 'mds', 'tsne'];
+        
+        // Initialize drag behavior
+        this.drag = d3.drag()
+            .on('start', this.dragStarted.bind(this))
+            .on('drag', this.dragged.bind(this))
+            .on('end', this.dragEnded.bind(this));
+            
         this.initSVG();
     }
+
 
     normalizeMetric(value, metricName) {
         if (value === undefined || value === null) return 0;
@@ -94,10 +101,16 @@ class BarDar {
             .domain([0, 1])
             .range([0, maxRadius]);
 
-        // Draw circular grid
+        // Clear existing content
+        this.radarSvg.selectAll('*').remove();
+
+        // Draw circular grid and scale
         const gridLevels = 5;
         for (let level = 1; level <= gridLevels; level++) {
             const radius = (maxRadius * level) / gridLevels;
+            const scale = (level / gridLevels).toFixed(1);
+            
+            // Draw grid circle
             this.radarSvg.append('circle')
                 .attr('cx', 0)
                 .attr('cy', 0)
@@ -106,6 +119,14 @@ class BarDar {
                 .attr('stroke', '#e5e7eb')
                 .attr('stroke-width', 1)
                 .attr('stroke-dasharray', '2,2');
+                
+            // Add scale label
+            this.radarSvg.append('text')
+                .attr('x', 2)
+                .attr('y', -radius)
+                .attr('fill', '#6b7280')
+                .style('font-size', '10px')
+                .text(scale);
         }
 
         // Draw axes
@@ -121,12 +142,10 @@ class BarDar {
                 .attr('stroke', '#e5e7eb')
                 .attr('stroke-width', 1);
 
-            // Add labels with formatted names
-            const labelRadius = maxRadius * 1.15;
             const formattedName = this.formatMetricName(metric);
             this.radarSvg.append('text')
-                .attr('x', Math.cos(angle) * labelRadius)
-                .attr('y', Math.sin(angle) * labelRadius)
+                .attr('x', Math.cos(angle) * (maxRadius * 1.15))
+                .attr('y', Math.sin(angle) * (maxRadius * 1.15))
                 .attr('text-anchor', 'middle')
                 .attr('dominant-baseline', 'middle')
                 .attr('fill', '#374151')
@@ -134,8 +153,8 @@ class BarDar {
                 .text(formattedName);
         });
 
-        // Draw radar areas
-        this.methodOrder.forEach(method => {
+        // Draw radar areas in reverse order (last method on top)
+        [...this.methodOrder].reverse().forEach((method, index) => {
             const methodData = this.data.metrics[method];
             const points = metrics.map((metric, i) => {
                 const angle = angleSlice * i - Math.PI/2;
@@ -157,7 +176,7 @@ class BarDar {
                 .attr('d', lineGenerator)
                 .attr('stroke', this.colors[method])
                 .attr('fill', this.colors[method])
-                .attr('fill-opacity', 0.2)
+                .attr('fill-opacity', 0.2 + (index * 0.1)) // Increase opacity for methods on top
                 .attr('stroke-width', 2);
         });
     }
@@ -188,19 +207,31 @@ class BarDar {
             methodAreas[method] = this.calculateArea(this.data.metrics[method]);
         });
 
-        // Scale for bars
         const maxArea = Math.max(...Object.values(methodAreas));
         const xScale = d3.scaleLinear()
             .domain([0, maxArea])
             .range([0, availableWidth * 0.8]);
 
-        // Create bars
+        // Create bars with drag behavior
         const bars = this.barSvg.selectAll('.bar-group')
             .data(this.methodOrder)
             .enter()
             .append('g')
             .attr('class', 'bar-group')
-            .attr('transform', (d, i) => `translate(0,${i * (barHeight + barSpacing)})`);
+            .attr('transform', (d, i) => `translate(0,${i * (barHeight + barSpacing)})`)
+            .style('cursor', 'grab')
+            .call(this.drag);
+
+        // Add background for better drag interaction
+        bars.append('rect')
+            .attr('class', 'bar-background')
+            .attr('x', -10)
+            .attr('y', -5)
+            .attr('width', availableWidth + 20)
+            .attr('height', barHeight + 10)
+            .attr('fill', '#f8f8f8')
+            .attr('rx', 4)
+            .attr('opacity', 0);
 
         // Add bars
         bars.append('rect')
@@ -212,7 +243,7 @@ class BarDar {
             .attr('fill', d => this.colors[d])
             .attr('rx', 4);
 
-        // Add method labels
+        // Add labels
         bars.append('text')
             .attr('x', -10)
             .attr('y', barHeight / 2)
@@ -231,5 +262,52 @@ class BarDar {
             .style('font-size', '14px')
             .style('fill', '#374151')
             .text(d => methodAreas[d].toFixed(2));
+    }
+
+
+    dragStarted(event, d) {
+        d3.select(event.sourceEvent.target.closest('.bar-group'))
+            .raise()
+            .style('cursor', 'grabbing');
+    }
+
+    dragged(event) {
+        const draggedGroup = d3.select(event.sourceEvent.target.closest('.bar-group'));
+        draggedGroup.attr('transform', `translate(0,${event.y})`);
+    }
+
+    dragEnded(event) {
+        const barHeight = 30;
+        const barSpacing = 15;
+        
+        // Get all bar groups and their current positions
+        const positions = [];
+        this.barSvg.selectAll('.bar-group').each(function() {
+            const transform = d3.select(this).attr('transform');
+            const y = parseFloat(transform.split(',')[1].slice(0, -1));
+            positions.push({
+                element: this,
+                y: y,
+                method: d3.select(this).datum()
+            });
+        });
+
+        // Sort by vertical position
+        positions.sort((a, b) => a.y - b.y);
+
+        // Update method order
+        this.methodOrder = positions.map(p => p.method);
+
+        // Animate bars back to ordered positions
+        positions.forEach((pos, i) => {
+            d3.select(pos.element)
+                .transition()
+                .duration(300)
+                .attr('transform', `translate(0,${i * (barHeight + barSpacing)})`)
+                .style('cursor', 'grab');
+        });
+
+        // Redraw radar chart with new order
+        this.drawRadarChart();
     }
 }
