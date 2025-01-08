@@ -14,6 +14,15 @@ class DimCompare {
         this.initSVG();
         this.initTooltip();
         this.initAxes();
+
+        // Add event listeners for visualization toggles
+        d3.select('#showGlyphs').on('change', () => {
+            this.render();
+        });
+
+        d3.select('#showHulls').on('change', () => {
+            this.render();
+        });
     }
 
     initAxes() {
@@ -68,7 +77,7 @@ class DimCompare {
 
         // Calculate opacity based on zoom level
         const opacityScale = d3.scaleLinear()
-            .domain([1.5, 2.5]) // Start fading at 1.5x zoom, fully transparent at 2.5x
+            .domain([2, 3]) // Start fading at 1.5x zoom, fully transparent at 2.5x
             .range([1, 0])
             .clamp(true);
         
@@ -374,7 +383,6 @@ class DimCompare {
             .attr('fill', '#333')
             .text(d => `n=${d.size}`);
     }
-
 
     calculateClusterFeatures(clusterPoints) {
         const features = Object.keys(clusterPoints[0].features);
