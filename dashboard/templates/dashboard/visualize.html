@@ -16,7 +16,7 @@
             <button id="dimcompareTab" 
                     class="tab-button border-indigo-500 text-indigo-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
                     onclick="switchTab('dimcompare')">
-                DimCompare
+                ClusterAnnotation
             </button>
             <button id="bardarTab"
                     class="tab-button border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
@@ -127,7 +127,12 @@
         <div id="vizContainer" class="viz-container h-[800px] w-full" style="position: relative;"></div>
         <!-- <div id="bardarContainer" class="viz-container h-[800px]  w-full hidden"></div> -->
 
-         
+         <!-- Detailed Glyphs Section -->
+         <div id="detailedGlyphsContainer" class="mt-6 p-6 bg-white rounded-lg shadow hidden">
+            <h3 class="text-lg font-semibold mb-4">Detailed Cluster Analysis</h3>
+            <div id="detailedGlyphsContent" class="flex gap-6 justify-around flex-wrap"></div>
+        </div>
+
     </div>
         </div>
         <!-- <div id="vizContainer" class="viz-container h-[800px] w-full"></div> -->

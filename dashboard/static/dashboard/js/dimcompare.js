@@ -15,6 +15,19 @@ class DimCompare {
         this.initTooltip();
         this.initAxes();
 
+        this.selectedGlyphs = new Set(); // Track selected glyphs
+        this.detailContainer = d3.select('#detailedGlyphsContent');
+        this.detailSection = d3.select('#detailedGlyphsContainer');
+
+
+        // Create container for detailed glyphs
+        this.detailContainer = d3.select(container.parentNode)
+            .append('div')
+            .attr('class', 'detailed-glyphs-container')
+            .style('margin-top', '20px')
+            .style('padding', '20px')
+            .style('border-top', '1px solid #e5e7eb');
+
         // Add event listeners for visualization toggles
         d3.select('#showGlyphs').on('change', () => {
             this.render();
@@ -186,30 +199,39 @@ class DimCompare {
         // Group points by cluster
         const clusters = d3.group(this.data.points, d => d.cluster);
         
-        // Create hull generator
-        const hull = d3.polygonHull;
-        
-        // Draw hull for each cluster
         clusters.forEach((points, cluster) => {
-            // Get points coordinates
-            const hullPoints = points.map(d => [
-                this.xScale(d.x),
-                this.yScale(d.y)
-            ]);
+            // Create density data for the cluster
+            const densityData = d3.contourDensity()
+                .x(d => this.xScale(d.x))
+                .y(d => this.yScale(d.y))
+                .size([
+                    this.width - this.margin.left - this.margin.right,
+                    this.height - this.margin.top - this.margin.bottom
+                ])
+                .bandwidth(30)  // Adjust this value to control smoothing
+                .thresholds(8)  // Number of density levels
+                (points);
             
-            // Generate hull path
-            const hullData = hull(hullPoints);
+            // Create color scale for this cluster's density levels
+            const colorScale = d3.scaleLinear()
+                .domain([0, d3.max(densityData, d => d.value)])
+                .range([
+                    d3.color(colors[cluster]).copy({opacity: 0.0}),  // Transparent
+                    d3.color(colors[cluster]).copy({opacity: 0.4})   // Semi-opaque
+                ]);
             
-            if (hullData) {
-                // Draw hull
-                this.g.append('path')
-                    .attr('d', `M${hullData.join('L')}Z`)
-                    .attr('fill', colors[cluster])
-                    .attr('fill-opacity', 0.1)
-                    .attr('stroke', colors[cluster])
-                    .attr('stroke-width', 1)
-                    .attr('stroke-linejoin', 'round');
-            }
+            // Draw density contours
+            this.g.append('g')
+                .attr('class', 'density-hull')
+                .selectAll('path')
+                .data(densityData)
+                .enter()
+                .append('path')
+                .attr('d', d3.geoPath())
+                .attr('fill', d => colorScale(d.value))
+                .attr('stroke', colors[cluster])
+                .attr('stroke-opacity', 0.3)
+                .attr('stroke-width', 0.5);
         });
     }
 
@@ -382,6 +404,236 @@ class DimCompare {
             .attr('font-size', '8px')
             .attr('fill', '#333')
             .text(d => `n=${d.size}`);
+
+
+        // // Add click interaction to glyph background
+        // glyphs.select('rect')  // The background rect
+        //     .style('cursor', 'pointer')
+        //     .on('click', (event, d) => this.toggleDetailedGlyph(d));
+
+
+            glyphs.style('cursor', 'pointer')
+            .on('click', (event, d) => {
+                event.stopPropagation(); // Prevent zoom behavior
+                console.log('Glyph clicked:', d); // Debug log
+                this.toggleDetailedGlyph(d);
+            });
+    }
+
+
+    toggleDetailedGlyph(glyphData) {
+        console.log('Toggling glyph:', glyphData);
+        
+        const detailSection = document.getElementById('detailedGlyphsContainer');
+        
+        if (this.selectedGlyphs.has(glyphData.cluster)) {
+            this.selectedGlyphs.delete(glyphData.cluster);
+            if (this.selectedGlyphs.size === 0) {
+                detailSection.classList.add('hidden');
+            }
+        } else if (this.selectedGlyphs.size < 2) {
+            this.selectedGlyphs.add(glyphData.cluster);
+            detailSection.classList.remove('hidden');
+        }
+        
+        this.renderDetailedGlyphs();
+    }
+
+
+    renderDetailedGlyphs() {
+        console.log('Rendering detailed glyphs. Selected:', Array.from(this.selectedGlyphs));
+        
+        const detailContent = document.getElementById('detailedGlyphsContent');
+        
+        // Clear existing content
+        detailContent.innerHTML = '';
+        
+        if (this.selectedGlyphs.size === 0) {
+            return;
+        }
+
+        Array.from(this.selectedGlyphs).forEach(clusterId => {
+            console.log('Processing cluster:', clusterId);
+            
+            // Get cluster data
+            const cluster = this.data.points.filter(p => p.cluster === clusterId);
+            const glyphData = {
+                cluster: clusterId,
+                features: this.calculateClusterFeatures(cluster),
+                size: cluster.length
+            };
+
+            // Create container for this glyph
+            const glyphDiv = document.createElement('div');
+            glyphDiv.className = 'bg-gray-50 rounded-lg p-6 shadow-sm';
+            glyphDiv.style.minWidth = '300px';
+
+            // Add title
+            const title = document.createElement('h4');
+            title.className = 'text-sm font-semibold mb-3';
+            title.textContent = `Cluster ${clusterId + 1}`;
+            glyphDiv.appendChild(title);
+
+            // Create SVG
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+            svg.setAttribute('width', '240');
+            svg.setAttribute('height', '240');
+
+            // Create group for translations
+            const g = document.createElementNS(svgNS, "g");
+            g.setAttribute('transform', 'translate(20,20)');
+
+            // Background rectangle
+            const rect = document.createElementNS(svgNS, "rect");
+            rect.setAttribute('width', '200');
+            rect.setAttribute('height', '200');
+            rect.setAttribute('fill', 'white');
+            rect.setAttribute('stroke', colors[glyphData.cluster]);
+            rect.setAttribute('stroke-width', '2');
+            rect.setAttribute('rx', '8');
+            g.appendChild(rect);
+
+            // Reference line
+            const line = document.createElementNS(svgNS, "line");
+            line.setAttribute('x1', '20');
+            line.setAttribute('x2', '180');
+            line.setAttribute('y1', '100');
+            line.setAttribute('y2', '100');
+            line.setAttribute('stroke', '#ccc');
+            line.setAttribute('stroke-width', '1');
+            g.appendChild(line);
+
+            // Draw feature bars
+            const featureNames = Object.keys(glyphData.features);
+            const barWidth = 12;
+            const maxBarLength = 40;
+
+            featureNames.forEach((feature, i) => {
+                const x = 40 + (120 * i / (featureNames.length - 1));
+                const value = glyphData.features[feature];
+                const barLength = Math.abs(value) / 100 * maxBarLength;
+                const isPositive = value >= 0;
+
+                // Bar
+                const bar = document.createElementNS(svgNS, "rect");
+                bar.setAttribute('x', (x - barWidth/2).toString());
+                bar.setAttribute('y', (isPositive ? 100 - barLength : 100).toString());
+                bar.setAttribute('width', barWidth.toString());
+                bar.setAttribute('height', barLength.toString());
+                bar.setAttribute('fill', colors[glyphData.cluster]);
+                bar.setAttribute('opacity', '0.8');
+                g.appendChild(bar);
+
+                // Feature label
+                const featureLabel = document.createElementNS(svgNS, "text");
+                featureLabel.setAttribute('x', x.toString());
+                featureLabel.setAttribute('y', '160');
+                featureLabel.setAttribute('text-anchor', 'middle');
+                featureLabel.setAttribute('font-size', '12px');
+                featureLabel.setAttribute('transform', `rotate(90, ${x}, 160)`); // Rotate text 90 degrees
+                featureLabel.style.dominantBaseline = 'middle';
+                featureLabel.textContent = feature;
+                g.appendChild(featureLabel);
+
+                // Value label
+                const valueLabel = document.createElementNS(svgNS, "text");
+                valueLabel.setAttribute('x', x.toString());
+                valueLabel.setAttribute('y', (isPositive ? 95 - barLength : 115 + barLength).toString());
+                valueLabel.setAttribute('text-anchor', 'middle');
+                valueLabel.setAttribute('font-size', '12px');
+                valueLabel.setAttribute('font-weight', 'bold');
+                valueLabel.textContent = `${value >= 0 ? '+' : ''}${value.toFixed(1)}%`;
+                g.appendChild(valueLabel);
+            });
+
+            // Size label
+            const sizeLabel = document.createElementNS(svgNS, "text");
+            sizeLabel.setAttribute('x', '100');
+            sizeLabel.setAttribute('y', '180');
+            sizeLabel.setAttribute('text-anchor', 'middle');
+            sizeLabel.setAttribute('font-size', '12px');
+            sizeLabel.textContent = `${glyphData.size} points`;
+            g.appendChild(sizeLabel);
+
+            svg.appendChild(g);
+            glyphDiv.appendChild(svg);
+            detailContent.appendChild(glyphDiv);
+        });
+    }
+
+    renderDetailedGlyph(svg, glyphData) {
+        const width = 240;
+        const height = 240;
+        const margin = 20;
+        const barWidth = 12;
+        const centerY = height / 2;
+
+        const g = svg.append('g')
+            .attr('transform', `translate(${margin},${margin})`);
+
+        // Background
+        g.append('rect')
+            .attr('width', width - 2 * margin)
+            .attr('height', height - 2 * margin)
+            .attr('fill', 'white')
+            .attr('stroke', colors[glyphData.cluster])
+            .attr('stroke-width', 2)
+            .attr('rx', 8);
+
+        // Reference line
+        g.append('line')
+            .attr('x1', margin)
+            .attr('x2', width - 3 * margin)
+            .attr('y1', centerY)
+            .attr('y2', centerY)
+            .attr('stroke', '#ccc')
+            .attr('stroke-width', 1);
+
+        // Draw features
+        const featureNames = Object.keys(glyphData.features);
+        const maxBarLength = 40;  // Larger bars for detail view
+
+        featureNames.forEach((feature, i) => {
+            const x = margin + (width - 4 * margin) * (i / (featureNames.length - 1));
+            const value = glyphData.features[feature];
+            const barLength = Math.abs(value) / 100 * maxBarLength;
+            const isPositive = value >= 0;
+
+            // Bar
+            g.append('rect')
+                .attr('x', x - barWidth/2)
+                .attr('y', isPositive ? centerY - barLength : centerY)
+                .attr('width', barWidth)
+                .attr('height', barLength)
+                .attr('fill', colors[glyphData.cluster])
+                .attr('opacity', 0.8);
+
+            // Feature label
+            g.append('text')
+                .attr('x', x)
+                .attr('y', centerY + maxBarLength + 20)
+                .attr('text-anchor', 'middle')
+                .attr('font-size', '12px')
+                .text(feature);
+
+            // Value label
+            g.append('text')
+                .attr('x', x)
+                .attr('y', isPositive ? centerY - barLength - 5 : centerY + barLength + 15)
+                .attr('text-anchor', 'middle')
+                .attr('font-size', '12px')
+                .attr('font-weight', 'bold')
+                .text(`${value >= 0 ? '+' : ''}${value.toFixed(1)}%`);
+        });
+
+        // Add size label
+        g.append('text')
+            .attr('x', width/2 - margin)
+            .attr('y', height - 2 * margin)
+            .attr('text-anchor', 'middle')
+            .attr('font-size', '12px')
+            .text(`Cluster size: ${glyphData.size} points`);
     }
 
     calculateClusterFeatures(clusterPoints) {
