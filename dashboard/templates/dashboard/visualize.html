@@ -13,16 +13,18 @@
 
     <div class="border-b border-gray-200 mb-6">
         <nav class="-mb-px flex space-x-8" aria-label="Tabs">
-            <button id="dimcompareTab" 
-                    class="tab-button border-indigo-500 text-indigo-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
-                    onclick="switchTab('dimcompare')">
-                ClusterAnnotation
-            </button>
+            
             <button id="bardarTab"
                     class="tab-button border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
                     onclick="switchTab('bardar')">
                 BarDar Chart
             </button>
+            <button id="dimcompareTab" 
+                    class="tab-button border-indigo-500 text-indigo-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
+                    onclick="switchTab('dimcompare')">
+                ClusterAnnotation
+            </button>
+            
         </nav>
     </div>
 
@@ -30,31 +32,52 @@
     <div id="dimcompareSection">
         <!-- DimCompare Controls -->
         <div id="dimcompareControls" class="mb-6">
-            <!-- DimCompare Controls -->
-    <div id="dimcompareControls" class="mb-6 grid grid-cols-3 gap-4">
-        <div>
-            <label class="block text-sm font-medium text-gray-700">Dimension Reduction</label>
-            <select id="dimMethod" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                <option value="pca">PCA</option>
-                <option value="tsne">t-SNE</option>
-                <option value="mds">MDS</option>
-            </select>
-        </div>
+            <div class="grid grid-cols-2 gap-6">
+                <!-- Left View Controls -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">View 1</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Dimension Reduction</label>
+                            <select id="dimMethod1" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <option value="pca">PCA</option>
+                                <option value="tsne">t-SNE</option>
+                                <option value="mds">MDS</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">View Mode</label>
+                            <select id="viewMode1" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <option value="scatter">Scatter Plot</option>
+                                <option value="density">Density View</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
         
-        <!-- <div>
-            <label class="block text-sm font-medium text-gray-700">Number of Clusters</label>
-            <input type="number" id="nClusters" value="5" min="2" max="10"
-                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-        </div>
-         -->
-        <div>
-            <label class="block text-sm font-medium text-gray-700">View Mode</label>
-            <select id="viewMode" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                <option value="scatter">Scatter Plot</option>
-                <option value="density">Density View</option>
-            </select>
-        </div>
-    </div>
+                <!-- Right View Controls -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">View 2</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Dimension Reduction</label>
+                            <select id="dimMethod2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <option value="tsne">t-SNE</option>
+                                <option value="pca">PCA</option>
+                                <option value="mds">MDS</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">View Mode</label>
+                            <select id="viewMode2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <option value="scatter">Scatter Plot</option>
+                                <option value="density">Density View</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
     <!-- Cluster Controls -->
     <div class="mb-6 space-y-4">
         <div class="flex items-center">
@@ -90,18 +113,29 @@
 
         <div class="mb-4 mt-4">
             <label class="inline-flex items-center">
-                <input type="checkbox" id="showGlyphs" checked
+                <input type="checkbox" id="showGlyphs1" checked
                     class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                <span class="ml-2 text-sm text-gray-700">Show Cluster Glyphs</span>
+                <span class="ml-2 text-sm text-gray-700">Show Cluster Annotation</span>
             </label>
         </div>
 
+        
+
         <div class="mb-4 mr-4 inline-flex">
             <label class="inline-flex items-center">
-                <input type="checkbox" id="showHulls" checked
+                <input type="checkbox" id="showHulls1" checked
                        class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
                 <span class="ml-2 text-sm text-gray-700">Show Cluster Hulls</span>
             </label>
+        </div>
+
+        
+
+
+        <div class="flex items-center space-x-2">
+            <input type="checkbox" id="showPoints1" checked 
+                   class="form-checkbox h-4 w-4 text-blue-600 rounded border-gray-300">
+            <label for="showPoints1" class="text-sm text-gray-700">Show Points</label>
         </div>
 
         <!-- Visualization Button -->
@@ -124,8 +158,60 @@
         </div>
 
         <!-- Visualization Container -->
-        <div id="vizContainer" class="viz-container h-[800px] w-full" style="position: relative;"></div>
+        <!-- <div id="vizContainer" class="viz-container h-[800px] w-full" style="position: relative;"></div> -->
         <!-- <div id="bardarContainer" class="viz-container h-[800px]  w-full hidden"></div> -->
+
+
+        <!-- Split Visualization Container -->
+<div class="grid grid-cols-2 gap-2 px-2">
+    <!-- Left View -->
+    <div class="w-full">
+        <div class="mb-4 space-x-4 flex justify-start items-center">
+            <label class="inline-flex items-center">
+                <input type="checkbox" id="showGlyphs1" checked
+                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                <span class="ml-2 text-sm text-gray-700">Show Cluster Annotation</span>
+            </label>
+
+            <label class="inline-flex items-center">
+                <input type="checkbox" id="showHulls1" checked
+                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                <span class="ml-2 text-sm text-gray-700">Show Cluster Hulls</span>
+            </label>
+
+            <label class="inline-flex items-center">
+                <input type="checkbox" id="showPoints1" checked
+                    class="form-checkbox h-4 w-4 text-blue-600 rounded border-gray-300">
+                <span class="ml-2 text-sm text-gray-700">Show Points</span>
+            </label>
+        </div>
+        <div id="vizContainer1" class="viz-container h-[800px] w-full" style="position: relative;"></div>
+    </div>
+
+    <!-- Right View -->
+    <div class="w-full">
+        <div class="mb-4 space-x-4 flex justify-start items-center">
+            <label class="inline-flex items-center">
+                <input type="checkbox" id="showGlyphs2" checked
+                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                <span class="ml-2 text-sm text-gray-700">Show Cluster Annotation</span>
+            </label>
+
+            <label class="inline-flex items-center">
+                <input type="checkbox" id="showHulls2" checked
+                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                <span class="ml-2 text-sm text-gray-700">Show Cluster Hulls</span>
+            </label>
+
+            <label class="inline-flex items-center">
+                <input type="checkbox" id="showPoints2" checked
+                    class="form-checkbox h-4 w-4 text-blue-600 rounded border-gray-300">
+                <span class="ml-2 text-sm text-gray-700">Show Points</span>
+            </label>
+        </div>
+        <div id="vizContainer2" class="viz-container h-[800px] w-full" style="position: relative;"></div>
+    </div>
+</div>
 
          <!-- Detailed Glyphs Section -->
          <div id="detailedGlyphsContainer" class="mt-6 p-6 bg-white rounded-lg shadow hidden">
@@ -165,11 +251,99 @@
 <script src="{% static 'dashboard/js/dimcompare.js' %}"></script>
 <script src="{% static 'dashboard/js/bardar.js' %}"></script>
 <script>
-    let dimcompareViz = null;
+    let dimcompareViz1 = null;
+    let dimcompareViz2 = null;
     let bardarViz = null;
     const datasetId = {{ dataset.id }};
 
-    
+    // Initialize both visualizations
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize both DimCompare instances with their control prefixes
+        dimcompareViz1 = new DimCompare('#vizContainer1', '1');
+        dimcompareViz2 = new DimCompare('#vizContainer2', '2');
+
+        // Select some initial features (first 3-5 available)
+        const featureCheckboxes = document.querySelectorAll('input[name="features"]');
+        const initialFeatures = Math.min(4, featureCheckboxes.length);
+        for (let i = 0; i < initialFeatures; i++) {
+            featureCheckboxes[i].checked = true;
+        }
+
+        // Add event listeners for method changes
+        document.getElementById('dimMethod1').addEventListener('change', function() {
+            updateVisualization(dimcompareViz1, this.value);
+        });
+
+        document.getElementById('dimMethod2').addEventListener('change', function() {
+            updateVisualization(dimcompareViz2, this.value);
+        });
+
+        // Initial visualization with different methods
+        setTimeout(() => {
+            updateVisualization(dimcompareViz1, 'pca');
+            updateVisualization(dimcompareViz2, 'tsne');
+        }, 100);
+
+        // Start with DimCompare tab active
+        switchTab('dimcompare');
+
+        // Optional: Update when number of clusters changes
+        document.getElementById('nClusters').addEventListener('change', function() {
+            if (!document.getElementById('bardarSection').classList.contains('hidden')) {
+                updateBarDar();
+            } else {
+                updateVisualization(dimcompareViz1, document.getElementById('dimMethod1').value);
+                updateVisualization(dimcompareViz2, document.getElementById('dimMethod2').value);
+            }
+        });
+
+        // Update button click handler
+        document.getElementById('vizButton').addEventListener('click', function() {
+            updateVisualization(dimcompareViz1, document.getElementById('dimMethod1').value);
+            updateVisualization(dimcompareViz2, document.getElementById('dimMethod2').value);
+        });
+    });
+
+    function updateVisualization(viz, method) {
+        const selectedFeatures = Array.from(document.querySelectorAll('input[name="features"]:checked'))
+            .map(cb => cb.value);
+        
+        if (selectedFeatures.length < 3 || selectedFeatures.length > 5) {
+            alert('Please select 3-5 features for the visualization');
+            return false;
+        }
+
+        const nClusters = parseInt(document.getElementById('nClusters').value);
+        const autoDetect = document.getElementById('autoDetectClusters').checked;
+
+        // Show loading indicator
+        document.getElementById('loadingIndicator').classList.remove('hidden');
+
+        // Make API request
+        fetch(`/api/dimcompare/${datasetId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({
+                method: method,
+                features: selectedFeatures,
+                n_clusters: nClusters,
+                auto_detect: autoDetect
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            viz.updateData(data);
+            document.getElementById('loadingIndicator').classList.add('hidden');
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('loadingIndicator').classList.add('hidden');
+            alert('An error occurred while updating the visualization');
+        });
+    }
 
     function updateBarDar() {
     const nClusters = parseInt(document.getElementById('nClusters').value || 5);
@@ -258,21 +432,5 @@ function switchTab(tab) {
         }
         return cookieValue;
     }
-
-    document.addEventListener('DOMContentLoaded', function() {
-        // Initialize DimCompare
-        dimcompareViz = new DimCompare('#vizContainer');
-        initDimCompare(datasetId);
-
-        // Start with DimCompare tab active
-        switchTab('dimcompare');
-
-        // Optional: Update BarDar when number of clusters changes
-        document.getElementById('nClusters').addEventListener('change', function() {
-            if (document.getElementById('bardarSection').classList.contains('hidden') === false) {
-                updateBarDar();
-            }
-        });
-    });
 </script>
 {% endblock %}

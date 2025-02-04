@@ -4,81 +4,90 @@ const colors = d3.schemeTableau10;
 // Main visualization class
 class DimCompare {
 
-    constructor(container) {
+    constructor(container, controlsPrefix) {
         this.container = d3.select(container);
+        this.controlsPrefix = controlsPrefix; // '1' or '2'
         this.width = this.container.node().getBoundingClientRect().width;
         this.height = this.container.node().getBoundingClientRect().height;
         this.margin = {top: 20, right: 20, bottom: 30, left: 40};
+        
+        // Initialize scales
+        this.xScale = d3.scaleLinear()
+            .range([this.margin.left, this.width - this.margin.right])
+            .domain([-10, 10]);
+
+        this.yScale = d3.scaleLinear()
+            .range([this.height - this.margin.bottom, this.margin.top])
+            .domain([-10, 10]);
+
+        // Initialize axes
+        this.xAxis = d3.axisBottom(this.xScale);
+        this.yAxis = d3.axisLeft(this.yScale);
         
         this.initZoom();
         this.initSVG();
         this.initTooltip();
         this.initAxes();
+        this.addZoomControls();
 
-        this.selectedGlyphs = new Set(); // Track selected glyphs
-        this.detailContainer = d3.select('#detailedGlyphsContent');
-        this.detailSection = d3.select('#detailedGlyphsContainer');
+        this.selectedGlyphs = new Set();
+        this.data = null;
 
+        // Add event listeners for this instance's controls
+        const glyphsCheckbox = document.querySelector(`#showGlyphs${this.controlsPrefix}`);
+        const hullsCheckbox = document.querySelector(`#showHulls${this.controlsPrefix}`);
+        const pointsCheckbox = document.querySelector(`#showPoints${this.controlsPrefix}`);
 
-        // Create container for detailed glyphs
-        this.detailContainer = d3.select(container.parentNode)
-            .append('div')
-            .attr('class', 'detailed-glyphs-container')
-            .style('margin-top', '20px')
-            .style('padding', '20px')
-            .style('border-top', '1px solid #e5e7eb');
-
-        // Add event listeners for visualization toggles
-        d3.select('#showGlyphs').on('change', () => {
-            this.render();
-        });
-
-        d3.select('#showHulls').on('change', () => {
-            this.render();
-        });
+        if (glyphsCheckbox) glyphsCheckbox.addEventListener('change', () => this.render());
+        if (hullsCheckbox) hullsCheckbox.addEventListener('change', () => this.render());
+        if (pointsCheckbox) pointsCheckbox.addEventListener('change', () => this.render());
     }
 
     initAxes() {
-        // Initialize axis generators
-        this.xAxis = d3.axisBottom();
-        this.yAxis = d3.axisLeft();
+        // Add x-axis
+        this.gx = this.svg.append('g')
+            .attr('class', 'x axis')
+            .attr('transform', `translate(0,${this.height - this.margin.bottom})`)
+            .call(this.xAxis);
+
+        // Add y-axis
+        this.gy = this.svg.append('g')
+            .attr('class', 'y axis')
+            .attr('transform', `translate(${this.margin.left},0)`)
+            .call(this.yAxis);
     }
     
     initZoom() {
         this.zoom = d3.zoom()
-            .scaleExtent([0.5, 5])
+            .scaleExtent([0.5, 20])
             .on('zoom', (event) => {
                 this.g.attr('transform', event.transform);
-                
-                // Update axes with zoomed scale
                 this.gx.call(this.xAxis.scale(event.transform.rescaleX(this.xScale)));
                 this.gy.call(this.yAxis.scale(event.transform.rescaleY(this.yScale)));
-                
-                // Update points and glyphs with new scale
-                this.updateScaledElements(event.transform);
             });
     }
     initSVG() {
         // Clear any existing SVG
         this.container.selectAll('svg').remove();
         
+        // Create new SVG
         this.svg = this.container.append('svg')
             .attr('width', this.width)
             .attr('height', this.height)
-            .call(this.zoom);
-            
-        // Create the main group for plotting
+            .call(this.zoom); // Enable zoom and pan
+
+        // Add clip path
+        this.svg.append('defs').append('clipPath')
+            .attr('id', `clip-${this.controlsPrefix}`)
+            .append('rect')
+            .attr('x', this.margin.left)
+            .attr('y', this.margin.top)
+            .attr('width', this.width - this.margin.left - this.margin.right)
+            .attr('height', this.height - this.margin.top - this.margin.bottom);
+
+        // Create main group element
         this.g = this.svg.append('g')
-            .attr('transform', `translate(${this.margin.left},${this.margin.top})`);
-            
-        // Create groups for axes
-        this.gx = this.svg.append('g')
-            .attr('class', 'x-axis')
-            .attr('transform', `translate(${this.margin.left},${this.height - this.margin.bottom})`);
-            
-        this.gy = this.svg.append('g')
-            .attr('class', 'y-axis')
-            .attr('transform', `translate(${this.margin.left},${this.margin.top})`);
+            .attr('clip-path', `url(#clip-${this.controlsPrefix})`);
     }
     
     // Update the zoom handling to properly transform glyphs
@@ -121,56 +130,41 @@ class DimCompare {
                         
     
     initTooltip() {
-        // Remove any existing tooltip
-        this.container.selectAll('.tooltip').remove();
-        this.tooltip = this.container.append('div')
+        this.tooltip = d3.select('body').append('div')
             .attr('class', 'tooltip')
             .style('opacity', 0)
             .style('position', 'absolute')
-            .style('background-color', 'rgba(0, 0, 0, 0.8)')
-            .style('color', 'white')
-            .style('padding', '8px')
-            .style('border-radius', '4px')
-            .style('font-size', '12px')
-            .style('pointer-events', 'none')
-            .style('z-index', '10');
+            .style('background-color', 'white')
+            .style('border', '1px solid #ddd')
+            .style('padding', '10px')
+            .style('border-radius', '5px')
+            .style('pointer-events', 'none');
     }
 
-
     updateData(data) {
-        if (!data || !data.points || !Array.isArray(data.points) || data.points.length === 0) {
-            console.error('Invalid or empty data received:', data);
+        if (!data || !data.points || data.points.length === 0) {
+            console.error('Invalid or empty data received');
             return;
         }
-        
+
         this.data = data;
-        this.updateScales();
+        
+        // Update scales with new data
+        const xExtent = d3.extent(data.points, d => d.x);
+        const yExtent = d3.extent(data.points, d => d.y);
+        
+        // Add padding to the extents
+        const xPadding = (xExtent[1] - xExtent[0]) * 0.05;
+        const yPadding = (yExtent[1] - yExtent[0]) * 0.05;
+        
+        this.xScale.domain([xExtent[0] - xPadding, xExtent[1] + xPadding]);
+        this.yScale.domain([yExtent[0] - yPadding, yExtent[1] + yPadding]);
+        
         this.render();
     }
     
-    updateScales() {
-        const xExtent = d3.extent(this.data.points, d => d.x);
-        const yExtent = d3.extent(this.data.points, d => d.y);
-        
-        // Add padding to the scales
-        const xPad = (xExtent[1] - xExtent[0]) * 0.1;
-        const yPad = (yExtent[1] - yExtent[0]) * 0.1;
-        
-        this.xScale = d3.scaleLinear()
-            .domain([xExtent[0] - xPad, xExtent[1] + xPad])
-            .range([0, this.width - this.margin.left - this.margin.right]);
-            
-        this.yScale = d3.scaleLinear()
-            .domain([yExtent[0] - yPad, yExtent[1] + yPad])
-            .range([this.height - this.margin.top - this.margin.bottom, 0]);
-            
-        // Update axis generators with new scales
-        this.xAxis.scale(this.xScale);
-        this.yAxis.scale(this.yScale);
-    }
-    
     render() {
-        const viewMode = d3.select('#viewMode').property('value');
+        if (!this.data) return;
         
         // Clear previous rendering
         this.g.selectAll('*').remove();
@@ -180,17 +174,20 @@ class DimCompare {
         this.gy.call(this.yAxis);
         
         // Draw hulls first if enabled
-        if (d3.select('#showHulls').property('checked')) {
+        const showHulls = document.querySelector(`#showHulls${this.controlsPrefix}`).checked;
+        if (showHulls) {
             this.renderHulls();
         }
         
-        if (viewMode === 'scatter') {
+        // Render scatter points if enabled
+        const showPoints = document.querySelector(`#showPoints${this.controlsPrefix}`).checked;
+        if (showPoints) {
             this.renderScatter();
-        } else {
-            this.renderDensity();
         }
         
-        if (d3.select('#showGlyphs').property('checked')) {
+        // Render glyphs if enabled
+        const showGlyphs = document.querySelector(`#showGlyphs${this.controlsPrefix}`).checked;
+        if (showGlyphs) {
             this.renderGlyphs();
         }
     }
@@ -208,8 +205,8 @@ class DimCompare {
                     this.width - this.margin.left - this.margin.right,
                     this.height - this.margin.top - this.margin.bottom
                 ])
-                .bandwidth(30)  // Adjust this value to control smoothing
-                .thresholds(8)  // Number of density levels
+                .bandwidth(22)  // Adjust this value to control smoothing
+                .thresholds(20)  // Number of density levels
                 (points);
             
             // Create color scale for this cluster's density levels
@@ -240,9 +237,9 @@ class DimCompare {
             .append('div')
             .attr('class', 'zoom-controls')
             .style('position', 'absolute')
-            .style('bottom', '10px')         // Position at bottom
-            .style('left', '50%')            // Center horizontally
-            .style('transform', 'translateX(-50%)')  // Center adjust
+            .style('bottom', '10px')
+            .style('left', '50%')
+            .style('transform', 'translateX(-50%)')
             .style('display', 'flex')
             .style('gap', '8px')
             .style('background-color', 'white')
@@ -263,7 +260,7 @@ class DimCompare {
         // Zoom Out button
         controlsContainer.append('button')
             .attr('class', 'zoom-out px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded-md border border-gray-300')
-            .text('−')  // Using proper minus sign
+            .text('−')
             .on('click', () => {
                 this.svg.transition()
                     .duration(300)
@@ -405,21 +402,13 @@ class DimCompare {
             .attr('fill', '#333')
             .text(d => `n=${d.size}`);
 
-
-        // // Add click interaction to glyph background
-        // glyphs.select('rect')  // The background rect
-        //     .style('cursor', 'pointer')
-        //     .on('click', (event, d) => this.toggleDetailedGlyph(d));
-
-
-            glyphs.style('cursor', 'pointer')
+        glyphs.style('cursor', 'pointer')
             .on('click', (event, d) => {
                 event.stopPropagation(); // Prevent zoom behavior
                 console.log('Glyph clicked:', d); // Debug log
                 this.toggleDetailedGlyph(d);
             });
     }
-
 
     toggleDetailedGlyph(glyphData) {
         console.log('Toggling glyph:', glyphData);
@@ -438,7 +427,6 @@ class DimCompare {
         
         this.renderDetailedGlyphs();
     }
-
 
     renderDetailedGlyphs() {
         console.log('Rendering detailed glyphs. Selected:', Array.from(this.selectedGlyphs));
@@ -788,26 +776,54 @@ function initDimCompare(datasetId) {
         const button = document.getElementById('vizButton');
         button.textContent = isInitialVisualization ? 'Visualize Data' : 'Update Visualization';
     }
+
+    let dimcompareViz1 = null;
+let dimcompareViz2 = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize both visualizations
+    dimcompareViz1 = new DimCompare('#vizContainer1');
+    dimcompareViz2 = new DimCompare('#vizContainer2');
+
+    // Initialize with different methods
+    initDimCompare(datasetId, dimcompareViz1, '#dimMethod1');
+    initDimCompare(datasetId, dimcompareViz2, '#dimMethod2');
+
+    // Add event listeners for method changes
+    document.getElementById('dimMethod1').addEventListener('change', function() {
+        updateVisualization(dimcompareViz1, this.value);
+    });
+
+    document.getElementById('dimMethod2').addEventListener('change', function() {
+        updateVisualization(dimcompareViz2, this.value);
+    });
+
+    // Link cluster selections between views
+    dimcompareViz1.onClusterSelect = (cluster) => {
+        dimcompareViz2.highlightCluster(cluster);
+    };
+
+    dimcompareViz2.onClusterSelect = (cluster) => {
+        dimcompareViz1.highlightCluster(cluster);
+    };
+});
     
-    function updateVisualization(checkFeatures = true) {
+    function updateVisualization(viz, method) {
         const selectedFeatures = Array.from(document.querySelectorAll('input[name="features"]:checked'))
             .map(cb => cb.value);
-            
-        // Only check feature count if checkFeatures is true (i.e., when button is clicked)
-        if (checkFeatures && (selectedFeatures.length < 3 || selectedFeatures.length > 5)) {
-            alert('Please select 3-5 features for the glyphs');
+        
+        if (selectedFeatures.length < 3 || selectedFeatures.length > 5) {
+            alert('Please select 3-5 features for the visualization');
             return false;
         }
-        
-        const method = d3.select('#dimMethod').property('value');
-        const isAutoDetect = d3.select('#autoDetectClusters').property('checked');
-        const nClusters = isAutoDetect ? null : parseInt(d3.select('#nClusters').property('value'));
-        
-        // Show loading state
+    
+        const nClusters = parseInt(document.getElementById('nClusters').value);
+        const autoDetect = document.getElementById('autoDetectClusters').checked;
+    
+        // Show loading indicator
         document.getElementById('loadingIndicator').classList.remove('hidden');
-        document.getElementById('vizContainer').classList.add('hidden');
-            
-        // Fetch new data
+    
+        // Make API request
         fetch(`/api/dimcompare/${datasetId}/`, {
             method: 'POST',
             headers: {
@@ -816,38 +832,23 @@ function initDimCompare(datasetId) {
             },
             body: JSON.stringify({
                 method: method,
-                auto_detect: isAutoDetect,
+                features: selectedFeatures,
                 n_clusters: nClusters,
-                features: selectedFeatures
+                auto_detect: autoDetect
             })
         })
         .then(response => response.json())
         .then(data => {
-            if (data.error) {
-                throw new Error(data.error);
-            }
-            
-            if (isAutoDetect && data.detected_clusters) {
-                // Update the input with detected number
-                d3.select('#nClusters')
-                    .property('value', data.detected_clusters)
-                    .property('disabled', false);
-            }
-            
             viz.updateData(data);
-            
-            // Hide loading state
             document.getElementById('loadingIndicator').classList.add('hidden');
-            document.getElementById('vizContainer').classList.remove('hidden');
         })
         .catch(error => {
             console.error('Error:', error);
             document.getElementById('loadingIndicator').classList.add('hidden');
             alert('An error occurred while updating the visualization');
         });
-        
-        return true;
     }
+
 }
 
 // CSRF token helper
