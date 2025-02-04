@@ -130,7 +130,12 @@ class DimCompare {
                         
     
     initTooltip() {
+        // Remove any existing tooltip
+        d3.select(`#tooltip-${this.controlsPrefix}`).remove();
+        
+        // Create new tooltip
         this.tooltip = d3.select('body').append('div')
+            .attr('id', `tooltip-${this.controlsPrefix}`)
             .attr('class', 'tooltip')
             .style('opacity', 0)
             .style('position', 'absolute')
@@ -138,7 +143,32 @@ class DimCompare {
             .style('border', '1px solid #ddd')
             .style('padding', '10px')
             .style('border-radius', '5px')
-            .style('pointer-events', 'none');
+            .style('pointer-events', 'none')
+            .style('box-shadow', '0 2px 4px rgba(0,0,0,0.1)')
+            .style('font-size', '12px')
+            .style('z-index', 1000)
+            .style('color', '#333')  // Added text color
+            .style('background', 'rgba(255, 255, 255, 0.95)')  // Slightly transparent background
+            .style('min-width', '150px')  // Minimum width
+            .style('backdrop-filter', 'blur(2px)')  // Blur effect behind tooltip
+            .style('border', '1px solid rgba(0,0,0,0.1)')  // Subtle border
+            .style('font-family', 'system-ui, -apple-system, sans-serif');  // Modern font
+
+        // Add CSS to ensure tooltip text is visible
+        this.tooltip.append('style').text(`
+            #tooltip-${this.controlsPrefix} {
+                color: #333;
+            }
+            #tooltip-${this.controlsPrefix} .font-bold {
+                font-weight: 600;
+                color: #000;
+                margin-bottom: 4px;
+            }
+            #tooltip-${this.controlsPrefix} .font-medium {
+                font-weight: 500;
+                color: #666;
+            }
+        `);
     }
 
     updateData(data) {
@@ -644,40 +674,66 @@ class DimCompare {
         return differences;
     }
     renderScatter() {
+        if (!this.data || !this.data.points) return;
+
         const points = this.g.selectAll('.point')
             .data(this.data.points)
-            .enter().append('circle')
+            .enter()
+            .append('circle')
             .attr('class', 'point')
             .attr('cx', d => this.xScale(d.x))
             .attr('cy', d => this.yScale(d.y))
-            .attr('r', 4)
-            .attr('fill', d => colors[d.cluster])
-            .attr('opacity', 0.7);
-            
-        // Add hover interactions
-        points.on('mouseover', (event, d) => {
-            // Get relative mouse position within the SVG
-            const svgPoint = this.svg.node().createSVGPoint();
-            svgPoint.x = event.clientX;
-            svgPoint.y = event.clientY;
-            const point = svgPoint.matrixTransform(this.svg.node().getScreenCTM().inverse());
+            .attr('r', 3)
+            .attr('fill', d => d3.schemeTableau10[d.cluster % 10])
+            .style('opacity', 0.7)
+            .on('mouseover', (event, d) => {
+                this.tooltip
+                    .style('opacity', 1)
+                    .html(this.formatTooltipContent(d))
+                    .style('left', (event.pageX + 10) + 'px')
+                    .style('top', (event.pageY - 10) + 'px');
 
-            // Create tooltip content
-            let tooltipContent = Object.entries(d.features)
-                .map(([key, value]) => `${key}: ${value.toFixed(2)}`)
-                .join('<br/>');
-            
-            // Show and position tooltip
-            this.tooltip
-                .style('opacity', 0.9)
-                .html(tooltipContent)
-                .style('left', (point.x + this.margin.left + 10) + 'px')
-                .style('top', (point.y + this.margin.top - 10) + 'px');
-        })
-        .on('mouseout', () => {
-            this.tooltip
-                .style('opacity', 0);
-        });
+                // Highlight the point
+                d3.select(event.currentTarget)
+                    .attr('r', 6)
+                    .style('opacity', 1)
+                    .style('stroke', '#000')
+                    .style('stroke-width', 1);
+            })
+            .on('mouseout', (event, d) => {
+                this.tooltip
+                    .style('opacity', 0);
+
+                // Reset point appearance
+                d3.select(event.currentTarget)
+                    .attr('r', 3)
+                    .style('opacity', 0.7)
+                    .style('stroke', 'none');
+            })
+            .on('mousemove', (event, d) => {
+                this.tooltip
+                    .style('left', (event.pageX + 10) + 'px')
+                    .style('top', (event.pageY - 10) + 'px');
+            });
+    }
+
+    formatTooltipContent(d) {
+        let content = `<div class="font-bold mb-1">Cluster ${d.cluster}</div>`;
+        
+        // Add feature values if available
+        if (d.features) {
+            content += '<div class="space-y-1">';
+            Object.entries(d.features).forEach(([feature, value]) => {
+                content += `
+                    <div>
+                        <span class="font-medium">${feature}:</span> 
+                        <span>${typeof value === 'number' ? value.toFixed(2) : value}</span>
+                    </div>`;
+            });
+            content += '</div>';
+        }
+        
+        return content;
     }
     
     renderDensity() {
