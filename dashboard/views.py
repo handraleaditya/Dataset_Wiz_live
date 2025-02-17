@@ -97,7 +97,6 @@ def compute_dimcompare(request, dataset_id):
         
         # Handle clustering
         if auto_detect:
-            # Use improved cluster detection with selected features
             cluster_info = find_optimal_clusters(scaled_data)
             n_clusters = cluster_info['optimal_k']
         else:
@@ -106,6 +105,23 @@ def compute_dimcompare(request, dataset_id):
         # Perform clustering
         kmeans = KMeans(n_clusters=n_clusters, random_state=42)
         clusters = kmeans.fit_predict(scaled_data)
+
+        # Calculate clustering metrics
+        silhouette = silhouette_score(reduced_data, clusters)
+        calinski = calinski_harabasz_score(reduced_data, clusters)
+        davies = davies_bouldin_score(reduced_data, clusters)
+        dunn = calculate_dunn_index(reduced_data, clusters)
+
+        # Normalize Calinski-Harabasz and Davies-Bouldin scores
+        max_calinski = 1000  # Adjust based on your data
+        max_davies = 2  # Adjust based on your data
+        
+        metrics = {
+            'silhouette': float(silhouette),  # Already in [-1, 1]
+            'calinski_normalized': float(min(calinski / max_calinski, 1.0)),
+            'davies_normalized': float(min(davies / max_davies, 1.0)),
+            'dunn': float(dunn)  # Already normalized in calculate_dunn_index
+        }
         
         # Calculate cluster statistics
         cluster_stats = []
@@ -153,7 +169,8 @@ def compute_dimcompare(request, dataset_id):
         response_data = {
             'points': points,
             'cluster_stats': cluster_stats,
-            'features': selected_features
+            'features': selected_features,
+            'metrics': metrics
         }
         
         if auto_detect:

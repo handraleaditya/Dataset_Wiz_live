@@ -330,7 +330,8 @@
                 method: method,
                 features: selectedFeatures,
                 n_clusters: nClusters,
-                auto_detect: autoDetect
+                auto_detect: autoDetect,
+                include_metrics: true
             })
         })
         .then(response => response.json())

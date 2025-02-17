@@ -1,6 +1,14 @@
 // Color scheme for clusters
 const colors = d3.schemeTableau10;
 
+// Add this at the top of the file with other constants
+const metricColors = {
+    'Silhouette': '#ff6b6b',  // Red
+    'Calinski': '#4ecdc4',    // Teal
+    'Davies': '#ffd93d',      // Yellow
+    'Dunn': '#95a5a6'         // Gray
+};
+
 // Main visualization class
 class DimCompare {
 
@@ -41,6 +49,18 @@ class DimCompare {
         if (glyphsCheckbox) glyphsCheckbox.addEventListener('change', () => this.render());
         if (hullsCheckbox) hullsCheckbox.addEventListener('change', () => this.render());
         if (pointsCheckbox) pointsCheckbox.addEventListener('change', () => this.render());
+
+        // Add container for metrics visualization with better styling
+        this.metricsContainer = this.container.append('div')
+            .attr('class', 'metrics-container')
+            .style('margin-top', '20px')
+            .style('padding', '16px')
+            .style('background-color', 'white')
+            .style('border-radius', '8px')
+            .style('box-shadow', '0 1px 3px rgba(0,0,0,0.1)');
+            
+        // Initialize metrics visualization
+        this.initMetricsViz();
     }
 
     initAxes() {
@@ -191,6 +211,11 @@ class DimCompare {
         this.yScale.domain([yExtent[0] - yPadding, yExtent[1] + yPadding]);
         
         this.render();
+
+        // Update metrics if they're included in the response
+        if (data.metrics) {
+            this.updateMetrics(data.metrics);
+        }
     }
     
     render() {
@@ -750,6 +775,126 @@ class DimCompare {
         });
 
         return centroids;
+    }
+
+    initMetricsViz() {
+        const metricsWidth = this.width;
+        const metricsHeight = 150;  // Increased height
+        
+        this.metricsSvg = this.metricsContainer.append('svg')
+            .attr('width', metricsWidth)
+            .attr('height', metricsHeight);
+            
+        // Add title with method name
+        this.metricsSvg.append('text')
+            .attr('x', this.width / 2)
+            .attr('y', 20)
+            .attr('class', 'metrics-title')
+            .attr('text-anchor', 'middle')
+            .style('font-size', '14px')
+            .style('font-weight', 'bold')
+            .text(`Clustering Metrics - ${this.controlsPrefix === '1' ? 'View 1' : 'View 2'}`);
+    }
+
+    updateMetrics(metrics) {
+        const margin = { top: 40, right: 30, bottom: 40, left: 60 };
+        const width = this.width - margin.left - margin.right;
+        const height = 80;
+
+        // Clear previous metrics
+        this.metricsSvg.selectAll('.metric-group').remove();
+
+        // Create scales
+        const xScale = d3.scaleBand()
+            .domain(['Silhouette', 'Calinski', 'Davies', 'Dunn'])
+            .range([margin.left, width + margin.left])
+            .padding(0.3);
+
+        const yScale = d3.scaleLinear()
+            .domain([0, 1])
+            .range([height + margin.top, margin.top]);
+
+        // Add axes
+        const xAxis = d3.axisBottom(xScale);
+        const yAxis = d3.axisLeft(yScale)
+            .ticks(5)
+            .tickFormat(d3.format('.2f'));
+
+        // Add axes with styled text
+        this.metricsSvg.append('g')
+            .attr('class', 'metric-group x-axis')
+            .attr('transform', `translate(0,${height + margin.top})`)
+            .call(xAxis)
+            .selectAll('text')
+            .style('font-size', '12px')
+            .attr('transform', 'rotate(-15)')
+            .style('text-anchor', 'end');
+
+        this.metricsSvg.append('g')
+            .attr('class', 'metric-group y-axis')
+            .attr('transform', `translate(${margin.left},0)`)
+            .call(yAxis)
+            .selectAll('text')
+            .style('font-size', '12px');
+
+        // Prepare data with normalized values
+        const metricData = [
+            { name: 'Silhouette', value: metrics.silhouette || 0 },
+            { name: 'Calinski', value: metrics.calinski_normalized || 0 },
+            { name: 'Davies', value: 1 - (metrics.davies_normalized || 0) }, // Invert Davies-Bouldin
+            { name: 'Dunn', value: metrics.dunn || 0 }
+        ];
+
+        // Add bars with tooltips
+        const bars = this.metricsSvg.selectAll('.metric-bar')
+            .data(metricData)
+            .enter()
+            .append('g')
+            .attr('class', 'metric-group metric-bar');
+
+        // Add bars with consistent colors
+        bars.append('rect')
+            .attr('x', d => xScale(d.name))
+            .attr('y', d => yScale(d.value))
+            .attr('width', xScale.bandwidth())
+            .attr('height', d => height + margin.top - yScale(d.value))
+            .attr('fill', d => metricColors[d.name])
+            .attr('opacity', 0.8)
+            .on('mouseover', function(event, d) {
+                d3.select(this)
+                    .attr('opacity', 1)
+                    .attr('stroke', '#333')
+                    .attr('stroke-width', 1);
+            })
+            .on('mouseout', function(event, d) {
+                d3.select(this)
+                    .attr('opacity', 0.8)
+                    .attr('stroke', 'none');
+            });
+
+        // Add value labels
+        bars.append('text')
+            .attr('x', d => xScale(d.name) + xScale.bandwidth() / 2)
+            .attr('y', d => yScale(d.value) - 5)
+            .attr('text-anchor', 'middle')
+            .style('font-size', '11px')
+            .style('font-weight', 'bold')
+            .text(d => d.value.toFixed(3));
+
+        // Add legend
+        const legend = this.metricsSvg.append('g')
+            .attr('class', 'metric-group legend')
+            .attr('transform', `translate(${margin.left}, ${height + margin.top + 35})`);
+
+        legend.selectAll('text')
+            .data(['Higher values are better', '(Davies-Bouldin inverted)'])
+            .enter()
+            .append('text')
+            .attr('x', 0)
+            .attr('y', (d, i) => i * 15)
+            .style('font-size', '10px')
+            .style('fill', '#666')
+            .text(d => d);
     }
 }
 
