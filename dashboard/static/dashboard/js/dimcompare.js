@@ -309,25 +309,16 @@ class DimCompare {
     }
 
     renderGlyphs() {
-        // Clear existing glyphs
-        this.g.selectAll('.glyph').remove();
-        
-        // Group points by cluster and calculate centroids
-        const clusters = d3.group(this.data.points, d => d.cluster);
-        const centroids = Array.from(clusters, ([cluster, points]) => {
-            return {
-                cluster: parseInt(cluster),
-                x: d3.mean(points, d => d.x),
-                y: d3.mean(points, d => d.y),
-                features: this.calculateClusterFeatures(points),
-                size: points.length
-            };
-        });
+        if (!this.data || !this.data.points) return;
 
-        const glyphWidth = 120;
-        const glyphHeight = 120;
-        const barWidth = 6;
-        const maxBarLength = 20;
+        const glyphWidth = 100;
+        const glyphHeight = 130;  // Increased from 100 to 130
+        const maxBarLength = glyphHeight * 0.25;  // Adjusted proportion for bars
+        const barWidth = 8;
+        const arrowSize = 4;
+
+        const centroids = this.calculateCentroids();
+        const colors = d3.schemeTableau10;
 
         const glyphs = this.g.selectAll('.glyph')
             .data(centroids)
@@ -351,8 +342,17 @@ class DimCompare {
             .attr('stroke-opacity', 0.3)
             .attr('stroke-width', 1);
 
-        const featureNames = Object.keys(this.data.points[0].features);
-        const centerY = glyphHeight / 2;
+        // Add cluster size label at the top
+        glyphs.append('text')
+            .attr('class', 'glyph-text size-label')
+            .attr('x', glyphWidth/2)
+            .attr('y', 15)
+            .attr('text-anchor', 'middle')
+            .attr('font-size', '8px')
+            .attr('fill', '#333')
+            .text(d => `n=${d.size}`);
+
+        const centerY = glyphHeight * 0.45;  // Adjusted center point
 
         // Reference line
         glyphs.append('line')
@@ -363,35 +363,57 @@ class DimCompare {
             .attr('stroke', '#ccc')
             .attr('stroke-width', 1);
 
-        // Add feature bars and labels
-        featureNames.forEach((feature, i) => {
-            const featureGroup = glyphs.append('g')
-                .attr('class', `feature-${i}`);
+        // Add 'avg' label
+        glyphs.append('text')
+            .attr('x', glyphWidth * 0.15)
+            .attr('y', centerY)
+            .attr('text-anchor', 'end')
+            .attr('dominant-baseline', 'middle')
+            .attr('font-size', '8px')
+            .attr('fill', '#666')
+            .text('avg');
 
-            featureGroup.each(function(d) {
-                const g = d3.select(this);
-                const value = d.features[feature];
+        // Add feature bars and labels
+        glyphs.each(function(d) {
+            const g = d3.select(this);
+
+            // Draw feature bars
+            Object.entries(d.features).forEach(([feature, value], i) => {
                 const isPositive = value >= 0;
-                const clusterColor = colors[d.cluster];
+                const rawBarLength = Math.abs(value) / 100 * maxBarLength;
+                const exceedsLimit = rawBarLength > maxBarLength;
+                const barLength = exceedsLimit ? maxBarLength : rawBarLength;
+
                 const centerX = glyphWidth * (0.25 + (i * 0.13));
                 
-                const barLength = Math.abs(value) / 100 * maxBarLength;
-
                 // Draw bar
                 const bar = g.append('rect')
                     .attr('x', centerX - barWidth/2)
                     .attr('y', isPositive ? centerY - barLength : centerY)
                     .attr('width', barWidth)
                     .attr('height', barLength)
-                    .attr('fill', clusterColor)
+                    .attr('fill', colors[d.cluster])
                     .attr('opacity', 0.8)
                     .style('cursor', 'pointer');
 
-                // Add feature label
+                // Add arrow cap if value exceeds limit
+                if (exceedsLimit) {
+                    const arrowY = isPositive ? centerY - barLength - arrowSize : centerY + barLength + arrowSize;
+                    const arrowPoints = isPositive ? 
+                        `${centerX-arrowSize},${arrowY + arrowSize} ${centerX},${arrowY} ${centerX+arrowSize},${arrowY + arrowSize}` :
+                        `${centerX-arrowSize},${arrowY - arrowSize} ${centerX},${arrowY} ${centerX+arrowSize},${arrowY - arrowSize}`;
+                    
+                    g.append('polygon')
+                        .attr('points', arrowPoints)
+                        .attr('fill', colors[d.cluster])
+                        .attr('opacity', 0.8);
+                }
+
+                // Add feature label with adjusted y position
                 g.append('text')
                     .attr('class', 'glyph-text feature-label')
                     .attr('x', centerX)
-                    .attr('y', centerY + maxBarLength + 10)
+                    .attr('y', glyphHeight - 25)  // Changed from glyphHeight - 15
                     .attr('text-anchor', 'middle')
                     .attr('font-size', '8px')
                     .attr('fill', '#333')
@@ -402,7 +424,9 @@ class DimCompare {
                 const tooltip = g.append('text')
                     .attr('class', 'glyph-text value-tooltip')
                     .attr('x', centerX)
-                    .attr('y', isPositive ? centerY - barLength - 3 : centerY + barLength + 10)
+                    .attr('y', isPositive ? 
+                        centerY - barLength - (exceedsLimit ? arrowSize * 3 : 3) : 
+                        centerY + barLength + (exceedsLimit ? arrowSize * 3 : 10))
                     .attr('text-anchor', 'middle')
                     .attr('font-size', '8px')
                     .attr('fill', '#333')
@@ -422,20 +446,11 @@ class DimCompare {
             });
         });
 
-        // Add cluster size label
-        glyphs.append('text')
-            .attr('class', 'glyph-text size-label')
-            .attr('x', glyphWidth/2)
-            .attr('y', glyphHeight - 5)
-            .attr('text-anchor', 'middle')
-            .attr('font-size', '8px')
-            .attr('fill', '#333')
-            .text(d => `n=${d.size}`);
-
+        // Add click handlers
         glyphs.style('cursor', 'pointer')
             .on('click', (event, d) => {
-                event.stopPropagation(); // Prevent zoom behavior
-                console.log('Glyph clicked:', d); // Debug log
+                event.stopPropagation();
+                console.log('Glyph clicked:', d);
                 this.toggleDetailedGlyph(d);
             });
     }
@@ -462,13 +477,18 @@ class DimCompare {
         console.log('Rendering detailed glyphs. Selected:', Array.from(this.selectedGlyphs));
         
         const detailContent = document.getElementById('detailedGlyphsContent');
-        
-        // Clear existing content
         detailContent.innerHTML = '';
         
-        if (this.selectedGlyphs.size === 0) {
-            return;
-        }
+        if (this.selectedGlyphs.size === 0) return;
+
+        // Define constants for detailed glyphs
+        const width = 240;
+        const height = 240;
+        const margin = 20;
+        const maxBarLength = 40;
+        const barWidth = 10;
+        const arrowSize = 6;
+        const centerY = height/2;
 
         Array.from(this.selectedGlyphs).forEach(clusterId => {
             console.log('Processing cluster:', clusterId);
@@ -495,17 +515,17 @@ class DimCompare {
             // Create SVG
             const svgNS = "http://www.w3.org/2000/svg";
             const svg = document.createElementNS(svgNS, "svg");
-            svg.setAttribute('width', '240');
-            svg.setAttribute('height', '240');
+            svg.setAttribute('width', width.toString());
+            svg.setAttribute('height', height.toString());
 
             // Create group for translations
             const g = document.createElementNS(svgNS, "g");
-            g.setAttribute('transform', 'translate(20,20)');
+            g.setAttribute('transform', `translate(${margin},${margin})`);
 
             // Background rectangle
             const rect = document.createElementNS(svgNS, "rect");
-            rect.setAttribute('width', '200');
-            rect.setAttribute('height', '200');
+            rect.setAttribute('width', (width - 2 * margin).toString());
+            rect.setAttribute('height', (height - 2 * margin).toString());
             rect.setAttribute('fill', 'white');
             rect.setAttribute('stroke', colors[glyphData.cluster]);
             rect.setAttribute('stroke-width', '2');
@@ -515,41 +535,67 @@ class DimCompare {
             // Reference line
             const line = document.createElementNS(svgNS, "line");
             line.setAttribute('x1', '20');
-            line.setAttribute('x2', '180');
-            line.setAttribute('y1', '100');
-            line.setAttribute('y2', '100');
+            line.setAttribute('x2', width - 60);
+            line.setAttribute('y1', centerY.toString());
+            line.setAttribute('y2', centerY.toString());
             line.setAttribute('stroke', '#ccc');
             line.setAttribute('stroke-width', '1');
             g.appendChild(line);
 
+            // Reference line label
+            const refLabel = document.createElementNS(svgNS, "text");
+            refLabel.setAttribute('x', '15');
+            refLabel.setAttribute('y', centerY.toString());
+            refLabel.setAttribute('text-anchor', 'end');
+            refLabel.setAttribute('alignment-baseline', 'middle');
+            refLabel.setAttribute('font-size', '10px');
+            refLabel.setAttribute('fill', '#666');
+            refLabel.textContent = 'avg';
+            g.appendChild(refLabel);
+
             // Draw feature bars
             const featureNames = Object.keys(glyphData.features);
-            const barWidth = 12;
-            const maxBarLength = 40;
+            const barSpacing = (width - 80) / (featureNames.length - 1);  // Adjusted spacing calculation
 
             featureNames.forEach((feature, i) => {
-                const x = 40 + (120 * i / (featureNames.length - 1));
+                const x = 40 + (i * barSpacing);  // Adjusted x position calculation
                 const value = glyphData.features[feature];
-                const barLength = Math.abs(value) / 100 * maxBarLength;
+                const rawBarLength = Math.abs(value) / 100 * maxBarLength;
+                const exceedsLimit = rawBarLength > maxBarLength;
+                const barLength = exceedsLimit ? maxBarLength : rawBarLength;
                 const isPositive = value >= 0;
 
                 // Bar
                 const bar = document.createElementNS(svgNS, "rect");
-                bar.setAttribute('x', (x - barWidth/2).toString());
-                bar.setAttribute('y', (isPositive ? 100 - barLength : 100).toString());
-                bar.setAttribute('width', barWidth.toString());
-                bar.setAttribute('height', barLength.toString());
+                bar.setAttribute('x', x - barWidth/2);
+                bar.setAttribute('y', isPositive ? centerY - barLength : centerY);
+                bar.setAttribute('width', barWidth);
+                bar.setAttribute('height', barLength);
                 bar.setAttribute('fill', colors[glyphData.cluster]);
                 bar.setAttribute('opacity', '0.8');
                 g.appendChild(bar);
 
+                // Add arrow cap if value exceeds limit
+                if (exceedsLimit) {
+                    const arrowY = isPositive ? centerY - barLength - arrowSize : centerY + barLength + arrowSize;
+                    const arrowPoints = isPositive ? 
+                        `${x-arrowSize},${arrowY + arrowSize} ${x},${arrowY} ${x+arrowSize},${arrowY + arrowSize}` :
+                        `${x-arrowSize},${arrowY - arrowSize} ${x},${arrowY} ${x+arrowSize},${arrowY - arrowSize}`;
+                    
+                    const arrow = document.createElementNS(svgNS, "polygon");
+                    arrow.setAttribute('points', arrowPoints);
+                    arrow.setAttribute('fill', colors[glyphData.cluster]);
+                    arrow.setAttribute('opacity', '0.8');
+                    g.appendChild(arrow);
+                }
+
                 // Feature label
                 const featureLabel = document.createElementNS(svgNS, "text");
                 featureLabel.setAttribute('x', x.toString());
-                featureLabel.setAttribute('y', '160');
+                featureLabel.setAttribute('y', height - 60);
                 featureLabel.setAttribute('text-anchor', 'middle');
                 featureLabel.setAttribute('font-size', '12px');
-                featureLabel.setAttribute('transform', `rotate(90, ${x}, 160)`); // Rotate text 90 degrees
+                featureLabel.setAttribute('transform', `rotate(45, ${x}, ${height - 60})`);
                 featureLabel.style.dominantBaseline = 'middle';
                 featureLabel.textContent = feature;
                 g.appendChild(featureLabel);
@@ -557,7 +603,7 @@ class DimCompare {
                 // Value label
                 const valueLabel = document.createElementNS(svgNS, "text");
                 valueLabel.setAttribute('x', x.toString());
-                valueLabel.setAttribute('y', (isPositive ? 95 - barLength : 115 + barLength).toString());
+                valueLabel.setAttribute('y', (isPositive ? centerY - barLength - 10 : centerY + barLength + 20).toString());
                 valueLabel.setAttribute('text-anchor', 'middle');
                 valueLabel.setAttribute('font-size', '12px');
                 valueLabel.setAttribute('font-weight', 'bold');
@@ -565,93 +611,13 @@ class DimCompare {
                 g.appendChild(valueLabel);
             });
 
-            // Size label
-            const sizeLabel = document.createElementNS(svgNS, "text");
-            sizeLabel.setAttribute('x', '100');
-            sizeLabel.setAttribute('y', '180');
-            sizeLabel.setAttribute('text-anchor', 'middle');
-            sizeLabel.setAttribute('font-size', '12px');
-            sizeLabel.textContent = `${glyphData.size} points`;
-            g.appendChild(sizeLabel);
-
             svg.appendChild(g);
             glyphDiv.appendChild(svg);
             detailContent.appendChild(glyphDiv);
         });
-    }
 
-    renderDetailedGlyph(svg, glyphData) {
-        const width = 240;
-        const height = 240;
-        const margin = 20;
-        const barWidth = 12;
-        const centerY = height / 2;
-
-        const g = svg.append('g')
-            .attr('transform', `translate(${margin},${margin})`);
-
-        // Background
-        g.append('rect')
-            .attr('width', width - 2 * margin)
-            .attr('height', height - 2 * margin)
-            .attr('fill', 'white')
-            .attr('stroke', colors[glyphData.cluster])
-            .attr('stroke-width', 2)
-            .attr('rx', 8);
-
-        // Reference line
-        g.append('line')
-            .attr('x1', margin)
-            .attr('x2', width - 3 * margin)
-            .attr('y1', centerY)
-            .attr('y2', centerY)
-            .attr('stroke', '#ccc')
-            .attr('stroke-width', 1);
-
-        // Draw features
-        const featureNames = Object.keys(glyphData.features);
-        const maxBarLength = 40;  // Larger bars for detail view
-
-        featureNames.forEach((feature, i) => {
-            const x = margin + (width - 4 * margin) * (i / (featureNames.length - 1));
-            const value = glyphData.features[feature];
-            const barLength = Math.abs(value) / 100 * maxBarLength;
-            const isPositive = value >= 0;
-
-            // Bar
-            g.append('rect')
-                .attr('x', x - barWidth/2)
-                .attr('y', isPositive ? centerY - barLength : centerY)
-                .attr('width', barWidth)
-                .attr('height', barLength)
-                .attr('fill', colors[glyphData.cluster])
-                .attr('opacity', 0.8);
-
-            // Feature label
-            g.append('text')
-                .attr('x', x)
-                .attr('y', centerY + maxBarLength + 20)
-                .attr('text-anchor', 'middle')
-                .attr('font-size', '12px')
-                .text(feature);
-
-            // Value label
-            g.append('text')
-                .attr('x', x)
-                .attr('y', isPositive ? centerY - barLength - 5 : centerY + barLength + 15)
-                .attr('text-anchor', 'middle')
-                .attr('font-size', '12px')
-                .attr('font-weight', 'bold')
-                .text(`${value >= 0 ? '+' : ''}${value.toFixed(1)}%`);
-        });
-
-        // Add size label
-        g.append('text')
-            .attr('x', width/2 - margin)
-            .attr('y', height - 2 * margin)
-            .attr('text-anchor', 'middle')
-            .attr('font-size', '12px')
-            .text(`Cluster size: ${glyphData.size} points`);
+        // Make sure the detailed glyphs container is visible
+        document.getElementById('detailedGlyphsContainer').classList.remove('hidden');
     }
 
     calculateClusterFeatures(clusterPoints) {
@@ -758,6 +724,32 @@ class DimCompare {
             .attr('d', d3.geoPath())
             .attr('fill', d => densityColor(d.value))
             .attr('opacity', 0.7);
+    }
+
+    calculateCentroids() {
+        if (!this.data || !this.data.points) return [];
+
+        // Group points by cluster
+        const clusters = d3.group(this.data.points, d => d.cluster);
+        
+        // Calculate centroids for each cluster
+        const centroids = Array.from(clusters, ([cluster, points]) => {
+            const x = d3.mean(points, d => d.x);
+            const y = d3.mean(points, d => d.y);
+            
+            // Calculate features for the cluster
+            const features = this.calculateClusterFeatures(points);
+            
+            return {
+                cluster: parseInt(cluster),
+                x: x,
+                y: y,
+                features: features,
+                size: points.length
+            };
+        });
+
+        return centroids;
     }
 }
 
