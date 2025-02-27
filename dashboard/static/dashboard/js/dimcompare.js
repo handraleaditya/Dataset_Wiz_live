@@ -15,9 +15,12 @@ class DimCompare {
     constructor(container, controlsPrefix) {
         this.container = d3.select(container);
         this.controlsPrefix = controlsPrefix; // '1' or '2'
-        this.width = this.container.node().getBoundingClientRect().width;
-        this.height = this.container.node().getBoundingClientRect().height;
-        this.margin = {top: 20, right: 20, bottom: 30, left: 40};
+        // Get the container dimensions
+        const bbox = this.container.node().getBoundingClientRect();
+        this.width = Math.max(bbox.width, 800);  // Minimum width
+        this.height = Math.max(bbox.height, 600); // Minimum height
+        
+        this.margin = {top: 10, right: 10, bottom: 30, left: 40};  // Reduced margins
         
         // Initialize scales
         this.xScale = d3.scaleLinear()
@@ -50,16 +53,8 @@ class DimCompare {
         if (hullsCheckbox) hullsCheckbox.addEventListener('change', () => this.render());
         if (pointsCheckbox) pointsCheckbox.addEventListener('change', () => this.render());
 
-        // Add container for metrics visualization with better styling
-        this.metricsContainer = this.container.append('div')
-            .attr('class', 'metrics-container')
-            .style('margin-top', '20px')
-            .style('padding', '16px')
-            .style('background-color', 'white')
-            .style('border-radius', '8px')
-            .style('box-shadow', '0 1px 3px rgba(0,0,0,0.1)');
-            
-        // Initialize metrics visualization
+        // Initialize metrics visualization in the correct container
+        this.metricsContainer = d3.select(`#metricsViz${this.controlsPrefix}`);
         this.initMetricsViz();
     }
 
@@ -90,11 +85,13 @@ class DimCompare {
         // Clear any existing SVG
         this.container.selectAll('svg').remove();
         
-        // Create new SVG
+        // Create new SVG with responsive sizing
         this.svg = this.container.append('svg')
-            .attr('width', this.width)
-            .attr('height', this.height)
-            .call(this.zoom); // Enable zoom and pan
+            .style('width', '100%')
+            .style('height', '100%')
+            .attr('viewBox', `0 0 ${this.width} ${this.height}`)
+            .attr('preserveAspectRatio', 'xMidYMid meet')
+            .call(this.zoom);
 
         // Add clip path
         this.svg.append('defs').append('clipPath')
@@ -778,31 +775,29 @@ class DimCompare {
     }
 
     initMetricsViz() {
-        const metricsWidth = this.width;
-        const metricsHeight = 150;  // Increased height
+        // Clear any existing content
+        this.metricsContainer.selectAll('*').remove();
         
+        // Get the container width from the parent container
+        const containerWidth = this.metricsContainer.node().parentNode.getBoundingClientRect().width;
+        const metricsHeight = 250;
+
         this.metricsSvg = this.metricsContainer.append('svg')
-            .attr('width', metricsWidth)
-            .attr('height', metricsHeight);
-            
-        // Add title with method name
-        this.metricsSvg.append('text')
-            .attr('x', this.width / 2)
-            .attr('y', 20)
-            .attr('class', 'metrics-title')
-            .attr('text-anchor', 'middle')
-            .style('font-size', '14px')
-            .style('font-weight', 'bold')
-            .text(`Clustering Metrics - ${this.controlsPrefix === '1' ? 'View 1' : 'View 2'}`);
+            .attr('width', containerWidth)
+            .attr('height', metricsHeight)
+            .style('display', 'block'); // Ensure SVG is block-level
     }
 
     updateMetrics(metrics) {
-        const margin = { top: 40, right: 30, bottom: 40, left: 60 };
-        const width = this.width - margin.left - margin.right;
-        const height = 80;
+        if (!metrics) return;
 
-        // Clear previous metrics
-        this.metricsSvg.selectAll('.metric-group').remove();
+        // Clear existing content
+        this.metricsSvg.selectAll('*').remove();
+
+        const margin = { top: 40, right: 60, bottom: 80, left: 70 };
+        const containerWidth = this.metricsContainer.node().parentNode.getBoundingClientRect().width;
+        const width = containerWidth - margin.left - margin.right;
+        const height = 130;
 
         // Create scales
         const xScale = d3.scaleBand()
@@ -814,63 +809,52 @@ class DimCompare {
             .domain([0, 1])
             .range([height + margin.top, margin.top]);
 
-        // Add axes
-        const xAxis = d3.axisBottom(xScale);
-        const yAxis = d3.axisLeft(yScale)
-            .ticks(5)
-            .tickFormat(d3.format('.2f'));
+        // Add y-axis label
+        this.metricsSvg.append('text')
+            .attr('transform', 'rotate(-90)')
+            .attr('x', -(height + margin.top) / 2)
+            .attr('y', margin.left / 3)
+            .attr('text-anchor', 'middle')
+            .style('font-size', '12px')
+            .text('Score (Normalized)');
 
-        // Add axes with styled text
+        // Add axes
         this.metricsSvg.append('g')
-            .attr('class', 'metric-group x-axis')
+            .attr('class', 'x-axis')
             .attr('transform', `translate(0,${height + margin.top})`)
-            .call(xAxis)
+            .call(d3.axisBottom(xScale))
             .selectAll('text')
             .style('font-size', '12px')
-            .attr('transform', 'rotate(-15)')
+            .attr('transform', 'rotate(-25)')
             .style('text-anchor', 'end');
 
         this.metricsSvg.append('g')
-            .attr('class', 'metric-group y-axis')
+            .attr('class', 'y-axis')
             .attr('transform', `translate(${margin.left},0)`)
-            .call(yAxis)
-            .selectAll('text')
-            .style('font-size', '12px');
+            .call(d3.axisLeft(yScale).ticks(5).tickFormat(d3.format('.2f')));
 
-        // Prepare data with normalized values
+        // Prepare data
         const metricData = [
             { name: 'Silhouette', value: metrics.silhouette || 0 },
             { name: 'Calinski', value: metrics.calinski_normalized || 0 },
-            { name: 'Davies', value: 1 - (metrics.davies_normalized || 0) }, // Invert Davies-Bouldin
+            { name: 'Davies', value: 1 - (metrics.davies_normalized || 0) },
             { name: 'Dunn', value: metrics.dunn || 0 }
         ];
 
-        // Add bars with tooltips
+        // Add bars
         const bars = this.metricsSvg.selectAll('.metric-bar')
             .data(metricData)
             .enter()
             .append('g')
-            .attr('class', 'metric-group metric-bar');
+            .attr('class', 'metric-bar');
 
-        // Add bars with consistent colors
         bars.append('rect')
             .attr('x', d => xScale(d.name))
             .attr('y', d => yScale(d.value))
             .attr('width', xScale.bandwidth())
             .attr('height', d => height + margin.top - yScale(d.value))
             .attr('fill', d => metricColors[d.name])
-            .attr('opacity', 0.8)
-            .on('mouseover', function(event, d) {
-                d3.select(this)
-                    .attr('opacity', 1)
-                    .attr('stroke', '#333')
-                    .attr('stroke-width', 1);
-            })
-            .on('mouseout', function(event, d) {
-                d3.select(this)
-                    .attr('opacity', 0.8)
-                    .attr('stroke', 'none');
-            });
+            .attr('opacity', 0.8);
 
         // Add value labels
         bars.append('text')
@@ -881,20 +865,34 @@ class DimCompare {
             .style('font-weight', 'bold')
             .text(d => d.value.toFixed(3));
 
-        // Add legend
-        const legend = this.metricsSvg.append('g')
-            .attr('class', 'metric-group legend')
-            .attr('transform', `translate(${margin.left}, ${height + margin.top + 35})`);
+        // Add metric descriptions
+        const descriptions = {
+            'Silhouette': 'Cluster separation',
+            'Calinski': 'Variance ratio',
+            'Davies': 'Cluster similarity',
+            'Dunn': 'Min/max distance'
+        };
 
-        legend.selectAll('text')
-            .data(['Higher values are better', '(Davies-Bouldin inverted)'])
+        this.metricsSvg.selectAll('.metric-desc')
+            .data(Object.entries(descriptions))
             .enter()
             .append('text')
-            .attr('x', 0)
-            .attr('y', (d, i) => i * 15)
+            .attr('class', 'metric-desc')
+            .attr('x', d => xScale(d[0]) + xScale.bandwidth() / 2)
+            .attr('y', height + margin.top + 45)
+            .attr('text-anchor', 'middle')
             .style('font-size', '10px')
             .style('fill', '#666')
-            .text(d => d);
+            .text(d => d[1]);
+
+        // Add note about metrics
+        this.metricsSvg.append('text')
+            .attr('x', width / 2 + margin.left)
+            .attr('y', height + margin.top + 65)
+            .attr('text-anchor', 'middle')
+            .style('font-size', '10px')
+            .style('fill', '#666')
+            .text('Higher values indicate better clustering (Davies-Bouldin inverted)');
     }
 }
 

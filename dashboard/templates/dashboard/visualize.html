@@ -111,32 +111,7 @@
         </div>
         <hr class="">
 
-        <div class="mb-4 mt-4">
-            <label class="inline-flex items-center">
-                <input type="checkbox" id="showGlyphs1" checked
-                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                <span class="ml-2 text-sm text-gray-700">Show Cluster Annotation</span>
-            </label>
-        </div>
-
-        
-
-        <div class="mb-4 mr-4 inline-flex">
-            <label class="inline-flex items-center">
-                <input type="checkbox" id="showHulls1" checked
-                       class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                <span class="ml-2 text-sm text-gray-700">Show Cluster Hulls</span>
-            </label>
-        </div>
-
-        
-
-
-        <div class="flex items-center space-x-2">
-            <input type="checkbox" id="showPoints1" checked 
-                   class="form-checkbox h-4 w-4 text-blue-600 rounded border-gray-300">
-            <label for="showPoints1" class="text-sm text-gray-700">Show Points</label>
-        </div>
+         
 
         <!-- Visualization Button -->
         <div class="mb-6 flex justify-end">
@@ -163,55 +138,97 @@
 
 
         <!-- Split Visualization Container -->
-<div class="grid grid-cols-2 gap-2 px-2">
-    <!-- Left View -->
-    <div class="w-full">
-        <div class="mb-4 space-x-4 flex justify-start items-center">
-            <label class="inline-flex items-center">
-                <input type="checkbox" id="showGlyphs1" checked
-                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                <span class="ml-2 text-sm text-gray-700">Show Cluster Annotation</span>
-            </label>
+        <div class="grid grid-cols-2 gap-6 mt-6">
+            <!-- Left View -->
+            <div class="w-full flex flex-col">
+                <!-- Main Visualization Container -->
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <!-- Method Header -->
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900" id="method1Header">
+                            Dimensionality Reduction: PCA
+                        </h3>
+                    </div>
+                    
+                    <!-- Controls -->
+                    <div class="px-6 py-3 bg-gray-50 border-b border-gray-200">
+                        <div class="flex space-x-6">
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" id="showGlyphs1" checked
+                                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-gray-700">Show Cluster Annotation</span>
+                            </label>
 
-            <label class="inline-flex items-center">
-                <input type="checkbox" id="showHulls1" checked
-                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                <span class="ml-2 text-sm text-gray-700">Show Cluster Hulls</span>
-            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" id="showHulls1" checked
+                                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-gray-700">Show Cluster Hulls</span>
+                            </label>
 
-            <label class="inline-flex items-center">
-                <input type="checkbox" id="showPoints1" checked
-                    class="form-checkbox h-4 w-4 text-blue-600 rounded border-gray-300">
-                <span class="ml-2 text-sm text-gray-700">Show Points</span>
-            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" id="showPoints1" checked
+                                    class="form-checkbox h-4 w-4 text-blue-600 rounded border-gray-300">
+                                <span class="ml-2 text-sm text-gray-700">Show Points</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Visualization Container -->
+                    <div id="vizContainer1" class="viz-container h-[600px] w-full"></div>
+                </div>
+
+                <!-- Metrics Container -->
+                <div id="metricsContainer1" class="bg-white rounded-lg shadow p-4">
+                    <h4 class="text-md font-semibold mb-4">Clustering Metrics - View 1</h4>
+                    <div id="metricsViz1" class="h-[250px]"></div>
+                </div>
+            </div>
+
+            <!-- Right View -->
+            <div class="w-full flex flex-col">
+                <!-- Main Visualization Container -->
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <!-- Method Header -->
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900" id="method2Header">
+                            Dimensionality Reduction: t-SNE
+                        </h3>
+                    </div>
+                    
+                    <!-- Controls -->
+                    <div class="px-6 py-3 bg-gray-50 border-b border-gray-200">
+                        <div class="flex space-x-6">
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" id="showGlyphs2" checked
+                                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-gray-700">Show Cluster Annotation</span>
+                            </label>
+
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" id="showHulls2" checked
+                                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-gray-700">Show Cluster Hulls</span>
+                            </label>
+
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" id="showPoints2" checked
+                                    class="form-checkbox h-4 w-4 text-blue-600 rounded border-gray-300">
+                                <span class="ml-2 text-sm text-gray-700">Show Points</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Visualization Container -->
+                    <div id="vizContainer2" class="viz-container h-[600px] w-full"></div>
+                </div>
+
+                <!-- Metrics Container -->
+                <div id="metricsContainer2" class="bg-white rounded-lg shadow p-4">
+                    <h4 class="text-md font-semibold mb-4">Clustering Metrics - View 2</h4>
+                    <div id="metricsViz2" class="h-[250px]"></div>
+                </div>
+            </div>
         </div>
-        <div id="vizContainer1" class="viz-container h-[800px] w-full" style="position: relative;"></div>
-    </div>
-
-    <!-- Right View -->
-    <div class="w-full">
-        <div class="mb-4 space-x-4 flex justify-start items-center">
-            <label class="inline-flex items-center">
-                <input type="checkbox" id="showGlyphs2" checked
-                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                <span class="ml-2 text-sm text-gray-700">Show Cluster Annotation</span>
-            </label>
-
-            <label class="inline-flex items-center">
-                <input type="checkbox" id="showHulls2" checked
-                    class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                <span class="ml-2 text-sm text-gray-700">Show Cluster Hulls</span>
-            </label>
-
-            <label class="inline-flex items-center">
-                <input type="checkbox" id="showPoints2" checked
-                    class="form-checkbox h-4 w-4 text-blue-600 rounded border-gray-300">
-                <span class="ml-2 text-sm text-gray-700">Show Points</span>
-            </label>
-        </div>
-        <div id="vizContainer2" class="viz-container h-[800px] w-full" style="position: relative;"></div>
-    </div>
-</div>
 
          <!-- Detailed Glyphs Section -->
          <div id="detailedGlyphsContainer" class="mt-6 p-6 bg-white rounded-lg shadow hidden">
@@ -271,10 +288,12 @@
 
         // Add event listeners for method changes
         document.getElementById('dimMethod1').addEventListener('change', function() {
+            updateMethodHeader(this, 'method1Header');
             updateVisualization(dimcompareViz1, this.value);
         });
 
         document.getElementById('dimMethod2').addEventListener('change', function() {
+            updateMethodHeader(this, 'method2Header');
             updateVisualization(dimcompareViz2, this.value);
         });
 
@@ -433,5 +452,44 @@ function switchTab(tab) {
         }
         return cookieValue;
     }
+
+    // Add this function to update the method headers
+    function updateMethodHeader(methodSelect, headerId) {
+        const method = methodSelect.value.toUpperCase();
+        const methodNames = {
+            'pca': 'PCA',
+            'tsne': 't-SNE',
+            'mds': 'MDS'
+        };
+        document.getElementById(headerId).textContent = 
+            `Dimensionality Reduction: ${methodNames[methodSelect.value] || method}`;
+    }
 </script>
+
+<!-- Add CSS to ensure proper layout -->
+<style>
+    .viz-container {
+        position: relative;
+        overflow: visible;
+    }
+    
+    .metrics-container {
+        margin-top: 20px;
+        margin-bottom: 40px;  /* Add bottom margin */
+        width: 100%;
+        padding: 10px;  /* Add padding */
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .metric-tooltip {
+        z-index: 1000;
+        background-color: white;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 8px;
+        font-size: 12px;
+    }
+</style>
 {% endblock %}
