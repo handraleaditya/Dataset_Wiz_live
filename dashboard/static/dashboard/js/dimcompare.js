@@ -833,12 +833,32 @@ class DimCompare {
             .attr('transform', `translate(${margin.left},0)`)
             .call(d3.axisLeft(yScale).ticks(5).tickFormat(d3.format('.2f')));
 
-        // Prepare data
+        // Prepare data with both raw and normalized values
         const metricData = [
-            { name: 'Silhouette', value: metrics.silhouette || 0 },
-            { name: 'Calinski', value: metrics.calinski_normalized || 0 },
-            { name: 'Davies', value: 1 - (metrics.davies_normalized || 0) },
-            { name: 'Dunn', value: metrics.dunn || 0 }
+            { 
+                name: 'Silhouette', 
+                raw: metrics.silhouette || 0,
+                value: (metrics.silhouette + 1) / 2,  // Normalize from [-1,1] to [0,1]
+                description: 'Measures how similar points are to their own cluster compared to other clusters'
+            },
+            { 
+                name: 'Calinski', 
+                raw: metrics.calinski_normalized * 10000, // Denormalize to show actual value
+                value: metrics.calinski_normalized || 0,
+                description: 'Ratio of between-cluster to within-cluster dispersion'
+            },
+            { 
+                name: 'Davies', 
+                raw: metrics.davies_normalized * 2, // Denormalize to show actual value
+                value: 1 - (metrics.davies_normalized || 0),
+                description: 'Average similarity ratio of each cluster to its most similar cluster'
+            },
+            { 
+                name: 'Dunn', 
+                raw: metrics.dunn || 0,
+                value: metrics.dunn || 0,
+                description: 'Ratio of smallest between-cluster distance to largest within-cluster distance'
+            }
         ];
 
         // Add bars
@@ -893,6 +913,40 @@ class DimCompare {
             .style('font-size', '10px')
             .style('fill', '#666')
             .text('Higher values indicate better clustering (Davies-Bouldin inverted)');
+
+        // Update tooltip to show both raw and normalized values
+        bars.append('rect')
+            .attr('x', d => xScale(d.name))
+            .attr('y', d => yScale(d.value))
+            .attr('width', xScale.bandwidth())
+            .attr('height', d => height + margin.top - yScale(d.value))
+            .attr('fill', d => metricColors[d.name])
+            .attr('opacity', 0.8)
+            .on('mouseover', function(event, d) {
+                const tooltip = d3.select('body').append('div')
+                    .attr('class', 'metric-tooltip')
+                    .style('position', 'absolute')
+                    .style('background', 'white')
+                    .style('padding', '8px')
+                    .style('border-radius', '4px')
+                    .style('box-shadow', '0 2px 4px rgba(0,0,0,0.1)')
+                    .style('font-size', '12px')
+                    .style('pointer-events', 'none')
+                    .style('opacity', 0);
+
+                tooltip.transition()
+                    .duration(200)
+                    .style('opacity', .9);
+
+                tooltip.html(`
+                    <strong>${d.name}</strong><br/>
+                    Raw value: ${d.raw.toFixed(3)}<br/>
+                    Normalized: ${d.value.toFixed(3)}<br/>
+                    <small>${d.description}</small>
+                `)
+                    .style('left', (event.pageX + 10) + 'px')
+                    .style('top', (event.pageY - 28) + 'px');
+            });
     }
 }
 

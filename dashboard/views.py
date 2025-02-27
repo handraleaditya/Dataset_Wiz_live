@@ -118,9 +118,9 @@ def compute_dimcompare(request, dataset_id):
         
         metrics = {
             'silhouette': float(silhouette),  # Already in [-1, 1]
-            'calinski_normalized': float(min(calinski / max_calinski, 1.0)),
-            'davies_normalized': float(min(davies / max_davies, 1.0)),
-            'dunn': float(dunn)  # Already normalized in calculate_dunn_index
+            'calinski_normalized': float(calinski / 10000.0),  # Normalize with higher max value
+            'davies_normalized': float(davies / 2.0),  # Normalize Davies-Bouldin
+            'dunn': float(dunn)  # Keep as is, already small
         }
         
         # Calculate cluster statistics
