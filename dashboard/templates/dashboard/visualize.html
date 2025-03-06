@@ -641,11 +641,396 @@ function switchTab(tab) {
             `Dimensionality Reduction: ${methodNames[methodSelect.value] || method}`;
     }
 
-    // Enhance the zoom behavior to properly scale glyphs
+    // Fix the middle mouse panning by using a simpler approach
+    function enableMiddleMousePan() {
+        // Configure zoom behavior for both visualizations
+        [dimcompareViz1, dimcompareViz2].forEach(viz => {
+            // Modify the zoom behavior to only use middle mouse button for panning
+            viz.zoom.filter(event => {
+                // Allow wheel events for zooming
+                if (event.type === 'wheel') return true;
+                
+                // Allow only middle mouse button for panning
+                return event.button === 1;
+            });
+            
+            // Re-apply the modified zoom behavior
+            viz.svg.call(viz.zoom);
+        });
+    }
+
+    // Add brushing functionality to the DimCompare visualizations
+    function addBrushingFeature() {
+        // Add brushing to both visualizations
+        addBrushToVisualization(dimcompareViz1, '#vizContainer1');
+        addBrushToVisualization(dimcompareViz2, '#vizContainer2');
+    }
+
+    // Function to add brushing to a specific visualization
+    function addBrushToVisualization(viz, containerId) {
+        // Create a brush object
+        const brush = d3.brush()
+            .extent([[viz.margin.left, viz.margin.top], 
+                    [viz.width - viz.margin.right, viz.height - viz.margin.bottom]])
+            .on('start', brushStart)
+            .on('brush', brushed)
+            .on('end', brushEnded);
+        
+        // Add the brush to the visualization but keep it hidden initially
+        const brushGroup = viz.svg.append('g')
+            .attr('class', 'brush')
+            .style('display', 'none')
+            .call(brush);
+        
+        // Add custom styles to make the brush more visible
+        if (!document.getElementById('brush-styles')) {
+            const style = document.createElement('style');
+            style.id = 'brush-styles';
+            style.textContent = `
+                .brush .selection {
+                    fill: rgba(100, 100, 255, 0.2);
+                    stroke: #6366F1;
+                    stroke-width: 2px;
+                }
+                .brush .handle {
+                    fill: #6366F1;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Store a reference to the temporary glyph and selected points
+        let tempGlyph = null;
+        let selectedPointsData = null;
+        let brushActive = false;
+        
+        // Add global key event listeners
+        d3.select('body').on(`keydown.brush${containerId}`, function(event) {
+            if (event.key === 'Shift' && !brushActive) {
+                activateBrush();
+            }
+        });
+        
+        d3.select('body').on(`keyup.brush${containerId}`, function(event) {
+            if (event.key === 'Shift' && brushActive) {
+                deactivateBrush();
+            }
+        });
+        
+        function activateBrush() {
+            brushActive = true;
+            brushGroup.style('display', null);
+            viz.svg.style('cursor', 'crosshair');
+            
+            // Add a visual indicator that brushing is active
+            const container = d3.select(containerId);
+            if (!container.select('.brush-indicator').size()) {
+                container.append('div')
+                    .attr('class', 'brush-indicator')
+                    .style('position', 'absolute')
+                    .style('top', '10px')
+                    .style('right', '10px')
+                    .style('background-color', 'rgba(99, 102, 241, 0.8)')
+                    .style('color', 'white')
+                    .style('padding', '4px 8px')
+                    .style('border-radius', '4px')
+                    .style('font-size', '12px')
+                    .style('z-index', '100')
+                    .text('Selection Mode (Shift)');
+            }
+            
+            // Temporarily disable the zoom behavior to avoid conflicts
+            viz.svg.on('.zoom', null);
+            
+            // Make sure the brush is on top
+            viz.svg.node().appendChild(brushGroup.node());
+        }
+        
+        function deactivateBrush() {
+            brushActive = false;
+            brushGroup.style('display', 'none');
+            viz.svg.style('cursor', 'auto');
+            
+            // Remove the visual indicator
+            d3.select(containerId).select('.brush-indicator').remove();
+            
+            // Clear any existing selection
+            brushGroup.call(brush.move, null);
+            if (tempGlyph) {
+                tempGlyph.remove();
+                tempGlyph = null;
+                selectedPointsData = null;
+            }
+            
+            // Re-enable the zoom behavior
+            viz.svg.call(viz.zoom);
+        }
+        
+        // Function to handle brush start
+        function brushStart(event) {
+            // Only proceed if brush is active
+            if (!brushActive) return;
+            
+            // Remove any existing temporary glyph
+            if (tempGlyph) {
+                tempGlyph.remove();
+                tempGlyph = null;
+            }
+            selectedPointsData = null;
+        }
+        
+        // Function to handle brushing
+        function brushed(event) {
+            // Only proceed if brush is active
+            if (!brushActive) return;
+            
+            // Get the selection bounds
+            const selection = event.selection;
+            if (!selection) return;
+            
+            // Get the current transform
+            const transform = d3.zoomTransform(viz.svg.node());
+            
+            // Convert the selection to data coordinates (accounting for zoom)
+            const [[x0, y0], [x1, y1]] = selection;
+            
+            // Convert screen coordinates to data coordinates
+            const dataX0 = transform.invertX(x0);
+            const dataY0 = transform.invertY(y0);
+            const dataX1 = transform.invertX(x1);
+            const dataY1 = transform.invertY(y1);
+            
+            // Find points within the selection in data space
+            const selectedPoints = viz.data.points.filter(d => {
+                const px = viz.xScale(d.x);
+                const py = viz.yScale(d.y);
+                return px >= dataX0 && px <= dataX1 && py >= dataY0 && py <= dataY1;
+            });
+            
+            // Store the selected points data for zoom updates
+            selectedPointsData = selectedPoints;
+            
+            // If no points are selected, remove any temporary glyph
+            if (selectedPoints.length === 0) {
+                if (tempGlyph) {
+                    tempGlyph.remove();
+                    tempGlyph = null;
+                }
+                return;
+            }
+            
+            // Calculate the centroid of the selected points
+            const centroidX = d3.mean(selectedPoints, d => viz.xScale(d.x));
+            const centroidY = d3.mean(selectedPoints, d => viz.yScale(d.y));
+            
+            // Apply the current transform to get screen coordinates
+            const screenCentroidX = transform.applyX(centroidX);
+            const screenCentroidY = transform.applyY(centroidY);
+            
+            // Remove any existing temporary glyph
+            if (tempGlyph) {
+                tempGlyph.remove();
+            }
+            
+            // Define colors from the d3 scheme used in the visualization
+            const colors = [
+                '#4e79a7', '#f28e2c', '#e15759', '#76b7b2', '#59a14f',
+                '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'
+            ];
+            
+            // Use a consistent color for the selection - purple
+            const selectionColor = '#9467bd'; // Purple from the d3 scheme
+            const rgbColor = hexToRgb(selectionColor);
+            
+            // Create a temporary glyph for the selection - similar to detailed cluster glyphs
+            tempGlyph = viz.svg.append('g')
+                .attr('class', 'temp-glyph')
+                .attr('transform', `translate(${screenCentroidX - 50}, ${screenCentroidY - 65})`);
+            
+            // Calculate the height based on the number of selected features
+            const selectedFeatures = Array.from(document.querySelectorAll('input[name="features"]:checked'))
+                .map(cb => cb.value);
+            
+            const barHeight = 12;
+            const barMargin = 5;
+            const headerHeight = 35;
+            const glyphHeight = headerHeight + (barHeight + barMargin) * selectedFeatures.length + 10;
+            
+            // Add background rectangle with selection color
+            tempGlyph.append('rect')
+                .attr('width', 100)
+                .attr('height', glyphHeight)
+                .attr('rx', 5)
+                .attr('ry', 5)
+                .attr('fill', `rgba(${rgbColor.r}, ${rgbColor.g}, ${rgbColor.b}, 0.15)`)
+                .attr('stroke', selectionColor)
+                .attr('stroke-width', 2)
+                .style('border-left', `4px solid ${selectionColor}`);
+            
+            // Add selection header
+            tempGlyph.append('text')
+                .attr('class', 'glyph-text')
+                .attr('x', 50)
+                .attr('y', 15)
+                .attr('text-anchor', 'middle')
+                .attr('font-weight', 'bold')
+                .attr('fill', selectionColor)
+                .text('Selection');
+            
+            // Add count of points
+            tempGlyph.append('text')
+                .attr('class', 'glyph-text')
+                .attr('x', 50)
+                .attr('y', 30)
+                .attr('text-anchor', 'middle')
+                .attr('font-size', '10px')
+                .text(`n = ${selectedPoints.length}`);
+            
+            // Calculate feature statistics for the selection
+            const featureStats = {};
+            selectedFeatures.forEach(feature => {
+                // Calculate mean for the selection
+                const selectionValues = selectedPoints.map(p => p.features && p.features[feature] ? p.features[feature] : 0);
+                const selectionMean = d3.mean(selectionValues) || 0;
+                
+                // Calculate mean for all points
+                const allValues = viz.data.points.map(p => p.features && p.features[feature] ? p.features[feature] : 0);
+                const allMean = d3.mean(allValues) || 0;
+                
+                // Calculate percentage difference
+                const percentDiff = allMean !== 0 ? ((selectionMean - allMean) / Math.abs(allMean)) * 100 : 0;
+                
+                featureStats[feature] = {
+                    mean: selectionMean,
+                    diff: percentDiff
+                };
+            });
+            
+            // Sort features by absolute difference
+            const sortedFeatures = Object.entries(featureStats)
+                .sort((a, b) => Math.abs(b[1].diff) - Math.abs(a[1].diff));
+            
+            // Create feature bars
+            const startY = 40;
+            
+            // Add feature bars for each selected feature
+            sortedFeatures.forEach(([feature, stats], i) => {
+                const y = startY + (barHeight + barMargin) * i;
+                
+                // Add feature label
+                tempGlyph.append('text')
+                    .attr('class', 'feature-label glyph-text')
+                    .attr('x', 5)
+                    .attr('y', y)
+                    .attr('font-size', '9px')
+                    .attr('dominant-baseline', 'hanging')
+                    .text(feature);
+                
+                // Add percentage difference
+                tempGlyph.append('text')
+                    .attr('class', 'feature-diff glyph-text')
+                    .attr('x', 95)
+                    .attr('y', y)
+                    .attr('font-size', '9px')
+                    .attr('text-anchor', 'end')
+                    .attr('dominant-baseline', 'hanging')
+                    .attr('fill', stats.diff > 0 ? '#10B981' : '#EF4444')
+                    .text(`${stats.diff > 0 ? '+' : ''}${stats.diff.toFixed(1)}%`);
+                
+                // Add bar background
+                tempGlyph.append('rect')
+                    .attr('x', 5)
+                    .attr('y', y + 10)
+                    .attr('width', 90)
+                    .attr('height', barHeight)
+                    .attr('fill', '#f0f0f0')
+                    .attr('rx', 2)
+                    .attr('ry', 2);
+                
+                // Add value bar
+                const absPercentage = Math.min(Math.abs(stats.diff) / 100, 1) * 90;
+                tempGlyph.append('rect')
+                    .attr('class', 'bar')
+                    .attr('x', 5)
+                    .attr('y', y + 10)
+                    .attr('width', absPercentage)
+                    .attr('height', barHeight)
+                    .attr('fill', stats.diff >= 0 ? selectionColor : '#EF4444')
+                    .attr('rx', 2)
+                    .attr('ry', 2);
+            });
+            
+            // Add zoom event listener to update glyph position
+            viz.svg.on('zoom.updateGlyph', function(event) {
+                if (tempGlyph && selectedPointsData) {
+                    // Get the new transform
+                    const newTransform = event.transform;
+                    
+                    // Calculate the new centroid position
+                    const newCentroidX = d3.mean(selectedPointsData, d => newTransform.applyX(viz.xScale(d.x)));
+                    const newCentroidY = d3.mean(selectedPointsData, d => newTransform.applyY(viz.yScale(d.y)));
+                    
+                    // Update the glyph position
+                    tempGlyph.attr('transform', `translate(${newCentroidX - 50}, ${newCentroidY - 65})`);
+                }
+            });
+        }
+        
+        // Function to handle brush end
+        function brushEnded(event) {
+            // Only proceed if brush is active
+            if (!brushActive) return;
+            
+            // If there's no selection, remove the temporary glyph
+            if (!event.selection) {
+                if (tempGlyph) {
+                    tempGlyph.remove();
+                    tempGlyph = null;
+                    selectedPointsData = null;
+                }
+                return;
+            }
+            
+            // Keep the selection active until shift key is released
+        }
+    }
+
+    // Add a tooltip div if it doesn't exist
+    function ensureTooltipExists() {
+        if (!document.getElementById('tooltip')) {
+            const tooltip = document.createElement('div');
+            tooltip.id = 'tooltip';
+            tooltip.className = 'absolute hidden bg-white p-2 rounded shadow-lg text-xs z-50';
+            tooltip.style.pointerEvents = 'none';
+            document.body.appendChild(tooltip);
+            
+            // Add tooltip styles
+            const style = document.createElement('style');
+            style.textContent = `
+                #tooltip {
+                    transition: opacity 0.2s;
+                    border: 1px solid #ddd;
+                    max-width: 200px;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+
+    // Update the enhanceZoomBehavior function to ensure tooltip exists
     function enhanceZoomBehavior() {
+        // Ensure tooltip exists
+        ensureTooltipExists();
+        
         // Update the zoom event handler for both visualizations
         dimcompareViz1.enhanceZoom();
         dimcompareViz2.enhanceZoom();
+        
+        // Add middle-mouse panning to both visualizations
+        enableMiddleMousePan();
+        
+        // Add brushing feature
+        addBrushingFeature();
     }
 
     // Update the detailed glyphs function to add color coding
