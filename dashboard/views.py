@@ -21,6 +21,7 @@ from django.contrib import messages
 from scipy.spatial.distance import pdist, squareform
 
 from sklearn.metrics import silhouette_score, calinski_harabasz_score, davies_bouldin_score
+from .sdbw import S_Dbw  # Add this import at the top
 
 
 
@@ -110,17 +111,14 @@ def compute_dimcompare(request, dataset_id):
         silhouette = silhouette_score(reduced_data, clusters)
         calinski = calinski_harabasz_score(reduced_data, clusters)
         davies = davies_bouldin_score(reduced_data, clusters)
-        dunn = calculate_dunn_index(reduced_data, clusters)
+        sdbw = calculate_sdbw(reduced_data, clusters)
 
-        # Normalize Calinski-Harabasz and Davies-Bouldin scores
-        max_calinski = 1000  # Adjust based on your data
-        max_davies = 2  # Adjust based on your data
-        
+        # Normalize metrics
         metrics = {
             'silhouette': float(silhouette),  # Already in [-1, 1]
-            'calinski_normalized': float(calinski / 10000.0),  # Normalize with higher max value
-            'davies_normalized': float(davies / 2.0),  # Normalize Davies-Bouldin
-            'dunn': float(dunn)  # Keep as is, already small
+            'calinski_normalized': float(calinski / 10000.0),
+            'davies_normalized': float(davies / 2.0),
+            'sdbw_normalized': float(1 - min(sdbw / 2.0, 1.0))  # Invert and normalize S_Dbw (lower is better)
         }
         
         # Calculate cluster statistics
@@ -188,42 +186,28 @@ def compute_dimcompare(request, dataset_id):
     
 
 
-def calculate_dunn_index(data, labels):
+def calculate_sdbw(data, labels):
     """
-    Calculate the Dunn Index for clustering evaluation.
-    Higher values indicate better clustering.
+    Calculate the S_Dbw index for clustering evaluation.
+    Lower values indicate better clustering.
     """
-    # Convert data to distance matrix
-    dist_matrix = squareform(pdist(data))
-    
-    n_clusters = len(np.unique(labels))
+    # Get unique cluster labels
+    unique_clusters = np.unique(labels)
+    n_clusters = len(unique_clusters)
     
     if n_clusters <= 1:
         return 0
-        
-    # Calculate minimum inter-cluster distance
-    min_inter_cluster = float('inf')
-    max_intra_cluster = 0
     
+    # Find centers (using the first point of each cluster as the center index)
+    centers_index = []
     for i in range(n_clusters):
-        # Get points in cluster i
-        cluster_i = np.where(labels == i)[0]
-        
-        # Calculate maximum intra-cluster distance for cluster i
-        if len(cluster_i) > 1:
-            intra_dist = dist_matrix[np.ix_(cluster_i, cluster_i)]
-            max_intra_cluster = max(max_intra_cluster, np.max(intra_dist))
-        
-        # Calculate minimum inter-cluster distance
-        for j in range(i + 1, n_clusters):
-            cluster_j = np.where(labels == j)[0]
-            inter_dist = dist_matrix[np.ix_(cluster_i, cluster_j)]
-            min_inter_cluster = min(min_inter_cluster, np.min(inter_dist))
+        cluster_points = np.where(labels == i)[0]
+        if len(cluster_points) > 0:
+            centers_index.append(cluster_points[0])  # Use first point as center
     
-    if max_intra_cluster == 0:
-        return 0
-        
-    return min_inter_cluster / max_intra_cluster
+    # Calculate S_Dbw
+    sdbw = S_Dbw(data, labels, np.array(centers_index))
+    return sdbw.S_Dbw_result()
 
 
 
@@ -256,7 +240,7 @@ def compute_bardar(request, dataset_id):
             'silhouette': [], 
             'calinski': [], 
             'davies': [],
-            'dunn': []
+            'sdbw': []
         }
         
         # First pass to collect all scores
@@ -268,12 +252,12 @@ def compute_bardar(request, dataset_id):
             silhouette = silhouette_score(reduced_data, clusters)
             calinski = calinski_harabasz_score(reduced_data, clusters)
             davies = davies_bouldin_score(reduced_data, clusters)
-            dunn = calculate_dunn_index(reduced_data, clusters)
+            sdbw = calculate_sdbw(reduced_data, clusters)
             
             all_scores['silhouette'].append(silhouette)
             all_scores['calinski'].append(calinski)
             all_scores['davies'].append(davies)
-            all_scores['dunn'].append(dunn)
+            all_scores['sdbw'].append(sdbw)
         
         # Second pass to normalize scores
         for method_name, reducer in methods.items():
@@ -284,14 +268,14 @@ def compute_bardar(request, dataset_id):
             silhouette = silhouette_score(reduced_data, clusters)
             calinski = calinski_harabasz_score(reduced_data, clusters)
             davies = davies_bouldin_score(reduced_data, clusters)
-            dunn = calculate_dunn_index(reduced_data, clusters)
+            sdbw = calculate_sdbw(reduced_data, clusters)
             
             # Store raw metrics
             raw_metrics = {
                 'silhouette': float(silhouette),
                 'calinski': float(calinski),
                 'davies': float(davies),
-                'dunn': float(dunn)
+                'sdbw': float(sdbw)
             }
             
             # Normalize scores between 0 and 1
@@ -300,10 +284,10 @@ def compute_bardar(request, dataset_id):
                              (max(all_scores['silhouette']) - min(all_scores['silhouette'])),
                 'calinski': (calinski - min(all_scores['calinski'])) / 
                            (max(all_scores['calinski']) - min(all_scores['calinski'])),
-                'davies': 1 - (davies - min(all_scores['davies'])) /  # Invert davies as lower is better
+                'davies': 1 - (davies - min(all_scores['davies'])) /
                          (max(all_scores['davies']) - min(all_scores['davies'])),
-                'dunn': (dunn - min(all_scores['dunn'])) /
-                       (max(all_scores['dunn']) - min(all_scores['dunn']))
+                'sdbw': 1 - (sdbw - min(all_scores['sdbw'])) /  # Invert sdbw as lower is better
+                       (max(all_scores['sdbw']) - min(all_scores['sdbw']))
             }
             
             # Calculate area (average of normalized scores)
@@ -318,7 +302,7 @@ def compute_bardar(request, dataset_id):
         return JsonResponse({
             'metrics': results,
             'methods': list(methods.keys()),
-            'metric_names': ['silhouette', 'calinski', 'davies', 'dunn']
+            'metric_names': ['silhouette', 'calinski', 'davies', 'sdbw']
         })
         
     except Exception as e:

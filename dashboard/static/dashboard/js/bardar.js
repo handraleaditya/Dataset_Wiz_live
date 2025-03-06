@@ -21,7 +21,7 @@ class BarDar {
             'tsne': '#ff9f1c'
         };
 
-        this.metrics = ['silhouette', 'calinski', 'davies', 'dunn'];
+        this.metrics = ['silhouette', 'calinski', 'davies', 'sdbw'];
         this.methodOrder = ['pca', 'mds', 'tsne'];
         
         // Initialize drag behavior
@@ -44,8 +44,8 @@ class BarDar {
                 return Math.min(value / 1000, 1); // Normalize large values
             case 'davies':
                 return Math.max(0, 1 - value / 2); // Lower is better, invert
-            case 'dunn':
-                return Math.min(value, 1); // Normalize to [0, 1]
+            case 'sdbw':
+                return Math.max(0, 1 - value / 2); // Lower is better, invert
             default:
                 return value;
         }
@@ -185,7 +185,7 @@ class BarDar {
         const specialNames = {
             'calinski': 'Calinski Harabasz',
             'davies': 'Davies Bouldin',
-            'dunn': 'Dunn Index'
+            'sdbw': 'S-Dbw Index'
         };
         return specialNames[name] || name.charAt(0).toUpperCase() + name.slice(1);
     }

@@ -6,7 +6,7 @@ const metricColors = {
     'Silhouette': '#ff6b6b',  // Red
     'Calinski': '#4ecdc4',    // Teal
     'Davies': '#ffd93d',      // Yellow
-    'Dunn': '#95a5a6'         // Gray
+    'S-Dbw': '#95a5a6'        // Gray (was Dunn)
 };
 
 // Main visualization class
@@ -79,6 +79,9 @@ class DimCompare {
                 this.g.attr('transform', event.transform);
                 this.gx.call(this.xAxis.scale(event.transform.rescaleX(this.xScale)));
                 this.gy.call(this.yAxis.scale(event.transform.rescaleY(this.yScale)));
+                
+                // Call the new method to update scaled elements
+                this.updateScaledElements(event.transform);
             });
     }
     initSVG() {
@@ -109,40 +112,75 @@ class DimCompare {
     
     // Update the zoom handling to properly transform glyphs
     updateScaledElements(transform) {
-        // Update points
+        // Update points size based on zoom level
         this.g.selectAll('.point')
-            .attr('r', 4 / transform.k)
+            .attr('r', 3 / Math.sqrt(transform.k))
             .attr('stroke-width', 1 / transform.k);
 
-        // Calculate opacity based on zoom level
-        const opacityScale = d3.scaleLinear()
-            .domain([2, 3]) // Start fading at 1.5x zoom, fully transparent at 2.5x
-            .range([1, 0])
-            .clamp(true);
-        
-        // Update glyphs with zoom-dependent opacity
-        this.g.selectAll('.glyph')
-            .style('opacity', opacityScale(transform.k))
-            .attr('transform', d => {
-                const glyphWidth = 120;
-                const glyphHeight = 120;
-                
-                // Get the current scaled coordinates
-                const scaledX = this.xScale(d.x);
-                const scaledY = this.yScale(d.y);
-                
-                // Use moderate scaling that caps earlier
-                const scaleFactor = Math.max(0.5, Math.min(1.2, transform.k));
-                const scaledWidth = glyphWidth * scaleFactor;
-                const scaledHeight = glyphHeight * scaleFactor;
-                
-                // Center the glyph and scale all elements
-                return `translate(${scaledX - (scaledWidth/2)},${scaledY - (scaledHeight/2)}) scale(${scaleFactor})`;
-            });
+        // Reset any previously highlighted points to normal size
+        this.g.selectAll('.point.highlighted')
+            .classed('highlighted', false)
+            .attr('r', 3 / Math.sqrt(transform.k));
 
-        // Update stroke widths
-        this.g.selectAll('.glyph rect')
-            .attr('stroke-width', 1 / Math.max(0.5, Math.min(1.2, transform.k)));
+        // Update glyphs size and visibility based on zoom level
+        const glyphs = this.g.selectAll('.glyph');
+        
+        // Base dimensions
+        const baseGlyphWidth = 100;
+        const baseGlyphHeight = 130;
+        
+        // Store reference to scales for use in the each function
+        const xScale = this.xScale;
+        const yScale = this.yScale;
+        
+        glyphs.each(function(d) {
+            const glyph = d3.select(this);
+            
+            // Calculate scaled dimensions - inverse to zoom level
+            // As zoom increases, glyph size decreases
+            const scaleFactor = 1 / Math.sqrt(transform.k);
+            const glyphWidth = baseGlyphWidth * scaleFactor;
+            const glyphHeight = baseGlyphHeight * scaleFactor;
+            
+            // Get the transformed position of the centroid
+            const centroidX = xScale(d.x);
+            const centroidY = yScale(d.y);
+            
+            // Center the glyph on the centroid
+            glyph.attr('transform', `translate(${centroidX - (glyphWidth/2)}, ${centroidY - (glyphHeight/2)}) scale(${scaleFactor})`);
+            
+            // Adjust visibility based on zoom level
+            if (transform.k < 0.7) {
+                // When zoomed out too far, hide feature labels but keep bars and headers
+                glyph.selectAll('.feature-label')
+                    .style('visibility', 'hidden');
+                glyph.selectAll('.glyph-text:not(.feature-label)')
+                    .style('visibility', 'visible');
+                glyph.selectAll('.bar')
+                    .style('visibility', 'visible');
+            } else if (transform.k > 5) {
+                // When zoomed in very far, keep feature labels and bars but hide headers
+                glyph.selectAll('.feature-label')
+                    .style('visibility', 'visible');
+                glyph.selectAll('.bar')
+                    .style('visibility', 'visible');
+                // Keep the n= text visible but hide other headers
+                glyph.selectAll('.glyph-text:not(.feature-label)')
+                    .style('visibility', 'visible');
+            } else {
+                // Normal zoom level - show everything
+                glyph.selectAll('text, .bar')
+                    .style('visibility', 'visible');
+            }
+            
+            // Adjust background opacity based on zoom, but keep a minimum opacity
+            glyph.select('rect')
+                .attr('opacity', Math.max(0.3, Math.min(0.85, 1.5 / transform.k)));
+        });
+        
+        // Update hull stroke width
+        this.g.selectAll('.density-hull path')
+            .attr('stroke-width', 0.5 / transform.k);
     }
                         
     
@@ -675,33 +713,34 @@ class DimCompare {
             .attr('fill', d => d3.schemeTableau10[d.cluster % 10])
             .style('opacity', 0.7)
             .on('mouseover', (event, d) => {
+                // Get the current zoom transform
+                const transform = d3.zoomTransform(this.svg.node());
+                
+                // Highlight the point with a size relative to the zoom level
+                d3.select(event.target)
+                    .classed('highlighted', true)
+                    .attr('r', 6 / Math.sqrt(transform.k))
+                    .attr('stroke-width', 2 / transform.k)
+                    .raise();
+
                 this.tooltip
                     .style('opacity', 1)
                     .html(this.formatTooltipContent(d))
                     .style('left', (event.pageX + 10) + 'px')
                     .style('top', (event.pageY - 10) + 'px');
-
-                // Highlight the point
-                d3.select(event.currentTarget)
-                    .attr('r', 6)
-                    .style('opacity', 1)
-                    .style('stroke', '#000')
-                    .style('stroke-width', 1);
             })
             .on('mouseout', (event, d) => {
+                // Get the current zoom transform
+                const transform = d3.zoomTransform(this.svg.node());
+                
+                // Reset to normal size based on current zoom level
+                d3.select(event.target)
+                    .classed('highlighted', false)
+                    .attr('r', 3 / Math.sqrt(transform.k))
+                    .attr('stroke-width', 1 / transform.k);
+
                 this.tooltip
                     .style('opacity', 0);
-
-                // Reset point appearance
-                d3.select(event.currentTarget)
-                    .attr('r', 3)
-                    .style('opacity', 0.7)
-                    .style('stroke', 'none');
-            })
-            .on('mousemove', (event, d) => {
-                this.tooltip
-                    .style('left', (event.pageX + 10) + 'px')
-                    .style('top', (event.pageY - 10) + 'px');
             });
     }
 
@@ -801,7 +840,7 @@ class DimCompare {
 
         // Create scales
         const xScale = d3.scaleBand()
-            .domain(['Silhouette', 'Calinski', 'Davies', 'Dunn'])
+            .domain(['Silhouette', 'Calinski', 'Davies', 'S-Dbw'])
             .range([margin.left, width + margin.left])
             .padding(0.3);
 
@@ -838,26 +877,26 @@ class DimCompare {
             { 
                 name: 'Silhouette', 
                 raw: metrics.silhouette || 0,
-                value: (metrics.silhouette + 1) / 2,  // Normalize from [-1,1] to [0,1]
+                value: (metrics.silhouette + 1) / 2,
                 description: 'Measures how similar points are to their own cluster compared to other clusters'
             },
             { 
                 name: 'Calinski', 
-                raw: metrics.calinski_normalized * 10000, // Denormalize to show actual value
+                raw: metrics.calinski_normalized * 10000,
                 value: metrics.calinski_normalized || 0,
                 description: 'Ratio of between-cluster to within-cluster dispersion'
             },
             { 
                 name: 'Davies', 
-                raw: metrics.davies_normalized * 2, // Denormalize to show actual value
+                raw: metrics.davies_normalized * 2,
                 value: 1 - (metrics.davies_normalized || 0),
                 description: 'Average similarity ratio of each cluster to its most similar cluster'
             },
             { 
-                name: 'Dunn', 
-                raw: metrics.dunn || 0,
-                value: metrics.dunn || 0,
-                description: 'Ratio of smallest between-cluster distance to largest within-cluster distance'
+                name: 'S-Dbw', 
+                raw: (1 - metrics.sdbw_normalized) * 2,
+                value: metrics.sdbw_normalized || 0,
+                description: 'Measures both compactness and separation of clusters'
             }
         ];
 
@@ -890,7 +929,7 @@ class DimCompare {
             'Silhouette': 'Cluster separation',
             'Calinski': 'Variance ratio',
             'Davies': 'Cluster similarity',
-            'Dunn': 'Min/max distance'
+            'S-Dbw': 'Density & separation'
         };
 
         this.metricsSvg.selectAll('.metric-desc')
@@ -912,7 +951,7 @@ class DimCompare {
             .attr('text-anchor', 'middle')
             .style('font-size', '10px')
             .style('fill', '#666')
-            .text('Higher values indicate better clustering (Davies-Bouldin inverted)');
+            .text('Higher values indicate better clustering (Davies-Bouldin and S-Dbw inverted)');
 
         // Update tooltip to show both raw and normalized values
         bars.append('rect')
@@ -951,6 +990,26 @@ class DimCompare {
                 // Remove all tooltips when mouse leaves the bar
                 d3.selectAll('.metric-tooltip').remove();
             });
+    }
+
+    enhanceZoom() {
+        // Update the zoom behavior to handle glyphs better
+        this.zoom = d3.zoom()
+            .scaleExtent([0.5, 20])
+            .on('zoom', (event) => {
+                // Apply transform to main group
+                this.g.attr('transform', event.transform);
+                
+                // Update axes
+                this.gx.call(this.xAxis.scale(event.transform.rescaleX(this.xScale)));
+                this.gy.call(this.yAxis.scale(event.transform.rescaleY(this.yScale)));
+                
+                // Update scaled elements (points, glyphs, etc.)
+                this.updateScaledElements(event.transform);
+            });
+        
+        // Apply the updated zoom behavior
+        this.svg.call(this.zoom);
     }
 }
 

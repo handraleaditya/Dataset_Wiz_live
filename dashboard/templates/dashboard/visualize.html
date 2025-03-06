@@ -318,6 +318,9 @@
             updateVisualization(dimcompareViz1, document.getElementById('dimMethod1').value);
             updateVisualization(dimcompareViz2, document.getElementById('dimMethod2').value);
         });
+
+        // After initializing visualizations, enhance zoom behavior
+        setTimeout(enhanceZoomBehavior, 500);
     });
 
     function updateVisualization(viz, method) {
@@ -460,6 +463,13 @@ function switchTab(tab) {
         };
         document.getElementById(headerId).textContent = 
             `Dimensionality Reduction: ${methodNames[methodSelect.value] || method}`;
+    }
+
+    // Enhance the zoom behavior to properly scale glyphs
+    function enhanceZoomBehavior() {
+        // Update the zoom event handler for both visualizations
+        dimcompareViz1.enhanceZoom();
+        dimcompareViz2.enhanceZoom();
     }
 </script>
 
