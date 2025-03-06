@@ -946,6 +946,10 @@ class DimCompare {
                 `)
                     .style('left', (event.pageX + 10) + 'px')
                     .style('top', (event.pageY - 28) + 'px');
+            })
+            .on('mouseout', function(event, d) {
+                // Remove all tooltips when mouse leaves the bar
+                d3.selectAll('.metric-tooltip').remove();
             });
     }
 }
