@@ -270,18 +270,174 @@
     let bardarViz = null;
     const datasetId = {{ dataset.id }};
 
-    // Initialize both visualizations
+    // Function to load features sorted by variance
+    function loadFeaturesByVariance() {
+        const featureSelectionContainer = document.getElementById('featureSelection');
+        
+        // Get all numeric features
+        const features = {{ dataset.columns.numeric|safe }};
+        
+        // Get the dataset
+        const datasetId = {{ dataset.id }};
+        
+        // Show loading state
+        featureSelectionContainer.innerHTML = `
+            <div class="col-span-4 py-2 text-center text-gray-500">
+                <svg class="animate-spin h-5 w-5 mr-3 inline-block" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Loading features...
+            </div>
+        `;
+        
+        // Create custom tooltip element
+        const tooltip = document.createElement('div');
+        tooltip.id = 'feature-tooltip';
+        tooltip.className = 'hidden absolute z-50 p-2 bg-black text-white text-xs rounded shadow-lg';
+        tooltip.style.maxWidth = '250px';
+        tooltip.style.whiteSpace = 'pre-wrap';
+        document.body.appendChild(tooltip);
+        
+        // Fetch the dataset to calculate variance
+        fetch(`/api/dimcompare/${datasetId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({
+                method: 'pca',
+                features: features,
+                n_clusters: 2,
+                auto_detect: false
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Calculate variance for each feature
+            const featureVariances = {};
+            
+            // Get all points with their features
+            const points = data.points || [];
+            
+            // Calculate variance for each feature
+            features.forEach(feature => {
+                // Get all values for this feature
+                const values = [];
+                for (let i = 0; i < points.length; i++) {
+                    if (points[i].features && points[i].features[feature] !== undefined) {
+                        values.push(points[i].features[feature]);
+                    }
+                }
+                
+                // Calculate mean
+                const mean = values.reduce((sum, val) => sum + val, 0) / values.length;
+                
+                // Calculate variance
+                const variance = values.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / values.length;
+                
+                featureVariances[feature] = variance;
+            });
+            
+            // Sort features by variance (descending)
+            const sortedFeatures = Object.entries(featureVariances)
+                .sort((a, b) => b[1] - a[1])
+                .map(entry => entry[0]);
+            
+            console.log("Features sorted by variance:", sortedFeatures);
+            
+            // Clear loading state
+            featureSelectionContainer.innerHTML = '';
+            
+            // Create checkboxes for each feature
+            sortedFeatures.forEach((feature, index) => {
+                const variance = featureVariances[feature];
+                const maxVariance = Math.max(...Object.values(featureVariances));
+                const normalizedVariance = variance / maxVariance;
+                
+                const featureElement = document.createElement('div');
+                featureElement.className = 'p-2 border border-gray-200 rounded-md shadow-sm bg-white hover:bg-gray-50 transition-colors';
+                featureElement.dataset.variance = variance.toFixed(4);
+                featureElement.dataset.importance = (normalizedVariance * 100).toFixed(1);
+                
+                // Add checkbox and label
+                featureElement.innerHTML = `
+                    <label class="inline-flex items-center w-full cursor-pointer">
+                        <input type="checkbox" name="features" value="${feature}"
+                            class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 mr-2">
+                        <span class="text-sm text-gray-700">${feature}</span>
+                    </label>
+                `;
+                
+                // Add mouseover event for custom tooltip
+                featureElement.addEventListener('mouseover', function(e) {
+                    const tooltipText = `Feature: ${feature}\nVariance: ${variance.toFixed(4)}\nRelative Importance: ${(normalizedVariance * 100).toFixed(1)}%`;
+                    tooltip.textContent = tooltipText;
+                    tooltip.classList.remove('hidden');
+                    
+                    // Position tooltip near the mouse
+                    tooltip.style.left = (e.pageX + 10) + 'px';
+                    tooltip.style.top = (e.pageY + 10) + 'px';
+                });
+                
+                // Add mouseout event to hide tooltip
+                featureElement.addEventListener('mouseout', function() {
+                    tooltip.classList.add('hidden');
+                });
+                
+                // Add mousemove event to follow cursor
+                featureElement.addEventListener('mousemove', function(e) {
+                    tooltip.style.left = (e.pageX + 10) + 'px';
+                    tooltip.style.top = (e.pageY + 10) + 'px';
+                });
+                
+                featureSelectionContainer.appendChild(featureElement);
+            });
+            
+            // Add event listeners
+            const featureCheckboxes = document.querySelectorAll('input[name="features"]');
+            featureCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', () => {
+                    const selectedCount = document.querySelectorAll('input[name="features"]:checked').length;
+                    const vizButton = document.getElementById('vizButton');
+                    vizButton.disabled = selectedCount < 3 || selectedCount > 5;
+                    vizButton.classList.toggle('opacity-50', vizButton.disabled);
+                });
+            });
+            
+            // Pre-select the top 4 features
+            const initialFeatures = Math.min(4, featureCheckboxes.length);
+            for (let i = 0; i < initialFeatures; i++) {
+                featureCheckboxes[i].checked = true;
+            }
+            
+            // Update button state
+            const vizButton = document.getElementById('vizButton');
+            vizButton.disabled = false;
+            vizButton.classList.remove('opacity-50');
+        })
+        .catch(error => {
+            console.error('Error calculating feature importance:', error);
+            featureSelectionContainer.innerHTML = `
+                <div class="col-span-4 py-2 text-center text-red-500">
+                    Error sorting features by variance. Using alphabetical order instead.
+                </div>
+            `;
+            
+            // Fall back to alphabetical order
+            loadFeaturesAlphabetically();
+        });
+    }
+
+    // Update the document ready function to use our new method
     document.addEventListener('DOMContentLoaded', function() {
         // Initialize both DimCompare instances with their control prefixes
         dimcompareViz1 = new DimCompare('#vizContainer1', '1');
         dimcompareViz2 = new DimCompare('#vizContainer2', '2');
 
-        // Select some initial features (first 3-5 available)
-        const featureCheckboxes = document.querySelectorAll('input[name="features"]');
-        const initialFeatures = Math.min(4, featureCheckboxes.length);
-        for (let i = 0; i < initialFeatures; i++) {
-            featureCheckboxes[i].checked = true;
-        }
+        // Load features sorted by variance
+        loadFeaturesByVariance();
 
         // Add event listeners for method changes
         document.getElementById('dimMethod1').addEventListener('change', function() {
@@ -295,10 +451,10 @@
         });
 
         // Initial visualization with different methods
-        setTimeout(() => {
-            updateVisualization(dimcompareViz1, 'pca');
-            updateVisualization(dimcompareViz2, 'tsne');
-        }, 100);
+        document.getElementById('vizButton').addEventListener('click', function() {
+            updateVisualization(dimcompareViz1, document.getElementById('dimMethod1').value);
+            updateVisualization(dimcompareViz2, document.getElementById('dimMethod2').value);
+        });
 
         // Start with DimCompare tab active
         switchTab('dimcompare');
@@ -307,16 +463,7 @@
         document.getElementById('nClusters').addEventListener('change', function() {
             if (!document.getElementById('bardarSection').classList.contains('hidden')) {
                 updateBarDar();
-            } else {
-                updateVisualization(dimcompareViz1, document.getElementById('dimMethod1').value);
-                updateVisualization(dimcompareViz2, document.getElementById('dimMethod2').value);
             }
-        });
-
-        // Update button click handler
-        document.getElementById('vizButton').addEventListener('click', function() {
-            updateVisualization(dimcompareViz1, document.getElementById('dimMethod1').value);
-            updateVisualization(dimcompareViz2, document.getElementById('dimMethod2').value);
         });
 
         // After initializing visualizations, enhance zoom behavior
@@ -337,6 +484,14 @@
 
         // Show loading indicator
         document.getElementById('loadingIndicator').classList.remove('hidden');
+        
+        // Log what we're sending to the API for debugging
+        console.log('Updating visualization with:', {
+            method: method,
+            features: selectedFeatures,
+            n_clusters: nClusters,
+            auto_detect: autoDetect
+        });
 
         // Make API request
         fetch(`/api/dimcompare/${datasetId}/`, {
@@ -349,20 +504,41 @@
                 method: method,
                 features: selectedFeatures,
                 n_clusters: nClusters,
-                auto_detect: autoDetect,
-                include_metrics: true
+                auto_detect: autoDetect
             })
         })
         .then(response => response.json())
         .then(data => {
-            viz.updateData(data);
+            // Hide loading indicator
             document.getElementById('loadingIndicator').classList.add('hidden');
+            
+            if (data.error) {
+                console.error('API error:', data.error);
+                alert(`Error: ${data.error}`);
+                return;
+            }
+            
+            console.log('Received data:', data);
+            
+            // Update visualization
+            viz.updateData(data);
+            
+            // Show detailed glyphs if available
+            if (data.cluster_stats) {
+                updateDetailedGlyphs(data.cluster_stats, selectedFeatures);
+            }
+            
+            return true;
         })
         .catch(error => {
-            console.error('Error:', error);
+            // Hide loading indicator
             document.getElementById('loadingIndicator').classList.add('hidden');
-            alert('An error occurred while updating the visualization');
+            console.error('Fetch error:', error);
+            alert(`Error: ${error.message}`);
+            return false;
         });
+        
+        return true;
     }
 
     function updateBarDar() {
@@ -470,6 +646,115 @@ function switchTab(tab) {
         // Update the zoom event handler for both visualizations
         dimcompareViz1.enhanceZoom();
         dimcompareViz2.enhanceZoom();
+    }
+
+    // Update the detailed glyphs function to add color coding
+    function updateDetailedGlyphs(clusterStats, selectedFeatures) {
+        const container = document.getElementById('detailedGlyphsContent');
+        const containerWrapper = document.getElementById('detailedGlyphsContainer');
+        
+        // Clear previous content
+        container.innerHTML = '';
+        
+        // Show the container
+        containerWrapper.classList.remove('hidden');
+        
+        // Define colors from the d3 scheme used in the visualization
+        // This should match the colors in dimcompare.js
+        const colors = [
+            '#4e79a7', '#f28e2c', '#e15759', '#76b7b2', '#59a14f',
+            '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'
+        ];
+        
+        // Create a glyph for each cluster
+        clusterStats.forEach(cluster => {
+            const clusterDiv = document.createElement('div');
+            
+            // Get the cluster color with reduced opacity
+            const clusterColor = colors[cluster.cluster % colors.length];
+            const rgbColor = hexToRgb(clusterColor);
+            
+            // Apply the cluster color as a background with reduced opacity
+            clusterDiv.className = 'rounded-lg shadow-md p-4 mb-4 w-64';
+            clusterDiv.style.backgroundColor = `rgba(${rgbColor.r}, ${rgbColor.g}, ${rgbColor.b}, 0.15)`;
+            clusterDiv.style.borderLeft = `4px solid ${clusterColor}`;
+            
+            // Create header
+            const header = document.createElement('h4');
+            header.className = 'text-lg font-semibold mb-2 text-center';
+            header.style.color = clusterColor;
+            header.textContent = `Cluster ${cluster.cluster + 1}`;
+            clusterDiv.appendChild(header);
+            
+            // Add size info
+            const sizeInfo = document.createElement('p');
+            sizeInfo.className = 'text-sm text-gray-600 mb-3 text-center';
+            sizeInfo.textContent = `${cluster.size} data points`;
+            clusterDiv.appendChild(sizeInfo);
+            
+            // Add feature differences
+            const featureList = document.createElement('div');
+            featureList.className = 'space-y-2';
+            
+            // Sort features by absolute difference
+            const sortedFeatures = Object.entries(cluster.differences || {})
+                .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+            
+            sortedFeatures.forEach(([feature, diff]) => {
+                // Skip if not in selected features
+                if (!selectedFeatures.includes(feature)) return;
+                
+                const featureItem = document.createElement('div');
+                featureItem.className = 'flex items-center justify-between';
+                
+                const featureName = document.createElement('span');
+                featureName.className = 'text-sm font-medium';
+                featureName.textContent = feature;
+                
+                const diffValue = document.createElement('span');
+                diffValue.className = `text-sm font-semibold ${diff > 0 ? 'text-green-600' : 'text-red-600'}`;
+                diffValue.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(1)}%`;
+                
+                featureItem.appendChild(featureName);
+                featureItem.appendChild(diffValue);
+                featureList.appendChild(featureItem);
+                
+                // Add a bar to visualize the difference
+                const barContainer = document.createElement('div');
+                barContainer.className = 'w-full bg-gray-200 rounded-full h-1.5 mb-2';
+                
+                const bar = document.createElement('div');
+                const absPercentage = Math.min(Math.abs(diff) / 100, 1) * 100;
+                bar.className = `h-1.5 rounded-full`;
+                bar.style.width = `${absPercentage}%`;
+                
+                // Use the cluster color for positive differences, red for negative
+                if (diff > 0) {
+                    bar.style.backgroundColor = clusterColor;
+                } else {
+                    bar.style.backgroundColor = '#e15759'; // Red for negative
+                }
+                
+                barContainer.appendChild(bar);
+                featureList.appendChild(barContainer);
+            });
+            
+            clusterDiv.appendChild(featureList);
+            container.appendChild(clusterDiv);
+        });
+    }
+
+    // Helper function to convert hex color to RGB
+    function hexToRgb(hex) {
+        // Remove # if present
+        hex = hex.replace('#', '');
+        
+        // Parse the hex values
+        const r = parseInt(hex.substring(0, 2), 16);
+        const g = parseInt(hex.substring(2, 4), 16);
+        const b = parseInt(hex.substring(4, 6), 16);
+        
+        return { r, g, b };
     }
 </script>
 
