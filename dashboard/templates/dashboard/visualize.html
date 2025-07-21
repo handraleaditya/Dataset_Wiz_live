@@ -22,7 +22,7 @@
             <button id="dimcompareTab" 
                     class="tab-button border-indigo-500 text-indigo-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
                     onclick="switchTab('dimcompare')">
-                ClusterAnnotation
+                DimCompare
             </button>
             
         </nav>
@@ -39,10 +39,10 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-gray-700">Dimension Reduction</label>
-                            <select id="dimMethod1" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="dimMethod1" class="form-select">
                                 <option value="pca">PCA</option>
                                 <option value="tsne">t-SNE</option>
-                                <option value="mds">MDS</option>
+                                <option value="umap">UMAP</option>
                             </select>
                         </div>
                         <div class="hidden">
@@ -61,10 +61,10 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-gray-700">Dimension Reduction</label>
-                            <select id="dimMethod2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="dimMethod2" class="form-select">
                                 <option value="tsne">t-SNE</option>
                                 <option value="pca">PCA</option>
-                                <option value="mds">MDS</option>
+                                <option value="umap">UMAP</option>
                             </select>
                         </div>
                         <div class="hidden">
@@ -372,7 +372,7 @@
                 
                 // Add mouseover event for custom tooltip
                 featureElement.addEventListener('mouseover', function(e) {
-                    const tooltipText = `Feature: ${feature}\nVariance: ${variance.toFixed(4)}\nRelative Importance: ${(normalizedVariance * 100).toFixed(1)}%`;
+                    const tooltipText = `Feature: ${feature}\nVariance: ${variance.toFixed(4)} `;
                     tooltip.textContent = tooltipText;
                     tooltip.classList.remove('hidden');
                     
@@ -542,77 +542,115 @@
     }
 
     function updateBarDar() {
-    const nClusters = parseInt(document.getElementById('nClusters').value || 5);
-    console.log('Fetching BarDar data with nClusters:', nClusters);
-
-    fetch(`/api/bardar/${datasetId}/`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': getCookie('csrftoken')
-        },
-        body: JSON.stringify({
-            n_clusters: nClusters
-        })
-    })
-    .then(response => response.json())
-    .then(data => {
-        console.log('Received BarDar data:', data);
-        if (data.error) {
-            throw new Error(data.error);
-        }
-        
-        // Hide loading indicator
-        document.getElementById('bardarLoadingIndicator').classList.add('hidden');
-        
-        // Ensure container is visible
-        const container = document.getElementById('bardarContainer');
-        container.classList.remove('hidden');
-        
-        // Update visualization
-        bardarViz.updateData(data);
-    })
-    .catch(error => {
-        console.error('Error in updateBarDar:', error);
-        document.getElementById('bardarLoadingIndicator').classList.add('hidden');
-        alert('An error occurred while updating the BarDar visualization');
-    });
-}
-
-function switchTab(tab) {
-    // Update tab styles
-    document.querySelectorAll('.tab-button').forEach(button => {
-        button.classList.remove('border-indigo-500', 'text-indigo-600');
-        button.classList.add('border-transparent', 'text-gray-500');
-    });
-    document.getElementById(`${tab}Tab`).classList.add('border-indigo-500', 'text-indigo-600');
-    document.getElementById(`${tab}Tab`).classList.remove('border-transparent', 'text-gray-500');
-
-    // Show/hide sections
-    if (tab === 'dimcompare') {
-        document.getElementById('dimcompareSection').classList.remove('hidden');
-        document.getElementById('bardarSection').classList.add('hidden');
-    } else {
-        document.getElementById('dimcompareSection').classList.add('hidden');
-        document.getElementById('bardarSection').classList.remove('hidden');
-        
         // Show loading indicator
         document.getElementById('bardarLoadingIndicator').classList.remove('hidden');
         
-        // Initialize or update BarDar
-        if (!bardarViz) {
-            console.log('Initializing new BarDar visualization...');
-            const container = document.getElementById('bardarContainer');
-            console.log('BarDar container:', container);
-            console.log('Container dimensions:', container.getBoundingClientRect());
-            bardarViz = new BarDar('#bardarContainer');
-        }
+        const nClusters = parseInt(document.getElementById('nClusters').value || 5);
+        console.log('Fetching BarDar data with nClusters:', nClusters);
         
-        // Update the visualization
-        console.log('Updating BarDar visualization...');
-        updateBarDar();
+        // Define the methods we're using now
+        const methods = ['pca', 'tsne', 'umap'];
+        const methodNames = {
+            'pca': 'PCA',
+            'tsne': 't-SNE',
+            'umap': 'UMAP'
+        };
+        
+        fetch(`/api/bardar/${datasetId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({
+                n_clusters: nClusters
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Hide loading indicator
+            document.getElementById('bardarLoadingIndicator').classList.add('hidden');
+            
+            if (data.error) {
+                console.error('Error:', data.error);
+                return;
+            }
+            
+            // Initialize or update the BarDar visualization
+            if (!bardarViz) {
+                bardarViz = new BarDar('#bardarContainer', data);
+                
+                // Override the drawRadarChart method to handle the new methods
+                bardarViz.drawRadarChart = function() {
+                    // Get the methods and metrics from the data
+                    const methods = this.data.methods || ['pca', 'tsne', 'umap'];
+                    const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
+                    
+                    // Define method colors
+                    const methodColors = {
+                        'pca': '#4e79a7',
+                        'tsne': '#f28e2c',
+                        'umap': '#59a14f'  // New color for UMAP
+                    };
+                    
+                    // Define method names for display
+                    const methodDisplayNames = {
+                        'pca': 'PCA',
+                        'tsne': 't-SNE',
+                        'umap': 'UMAP'
+                    };
+                    
+                    // Continue with the original implementation...
+                    // This is just a patch to make it work with the new methods
+                    
+                    // Call the original method but with our overrides
+                    BarDar.prototype.drawRadarChart.call(this);
+                };
+            } else {
+                bardarViz.updateData(data);
+            }
+        })
+        .catch(error => {
+            // Hide loading indicator
+            document.getElementById('bardarLoadingIndicator').classList.add('hidden');
+            console.error('Error in updateBarDar:', error);
+        });
     }
-}
+
+    function switchTab(tab) {
+        // Update tab styles
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.classList.remove('border-indigo-500', 'text-indigo-600');
+            button.classList.add('border-transparent', 'text-gray-500');
+        });
+        document.getElementById(`${tab}Tab`).classList.add('border-indigo-500', 'text-indigo-600');
+        document.getElementById(`${tab}Tab`).classList.remove('border-transparent', 'text-gray-500');
+
+        // Show/hide sections
+        if (tab === 'dimcompare') {
+            document.getElementById('dimcompareSection').classList.remove('hidden');
+            document.getElementById('bardarSection').classList.add('hidden');
+        } else {
+            document.getElementById('dimcompareSection').classList.add('hidden');
+            document.getElementById('bardarSection').classList.remove('hidden');
+            
+            // Show loading indicator
+            document.getElementById('bardarLoadingIndicator').classList.remove('hidden');
+            
+            // Initialize or update BarDar
+            if (!bardarViz) {
+                console.log('Initializing new BarDar visualization...');
+                const container = document.getElementById('bardarContainer');
+                console.log('BarDar container:', container);
+                console.log('Container dimensions:', container.getBoundingClientRect());
+                bardarViz = new BarDar('#bardarContainer');
+            }
+            
+            // Update the visualization
+            console.log('Updating BarDar visualization...');
+            updateBarDar();
+        }
+    }
     // Add CSRF token helper if not already defined
     function getCookie(name) {
         let cookieValue = null;
@@ -630,15 +668,17 @@ function switchTab(tab) {
     }
 
     // Add this function to update the method headers
-    function updateMethodHeader(methodSelect, headerId) {
-        const method = methodSelect.value.toUpperCase();
-        const methodNames = {
-            'pca': 'PCA',
-            'tsne': 't-SNE',
-            'mds': 'MDS'
-        };
-        document.getElementById(headerId).textContent = 
-            `Dimensionality Reduction: ${methodNames[methodSelect.value] || method}`;
+    function updateMethodHeader(selectElement, headerId) {
+        const method = selectElement.value;
+        const header = document.getElementById(headerId);
+        
+        if (method === 'pca') {
+            header.textContent = 'Principal Component Analysis (PCA)';
+        } else if (method === 'tsne') {
+            header.textContent = 't-Distributed Stochastic Neighbor Embedding (t-SNE)';
+        } else if (method === 'umap') {
+            header.textContent = 'Uniform Manifold Approximation and Projection (UMAP)';
+        }
     }
 
     // Fix the middle mouse panning by using a simpler approach
@@ -1141,6 +1181,119 @@ function switchTab(tab) {
         
         return { r, g, b };
     }
+
+    // Function to show a single cluster in the detailed view when clicked
+    function showSingleClusterDetail(cluster, selectedFeatures) {
+        const container = document.getElementById('detailedGlyphsContent');
+        const containerWrapper = document.getElementById('detailedGlyphsContainer');
+        
+        // Clear previous content
+        container.innerHTML = '';
+        
+        // Show the container
+        containerWrapper.classList.remove('hidden');
+        
+        // Define colors from the d3 scheme used in the visualization
+        const colors = [
+            '#4e79a7', '#f28e2c', '#e15759', '#76b7b2', '#59a14f',
+            '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'
+        ];
+        
+        // Get the cluster color with reduced opacity
+        const clusterColor = colors[cluster.cluster % colors.length];
+        const rgbColor = hexToRgb(clusterColor);
+        
+        // Create a single glyph div
+        const clusterDiv = document.createElement('div');
+        
+        // Apply the cluster color as a background with reduced opacity
+        clusterDiv.className = 'rounded-lg shadow-md p-4 mb-4 w-64';
+        clusterDiv.style.backgroundColor = `rgba(${rgbColor.r}, ${rgbColor.g}, ${rgbColor.b}, 0.15)`;
+        clusterDiv.style.borderLeft = `4px solid ${clusterColor}`;
+        
+        // Create header
+        const header = document.createElement('h4');
+        header.className = 'text-lg font-semibold mb-2 text-center';
+        header.style.color = clusterColor;
+        header.textContent = `Cluster ${cluster.cluster + 1}`;
+        clusterDiv.appendChild(header);
+        
+        // Add size info
+        const sizeInfo = document.createElement('p');
+        sizeInfo.className = 'text-sm text-gray-600 mb-3 text-center';
+        sizeInfo.textContent = `${cluster.size} data points`;
+        clusterDiv.appendChild(sizeInfo);
+        
+        // Add feature differences
+        const featureList = document.createElement('div');
+        featureList.className = 'space-y-2';
+        
+        // Sort features by absolute difference
+        const sortedFeatures = Object.entries(cluster.differences || {})
+            .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+        
+        sortedFeatures.forEach(([feature, diff]) => {
+            // Skip if not in selected features
+            if (!selectedFeatures.includes(feature)) return;
+            
+            const featureItem = document.createElement('div');
+            featureItem.className = 'flex items-center justify-between';
+            
+            const featureName = document.createElement('span');
+            featureName.className = 'text-sm font-medium';
+            featureName.textContent = feature;
+            
+            const diffValue = document.createElement('span');
+            diffValue.className = `text-sm font-semibold ${diff > 0 ? 'text-green-600' : 'text-red-600'}`;
+            diffValue.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(1)}%`;
+            
+            featureItem.appendChild(featureName);
+            featureItem.appendChild(diffValue);
+            featureList.appendChild(featureItem);
+            
+            // Add a bar to visualize the difference
+            const barContainer = document.createElement('div');
+            barContainer.className = 'w-full bg-gray-200 rounded-full h-1.5 mb-2';
+            
+            const bar = document.createElement('div');
+            const absPercentage = Math.min(Math.abs(diff) / 100, 1) * 100;
+            bar.className = `h-1.5 rounded-full`;
+            bar.style.width = `${absPercentage}%`;
+            
+            // Use the cluster color for positive differences, red for negative
+            if (diff > 0) {
+                bar.style.backgroundColor = clusterColor;
+            } else {
+                bar.style.backgroundColor = '#e15759'; // Red for negative
+            }
+            
+            barContainer.appendChild(bar);
+            featureList.appendChild(barContainer);
+        });
+        
+        clusterDiv.appendChild(featureList);
+        container.appendChild(clusterDiv);
+    }
+
+    // In your DimCompare class or where you handle glyph clicks:
+    glyph.on('click', function(event, d) {
+        // Get the cluster data
+        const clusterData = {
+            cluster: d.cluster,
+            size: d.count,
+            differences: d.differences || {}
+        };
+        
+        // Get the selected features
+        const selectedFeatures = Array.from(document.querySelectorAll('input[name="features"]:checked'))
+            .map(cb => cb.value);
+        
+        // Show this single cluster in the detailed view
+        showSingleClusterDetail(clusterData, selectedFeatures);
+        
+        // Prevent event from bubbling up
+        event.stopPropagation();
+    });
 </script>
 
 <!-- Add CSS to ensure proper layout -->

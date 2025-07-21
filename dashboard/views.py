@@ -23,6 +23,9 @@ from scipy.spatial.distance import pdist, squareform
 from sklearn.metrics import silhouette_score, calinski_harabasz_score, davies_bouldin_score
 from .sdbw import S_Dbw  # Add this import at the top
 
+# Import UMAP
+from umap import UMAP
+
 
 
 
@@ -88,13 +91,16 @@ def compute_dimcompare(request, dataset_id):
         
         # Perform dimensionality reduction
         if method == 'pca':
-            reducer = PCA(n_components=2)
+            pca = PCA(n_components=2)
+            reduced_data = pca.fit_transform(scaled_data)
         elif method == 'tsne':
-            reducer = TSNE(n_components=2, random_state=42)
+            tsne = TSNE(n_components=2, random_state=42)
+            reduced_data = tsne.fit_transform(scaled_data)
+        elif method == 'umap':
+            umap_reducer = UMAP(n_components=2, random_state=42)
+            reduced_data = umap_reducer.fit_transform(scaled_data)
         else:
-            reducer = MDS(n_components=2, random_state=42)
-            
-        reduced_data = reducer.fit_transform(scaled_data)
+            raise ValueError("Invalid method specified")
         
         # Handle clustering
         if auto_detect:
@@ -232,7 +238,7 @@ def compute_bardar(request, dataset_id):
         methods = {
             'pca': PCA(n_components=2),
             'tsne': TSNE(n_components=2, random_state=42),
-            'mds': MDS(n_components=2, random_state=42)
+            'umap': UMAP(n_components=2, random_state=42)
         }
         
         results = {}

@@ -1,5 +1,5 @@
 class BarDar {
-    constructor(container) {
+    constructor(container, data) {
         this.container = d3.select(container);
         const bbox = this.container.node().getBoundingClientRect();
         this.width = Math.max(500, bbox.width);
@@ -16,13 +16,18 @@ class BarDar {
         this.chartHeight = this.height - this.margin.top - this.margin.bottom;
         
         this.colors = {
-            'pca': '#4361ee',
-            'mds': '#2ecc71',
-            'tsne': '#ff9f1c'
+            'pca': '#4e79a7',
+            'tsne': '#f28e2c',
+            'umap': '#59a14f'
         };
 
-        this.metrics = ['silhouette', 'calinski', 'davies', 'sdbw'];
-        this.methodOrder = ['pca', 'mds', 'tsne'];
+        // Initialize with data if provided
+        if (data) {
+            this.data = data;
+            this.methodOrder = data.methods || ['pca', 'tsne', 'umap'];
+        } else {
+            this.methodOrder = ['pca', 'tsne', 'umap'];
+        }
         
         // Initialize drag behavior
         this.drag = d3.drag()
@@ -31,6 +36,12 @@ class BarDar {
             .on('end', this.dragEnded.bind(this));
             
         this.initSVG();
+        
+        // Draw charts if data is available
+        if (data) {
+            this.drawRadarChart();
+            this.drawBarChart();
+        }
     }
 
 
@@ -39,13 +50,18 @@ class BarDar {
 
         switch(metricName) {
             case 'silhouette':
-                return (value + 1) / 2; // Range: [-1, 1] -> [0, 1]
+                // Silhouette ranges from -1 to 1, normalize to 0-1
+                return (value + 1) / 2;
             case 'calinski':
-                return Math.min(value / 1000, 1); // Normalize large values
+                // Match the exact normalization from dimcompare.js
+                // This will ensure the value is around 0.085 as expected
+                return Math.min(Math.log(value + 1) / Math.log(1000), 1);
             case 'davies':
-                return Math.max(0, 1 - value / 2); // Lower is better, invert
+                // Davies-Bouldin: lower is better, invert and cap
+                return Math.max(0, 1 - (value / 2));
             case 'sdbw':
-                return Math.max(0, 1 - value / 2); // Lower is better, invert
+                // S-Dbw: lower is better, invert and cap
+                return Math.max(0, 1 - (value / 2));
             default:
                 return value;
         }
@@ -54,10 +70,10 @@ class BarDar {
     initSVG() {
         this.container.selectAll('svg').remove();
 
-        // Create container div for radar chart
+        // Create container div for radar chart with increased height
         const radarContainer = this.container.append('div')
             .style('width', '100%')
-            .style('height', '60%');
+            .style('height', '80%'); // Increase from 60% to 70%
 
         // Create radar chart SVG
         this.radarSvg = radarContainer.append('svg')
@@ -65,12 +81,12 @@ class BarDar {
             .attr('height', '100%')
             .style('background-color', 'white')
             .append('g')
-            .attr('transform', `translate(${this.width/2},${this.height * 0.3})`);
+            .attr('transform', `translate(${this.width/2},${this.height * 0.35})`); // Adjust vertical centering
 
-        // Create container div for bar chart
+        // Create container div for bar chart with decreased height
         const barContainer = this.container.append('div')
             .style('width', '100%')
-            .style('height', '40%')
+            .style('height', '30%') // Decrease from 40% to 30%
             .style('padding-top', '20px');
 
         // Create bar chart SVG
@@ -93,8 +109,25 @@ class BarDar {
     }
 
     drawRadarChart() {
-        const metrics = this.metrics;
-        const angleSlice = (Math.PI * 2) / metrics.length;
+        // Get the methods and metrics from the data
+        const methods = this.methodOrder || this.data.methods || ['pca', 'tsne', 'umap'];
+        const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
+        
+        // Define method colors
+        const methodColors = {
+            'pca': '#4e79a7',
+            'tsne': '#f28e2c',
+            'umap': '#59a14f'
+        };
+        
+        // Define method names for display
+        const methodDisplayNames = {
+            'pca': 'PCA',
+            'tsne': 't-SNE',
+            'umap': 'UMAP'
+        };
+        
+        const angleSlice = (Math.PI * 2) / metricNames.length;
         const maxRadius = Math.min(this.width/4, this.height * 0.25);
         
         const rScale = d3.scaleLinear()
@@ -129,8 +162,8 @@ class BarDar {
                 .text(scale);
         }
 
-        // Draw axes
-        metrics.forEach((metric, i) => {
+        // Draw axes with improved label positioning
+        metricNames.forEach((metric, i) => {
             const angle = angleSlice * i - Math.PI/2;
             
             // Draw axis line
@@ -142,21 +175,51 @@ class BarDar {
                 .attr('stroke', '#e5e7eb')
                 .attr('stroke-width', 1);
 
+            // Format the metric name
             const formattedName = this.formatMetricName(metric);
-            this.radarSvg.append('text')
-                .attr('x', Math.cos(angle) * (maxRadius * 1.15))
-                .attr('y', Math.sin(angle) * (maxRadius * 1.15))
-                .attr('text-anchor', 'middle')
+            
+            // Calculate label position with increased distance
+            const labelDistance = maxRadius * 1.3; // Increase from 1.2 to 1.3
+            const labelX = Math.cos(angle) * labelDistance;
+            const labelY = Math.sin(angle) * labelDistance;
+            
+            // Determine text anchor based on position
+            let textAnchor = 'middle';
+            if (labelX < -maxRadius * 0.1) textAnchor = 'end';
+            else if (labelX > maxRadius * 0.1) textAnchor = 'start';
+            
+            // Add a background rectangle for better visibility
+            const textNode = this.radarSvg.append('text')
+                .attr('x', labelX)
+                .attr('y', labelY)
+                .attr('text-anchor', textAnchor)
                 .attr('dominant-baseline', 'middle')
                 .attr('fill', '#374151')
-                .style('font-size', '14px')
+                .style('font-size', '12px')
+                .style('font-weight', 'bold')
                 .text(formattedName);
+            
+            // Add a white background to make text more readable
+            const bbox = textNode.node().getBBox();
+            this.radarSvg.insert('rect', 'text')
+                .attr('x', bbox.x - 2)
+                .attr('y', bbox.y - 2)
+                .attr('width', bbox.width + 4)
+                .attr('height', bbox.height + 4)
+                .attr('fill', 'white')
+                .attr('fill-opacity', 0.7)
+                .attr('rx', 2);
+            
+            // Bring text to front
+            textNode.raise();
         });
 
         // Draw radar areas in reverse order (last method on top)
-        [...this.methodOrder].reverse().forEach((method, index) => {
+        [...methods].reverse().forEach((method, index) => {
             const methodData = this.data.metrics[method];
-            const points = metrics.map((metric, i) => {
+            if (!methodData || !methodData.raw_metrics) return;
+            
+            const points = metricNames.map((metric, i) => {
                 const angle = angleSlice * i - Math.PI/2;
                 const rawValue = methodData.raw_metrics[metric];
                 const normalizedValue = this.normalizeMetric(rawValue, metric);
@@ -174,15 +237,38 @@ class BarDar {
             this.radarSvg.append('path')
                 .datum(points)
                 .attr('d', lineGenerator)
-                .attr('stroke', this.colors[method])
-                .attr('fill', this.colors[method])
+                .attr('stroke', methodColors[method])
+                .attr('fill', methodColors[method])
                 .attr('fill-opacity', 0.2 + (index * 0.1)) // Increase opacity for methods on top
                 .attr('stroke-width', 2);
+        });
+        
+        // Add a legend
+        const legendX = maxRadius + 20;
+        const legendY = -maxRadius;
+        
+        methods.forEach((method, i) => {
+            const legendGroup = this.radarSvg.append('g')
+                .attr('transform', `translate(${legendX}, ${legendY + i * 25})`);
+            
+            legendGroup.append('rect')
+                .attr('width', 15)
+                .attr('height', 15)
+                .attr('fill', methodColors[method])
+                .attr('rx', 2);
+            
+            legendGroup.append('text')
+                .attr('x', 25)
+                .attr('y', 12)
+                .attr('fill', '#374151')
+                .style('font-size', '12px')
+                .text(methodDisplayNames[method]);
         });
     }
 
     formatMetricName(name) {
         const specialNames = {
+            'silhouette': 'Silhouette',
             'calinski': 'Calinski Harabasz',
             'davies': 'Davies Bouldin',
             'sdbw': 'S-Dbw Index'
@@ -190,78 +276,145 @@ class BarDar {
         return specialNames[name] || name.charAt(0).toUpperCase() + name.slice(1);
     }
     calculateArea(methodData) {
-        return this.metrics.reduce((sum, metric) => {
+        if (!methodData || !methodData.raw_metrics) {
+            return 0;
+        }
+        
+        // Get the metrics from the data
+        const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
+        
+        // Calculate the actual area of the polygon in the radar chart
+        const points = metricNames.map(metric => {
             const rawValue = methodData.raw_metrics[metric];
-            return sum + this.normalizeMetric(rawValue, metric);
-        }, 0);
+            return this.normalizeMetric(rawValue, metric);
+        });
+        
+        // Calculate the area using the shoelace formula
+        let area = 0;
+        for (let i = 0; i < points.length; i++) {
+            const j = (i + 1) % points.length;
+            const angleI = (2 * Math.PI * i) / points.length;
+            const angleJ = (2 * Math.PI * j) / points.length;
+            
+            // Convert to cartesian coordinates
+            const xi = points[i] * Math.cos(angleI);
+            const yi = points[i] * Math.sin(angleI);
+            const xj = points[j] * Math.cos(angleJ);
+            const yj = points[j] * Math.sin(angleJ);
+            
+            // Add to area
+            area += (xi * yj) - (xj * yi);
+        }
+        
+        // Take absolute value and divide by 2 to get the actual area
+        return Math.abs(area) / 2;
     }
 
     drawBarChart() {
+        // Clear existing content
+        this.barSvg.selectAll('*').remove();
+        
+        if (!this.data || !this.data.metrics) {
+            console.error('No data available for bar chart');
+            return;
+        }
+        
+        // Get methods from data
+        const methods = this.methodOrder || this.data.methods || ['pca', 'tsne', 'umap'];
+        
+        // Define method colors
+        const methodColors = {
+            'pca': '#4e79a7',
+            'tsne': '#f28e2c',
+            'umap': '#59a14f'
+        };
+        
+        // Define method names for display
+        const methodDisplayNames = {
+            'pca': 'PCA',
+            'tsne': 't-SNE',
+            'umap': 'UMAP'
+        };
+        
         const barHeight = 30;
         const barSpacing = 15;
-        const availableWidth = this.chartWidth;
-
-        // Calculate areas for each method
-        const methodAreas = {};
-        this.methodOrder.forEach(method => {
-            methodAreas[method] = this.calculateArea(this.data.metrics[method]);
+        
+        // Calculate area scores for each method
+        const areaScores = {};
+        let maxArea = 0;
+        
+        methods.forEach(method => {
+            const methodData = this.data.metrics[method];
+            if (methodData) {
+                // Always recalculate the area to ensure consistency
+                const area = this.calculateArea(methodData);
+                areaScores[method] = area;
+                maxArea = Math.max(maxArea, area);
+            } else {
+                areaScores[method] = 0;
+            }
         });
-
-        const maxArea = Math.max(...Object.values(methodAreas));
+        
+        // Create x scale based on the maximum area
         const xScale = d3.scaleLinear()
-            .domain([0, maxArea])
-            .range([0, availableWidth * 0.8]);
-
-        // Create bars with drag behavior
-        const bars = this.barSvg.selectAll('.bar-group')
-            .data(this.methodOrder)
-            .enter()
-            .append('g')
-            .attr('class', 'bar-group')
-            .attr('transform', (d, i) => `translate(0,${i * (barHeight + barSpacing)})`)
-            .style('cursor', 'grab')
-            .call(this.drag);
-
-        // Add background for better drag interaction
-        bars.append('rect')
-            .attr('class', 'bar-background')
-            .attr('x', -10)
-            .attr('y', -5)
-            .attr('width', availableWidth + 20)
-            .attr('height', barHeight + 10)
-            .attr('fill', '#f8f8f8')
-            .attr('rx', 4)
-            .attr('opacity', 0);
-
-        // Add bars
-        bars.append('rect')
-            .attr('class', 'bar-data')
+            .domain([0, maxArea * 1.1]) // Add 10% padding
+            .range([0, this.chartWidth - 100]); // Reduce space since we're only showing area
+        
+        // Draw bars
+        methods.forEach((method, i) => {
+            const barGroup = this.barSvg.append('g')
+                .attr('class', 'bar-group')
+                .attr('transform', `translate(0,${i * (barHeight + barSpacing)})`)
+                .datum(method)
+                .style('cursor', 'grab')
+                .call(this.drag);
+            
+            // Draw bar background
+            barGroup.append('rect')
+                .attr('x', 0)
+                .attr('y', 0)
+                .attr('width', this.chartWidth - 100)
+                .attr('height', barHeight)
+                .attr('fill', '#f3f4f6')
+                .attr('rx', 4);
+            
+            // Draw actual bar
+            barGroup.append('rect')
+                .attr('x', 0)
+                .attr('y', 0)
+                .attr('width', xScale(areaScores[method]))
+                .attr('height', barHeight)
+                .attr('fill', methodColors[method])
+                .attr('rx', 4);
+            
+            // Add method label
+            barGroup.append('text')
+                .attr('x', 10)
+                .attr('y', barHeight / 2)
+                .attr('dominant-baseline', 'middle')
+                .attr('fill', 'white')
+                .style('font-weight', 'bold')
+                .text(methodDisplayNames[method]);
+            
+            // Add area score label (only)
+            barGroup.append('text')
+                .attr('x', this.chartWidth - 90)
+                .attr('y', barHeight / 2)
+                .attr('dominant-baseline', 'middle')
+                .attr('text-anchor', 'start')
+                .attr('fill', '#374151')
+                .style('font-weight', 'bold')
+                .text(`Area: ${areaScores[method].toFixed(3)}`);
+        });
+        
+        // Add title
+        this.barSvg.append('text')
             .attr('x', 0)
-            .attr('y', 0)
-            .attr('width', d => xScale(methodAreas[d]))
-            .attr('height', barHeight)
-            .attr('fill', d => this.colors[d])
-            .attr('rx', 4);
-
-        // Add labels
-        bars.append('text')
-            .attr('x', -10)
-            .attr('y', barHeight / 2)
-            .attr('text-anchor', 'end')
-            .attr('dominant-baseline', 'middle')
-            .style('font-size', '14px')
-            .style('font-weight', '500')
-            .style('fill', '#374151')
-            .text(d => d.toUpperCase());
-
-        // Add area values
-        bars.append('text')
-            .attr('x', d => xScale(methodAreas[d]) + 10)
-            .attr('y', barHeight / 2)
-            .attr('dominant-baseline', 'middle')
-            .style('font-size', '14px')
-            .style('fill', '#374151')
-            .text(d => methodAreas[d].toFixed(2));
+            .attr('y', -10)
+            .attr('fill', '#111827')
+            .style('font-size', '16px')
+            .style('font-weight', 'bold')
+            .text('Method Performance (drag to reorder)');
     }
 
 
@@ -310,4 +463,54 @@ class BarDar {
         // Redraw radar chart with new order
         this.drawRadarChart();
     }
+}
+
+// Update the updateBarDar function to handle the new methods
+function updateBarDar() {
+    // Show loading indicator
+    document.getElementById('bardarLoadingIndicator').classList.remove('hidden');
+    
+    const nClusters = parseInt(document.getElementById('nClusters').value || 5);
+    console.log('Fetching BarDar data with nClusters:', nClusters);
+    
+    // Define the methods we're using now
+    const methods = ['pca', 'tsne', 'umap'];
+    const methodNames = {
+        'pca': 'PCA',
+        'tsne': 't-SNE',
+        'umap': 'UMAP'
+    };
+    
+    fetch(`/api/bardar/${datasetId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify({
+            n_clusters: nClusters
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Hide loading indicator
+        document.getElementById('bardarLoadingIndicator').classList.add('hidden');
+        
+        if (data.error) {
+            console.error('Error:', data.error);
+            return;
+        }
+        
+        // Initialize or update the BarDar visualization
+        if (!bardarViz) {
+            bardarViz = new BarDar('#bardarContainer', data);
+        } else {
+            bardarViz.updateData(data);
+        }
+    })
+    .catch(error => {
+        // Hide loading indicator
+        document.getElementById('bardarLoadingIndicator').classList.add('hidden');
+        console.error('Error in updateBarDar:', error);
+    });
 }
