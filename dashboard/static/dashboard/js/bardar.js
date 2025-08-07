@@ -68,32 +68,62 @@ class BarDar {
     }
 
     initSVG() {
-        this.container.selectAll('svg').remove();
+        this.container.selectAll('*').remove();
 
-        // Create container div for radar chart with increased height
-        const radarContainer = this.container.append('div')
+        // Create main container with two-column layout
+        const mainContainer = this.container.append('div')
             .style('width', '100%')
-            .style('height', '80%'); // Increase from 60% to 70%
+            .style('height', '100%')
+            .style('display', 'flex')
+            .style('gap', '20px');
+
+        // Left column: Radar chart
+        const radarContainer = mainContainer.append('div')
+            .style('width', '60%')
+            .style('height', '100%')
+            .style('display', 'flex')
+            .style('flex-direction', 'column');
+
+        radarContainer.append('h3')
+            .style('margin', '0 0 10px 0')
+            .style('text-align', 'center')
+            .style('font-size', '16px')
+            .style('font-weight', 'bold')
+            .style('color', '#374151')
+            .text('Method Comparison (Radar)');
 
         // Create radar chart SVG
         this.radarSvg = radarContainer.append('svg')
             .attr('width', '100%')
             .attr('height', '100%')
             .style('background-color', 'white')
+            .style('border', '1px solid #e5e7eb')
+            .style('border-radius', '8px')
             .append('g')
-            .attr('transform', `translate(${this.width/2},${this.height * 0.35})`); // Adjust vertical centering
+            .attr('transform', `translate(${this.width * 0.3},${this.height * 0.4})`);
 
-        // Create container div for bar chart with decreased height
-        const barContainer = this.container.append('div')
-            .style('width', '100%')
-            .style('height', '30%') // Decrease from 40% to 30%
-            .style('padding-top', '20px');
+        // Right column: Bar chart
+        const barContainer = mainContainer.append('div')
+            .style('width', '40%')
+            .style('height', '100%')
+            .style('display', 'flex')
+            .style('flex-direction', 'column');
+
+        barContainer.append('h3')
+            .style('margin', '0 0 10px 0')
+            .style('text-align', 'center')
+            .style('font-size', '16px')
+            .style('font-weight', 'bold')
+            .style('color', '#374151')
+            .text('Performance Ranking');
 
         // Create bar chart SVG
         this.barSvg = barContainer.append('svg')
             .attr('width', '100%')
             .attr('height', '100%')
             .style('background-color', 'white')
+            .style('border', '1px solid #e5e7eb')
+            .style('border-radius', '8px')
             .append('g')
             .attr('transform', `translate(${this.margin.left},${this.margin.top})`);
     }
@@ -128,7 +158,7 @@ class BarDar {
         };
         
         const angleSlice = (Math.PI * 2) / metricNames.length;
-        const maxRadius = Math.min(this.width/4, this.height * 0.25);
+        const maxRadius = Math.min(this.width * 0.15, this.height * 0.3);
         
         const rScale = d3.scaleLinear()
             .domain([0, 1])
@@ -355,10 +385,11 @@ class BarDar {
             }
         });
         
-        // Create x scale based on the maximum area
+        // Create x scale based on the maximum area - adjust for narrower column
+        const availableWidth = this.width * 0.35; // Adjust for narrower right column
         const xScale = d3.scaleLinear()
             .domain([0, maxArea * 1.1]) // Add 10% padding
-            .range([0, this.chartWidth - 100]); // Reduce space since we're only showing area
+            .range([0, availableWidth - 60]); // Adjust for narrower space
         
         // Draw bars
         methods.forEach((method, i) => {
@@ -373,7 +404,7 @@ class BarDar {
             barGroup.append('rect')
                 .attr('x', 0)
                 .attr('y', 0)
-                .attr('width', this.chartWidth - 100)
+                .attr('width', availableWidth - 60)
                 .attr('height', barHeight)
                 .attr('fill', '#f3f4f6')
                 .attr('rx', 4);
@@ -396,25 +427,19 @@ class BarDar {
                 .style('font-weight', 'bold')
                 .text(methodDisplayNames[method]);
             
-            // Add area score label (only)
+            // Add area score label (only) - adjust position for narrower column
             barGroup.append('text')
-                .attr('x', this.chartWidth - 90)
+                .attr('x', availableWidth - 50)
                 .attr('y', barHeight / 2)
                 .attr('dominant-baseline', 'middle')
                 .attr('text-anchor', 'start')
                 .attr('fill', '#374151')
                 .style('font-weight', 'bold')
-                .text(`Area: ${areaScores[method].toFixed(3)}`);
+                .style('font-size', '11px') // Slightly smaller for narrow column
+                .text(`${areaScores[method].toFixed(3)}`);
         });
         
-        // Add title
-        this.barSvg.append('text')
-            .attr('x', 0)
-            .attr('y', -10)
-            .attr('fill', '#111827')
-            .style('font-size', '16px')
-            .style('font-weight', 'bold')
-            .text('Method Performance (drag to reorder)');
+
     }
 
 

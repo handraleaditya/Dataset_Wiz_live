@@ -1,0 +1,25 @@
+1. in the dim compare view, wherer the featrures are listed after "select features.." label. 
+I want a simple list of features sorted by decreasing variance. To visualize the variance, 
+you should add a small bar chart on the right side of the list so users can "see it at a glance".
+ The list should be limited to the top 10 features, with a scrolling option for the rest incase a dataset has more than 10
+ 
+
+2. thanks for making the list of features to select ordered by variance, now to the right on that list i want a bar chart that 
+shows the top 10 features and on the right (horzontal bars) shows variance of that
+
+
+
+3.for the cluster glyphs/ cluster annotations displayed on the 2 views in dimcompare tab, sometimes when zoomed out 
+ address the clusters/pooints become small, the annotations occupy moret than the cluster. 
+ Cluttering: To address the issue of annotations cluttering the view when zoomed out, 
+ the professor suggested automatically disabling them once a certain coverage of the data 
+ is exceeded. Another solution proposed was a hover-based approach,
+ where the label of a cluster is displayed only when the user hovers over it.
+
+
+4.when zoomed in on the cluster annotation it should show a violin plot or switch between violin plots vs bar cahrts
+
+5. move the position of the cluster compare or remove it
+6. keep MDS in 
+7. ordered stacked bar chart for bardar chart NEW TAB!!! cokparison evaluation *summary metric
+8. in OG bardar chart tab, make it horizontal rather tahn vertical seperrtion or radar and barchart

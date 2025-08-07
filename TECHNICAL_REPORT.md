@@ -139,12 +139,11 @@ def compute_dimcompare(request, dataset_id):
 
 ### 4.3 UI Controls and Interactivity
 
-- **Feature selection:** Checkboxes, variance-ranked, tooltips.
+- **Feature selection:** Full-width layout with variance-ranked features, visual bar charts showing relative variance with logarithmic scaling, tooltips with detailed statistics, scrollable list for efficient handling of many features.
 - **Cluster controls:** Manual/auto-detect, number input.
 - **Toggles:** Show/hide glyphs, densities, points.
 - **Brushing:** Shift+drag for selection.
 - **Zooming:** Mouse wheel, middle mouse, UI buttons.
-- **Detailed glyphs:** Click for expanded cluster stats.
 - **Metrics panel:** Normalized scores for each method.
 
 ### 4.4 Data Fetching and Rendering
@@ -212,6 +211,22 @@ def compute_dimcompare(request, dataset_id):
 
 - **Implementation:** D3 tooltips, click events.
 - **Function:** Show feature values, cluster differences, and expanded stats.
+
+### 6.6 Variance Visualization in Feature Selection
+
+- **Implementation:** CSS-based bar charts with logarithmic normalization for handling large variance differences.
+- **Scaling Method:** Uses log10 transformation to prevent high-variance features from making others appear as 0%.
+- **Function:** Provides at-a-glance understanding of feature importance and variability across different scales.
+- **Layout:** Full-width design for maximum visibility and space efficiency.
+- **Scrolling:** Efficient handling of datasets with many features through scrollable container.
+- **Minimum Visibility:** Ensures non-zero variances have at least 5% bar width for visibility.
+
+### 6.7 BarDar Chart Layout
+
+- **Implementation:** Two-column layout with radar chart on left (60% width) and bar chart on right (40% width).
+- **Radar Chart:** Shows multi-dimensional comparison of clustering metrics across methods.
+- **Bar Chart:** Shows aggregated performance ranking with drag-and-drop reordering capability.
+- **Responsive Design:** Automatically adjusts sizing for the split layout.
 
 ---
 

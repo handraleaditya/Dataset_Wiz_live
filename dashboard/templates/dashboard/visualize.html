@@ -97,14 +97,19 @@
         <!-- Feature Selection -->
         <div class="mb-6">
             <label class="block text-sm font-medium text-gray-700 mb-2">Select Features to display in Cluster annotation (3-5)</label>
-            <div id="featureSelection" class="grid grid-cols-4 gap-4">
-                {% for feature in dataset.columns.numeric %}
-                <label class="inline-flex items-center">
-                    <input type="checkbox" name="features" value="{{ feature }}"
-                        class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                    <span class="ml-2 text-sm text-gray-700">{{ feature }}</span>
-                </label>
-                {% endfor %}
+            <!-- Feature Selection with Variance Visualization (Full Width) -->
+            <div>
+                <h4 class="text-sm font-medium text-gray-700 mb-2">Features (sorted by variance)</h4>
+                <p class="text-xs text-gray-500 mb-3">Bars use log scaling for better visualization</p>
+                <div id="featureSelection" class="max-h-80 overflow-y-auto border border-gray-200 rounded-lg p-2 bg-gray-50">
+                    {% for feature in dataset.columns.numeric %}
+                    <label class="inline-flex items-center">
+                        <input type="checkbox" name="features" value="{{ feature }}"
+                            class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        <span class="ml-2 text-sm text-gray-700">{{ feature }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
             </div>
         </div>
  
@@ -227,11 +232,7 @@
             </div>
         </div>
 
-         <!-- Detailed Glyphs Section -->
-         <div id="detailedGlyphsContainer" class="mt-6 p-6 bg-white rounded-lg shadow hidden">
-            <h3 class="text-lg font-semibold mb-4">Detailed Cluster Analysis</h3>
-            <div id="detailedGlyphsContent" class="flex gap-6 justify-around flex-wrap"></div>
-        </div>
+
 
     </div>
         </div>
@@ -282,7 +283,7 @@
         
         // Show loading state
         featureSelectionContainer.innerHTML = `
-            <div class="col-span-4 py-2 text-center text-gray-500">
+            <div class="py-4 text-center text-gray-500">
                 <svg class="animate-spin h-5 w-5 mr-3 inline-block" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -350,29 +351,55 @@
             // Clear loading state
             featureSelectionContainer.innerHTML = '';
             
-            // Create checkboxes for each feature
+            // Get variance statistics for better normalization
+            const variances = Object.values(featureVariances);
+            const maxVariance = Math.max(...variances);
+            const minVariance = Math.min(...variances);
+            const logMaxVariance = Math.log10(maxVariance + 1);
+            const logMinVariance = Math.log10(minVariance + 1);
+            
+            // Create feature list items with variance bars
             sortedFeatures.forEach((feature, index) => {
                 const variance = featureVariances[feature];
-                const maxVariance = Math.max(...Object.values(featureVariances));
-                const normalizedVariance = variance / maxVariance;
+                
+                // Use logarithmic normalization for better visualization of large variance differences
+                const logVariance = Math.log10(variance + 1);
+                const normalizedVariance = (logVariance - logMinVariance) / (logMaxVariance - logMinVariance);
+                
+                // Ensure minimum visibility (at least 5% for non-zero variances)
+                const displayVariance = Math.max(normalizedVariance, variance > 0 ? 0.05 : 0);
                 
                 const featureElement = document.createElement('div');
-                featureElement.className = 'p-2 border border-gray-200 rounded-md shadow-sm bg-white hover:bg-gray-50 transition-colors';
+                featureElement.className = 'mb-2 p-3 border border-gray-200 rounded-md bg-white hover:bg-gray-50 transition-colors';
                 featureElement.dataset.variance = variance.toFixed(4);
                 featureElement.dataset.importance = (normalizedVariance * 100).toFixed(1);
                 
-                // Add checkbox and label
+                // Create the feature item with checkbox, name, and variance bar
                 featureElement.innerHTML = `
-                    <label class="inline-flex items-center w-full cursor-pointer">
-                        <input type="checkbox" name="features" value="${feature}"
-                            class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 mr-2">
-                        <span class="text-sm text-gray-700">${feature}</span>
-                    </label>
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center cursor-pointer flex-1">
+                            <input type="checkbox" name="features" value="${feature}"
+                                class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 mr-3">
+                            <span class="text-sm font-medium text-gray-700 flex-1">${feature}</span>
+                        </label>
+                        <div class="ml-4 flex items-center">
+                            <div class="w-16 h-2 bg-gray-200 rounded-full overflow-hidden mr-2">
+                                <div class="h-full bg-indigo-500 rounded-full transition-all duration-300" 
+                                     style="width: ${displayVariance * 100}%"></div>
+                            </div>
+                            <span class="text-xs text-gray-500 w-12 text-right">${(displayVariance * 100).toFixed(0)}%</span>
+                        </div>
+                    </div>
+                    <div class="mt-1 text-xs text-gray-400">
+                        Variance: ${variance.toFixed(4)}
+                    </div>
                 `;
                 
-                // Add mouseover event for custom tooltip
+                // Add mouseover event for enhanced tooltip
                 featureElement.addEventListener('mouseover', function(e) {
-                    const tooltipText = `Feature: ${feature}\nVariance: ${variance.toFixed(4)} `;
+                    const rank = index + 1;
+                    const rawPercent = maxVariance > 0 ? ((variance / maxVariance) * 100).toFixed(1) : 0;
+                    const tooltipText = `Feature: ${feature}\nRank: ${rank} of ${sortedFeatures.length}\nActual variance: ${variance.toFixed(4)}\nRaw %: ${rawPercent}%\nLog-scaled %: ${(displayVariance * 100).toFixed(1)}%\n(Log scaling used for better visualization)`;
                     tooltip.textContent = tooltipText;
                     tooltip.classList.remove('hidden');
                     
@@ -420,8 +447,9 @@
         .catch(error => {
             console.error('Error calculating feature importance:', error);
             featureSelectionContainer.innerHTML = `
-                <div class="col-span-4 py-2 text-center text-red-500">
-                    Error sorting features by variance. Using alphabetical order instead.
+                <div class="py-4 text-center text-red-500">
+                    <div class="mb-2">Error sorting features by variance</div>
+                    <div class="text-sm">Using alphabetical order instead</div>
                 </div>
             `;
             
@@ -522,11 +550,6 @@
             
             // Update visualization
             viz.updateData(data);
-            
-            // Show detailed glyphs if available
-            if (data.cluster_stats) {
-                updateDetailedGlyphs(data.cluster_stats, selectedFeatures);
-            }
             
             return true;
         })
@@ -1073,101 +1096,7 @@
         addBrushingFeature();
     }
 
-    // Update the detailed glyphs function to add color coding
-    function updateDetailedGlyphs(clusterStats, selectedFeatures) {
-        const container = document.getElementById('detailedGlyphsContent');
-        const containerWrapper = document.getElementById('detailedGlyphsContainer');
-        
-        // Clear previous content
-        container.innerHTML = '';
-        
-        // Show the container
-        containerWrapper.classList.remove('hidden');
-        
-        // Define colors from the d3 scheme used in the visualization
-        // This should match the colors in dimcompare.js
-        const colors = [
-            '#4e79a7', '#f28e2c', '#e15759', '#76b7b2', '#59a14f',
-            '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'
-        ];
-        
-        // Create a glyph for each cluster
-        clusterStats.forEach(cluster => {
-            const clusterDiv = document.createElement('div');
-            
-            // Get the cluster color with reduced opacity
-            const clusterColor = colors[cluster.cluster % colors.length];
-            const rgbColor = hexToRgb(clusterColor);
-            
-            // Apply the cluster color as a background with reduced opacity
-            clusterDiv.className = 'rounded-lg shadow-md p-4 mb-4 w-64';
-            clusterDiv.style.backgroundColor = `rgba(${rgbColor.r}, ${rgbColor.g}, ${rgbColor.b}, 0.15)`;
-            clusterDiv.style.borderLeft = `4px solid ${clusterColor}`;
-            
-            // Create header
-            const header = document.createElement('h4');
-            header.className = 'text-lg font-semibold mb-2 text-center';
-            header.style.color = clusterColor;
-            header.textContent = `Cluster ${cluster.cluster + 1}`;
-            clusterDiv.appendChild(header);
-            
-            // Add size info
-            const sizeInfo = document.createElement('p');
-            sizeInfo.className = 'text-sm text-gray-600 mb-3 text-center';
-            sizeInfo.textContent = `${cluster.size} data points`;
-            clusterDiv.appendChild(sizeInfo);
-            
-            // Add feature differences
-            const featureList = document.createElement('div');
-            featureList.className = 'space-y-2';
-            
-            // Sort features by absolute difference
-            const sortedFeatures = Object.entries(cluster.differences || {})
-                .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
-            
-            sortedFeatures.forEach(([feature, diff]) => {
-                // Skip if not in selected features
-                if (!selectedFeatures.includes(feature)) return;
-                
-                const featureItem = document.createElement('div');
-                featureItem.className = 'flex items-center justify-between';
-                
-                const featureName = document.createElement('span');
-                featureName.className = 'text-sm font-medium';
-                featureName.textContent = feature;
-                
-                const diffValue = document.createElement('span');
-                diffValue.className = `text-sm font-semibold ${diff > 0 ? 'text-green-600' : 'text-red-600'}`;
-                diffValue.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(1)}%`;
-                
-                featureItem.appendChild(featureName);
-                featureItem.appendChild(diffValue);
-                featureList.appendChild(featureItem);
-                
-                // Add a bar to visualize the difference
-                const barContainer = document.createElement('div');
-                barContainer.className = 'w-full bg-gray-200 rounded-full h-1.5 mb-2';
-                
-                const bar = document.createElement('div');
-                const absPercentage = Math.min(Math.abs(diff) / 100, 1) * 100;
-                bar.className = `h-1.5 rounded-full`;
-                bar.style.width = `${absPercentage}%`;
-                
-                // Use the cluster color for positive differences, red for negative
-                if (diff > 0) {
-                    bar.style.backgroundColor = clusterColor;
-                } else {
-                    bar.style.backgroundColor = '#e15759'; // Red for negative
-                }
-                
-                barContainer.appendChild(bar);
-                featureList.appendChild(barContainer);
-            });
-            
-            clusterDiv.appendChild(featureList);
-            container.appendChild(clusterDiv);
-        });
-    }
+
 
     // Helper function to convert hex color to RGB
     function hexToRgb(hex) {
@@ -1182,118 +1111,9 @@
         return { r, g, b };
     }
 
-    // Function to show a single cluster in the detailed view when clicked
-    function showSingleClusterDetail(cluster, selectedFeatures) {
-        const container = document.getElementById('detailedGlyphsContent');
-        const containerWrapper = document.getElementById('detailedGlyphsContainer');
-        
-        // Clear previous content
-        container.innerHTML = '';
-        
-        // Show the container
-        containerWrapper.classList.remove('hidden');
-        
-        // Define colors from the d3 scheme used in the visualization
-        const colors = [
-            '#4e79a7', '#f28e2c', '#e15759', '#76b7b2', '#59a14f',
-            '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'
-        ];
-        
-        // Get the cluster color with reduced opacity
-        const clusterColor = colors[cluster.cluster % colors.length];
-        const rgbColor = hexToRgb(clusterColor);
-        
-        // Create a single glyph div
-        const clusterDiv = document.createElement('div');
-        
-        // Apply the cluster color as a background with reduced opacity
-        clusterDiv.className = 'rounded-lg shadow-md p-4 mb-4 w-64';
-        clusterDiv.style.backgroundColor = `rgba(${rgbColor.r}, ${rgbColor.g}, ${rgbColor.b}, 0.15)`;
-        clusterDiv.style.borderLeft = `4px solid ${clusterColor}`;
-        
-        // Create header
-        const header = document.createElement('h4');
-        header.className = 'text-lg font-semibold mb-2 text-center';
-        header.style.color = clusterColor;
-        header.textContent = `Cluster ${cluster.cluster + 1}`;
-        clusterDiv.appendChild(header);
-        
-        // Add size info
-        const sizeInfo = document.createElement('p');
-        sizeInfo.className = 'text-sm text-gray-600 mb-3 text-center';
-        sizeInfo.textContent = `${cluster.size} data points`;
-        clusterDiv.appendChild(sizeInfo);
-        
-        // Add feature differences
-        const featureList = document.createElement('div');
-        featureList.className = 'space-y-2';
-        
-        // Sort features by absolute difference
-        const sortedFeatures = Object.entries(cluster.differences || {})
-            .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
-        
-        sortedFeatures.forEach(([feature, diff]) => {
-            // Skip if not in selected features
-            if (!selectedFeatures.includes(feature)) return;
-            
-            const featureItem = document.createElement('div');
-            featureItem.className = 'flex items-center justify-between';
-            
-            const featureName = document.createElement('span');
-            featureName.className = 'text-sm font-medium';
-            featureName.textContent = feature;
-            
-            const diffValue = document.createElement('span');
-            diffValue.className = `text-sm font-semibold ${diff > 0 ? 'text-green-600' : 'text-red-600'}`;
-            diffValue.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(1)}%`;
-            
-            featureItem.appendChild(featureName);
-            featureItem.appendChild(diffValue);
-            featureList.appendChild(featureItem);
-            
-            // Add a bar to visualize the difference
-            const barContainer = document.createElement('div');
-            barContainer.className = 'w-full bg-gray-200 rounded-full h-1.5 mb-2';
-            
-            const bar = document.createElement('div');
-            const absPercentage = Math.min(Math.abs(diff) / 100, 1) * 100;
-            bar.className = `h-1.5 rounded-full`;
-            bar.style.width = `${absPercentage}%`;
-            
-            // Use the cluster color for positive differences, red for negative
-            if (diff > 0) {
-                bar.style.backgroundColor = clusterColor;
-            } else {
-                bar.style.backgroundColor = '#e15759'; // Red for negative
-            }
-            
-            barContainer.appendChild(bar);
-            featureList.appendChild(barContainer);
-        });
-        
-        clusterDiv.appendChild(featureList);
-        container.appendChild(clusterDiv);
-    }
 
-    // In your DimCompare class or where you handle glyph clicks:
-    glyph.on('click', function(event, d) {
-        // Get the cluster data
-        const clusterData = {
-            cluster: d.cluster,
-            size: d.count,
-            differences: d.differences || {}
-        };
-        
-        // Get the selected features
-        const selectedFeatures = Array.from(document.querySelectorAll('input[name="features"]:checked'))
-            .map(cb => cb.value);
-        
-        // Show this single cluster in the detailed view
-        showSingleClusterDetail(clusterData, selectedFeatures);
-        
-        // Prevent event from bubbling up
-        event.stopPropagation();
-    });
+
+
 </script>
 
 <!-- Add CSS to ensure proper layout -->
