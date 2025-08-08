@@ -136,6 +136,8 @@ def compute_dimcompare(request, dataset_id):
   - Main class for dual-view scatterplots, cluster glyphs, metrics, and interactivity.
 - **BarDar:** `dashboard/static/dashboard/js/bardar.js`
   - Class for radar and bar chart comparison of clustering methods.
+- **BarDar Stacked:** `dashboard/static/dashboard/js/bardar-stacked.js`
+  - Alternative visualization with stacked bar charts showing metric breakdown.
 
 ### 4.3 UI Controls and Interactivity
 
@@ -223,10 +225,18 @@ def compute_dimcompare(request, dataset_id):
 
 ### 6.7 BarDar Chart Layout
 
-- **Implementation:** Two-column layout with radar chart on left (60% width) and bar chart on right (40% width).
-- **Radar Chart:** Shows multi-dimensional comparison of clustering metrics across methods.
+- **Implementation:** Two-column layout with radar chart on left (55% width) and bar chart on right (45% width).
+- **Radar Chart:** Shows multi-dimensional comparison of clustering metrics across methods with improved label spacing.
 - **Bar Chart:** Shows aggregated performance ranking with drag-and-drop reordering capability.
-- **Responsive Design:** Automatically adjusts sizing for the split layout.
+- **Responsive Design:** Automatically adjusts sizing for the split layout with aligned heights.
+
+### 6.8 BarDar Stacked Chart
+
+- **Implementation:** Alternative visualization with same radar chart but stacked bar chart showing metric breakdown.
+- **Stacked Bars:** Each method shows contribution of individual metrics (Silhouette, Calinski, Davies, S-Dbw).
+- **Interactive Elements:** Hover tooltips show detailed metric values and method information.
+- **Color Coding:** Distinct colors for each metric type with legend for easy interpretation.
+- **Drag-and-Drop:** Same reordering capability as original BarDar chart.
 
 ---
 

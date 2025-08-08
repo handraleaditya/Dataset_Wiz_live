@@ -99,6 +99,10 @@ def compute_dimcompare(request, dataset_id):
         elif method == 'umap':
             umap_reducer = UMAP(n_components=2, random_state=42)
             reduced_data = umap_reducer.fit_transform(scaled_data)
+        elif method == 'mds':
+            # Metric MDS using Euclidean distances for comparability
+            mds = MDS(n_components=2, random_state=42, n_init=4, dissimilarity='euclidean')
+            reduced_data = mds.fit_transform(scaled_data)
         else:
             raise ValueError("Invalid method specified")
         
@@ -238,7 +242,8 @@ def compute_bardar(request, dataset_id):
         methods = {
             'pca': PCA(n_components=2),
             'tsne': TSNE(n_components=2, random_state=42),
-            'umap': UMAP(n_components=2, random_state=42)
+            'umap': UMAP(n_components=2, random_state=42),
+            'mds': MDS(n_components=2, random_state=42, n_init=4, dissimilarity='euclidean')
         }
         
         results = {}

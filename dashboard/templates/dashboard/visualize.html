@@ -17,7 +17,7 @@
             <button id="bardarTab"
                     class="tab-button border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
                     onclick="switchTab('bardar')">
-                BarDar Chart
+                BarDar
             </button>
             <button id="dimcompareTab" 
                     class="tab-button border-indigo-500 text-indigo-600 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm"
@@ -43,6 +43,7 @@
                                 <option value="pca">PCA</option>
                                 <option value="tsne">t-SNE</option>
                                 <option value="umap">UMAP</option>
+                                <option value="mds">MDS</option>
                             </select>
                         </div>
                         <div class="hidden">
@@ -65,6 +66,7 @@
                                 <option value="tsne">t-SNE</option>
                                 <option value="pca">PCA</option>
                                 <option value="umap">UMAP</option>
+                                <option value="mds">MDS</option>
                             </select>
                         </div>
                         <div class="hidden">
@@ -241,6 +243,22 @@
 
    <!-- BarDar Section -->
 <div id="bardarSection" class="hidden">
+    <!-- BarDar Sub-tabs -->
+    <div class="border-b border-gray-200 mb-4">
+        <nav class="-mb-px flex space-x-6" aria-label="BarDar Sub-tabs">
+            <button id="bardarStandardSubTab"
+                    class="bardar-sub-tab border-indigo-500 text-indigo-600 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm"
+                    onclick="switchBardarSubTab('standard')">
+                Standard View
+            </button>
+            <button id="bardarStackedSubTab"
+                    class="bardar-sub-tab border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm"
+                    onclick="switchBardarSubTab('stacked')">
+                Stacked View
+            </button>
+        </nav>
+    </div>
+
     <!-- Loading Indicator for BarDar -->
     <div id="bardarLoadingIndicator" class="hidden flex items-center justify-center p-4">
         <div class="inline-flex items-center px-4 py-2 font-semibold leading-6 text-sm shadow rounded-md text-white bg-indigo-500">
@@ -252,9 +270,14 @@
         </div>
     </div>
     
-    <!-- BarDar Visualization Container -->
-    <div id="bardarContainer" class="viz-container h-[800px] w-full p-4" style="position: relative;"></div>
+    <!-- BarDar Standard Container -->
+    <div id="bardarStandardContainer" class="viz-container h-[800px] w-full p-4" style="position: relative;"></div>
+    
+    <!-- BarDar Stacked Container -->
+    <div id="bardarStackedContainer" class="viz-container h-[800px] w-full px-2 py-2 hidden" style="position: relative; overflow: hidden;"></div>
 </div>
+
+
 
     
                  
@@ -263,13 +286,81 @@
 
 
 {% block scripts %}
-<script src="{% static 'dashboard/js/dimcompare.js' %}"></script>
-<script src="{% static 'dashboard/js/bardar.js' %}"></script>
+<script src="{% static 'dashboard/js/dimcompare.js' %}" type="text/javascript"></script>
+<script src="{% static 'dashboard/js/bardar.js' %}" type="text/javascript"></script>
+<script src="{% static 'dashboard/js/bardar-stacked.js' %}" type="text/javascript"></script>
+
+<script type="text/javascript">
+    // Wait for DOM and scripts to be fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM loaded. Checking script availability...');
+        console.log('Scripts loaded. BarDarStacked available:', typeof BarDarStacked !== 'undefined', 'window.BarDarStacked available:', typeof window.BarDarStacked !== 'undefined');
+        console.log('BarDar available:', typeof BarDar !== 'undefined', 'window.BarDar available:', typeof window.BarDar !== 'undefined');
+        console.log('DimCompare available:', typeof DimCompare !== 'undefined', 'window.DimCompare available:', typeof window.DimCompare !== 'undefined');
+        
+        // Force load BarDarStacked if not available
+        if (typeof BarDarStacked === 'undefined' && typeof window.BarDarStacked === 'undefined') {
+            console.log('Force loading BarDarStacked script...');
+            loadScriptInline();
+        } else {
+            console.log('BarDarStacked is available, proceeding...');
+        }
+    });
+    
+    function loadScriptInline() {
+        // Load script content directly
+        fetch("{% static 'dashboard/js/bardar-stacked.js' %}")
+            .then(response => response.text())
+            .then(scriptContent => {
+                console.log('Script content loaded, executing...');
+                eval(scriptContent);
+                console.log('BarDarStacked now available after eval:', typeof BarDarStacked !== 'undefined', typeof window.BarDarStacked !== 'undefined');
+            })
+            .catch(error => {
+                console.error('Failed to load script content:', error);
+                
+                // As a last resort, create a minimal BarDarStacked class
+                console.log('Creating minimal BarDarStacked class...');
+                createMinimalBarDarStacked();
+            });
+    }
+    
+    function createMinimalBarDarStacked() {
+        // Create a minimal version that at least won't error
+        class BarDarStacked {
+            constructor(container, data) {
+                console.log('Minimal BarDarStacked constructor called');
+                this.container = d3.select(container);
+                this.data = data;
+                
+                // Create a placeholder
+                this.container.html('<div style="padding: 50px; text-align: center; color: #666;">BarDarStacked visualization loading...</div>');
+            }
+            
+            updateData(data) {
+                console.log('Minimal BarDarStacked updateData called');
+                this.data = data;
+                // TODO: Implement actual visualization
+                this.container.html('<div style="padding: 50px; text-align: center; color: #666;">BarDarStacked data updated</div>');
+            }
+        }
+        
+        window.BarDarStacked = BarDarStacked;
+        console.log('Minimal BarDarStacked class created and assigned to window');
+    }
+</script>
 <script>
     let dimcompareViz1 = null;
     let dimcompareViz2 = null;
     let bardarViz = null;
+    let bardarStackedViz = null;
     const datasetId = {{ dataset.id }};
+    
+    // Cache for BarDar data to avoid recomputation
+    let bardarDataCache = {};
+    let currentBardarView = 'standard';
+    
+
 
     // Function to load features sorted by variance
     function loadFeaturesByVariance() {
@@ -490,7 +581,9 @@
         // Optional: Update when number of clusters changes
         document.getElementById('nClusters').addEventListener('change', function() {
             if (!document.getElementById('bardarSection').classList.contains('hidden')) {
-                updateBarDar();
+                // Clear cache when cluster number changes
+                bardarDataCache = {};
+                initializeBardarData();
             }
         });
 
@@ -564,20 +657,31 @@
         return true;
     }
 
-    function updateBarDar() {
+
+
+    // Function to initialize BarDar data with caching
+    function initializeBardarData() {
+        // Check if scripts are fully loaded before proceeding
+        if (typeof BarDar === 'undefined') {
+            console.log('BarDar not yet loaded, waiting...');
+            setTimeout(initializeBardarData, 100);
+            return;
+        }
+        
+        const nClusters = parseInt(document.getElementById('nClusters').value || 5);
+        const cacheKey = `n_clusters_${nClusters}`;
+        
+        // Check if data is already cached
+        if (bardarDataCache[cacheKey]) {
+            console.log('Using cached BarDar data for', nClusters, 'clusters');
+            updateBardarVisualizationsWithData(bardarDataCache[cacheKey]);
+            return;
+        }
+        
         // Show loading indicator
         document.getElementById('bardarLoadingIndicator').classList.remove('hidden');
         
-        const nClusters = parseInt(document.getElementById('nClusters').value || 5);
-        console.log('Fetching BarDar data with nClusters:', nClusters);
-        
-        // Define the methods we're using now
-        const methods = ['pca', 'tsne', 'umap'];
-        const methodNames = {
-            'pca': 'PCA',
-            'tsne': 't-SNE',
-            'umap': 'UMAP'
-        };
+        console.log('Fetching new BarDar data for', nClusters, 'clusters');
         
         fetch(`/api/bardar/${datasetId}/`, {
             method: 'POST',
@@ -599,45 +703,123 @@
                 return;
             }
             
-            // Initialize or update the BarDar visualization
-            if (!bardarViz) {
-                bardarViz = new BarDar('#bardarContainer', data);
-                
-                // Override the drawRadarChart method to handle the new methods
-                bardarViz.drawRadarChart = function() {
-                    // Get the methods and metrics from the data
-                    const methods = this.data.methods || ['pca', 'tsne', 'umap'];
-                    const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
-                    
-                    // Define method colors
-                    const methodColors = {
-                        'pca': '#4e79a7',
-                        'tsne': '#f28e2c',
-                        'umap': '#59a14f'  // New color for UMAP
-                    };
-                    
-                    // Define method names for display
-                    const methodDisplayNames = {
-                        'pca': 'PCA',
-                        'tsne': 't-SNE',
-                        'umap': 'UMAP'
-                    };
-                    
-                    // Continue with the original implementation...
-                    // This is just a patch to make it work with the new methods
-                    
-                    // Call the original method but with our overrides
-                    BarDar.prototype.drawRadarChart.call(this);
-                };
-            } else {
-                bardarViz.updateData(data);
-            }
+            // Cache the data
+            bardarDataCache[cacheKey] = data;
+            console.log('BarDar data cached for', nClusters, 'clusters');
+            
+            // Update visualizations
+            updateBardarVisualizationsWithData(data);
         })
         .catch(error => {
             // Hide loading indicator
             document.getElementById('bardarLoadingIndicator').classList.add('hidden');
-            console.error('Error in updateBarDar:', error);
+            console.error('Error in initializeBardarData:', error);
         });
+    }
+    
+    // Function to update both BarDar visualizations with the same data
+    function updateBardarVisualizationsWithData(data) {
+        // Initialize standard BarDar if needed
+        if (!bardarViz) {
+            console.log('Initializing new BarDar visualization...');
+            const container = document.getElementById('bardarStandardContainer');
+            console.log('BarDar container:', container);
+            bardarViz = new BarDar('#bardarStandardContainer', data);
+        }
+        
+        // Initialize stacked BarDar if needed - with retry logic
+        initializeStackedBarDar(data);
+        
+        // Update both visualizations with the same data
+        bardarViz.updateData(data);
+        if (bardarStackedViz && (window.BarDarStacked || typeof BarDarStacked !== 'undefined')) {
+            bardarStackedViz.updateData(data);
+        }
+        
+        // Show the current view
+        switchBardarSubTab(currentBardarView);
+    }
+    
+    // Separate function to handle BarDarStacked initialization with retry
+    function initializeStackedBarDar(data, retryCount = 0) {
+        if (bardarStackedViz) return; // Already initialized
+        
+        const maxRetries = 10;
+        
+        console.log('Initializing new BarDarStacked visualization... (attempt', retryCount + 1, ')');
+        const container = document.getElementById('bardarStackedContainer');
+        console.log('BarDarStacked container:', container);
+        
+        if (window.BarDarStacked) {
+            try {
+                bardarStackedViz = new window.BarDarStacked('#bardarStackedContainer', data);
+                console.log('BarDarStacked initialized successfully');
+                return;
+            } catch (error) {
+                console.error('Error initializing BarDarStacked:', error);
+                return;
+            }
+        } else if (typeof BarDarStacked !== 'undefined') {
+            try {
+                bardarStackedViz = new BarDarStacked('#bardarStackedContainer', data);
+                console.log('BarDarStacked initialized successfully (direct)');
+                return;
+            } catch (error) {
+                console.error('Error initializing BarDarStacked direct:', error);
+                return;
+            }
+        } else {
+            console.log('BarDarStacked class not yet available, retry', retryCount + 1, 'of', maxRetries);
+            
+            if (retryCount === 0) {
+                // On first failure, try to force load the script
+                console.log('Attempting to force load BarDarStacked script...');
+                loadScriptInline();
+            }
+            
+            if (retryCount < maxRetries) {
+                setTimeout(() => {
+                    initializeStackedBarDar(data, retryCount + 1);
+                }, 200); // Increased delay to 200ms
+            } else {
+                console.error('BarDarStacked class failed to load after', maxRetries, 'retries');
+                console.log('Available window properties:', Object.keys(window).filter(k => k.includes('BarDar')));
+                
+                // Create minimal version as fallback
+                createMinimalBarDarStacked();
+                if (window.BarDarStacked) {
+                    try {
+                        bardarStackedViz = new window.BarDarStacked('#bardarStackedContainer', data);
+                        console.log('BarDarStacked initialized with fallback');
+                    } catch (error) {
+                        console.error('Even fallback failed:', error);
+                    }
+                }
+            }
+        }
+    }
+    
+    // Function to switch between BarDar sub-tabs
+    function switchBardarSubTab(view) {
+        currentBardarView = view;
+        
+        // Update sub-tab styles
+        document.querySelectorAll('.bardar-sub-tab').forEach(button => {
+            button.classList.remove('border-indigo-500', 'text-indigo-600');
+            button.classList.add('border-transparent', 'text-gray-500');
+        });
+        
+        if (view === 'standard') {
+            document.getElementById('bardarStandardSubTab').classList.add('border-indigo-500', 'text-indigo-600');
+            document.getElementById('bardarStandardSubTab').classList.remove('border-transparent', 'text-gray-500');
+            document.getElementById('bardarStandardContainer').classList.remove('hidden');
+            document.getElementById('bardarStackedContainer').classList.add('hidden');
+        } else if (view === 'stacked') {
+            document.getElementById('bardarStackedSubTab').classList.add('border-indigo-500', 'text-indigo-600');
+            document.getElementById('bardarStackedSubTab').classList.remove('border-transparent', 'text-gray-500');
+            document.getElementById('bardarStandardContainer').classList.add('hidden');
+            document.getElementById('bardarStackedContainer').classList.remove('hidden');
+        }
     }
 
     function switchTab(tab) {
@@ -653,25 +835,12 @@
         if (tab === 'dimcompare') {
             document.getElementById('dimcompareSection').classList.remove('hidden');
             document.getElementById('bardarSection').classList.add('hidden');
-        } else {
+        } else if (tab === 'bardar') {
             document.getElementById('dimcompareSection').classList.add('hidden');
             document.getElementById('bardarSection').classList.remove('hidden');
             
-            // Show loading indicator
-            document.getElementById('bardarLoadingIndicator').classList.remove('hidden');
-            
-            // Initialize or update BarDar
-            if (!bardarViz) {
-                console.log('Initializing new BarDar visualization...');
-                const container = document.getElementById('bardarContainer');
-                console.log('BarDar container:', container);
-                console.log('Container dimensions:', container.getBoundingClientRect());
-                bardarViz = new BarDar('#bardarContainer');
-            }
-            
-            // Update the visualization
-            console.log('Updating BarDar visualization...');
-            updateBarDar();
+            // Initialize or update BarDar data (cached)
+            initializeBardarData();
         }
     }
     // Add CSRF token helper if not already defined

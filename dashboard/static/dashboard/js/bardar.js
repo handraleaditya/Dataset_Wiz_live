@@ -79,53 +79,49 @@ class BarDar {
 
         // Left column: Radar chart
         const radarContainer = mainContainer.append('div')
-            .style('width', '60%')
+            .style('width', '55%')
             .style('height', '100%')
             .style('display', 'flex')
             .style('flex-direction', 'column');
 
         radarContainer.append('h3')
-            .style('margin', '0 0 10px 0')
+            .style('margin', '0 0 15px 0')
             .style('text-align', 'center')
             .style('font-size', '16px')
             .style('font-weight', 'bold')
             .style('color', '#374151')
             .text('Method Comparison (Radar)');
 
-        // Create radar chart SVG
+        // Create radar chart SVG with more space for labels
         this.radarSvg = radarContainer.append('svg')
             .attr('width', '100%')
-            .attr('height', '100%')
+            .attr('height', 'calc(100% - 30px)')
             .style('background-color', 'white')
-            .style('border', '1px solid #e5e7eb')
-            .style('border-radius', '8px')
             .append('g')
-            .attr('transform', `translate(${this.width * 0.3},${this.height * 0.4})`);
+            .attr('transform', `translate(${this.width * 0.275},${this.height * 0.35})`);
 
         // Right column: Bar chart
         const barContainer = mainContainer.append('div')
-            .style('width', '40%')
+            .style('width', '45%')
             .style('height', '100%')
             .style('display', 'flex')
             .style('flex-direction', 'column');
 
         barContainer.append('h3')
-            .style('margin', '0 0 10px 0')
+            .style('margin', '0 0 15px 0')
             .style('text-align', 'center')
             .style('font-size', '16px')
             .style('font-weight', 'bold')
             .style('color', '#374151')
             .text('Performance Ranking');
 
-        // Create bar chart SVG
+        // Create bar chart SVG with matching height and proper vertical alignment
         this.barSvg = barContainer.append('svg')
             .attr('width', '100%')
-            .attr('height', '100%')
+            .attr('height', 'calc(100% - 30px)')
             .style('background-color', 'white')
-            .style('border', '1px solid #e5e7eb')
-            .style('border-radius', '8px')
             .append('g')
-            .attr('transform', `translate(${this.margin.left},${this.margin.top})`);
+            .attr('transform', `translate(${this.margin.left},${this.margin.top + 50})`);
     }
 
     updateData(data) {
@@ -147,18 +143,20 @@ class BarDar {
         const methodColors = {
             'pca': '#4e79a7',
             'tsne': '#f28e2c',
-            'umap': '#59a14f'
+            'umap': '#59a14f',
+            'mds': '#e15759'
         };
         
         // Define method names for display
         const methodDisplayNames = {
             'pca': 'PCA',
             'tsne': 't-SNE',
-            'umap': 'UMAP'
+            'umap': 'UMAP',
+            'mds': 'MDS'
         };
         
         const angleSlice = (Math.PI * 2) / metricNames.length;
-        const maxRadius = Math.min(this.width * 0.15, this.height * 0.3);
+        const maxRadius = Math.min(this.width * 0.12, this.height * 0.25);
         
         const rScale = d3.scaleLinear()
             .domain([0, 1])
@@ -209,7 +207,7 @@ class BarDar {
             const formattedName = this.formatMetricName(metric);
             
             // Calculate label position with increased distance
-            const labelDistance = maxRadius * 1.3; // Increase from 1.2 to 1.3
+            const labelDistance = maxRadius * 1.4; // Increase to 1.4 for better spacing
             const labelX = Math.cos(angle) * labelDistance;
             const labelY = Math.sin(angle) * labelDistance;
             
@@ -386,7 +384,7 @@ class BarDar {
         });
         
         // Create x scale based on the maximum area - adjust for narrower column
-        const availableWidth = this.width * 0.35; // Adjust for narrower right column
+        const availableWidth = this.width * 0.4; // Adjust for right column
         const xScale = d3.scaleLinear()
             .domain([0, maxArea * 1.1]) // Add 10% padding
             .range([0, availableWidth - 60]); // Adjust for narrower space
@@ -418,24 +416,41 @@ class BarDar {
                 .attr('fill', methodColors[method])
                 .attr('rx', 4);
             
-            // Add method label
-            barGroup.append('text')
-                .attr('x', 10)
-                .attr('y', barHeight / 2)
-                .attr('dominant-baseline', 'middle')
-                .attr('fill', 'white')
-                .style('font-weight', 'bold')
-                .text(methodDisplayNames[method]);
+            // Determine if bar is wide enough for white text inside
+            const barWidth = xScale(areaScores[method]);
+            const minWidthForInternalText = 80; // Minimum width for readable internal text
             
-            // Add area score label (only) - adjust position for narrower column
+            if (barWidth > minWidthForInternalText) {
+                // Add method label inside the bar (white text)
+                barGroup.append('text')
+                    .attr('x', 10)
+                    .attr('y', barHeight / 2)
+                    .attr('dominant-baseline', 'middle')
+                    .attr('fill', 'white')
+                    .style('font-weight', 'bold')
+                    .style('font-size', '12px')
+                    .text(methodDisplayNames[method]);
+            } else {
+                // Add method label outside the bar (dark text)
+                barGroup.append('text')
+                    .attr('x', barWidth + 10)
+                    .attr('y', barHeight / 2)
+                    .attr('dominant-baseline', 'middle')
+                    .attr('fill', '#374151')
+                    .style('font-weight', 'bold')
+                    .style('font-size', '12px')
+                    .text(methodDisplayNames[method]);
+            }
+            
+            // Add area score label to the right
             barGroup.append('text')
-                .attr('x', availableWidth - 50)
+                .attr('x', availableWidth - 40)
                 .attr('y', barHeight / 2)
                 .attr('dominant-baseline', 'middle')
-                .attr('text-anchor', 'start')
+                .attr('text-anchor', 'end')
                 .attr('fill', '#374151')
                 .style('font-weight', 'bold')
-                .style('font-size', '11px') // Slightly smaller for narrow column
+                .style('font-size', '12px')
                 .text(`${areaScores[method].toFixed(3)}`);
         });
         
