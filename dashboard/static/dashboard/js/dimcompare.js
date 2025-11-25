@@ -36,6 +36,22 @@ const palettes = {
     'plasma': {
         metrics: dimMetricColors,
         clusters: ['#0d0887', '#46039f', '#7201a8', '#9c179e', '#bd3786', '#d8576b', '#ed7953', '#fb9f3a', '#fdca26', '#f0f921']
+    },
+    'magma': {
+        metrics: dimMetricColors,
+        clusters: ['#000004', '#140e36', '#3b0f70', '#641a80', '#8c2981', '#b73779', '#de4968', '#f7705c', '#fe9f6d', '#fcfdbf']
+    },
+    'inferno': {
+        metrics: dimMetricColors,
+        clusters: ['#000004', '#160b39', '#420a68', '#6a176e', '#932667', '#bc3754', '#dd513a', '#f37819', '#fca50a', '#fcffa4']
+    },
+    'cividis': {
+        metrics: dimMetricColors,
+        clusters: ['#00204d', '#002c69', '#003986', '#0045a5', '#0051c6', '#3363d6', '#5876e6', '#7a8af5', '#9ca0ff', '#c0b8ff']
+    },
+    'turbo': {
+        metrics: dimMetricColors,
+        clusters: ['#30123b', '#4145ab', '#4675ed', '#39a2fc', '#1bcfd4', '#24f898', '#7cfc56', '#c6e728', '#f6b61a', '#f86c10']
     }
 };
 
@@ -304,6 +320,9 @@ class DimCompare {
     render() {
         if (!this.data) return;
 
+        // Save current zoom transform before clearing
+        const currentTransform = d3.zoomTransform(this.svg.node());
+
         // Clear previous rendering
         this.g.selectAll('*').remove();
 
@@ -327,6 +346,12 @@ class DimCompare {
         const showGlyphs = document.querySelector(`#showGlyphs${this.controlsPrefix}`).checked;
         if (showGlyphs) {
             this.renderGlyphs();
+        }
+
+        // Restore zoom transform after rendering
+        if (currentTransform && (currentTransform.k !== 1 || currentTransform.x !== 0 || currentTransform.y !== 0)) {
+            this.g.attr('transform', currentTransform);
+            this.updateScaledElements(currentTransform);
         }
     }
 
@@ -419,14 +444,13 @@ class DimCompare {
     renderGlyphs() {
         if (!this.data || !this.data.points) return;
 
-        const glyphWidth = 100;
-        const glyphHeight = 130;  // Increased from 100 to 130
-        const maxBarLength = glyphHeight * 0.25;  // Adjusted proportion for bars
-        const barWidth = 8;
-        const arrowSize = 4;
+        const glyphWidth = 120;
+        const glyphHeight = 150;  // Further increased for vertical labels
+        const margin = { top: 22, right: 10, bottom: 48, left: 15 };  // Increased bottom margin
+        const contentWidth = glyphWidth - margin.left - margin.right;
+        const contentHeight = glyphHeight - margin.top - margin.bottom;
 
         const centroids = this.calculateCentroids();
-        // const colors = d3.schemeTableau10; // Removed to use global colors
 
         const glyphs = this.g.selectAll('.glyph')
             .data(centroids)
@@ -439,121 +463,115 @@ class DimCompare {
                 return `translate(${x},${y})`;
             });
 
-        // Add background
+        // Add sleek background (fully opaque for better visibility when zoomed)
         glyphs.append('rect')
             .attr('width', glyphWidth)
             .attr('height', glyphHeight)
-            .attr('fill', 'white')
-            .attr('opacity', 0.85)
-            .attr('rx', 4)
+            .attr('fill', 'rgba(255, 255, 255, 1.0)')
+            .attr('rx', 8)
             .attr('stroke', d => this.clusterColors[d.cluster % this.clusterColors.length])
-            .attr('stroke-opacity', 0.3)
-            .attr('stroke-width', 1);
+            .attr('stroke-opacity', 0.5)
+            .attr('stroke-width', 2)
+            .style('filter', 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))');
 
-        // Add cluster size label at the top
+        // Add cluster header
         glyphs.append('text')
-            .attr('class', 'glyph-text size-label')
-            .attr('x', glyphWidth / 2)
-            .attr('y', 15)
-            .attr('text-anchor', 'middle')
-            .attr('font-size', '8px')
-            .attr('fill', '#333')
-            .text(d => `n=${d.size}`);
+            .attr('x', 10)
+            .attr('y', 12)
+            .attr('font-size', '10px')
+            .attr('font-weight', '600')
+            .attr('fill', '#111827')
+            .text(d => `Cluster ${d.cluster + 1} (n=${d.size})`);
 
-        const centerY = glyphHeight * 0.45;  // Adjusted center point
-
-        // Reference line
-        glyphs.append('line')
-            .attr('x1', glyphWidth * 0.15)
-            .attr('x2', glyphWidth * 0.85)
-            .attr('y1', centerY)
-            .attr('y2', centerY)
-            .attr('stroke', '#ccc')
-            .attr('stroke-width', 1);
-
-        // Add 'avg' label
+        // Add subtitle explaining relative comparison
         glyphs.append('text')
-            .attr('x', glyphWidth * 0.15)
-            .attr('y', centerY)
-            .attr('text-anchor', 'end')
-            .attr('dominant-baseline', 'middle')
-            .attr('font-size', '8px')
-            .attr('fill', '#666')
-            .text('avg');
+            .attr('x', 10)
+            .attr('y', 20)
+            .attr('font-size', '7px')
+            .attr('fill', '#6b7280')
+            .text('vs. other clusters');
 
         // Store reference to clusterColors for use in the each function
         const clusterColors = this.clusterColors;
 
-        // Add feature bars and labels
+        // Add vertical diverging bars
         glyphs.each(function (d) {
             const g = d3.select(this);
+            const features = Object.entries(d.features).slice(0, 4); // Show top 4 features
+            const barWidth = 14;  // Narrower bars
+            const barSpacing = 8;  // Reduced spacing
+            const startX = margin.left + (contentWidth - (features.length * barWidth + (features.length - 1) * barSpacing)) / 2;
+            const baselineY = margin.top + contentHeight / 2;
+            const maxBarLength = (contentHeight / 2) - 8;
 
-            // Draw feature bars
-            Object.entries(d.features).forEach(([feature, value], i) => {
+            // Baseline (0 line)
+            g.append('line')
+                .attr('x1', margin.left)
+                .attr('x2', glyphWidth - margin.right)
+                .attr('y1', baselineY)
+                .attr('y2', baselineY)
+                .attr('stroke', '#9ca3af')
+                .attr('stroke-width', 1.5);
+
+            // "0" label on baseline
+            g.append('text')
+                .attr('x', margin.left - 3)
+                .attr('y', baselineY)
+                .attr('text-anchor', 'end')
+                .attr('dominant-baseline', 'middle')
+                .attr('font-size', '8px')
+                .attr('font-weight', '600')
+                .attr('fill', '#6b7280')
+                .text('0');
+
+            features.forEach(([feature, value], i) => {
+                const x = startX + (i * (barWidth + barSpacing));
                 const isPositive = value >= 0;
-                const rawBarLength = Math.abs(value) / 100 * maxBarLength;
-                const exceedsLimit = rawBarLength > maxBarLength;
-                const barLength = exceedsLimit ? maxBarLength : rawBarLength;
+                const barLength = Math.min(Math.abs(value) / 100 * maxBarLength, maxBarLength);
 
-                const centerX = glyphWidth * (0.25 + (i * 0.13));
+                // Bar group
+                const barGroup = g.append('g')
+                    .attr('class', 'bar-group')
+                    .style('cursor', 'pointer');
 
-                // Draw bar
-                const bar = g.append('rect')
-                    .attr('x', centerX - barWidth / 2)
-                    .attr('y', isPositive ? centerY - barLength : centerY)
+                // The Bar (vertical, sharp corners)
+                barGroup.append('rect')
+                    .attr('x', x)
+                    .attr('y', isPositive ? baselineY - barLength : baselineY)
                     .attr('width', barWidth)
                     .attr('height', barLength)
                     .attr('fill', clusterColors[d.cluster % clusterColors.length])
-                    .attr('opacity', 0.8)
-                    .style('cursor', 'pointer');
+                    .attr('opacity', 0.8);  // No rx attribute = sharp corners
 
-                // Add arrow cap if value exceeds limit
-                if (exceedsLimit) {
-                    const arrowY = isPositive ? centerY - barLength - arrowSize : centerY + barLength + arrowSize;
-                    const arrowPoints = isPositive ?
-                        `${centerX - arrowSize},${arrowY + arrowSize} ${centerX},${arrowY} ${centerX + arrowSize},${arrowY + arrowSize}` :
-                        `${centerX - arrowSize},${arrowY - arrowSize} ${centerX},${arrowY} ${centerX + arrowSize},${arrowY - arrowSize}`;
-
-                    g.append('polygon')
-                        .attr('points', arrowPoints)
-                        .attr('fill', clusterColors[d.cluster % clusterColors.length])
-                        .attr('opacity', 0.8);
-                }
-
-                // Add feature label with adjusted y position
-                g.append('text')
-                    .attr('class', 'glyph-text feature-label')
-                    .attr('x', centerX)
-                    .attr('y', glyphHeight - 25)  // Changed from glyphHeight - 15
-                    .attr('text-anchor', 'middle')
+                // Feature Label (vertical orientation)
+                barGroup.append('text')
+                    .attr('x', x + barWidth / 2)
+                    .attr('y', glyphHeight - margin.bottom + 4)
+                    .attr('text-anchor', 'start')
                     .attr('font-size', '8px')
-                    .attr('fill', '#333')
+                    .attr('fill', '#4b5563')
                     .style('writing-mode', 'vertical-rl')
-                    .text(feature);
+                    .text(feature);  // Full feature name, no truncation
 
-                // Add value tooltip
+                // Value Tooltip (visible on hover)
                 const tooltip = g.append('text')
-                    .attr('class', 'glyph-text value-tooltip')
-                    .attr('x', centerX)
-                    .attr('y', isPositive ?
-                        centerY - barLength - (exceedsLimit ? arrowSize * 3 : 3) :
-                        centerY + barLength + (exceedsLimit ? arrowSize * 3 : 10))
+                    .attr('x', x + barWidth / 2)
+                    .attr('y', isPositive ? baselineY - barLength - 4 : baselineY + barLength + 10)
                     .attr('text-anchor', 'middle')
-                    .attr('font-size', '8px')
-                    .attr('fill', '#333')
+                    .attr('font-size', '9px')
                     .attr('font-weight', 'bold')
-                    .text(`${value >= 0 ? '+' : ''}${value.toFixed(0)}%`)
-                    .style('opacity', 0);
+                    .attr('fill', '#111827')
+                    .text(`${value > 0 ? '+' : ''}${value.toFixed(1)}%`)
+                    .attr('opacity', 0);
 
-                // Add hover interactions
-                bar.on('mouseover', () => {
-                    tooltip.style('opacity', 1);
-                    bar.attr('opacity', 1);
-                })
-                    .on('mouseout', () => {
-                        tooltip.style('opacity', 0);
-                        bar.attr('opacity', 0.8);
-                    });
+                // Hover effects
+                barGroup.on('mouseover', function () {
+                    d3.select(this).select('rect').attr('opacity', 1);
+                    tooltip.attr('opacity', 1);
+                }).on('mouseout', function () {
+                    d3.select(this).select('rect').attr('opacity', 0.8);
+                    tooltip.attr('opacity', 0);
+                });
             });
         });
 
@@ -561,7 +579,6 @@ class DimCompare {
         glyphs.style('cursor', 'pointer')
             .on('click', (event, d) => {
                 event.stopPropagation();
-                console.log('Glyph clicked:', d);
                 this.toggleDetailedGlyph(d);
             });
     }
@@ -762,25 +779,34 @@ class DimCompare {
             .attr('cy', d => this.yScale(d.y))
             .attr('r', 3)
             .attr('fill', d => this.clusterColors[d.cluster % this.clusterColors.length])
+            .attr('data-index', (d, i) => i)  // Store index for cross-view highlighting
             .style('opacity', 0.7)
             .on('mouseover', (event, d) => {
+                const pointIndex = d3.select(event.target).attr('data-index');
+
                 // Get the current zoom transform
                 const transform = d3.zoomTransform(this.svg.node());
 
-                // Highlight the point with a size relative to the zoom level
+                // Enlarge and highlight the point
                 d3.select(event.target)
                     .classed('highlighted', true)
                     .attr('r', 6 / Math.sqrt(transform.k))
+                    .attr('stroke', '#ff0000')
                     .attr('stroke-width', 2 / transform.k)
                     .raise();
 
+                // Highlight in the other view
+                this.highlightInOtherView(pointIndex, true);
+
                 this.tooltip
-                    .style('opacity', 1)
                     .html(this.formatTooltipContent(d))
+                    .style('opacity', 1)
                     .style('left', (event.pageX + 10) + 'px')
                     .style('top', (event.pageY - 10) + 'px');
             })
             .on('mouseout', (event, d) => {
+                const pointIndex = d3.select(event.target).attr('data-index');
+
                 // Get the current zoom transform
                 const transform = d3.zoomTransform(this.svg.node());
 
@@ -788,7 +814,11 @@ class DimCompare {
                 d3.select(event.target)
                     .classed('highlighted', false)
                     .attr('r', 3 / Math.sqrt(transform.k))
-                    .attr('stroke-width', 1 / transform.k);
+                    .attr('stroke', 'none')
+                    .attr('stroke-width', 0);
+
+                // Remove highlight from other view
+                this.highlightInOtherView(pointIndex, false);
 
                 this.tooltip
                     .style('opacity', 0);
@@ -798,20 +828,56 @@ class DimCompare {
     formatTooltipContent(d) {
         let content = `<div class="font-bold mb-1">Cluster ${d.cluster}</div>`;
 
+        // Add sample ID if available
+        if (d.id !== undefined) {
+            content += `<div class="text-sm text-gray-600 mb-2">Sample ID: ${d.id}</div>`;
+        }
+
         // Add feature values if available
         if (d.features) {
             content += '<div class="space-y-1">';
             Object.entries(d.features).forEach(([feature, value]) => {
                 content += `
-                    <div>
-                        <span class="font-medium">${feature}:</span> 
-                        <span>${typeof value === 'number' ? value.toFixed(2) : value}</span>
-                    </div>`;
+                <div>
+                    <span class="font-medium">${feature}:</span> 
+                    <span>${typeof value === 'number' ? value.toFixed(2) : value}</span>
+                </div>`;
             });
             content += '</div>';
         }
 
         return content;
+    }
+
+    highlightInOtherView(pointIndex, highlight) {
+        // Get the other view instance
+        const otherPrefix = this.controlsPrefix === '1' ? '2' : '1';
+        const otherInstance = window.dimCompareInstances[otherPrefix];
+
+        if (!otherInstance) return;
+
+        // Find the point in the other view
+        const otherPoint = otherInstance.g.select(`.point[data-index="${pointIndex}"]`);
+
+        if (otherPoint.empty()) return;
+
+        const transform = d3.zoomTransform(otherInstance.svg.node());
+
+        if (highlight) {
+            // Add pulsing red circle
+            otherPoint
+                .attr('r', 6 / Math.sqrt(transform.k))
+                .attr('stroke', '#ff0000')
+                .attr('stroke-width', 2 / transform.k)
+                .classed('cross-highlighted', true);
+        } else {
+            // Remove highlight
+            otherPoint
+                .attr('r', 3 / Math.sqrt(transform.k))
+                .attr('stroke', 'none')
+                .attr('stroke-width', 0)
+                .classed('cross-highlighted', false);
+        }
     }
 
     renderDensity() {
