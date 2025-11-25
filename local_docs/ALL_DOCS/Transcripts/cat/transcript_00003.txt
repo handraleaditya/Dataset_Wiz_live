@@ -1,0 +1,256 @@
+﻿Using out that the end contribute to your bigger picture. Because otherwise, i mean, i also love Just starting for example, notebook, putting your data in and then playing around a little bit. I mean it is a lot of fun. I can definitely get that but Stuff to make sure that you don't end up using a lot of time playing around just for the sake.
+
+
+Um, That, it's interesting. And you want to dive into like different topics But rather than trying to really get some results and Information for your ultimately. Um, answering your research question, okay? Yeah, I mean, I don't want to spend like too much time on it, maybe two, three days, or something like that because i feel like with the literature review, it's just like keeping on going.
+
+
+You know, i mean, every time i find something new or like, uh, I mean, i go through my like this of paper i collected i find two or three new names of like technologies which might be better or like, you know, something like that. So i mean i wanted to kind of said by side also start a small like, something to kind of Actually select what i want to work on, you know, in the so maybe i am afraid that i'll select some two, three technologies or two.
+
+
+Three metrics or two, three methods, and then Uh, turns out that something else is better than that, you know. I mean that's why i wanted to end of do this like side by side experiment but i mean, i know what you mean. Like, i don't also want to waste time on Doing experiments and maybe missing out on some other thing or something like that.
+
+
+Yeah. Okay. About the first thing you mentioned. So what you want to do is does take the current data We have like as an example data and then put this data through some already existing pre-trains feature extractors, right? And also do the clustering and see which which method or which metric could also detect more outliers or which can give a better idea of Uh like which clustering method was better or something like that.
+
+
+And i mean, not just focus on the feature, extractors what i'm saying. Yeah, exactly. But do you have already done a set of metrics you want? That replied to investigate the effects, the have found in our future space. Uh so that also i wanted to talk about so i just since the last time we talked i found a few more metrics Uh, for like comparing the distance, like a few distance, based clustering distance based matrix.
+
+
+Also i found And i also found some non-distance based like outlet detection techniques, like a cluster based density based some. Also some dimensions that do it in the high dimensional space or something like that. So again, that's why i thought that But like, i have such a long list of, uh, Metrics are.
+
+
+Like matters. So which one should i choose? So, So further distance based metrics it's like you just have to put in Are different parameter in the Clustering method or whatever. Right. So it's not like i have to build something for every like no business distance or some other distance.
+
+
+There's some Canberra cherry chubby chef johnson channel, like so many of them. So, i could, if i could just switched out the names, i mean, Basically just it's easy to use two or three different in like a short time, i won't have to implement it or something you know.
+
+
+So that would give me more idea of which should i actually select from the all of the ones setup phone. Yeah, so my idea on that, then maybe also suggestion for my before you start with the expecting some feature. Um, Try to find a list of metrics, you want to ultimately investigate on and i can shortly share my screen talk.
+
+
+For me, the idea here would be that you. Have like a specific effect that can happen. And this for example, would be, this is a very easy one outside can be in your feature space. Yeah. And then the metric again here very, very easy would be the number of our players.
+
+
+Or maybe percentage of outliers, maybe that's even better.
+
+
+And then here you would have like most of the different varies of how you can calculate. Um, an outlier because like an outlier. There is no like ground truth definition of that. But for example, like one, Um, where you can investigate outliers, for example, VHTP skin. This is also, um, what we currently have implement implemented in the proof-up concept of the data grade band to find outlier.
+
+
+Um but then for example, also another method will be isolation forest and probably here. You can name like so many different types. But at the end, i would try to focus for each specific metric on one on two to three maximum base or just some types you want to investigate but here like makes them two to three.
+
+
+Um, Okay. Otherwise this would be too much and then on how you can select These different type of. Place. How you want to calculate a compute, a specific metric. Um, i would focus on something that is used a lot in half literature. So i mean, you have already done from the tutorial research and probability.
+
+
+There, you will have found different methods and different ways and then if you see, okay like, um, i'm not sure most of the people use https scandal, for example, Um, i'm i'm not sure if that's true but if you you're feeling tight to, that's a very common one. Um, that would be like the first in ktown what you should focus on.
+
+
+And second thing, that would be Um, interesting or important is that these two to three different methods, you investigate. Um, are like substantial different from each other and so for example, hdb skin Um, that's compute clusters and also outlier based on the density and it's also like a corporated in the name of course.
+
+
+So it Here, the assumption is that outlier. It's a data point that is in a load and area of the data set. Exactly. Um, and probably different methods per use different types of Base. So if i'm not sure, i guess the isolation prowess it works. Similarly. Um, get all to look.
+
+
+More than density. So probably these two would not be a good set of complementary way. I see maybe you will find something else. For example, Um, To mahalan all this distance. Um, Of course, there you would also need to define a threshold but they are ultimately your calculate the The, the space between like a point and Like a center of classes or something like this.
+
+
+Okay. And this was done then not look for example on the density, this was more on the spacial distance. Exactly. Okay. Okay, um, So this would then be like, two different. Faith and probably based on. The type of state and the type of feature space and one. Case on the deeper, add a better than the other.
+
+
+Okay? Yeah. This would be then interesting in your masterpieces to ever layer 8 because maybe all the data set we have in this industrial space, there will be one may um, Poemmetric that outer forms all the other based on our data set. Okay okay sure. Yeah and i already yeah i already have the shed lake classification of outlier detection like a for example, cluster base density based distance based as you mentioned.
+
+
+So i would think i should use like one from each of them. Like at least three or four. Yeah. Okay. But yeah, first i would before you dive into the implementation, try to build a relationship between effect and metric, okay? To really think of okay, what metric? Foot capture the effect.
+
+
+Um, Maybe, i'm not sure. You will also find some literature for that as well. Otherwise, for example, maybe Picks up your head, something Um, Like, Um, Don't put the separation or that you have like, overlap of clusters could be affect. Um, but here, for example, Um, This, this may be not that.
+
+
+Ambiguous. Then, for the number of outliers because maybe here, You can also have like different type of metrics and then also different types for computational as well, because maybe that's the more difficult one. And also here, maybe you have already some thoughts for example, okay. Um, how does this work for phenomenal distribution data?
+
+
+And how does this work with non-convex data? And then you can already for example, to create a hypothesis Um, but for that one, about the difficult time to stay here. Okay, my Conferences. Is that for example, this Non-convex. Plus that maybe HEB scannable, perform better. Um, and this is like ultimately what you then can investigate doing a masterpieces.
+
+
+Okay, okay. I see. Yeah, and So i'll do this, shall do the effects, what metric should be used and what ways i can do it on form like hypothesis for each of the effects. Yeah, i guess first see like outliers all up make most relevant effects that we have.
+
+
+A i think i work with that first because the list is so long and i don't think for every if i can do something like this, you know, Yeah, but just put an also be interesting to investigate and probably also be interesting to discuss. For fasten. Also your university side.
+
+
+Because it was put also be like where we interesting finding if For example, for one effect. Um they're currently it's no metric. It can come up. How to? Okay. Oh, If it's not. That easy. Um, to this fight on how you want to complicate that. Okay, so, i'll, i'll do this.
+
+
+I'll make a list of all the like, in this table, i'll list all of the effects and see what existing things we can do, and maybe for something, which nothing exists may be. Yeah, i just said, i can talk with, or come up with something. That kind of captures that.
+
+
+Okay. Okay. Make sense.
+
+
+Okay. Uh,
+
+
+Because at the end, what do you want to achieve these kind of metrics? So if you put your titles in the head of data, scientists like Timo, and the industrial they have planned, Um, for example, then he gets a new data set of images. Yes, no team before. And then he wants to fold the images into the data.
+
+
+Gateway tool, starts to code anything before he starts to do machine learning before. It does that do anything with data? Um, you can close the data into the data gateway. Um, and there he will get out of the data. Gateway, first of all, like the pet of quantitative metric, And then also a visualization of the office feature space.
+
+
+Okay, then this will help in to understand a little bit better of What they tell him working with And then already gives him some form of indication. Okay, the is this data currently already good enough to Train a machine learning model on. Or do we need? For example, more data, for example, for specific level because you will find out in the visualization, but also maybe based on the quantitative matrix, That for example, just like one class that only has like two or three images.
+
+
+So like very very few images. Um, then this would be People told to find out in the data, gateway to say, okay, probably you will need to Get a more data before you spend a lot of time on training machine, learning models on it because probably This will not be very promising.
+
+
+I see. Yeah, and then if you start with the implementation and play around with the data, Michelle Clark, give you access tool. Publicity the the very good if you have already the metrics. And you can already applied metric to the feature space and then, you can try For example.
+
+
+Yeah, look at the metrics that come out and then ask yourself. Okay. Um, do you have to feeding that? You understand what's going on with the feature space? And then based on what you're seeing? Would you say, okay, it will be easy to trade in machine, learning model or validate how to train a machine learning model.
+
+
+Um, and from me, this could be also part of your um, implementation that. You then go and train like a very, very basic machine learning model on it, okay. Um, and then to see, okay if you had looked at the metric before training machine learning model, did you say okay this will be easier this will be hard and then that's the hypothesis.
+
+
+Verifier. Um Okay. Actually, is she Yeah, i mean, yeah. Yes, sorry. Yeah. Because i get this would be the idea behind the data gateway. So it's like a gateway for the data to do some thought of quality insurance. To tell you, like, early on Um, how value your data is and then if the data takes data gateway state, okay?
+
+
+You have very good data. Quality go and proceed, and probably, it should be possible to train equips model on earth, but if the data gateway says, okay you really have like fundamental problems within your data set, Um, and also, if you would then decide to proceed and train like the basic machine learning model, you will probably gonna fail.
+
+
+Yeah, I mean, even the discussion with the tmo, is a few days before that was quite helpful to know, kind of what we actually want to do, right? Even even today's discussion was very like helpful for me because before earlier, i was focusing more on the, what feature extractor would be better.
+
+
+Or like what? Dimensional reduction, i think it's more about like the metrics are like analysis of the data set. Yeah, exactly. And of course i mean ultimately the feature extractors Um player, what in the role and how your future space will look like But at the end like what you will add is this kind of metric.
+
+
+And for me personally um for example, the bizolidation of the feature space, As for me, just another form of match for your. Yeah, for your If you just base because at the end it will also give you some insight. So if you look at the visualization you will try to understand a little bit and visualization.
+
+
+I mean it's Good and especially nice. Human breathable. But quantitative metrics. Sometimes even better because if i visualization you're going to have some problems with okay. That's just look good or that's just look or that's just look bad because um We reduce the dimension too much, or that's the job bad because Um, we have not expected to write features.
+
+
+And hopefully the quantitative of metrics they have like the upside that you can computate them all turn the high dimensional features but they give you um should be able to give you more implied into the real data space. Um, but the visualization, normally is also very great because it gives you like a very, very first intuitive glimpse and how your features face will look like, Yeah.
+
+
+And i mean, yeah. I agree with the high dimensional point because i'm also looking into methods that work in high dimensions like metrics, like Like, those are difference matrix but reverse unreachability or comedian distance or something. I recently found about We're doing it in the high dimensions because earlier i was only focusing on something in the 2d graph like distance matrix or something like that.
+
+
+But i think it would be good idea to end of explore. If Doing quantitative metrics and higher. Dimensions is better than doing it in lower dimensions, because we have more feature or more representation of the data. Yeah, exactly. And stand. Like once you have this you can then go and archetype.
+
+
+Okay? How could i maybe use these kind of metrics? Additionally, because You may be able to be done again. Interesting, to compare different feature, extractors. And this is why i would suggest to you to first Try to find the right set of metric because Uh, once you have found, Quote unquote, the perfect metrics to evaluate a feature space.
+
+
+Then you could for example, also use them not to compare different data. Um, tests and tell if the data is good quality or not, but you can also Um, for example, compare different feature. Extractors, okay, And then you can use for example, the same data set, but then you use the resin 50 and then you use Preach frames.
+
+
+Transformer giant. Um, model. And then you look based on your metrics on. Okay. Which and code are the gives you a like, a better feature space? Yeah. Okay. Makes sense. So I guess, the first thing i'll do is kind of make the matrix table set, the table of metrics are to discussed.
+
+
+And also, i guess a lot of start working on the extended abstract, Uh, the yeah i'll have to present in when i see is meeting, i guess. So yeah. So, should i? So, i In the extended abstract, i should kind of finalize all of this or Like, what matrix i'll be using?
+
+
+What? Methods, i'll be using or Um, what do you currently? So i didn't in the abstract or in the actual. What did you say? Oh, in the extended abstract. So, the professor mentioned, to create extended abstract, right? So Like, i don't know if i'll be able to solidify, which once i want to kind of, these are the ones i want to explore.
+
+
+Uh, Yeah, okay. No understood, yeah, no. Um, Uh for my opinion, i would say no because ultimately the set of metrics will be the main outcome of your work. I mean the quantitative matrix and the types of visualization. Um, and you can't know them before you start. So you are implementation, okay?
+
+
+But in the abstract, You should rather stay to go in and what you try to want to achieve, okay? Of course you can name like example or maybe os like a very simple example. For example, the okay there are different effects in the features space. For example, your feature space can have outliers and then like one metric on how to capture.
+
+
+It would be the percentage of outliers and you will have like multiple ways of computation them. Like one would be hp, hdb scan and defines outliers on based on the density. But other other variable would be, for example, Distance, which looks more onto the distance. And then you want to benchmark different type of metric and varies of calculating them.
+
+
+Um, and how suitable are there for industrial data sets? Something like similar to the yeah. I greater than i'll just. Yeah. Tell about what kinds of effects there are and how we can counter these kind of metrics using these these options. So, anything i can even like, even even though i mentioned some, i can later like add or remove, one or two techniques, right?
+
+
+Or one or two metrics or something like that. Okay, okay. And then perfect i think i got what you want. I mean i got what i want have to do. So i think i'll Yeah, it's more clearer now now that we have had so many discussions, you know, Yeah, nice.
+
+
+Care. Now, maybe i'm not sure if you would be capable of it that maybe on make We christmas day. So our basically, you can already present the table of electric and metric. Yeah, yeah, i think. Yeah, if you have, for example, some open areas, in your table, where you say, okay, i can't come up with an existing method here, then we can put a discuss this Okay.
+
+
+Okay. Yeah, i think i'll be able to present uh, at least a preliminary effect stable, like matrix table that we can like have a further discussion on Okay, anything else i should be prepared for for the buy weekly meeting any other to do's, or good things to have done or something like that?
+
+
+Um, no, maybe not specifically, maybe more on the general level. So, For mine would be to really have an attention between on what you're presenting, okay? Like If you're so for example, a slide of a presentation. Like what do you try to achieve here? For example, you want to inform us about, something you have found or do you need the decision from us about the slide because From what i have witnessed in the past.
+
+
+Um you tend to talk a lot and present a lot, which is great because you probably have done a lot of work and this is awesome and Yeah, but ultimately try to really use this kind of meeting to get data from us. Okay? The Um, idea behind the meeting is not to show us how hard working students.
+
+
+You are you or the belief that you are a hardworking student? Otherwise to wouldn't have picked you for the masterpieces better than trying to, Gifts like information to you. So the meeting it's more about that. You can get information from us and get information out of us. So for example, for my opinion, it is not um, Necessary that you explain.
+
+
+Um, for example, how DB scan works or something like this, because either we already know it or we can just drop it up online. Um, whether then you try to really Need discussion with us about in which direction your masterpiece that should go, okay? Okay, i mean, makes sense.
+
+
+I can see i can see we're coming from the even. I felt like i was kind of showing what all i have done. I think i it's more productive like meetings like this work we can end of Discuss. Like both ways. I get more input from you. I think i'll try to Focus under the new.
+
+
+Yeah, yeah. And then you can really, really And to kind of train, this type of meeting. We did try to prepare and structured beforehanded. If you, for example, the shower PowerPoint you can say, okay, i'm going to show the slide and then after the slide, i want to discuss on it.
+
+
+I mean, you can already write it down or you can even for example, say it by your presenting, um, So everybody's on the same board you can say, okay, i now want to lead you through these type of points. I think they're like relevant information for you to go into the discussion and then at the end of the slide, please, let us discuss this point and Um, Perfectly would be that we come to decision about that, or that Okay, okay, i make sense.
+
+
+I'll try to do that from the next time. And again. Thanks for the feedback. Now, no worries. Care. Yeah, so i think i'll just do the matrix table and have some kind of like short extended abstract For the next meeting. Okay. Now, okay. And then maybe Tend to have to go through your effects anyway for coming up with metrics.
+
+
+Um, we need by to question yourself. It's this effect you have currently written down like effect that comes from the feature space. So for example, outlier in the feature space or Is it just causality? Um, for example If you are clustering, algorithm will not be able to differentiate between different clusters but of course would be then like a clustering.
+
+
+I wasn't based problem but the causality so the the effect behind us that for example you have like in overlap in your clusters, your class of are not like clearly separatable. So then the effect would be like No, separation of clusters or overlap of clusters or something similar to this, okay?
+
+
+And not that the cluster i equipment is not capable of capturing something because this is just the Um, The resides of exactly. Okay, okay, i see, i see. Care.
+
+
+Okay, then, uh Yeah, i think i'll do all of this till the next meeting. Perfect. Okay. Awesome. Then you have any questions that you want to touch on. Uh not really like one thing i wanted to ask is so in the start you mentioned that i should look on which methods were more in the literature rate.
+
+
+So the thing is i find many things which are like kind of very new and have good scores or like good performances but they aren't that. Uh, present in the literature or they are like just in one paper, someone has mentioned it or something like that. Very new method.
+
+
+So, would you suggest and focusing on, like, cutting edge methods, which have like great performance or something, which has been in the literature like, studied more, or something like that? Yeah. I mean i would personally try to focus more on like really state of the art and better perform a method.
+
+
+Okay? Yeah, this is why i would Maybe we need to try to look at like, Pay us that i like very very novel. Maybe like a year old or something like this. Okay. Because yeah i mean achieve, for example, if you have like really novel approach, probably it will not be mentioned that much in digital because it's very new.
+
+
+And then, if you look at the pay pass from the last five years, then there will be other algorithms that are very, very old or maybe. Not that good that they have been mentioned a lot more. So maybe here it is. Okay for you to go a little bit more of your gut feeling.
+
+
+Okay? Um, so if you have a pleading, okay, this looks really, really state of the art and really, really interesting because in this paper which is very new. Um, it had like really, really good performance but of course it has not been mentioned, a lot of other times and different paper because A couple of months before then.
+
+
+Yeah, of course, it's my exactly be done interesting to investigate. Okay. Um, and i may be the result is that The method is not good. This is what also be like an interesting finding Okay. Um, Now. Okay, okay. Okay, so i'll just And also look at the very cutting edge, like state of the art model also, because i was kind of thinking that maybe i shouldn't look into that because they're like, two new or don't have anything except like a good score benchmark or something like that.
+
+
+Yeah. Yeah. Okay. So like i mean, nice people just be, for example, it's like when it's like very very, very difficult and you're very not find the code for it and invitational like a week to Code that metric then. Yeah, maybe Looking at your timeline, i would maybe try to find a different method.
+
+
+But if the effort, Yeah, explain it. And make sense then yeah. I mean, i guess, like, great methods would be like a good Thing to look at. Okay. And then, for example, also, maybe this is Um, Probably nice because you're going to look at two to three different types.
+
+
+Anyways, Maybe this was also be interesting to not include like a methods that look at different types. For example, identity or distance. But you can also, for example, use like method that are a little bit more older, but they'll proven and then, for example, you could also include like, the first message you have found that's like, very, very novel.
+
+
+And okay, it looks like state of the art, but of course, has not been benchmark that extensively since it's very, very new. And then here, of course, it would be very interesting to compare how they will perform against each other. Okay, i got it. Got it. Yeah, and also i mean, i, you might already know the papers with code site.
+
+
+It has Many implementations. So i also use that as a resource to kind of look at new ones and something that i won't have to implement that much of. But yeah i see your point where i'll have to spend a week or something. Just trying to figure out how to implement it.
+
+
+Okay. I don't think i have any further questions, so
+
+
+Nice quote. Yep. Then we looking forward to your presentation or our next passion. Next weapons day. Yeah. And then i wished you already like a night and maybe also productive we could. Yeah. Okay thanks. Yeah. You too and uh, wait so you said you leave 16th or Now on the 13th, oh, shooting for Honey bear.
+
+
+Yeah. Okay. Okay. I mean of this definitely we can still be available. Okay but we just then have to look at Vertical, time overlapus, probably. But we can also discuss this next week, and the BBK may be moves, the BVT to the afternoon, because then it will be morning for me and california, okay?
+
+
+Okay, makes sense. Yeah. Perfect. Okay, then yeah. Hope you have a nice day. Until then yeah you too. Thank you. Bye. Thanks.

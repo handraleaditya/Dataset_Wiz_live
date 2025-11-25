@@ -1,0 +1,286 @@
+﻿Select features to display. Of features in. Decreasing variance to this player cluster notation. This becomes clear, and then when you have like a discreasing variance, and you have, like? A matrix based representation or a develop based representation as you want. The order is typically not clear. Yeah, so I think it would be more advisable to to go for a simple list.
+
+
+Yeah, okay and. And because, like, uh, if you have like next to each other, you will not have, uh, enough with? Yeah. To a user at all. Okay, I'll do that that way. Uh, earlier, I thought of doing some kind of color coding where, like, red is the highest variance, but then it was getting confusing with these colors, so I decided to remove colors.
+
+
+Maybe I'll do just a list with and read the text. Who don't want to be like a grayscale here. Yeah, but still, I would have I would rather very prefer a list. Yeah, or at least an indicator. Yeah. Like a texture Ladle, I'm telling the variance. Yeah, okay. Sure, I'll do that change.
+
+
+Um, and I would like to have a list. Anya, what would you like to have? Yeah, at least I think would be best and maybe to. Now, you have to hover over the. Means, and then the value appears. And maybe, as when you do, it has now a lot of space.
+
+
+If you're just doing a list of the feature names are not too long, then you could do a little bar chart on the right side. For the variants like this? You can also see it long glands. Uh, how high is the variance? And what's the difference between the variance and so on?
+
+
+Got it. Okay, okay, I'll do that then. Bar short idea. Do you mean like half of the after dashboard, basically the list and the other half, then the bar shot of the variants. Yeah, for example, just some small, like UI wise, it would be, uh, since it's a high dimensional data, so it'll be like too long of a list.
+
+
+Maybe it takes more space, but I think still makes sense to me. Can say that you just always just show 10 features and then the rest is scrolling. So the list does not get too long. Okay, yeah, good point. I wouldn't make Phillies too long, especially when you think you have, like.
+
+
+Of these features, you have a long list of texts, and yeah, it doesn't really help you because you're interested in the top anyways. Yeah, yeah, okay. Um, so one more thing about the number of, uh, the clustering. So, for example, I had a choice between, um. Things I either do this clustering in the high dimensional data, or I do the clustering once the dimensional reduction method is applied.
+
+
+So, there were like pros and cons for just a small detail, uh, just once more. See how long this field actually is. Yeah, so you look at the number four and actually on. On the far right, you have this, uh, like talking itself down indicators, yeah. So I will shorten that at least to have.
+
+
+Screen with them. Okay, otherwise he will not see it. Okay, yeah, I'll do that. Um. Yeah, so there's like pros and cons to doing it before in high dimensional clustering or doing the clustering after dimensional reduction. So, one of the advantages of doing clustering in the higher Dimension would be that, uh, we preserve the original information, because after dimensional reduction, many of the much of the information is lost, which might affect the clustering results.
+
+
+Age of doing clustering in high Dimensions is that? Or maybe for some data sets, it separates better in higher Dimension. Versus lower Dimension. And. One more Advantage would be that. After dimensional reduction, there can be like spurious clusters or clustering artifacts, which might get. Considered for the clustering method.
+
+
+Um, but the disadvantage of doing clustering in high Dimensions would be that, uh, firstly, is that? It's more computationally. It costs more computationally. Then there's also the course of Dimensionality, meaning that. The distances don't mean that much in, like, really high Dimensions. And also, that if there's the original high dimensional, it is very noisy that might get propagated, uh, in the lower Dimensions as well.
+
+
+If we do questioning in high Dimensions, so, but I chose to do clustering in high Dimensions, just so that it is easier to compare two different views. So, for example, here, I can directly, um. So, for this data set, second question is.
+
+
+Also added another feature where I do a small clustering Matrix. I show them normalized and here higher means better so we can see PCA versus Disney. I'll just compare the values of whichever metric I'm it's relevant to me or all the metrics. And right now, I can see that.
+
+
+Score, but Disney has. Higher sdbw. So in this way, I can kind of compare which method is better for me because different metrics are represent different clustering Tendencies. Uh, so, yeah. This is why I wanted to kind of add a comparison aspect. As mentioned earlier, so I added this.
+
+
+Uh, but yeah, here. Now you can directly compare the two clusters. For example, in the orange cluster, you see 330, uh points. Even this cluster has 330 points because the clustering was in higher Dimensions. It's just colored in lower Dimensions. And. Yo. One more thing about cluttering. So, how I address plan to address cluttering is that?
+
+
+You are zoomed out. The size of the annotation is more, but it scales inversely with the zoom level. So, for example, as you keep zooming in, it becomes smaller. And also becomes a bit transparent, so maybe that would oops. Also becomes a bit transparent, so maybe I can see what's going on behind it, and maybe, uh, yeah, try to investigate.
+
+
+And. Yeah, so that's how I plan to address cluttering. And the positioning. I think that's ring, I mean. Indicator. Now you can say, okay. So, for example, on the left side here, yeah. Is actually your orientation channel are now covering quite a bit of the data. Yeah, if you are zooming out a little bit more.
+
+
+Um, even more even more. Um. So, for example here, uh, most of the data points are hidden up at the annotations. Yeah, can we derive a measure of like automatically disabling the? The annotations or use different ones simplified ones. Um, or use like, um, yeah. How's it going, like, like, um, lines to the cluster Center with the, uh, we're getting more detached, uh, can we, can we somehow?
+
+
+Address this issue. So, yeah, I think one way would be that, if, at a sufficiently like zoomed out level, I just hiked the Clusters. Another method that I thought of was that instead of like doing a zoom scaling of the size, I do like a slider here. Where you can?
+
+
+Change the slide. Change the size of this annotation, no matter the zoom level. So, for example, if I at the zoom level, it's getting too hidden. Maybe I slide the annotation here, and it becomes a bit smaller. Um, maybe that's a solution, and even one more that I thought was that instead of having these expanded, I could do like a small dot or a square, and once I hover over it, I see this, uh, bigger.
+
+
+But then again, yeah, I have to hover over, like, do an extra step to get this. Yeah, I mean. Maybe the easiest way would be to just? Remove them at a certain Zoom everywhere and a certain coverage of this class is exceeded. Yeah, let's say I don't know. Um, you, you will need to try it.
+
+
+I don't know what, uh, what makes sense here in this, uh, in this regard? Um, but try it out with, uh, with a certain percentage or whatsoever right now. Okay, um, and then. As you, you said you can switch to hovering based approach. So whenever you hover over a cluster?
+
+
+Are just displaying the label of this class. Yeah. Um, and this way we can remove visual clutter when we are zoomed out. Yeah, okay, so I'll see which works best, especially for Disney where you have, like all these sub little smaller regions. Yeah, um, is it actually happening happening now already?
+
+
+I would rather wants to remove, um annotations, uh. Now, even if we have? Coverage or a large coverage of the of the sample. Yeah, okay, I can switch it off, but it should be kind of automatic in a way, or at least supporting it interesting card. Yeah, yeah, okay, got it, so I'll see which works best.
+
+
+Maybe I like the zoom out idea the most right now, so? And apart from that, uh, yeah. One point to your bar charts, at least the red color you are sharing with the cluster chart, right? Okay, I see, I see. Make sure that you use all the green color as well.
+
+
+Make sure that you use different colors because this, uh, these metrics have a different meaning. Yeah, yeah, and you will draw a visual link between the colors so. Which is not there? I'm suggesting that cigarettes for matches like this red cluster. Okay, okay. And I also had, like, a small feature here where you, when you hover over it, you can also see the raw value just in case you're interested.
+
+
+But yeah, I'll make change the color palette. One more feature that Anya suggested was that, uh? Should be able to, let's say, if I. Do like a selected four clusters, and I see some kind of protrusion here, or like something here. And what if I want to see the annotation for this selected cluster?
+
+
+So, I added a brushing, uh, technique where I can select, uh, the cluster, which only works right now. It's not completed yet, which only works at the normal zoom level. So, for example, here we can. French or something else, and I will make the. Glyph. The annotation similar to this, so that it's more easily understandable, don't make it too similar.
+
+
+Just become clear that this is a selection now, so actually, I like this. This Frame you were drawing around it, such that it becomes clear this is a selection. This is not a cluster. A frame which you're drawing for the selection of the data points. Yeah, it's however. Yeah, overlaying.
+
+
+Annotation of the mutual parade for the selection. Yeah, so it should be a side, so I feel about it as well. Yeah. Okay, um? Do we have some aggregated visualization of the Clusters like a scat, like a box plot or whatsoever, such that we can see a distribution of the features?
+
+
+Uh, right now, no? Oh, should I add some kind of like box plot? What do you think, um?
+
+
+I mean, what you could do is for the zooming level if you zoom in. And then the annotations do no longer show those bar charts, um, those bars of the average, but? Uh, emerge into the box plot, for example. Okay, okay. Yeah, and if you get, or yeah, a violin plot, so you get if you zoom in, you're not just sung in into the data itself, but also in The annotations and get the more detailed view on the clustering.
+
+
+So, something like, you're really good? Yeah, okay. Oh, violent plot. When I zoom in at a sufficient level, maybe? Um or? Switch between violent plot and this. Representations. Okay, okay, got it. Got it. And just since the feature is there? I also had added, like, uh. I mean. What do you mean by automatic?
+
+
+I mean that it happens automatic. That would be very nice, because then it would be very smooth. Okay, and it replaces this right. The cluster annotation, okay, okay, good? Okay, one for me. Um, and one more feature is that. Let's say you want to examine this cluster specifically. So right now, it?
+
+
+I just plotted this here, but if you select one of the Clusters, it will come up here. And then, let's say you want to compare it with some blue cluster. It will appear side by side, and you can. Have a level at least comparison, but this is just an additional feature that I had.
+
+
+Yeah, and, uh, having that somewhere in the bottom, I think, is not a good practice. Yeah, I see. Um. So, maybe when I click it, it appears between these two. Actually, or just remove analytics is not that large. Yeah, and hot plot, uh, the the bar charts with the clustering Matrix is also just eating up a lot of screen real estate, so maybe you could just put it aside here.
+
+
+Okay, okay. So okay, I'll remove that and. Uh, so I also have view map and. Earlier, I used to have a PCA, Disney, and MDS, but MDS was taking a lot of time to process, especially given the higher dimensional data sets. So I decided to use a umap instead.
+
+
+You have MDS still? I have it in an earlier git commit. Like, not right now. Um, please leave it in. Okay, okay, I mean, in the thesis, nobody will see how long it computes. Yeah, we just need the images. Yeah, okay. Um, but in the uh results section, we can just integrate it.
+
+
+We had a review on that as well how we processing times. Element. For that reason, it's not a recommendation whatsoever. Yeah, okay, got it. Got it. No, I would not just include clustering metric just because it's, uh, it's it's Computing for long. Yeah, yeah, okay, got it. Into it.
+
+
+And why I chose. This was basically PCA as a like Baseline, and since it's. Since it's linear, whereas the other two are non-linear and? Yeah, since they are most popular and most, um, commonly implemented. I just chose those three. And for the Barda chart, uh, so I also. Uh, earlier, I think, uh, you guys suggested that I should have the bada chart earlier in the workflow.
+
+
+So, I just. Maybe it's a good idea to have the barrage at first, but just it felt to me that dimensionality compared dim compare should come first. Uh, but yeah, the idea of product shot was that I just plot all the metrics in a radar chart that we have calculated for pcat's new map, and then you can just see which of them is better based on the area that they have so we can see that PCA.
+
+
+The area of this polygon is lesser, so it might imply that. Good. So here we can see. Disney has a most highest area, and you can just reorder them. Uh, one color above them. Yeah, I mean, to me, the error is not, not a good indicator. Yeah, because, um, I mean, we don't know.
+
+
+For example, here, you can see the SWV, uh, yes, d, b, blue index, um? Uh, not normalized in the way that it matches all the other indices. Yeah. Basically, when you have, I don't know a specific clustering. Yeah, which is good. For example. Index, then you will necessarily end up in a large area.
+
+
+Yeah, but this does not actually mean that it's that it's better. Yeah, yeah, um, so I'm not a fan of comparing here areas which. Um. Which maybe integrate the bias? Yeah, true, I mean. And earlier, it was, uh, done index instead of sdbw, but that usually results in near zero values for real world data sets.
+
+
+So, it was very skewed. System now does not work at all. Yeah, zero is better than yeah. What would you do then? Yeah, for sure, you end up in a lower area. Yeah, yeah. So, maybe if I do like a weighted score of the Matrix and display that here or?
+
+
+Um. Because area. Also, I think for polygons, it like increases more when a, when it's like farther away.
+
+
+Let's take power charts, um, which something like? All different metrics we have. Um, you can also. Um. Yeah, just take power shots, um? Okay, so stack bars, what, I'll look into it. Yeah. You can have a look at the lineup tool of God's letter. A lineup tool, of whom sorry?
+
+
+Um. I'm just searching the people. Because actually did something like that? Um. It's a way to chat here. So, here it is. Uh, you can see, um, can you open the link? Yeah. You can see that they are doing the stack bar charts. Aren't they doing it for trade-off analysis?
+
+
+Some values are good. Some values are bad. Yeah, so these are the values which are on to the left and the other values which are going to the right. Yeah, and basically, you can evaluate, uh, trade-offs, uh, in this regard. Yeah. Several times, for example of. Um. What was?
+
+
+This was like this, they. Like this? Um, to where step now is to talk.
+
+
+Here's the link to this to this paper also pair that. It's like this trade-off, uh? Um, in a way that they were evaluating, uh, lighting conditions of like office lighting systems. Yeah, and for example, you have to light contribution. You have the contribution to the specular light. On the other hand, you have the costs of this lighting and the running cost by energy consumption.
+
+
+Yeah, okay, um, and this system, um, facilitated like this is trade-off. Also, here in the state bar chart, yeah, and positive negative Direction.
+
+
+Here different conditions. Maybe that would be something to evaluate. Different. Different metrics for the for the cluster analysis. Okay, okay, so should I go for like a simple stuff? Yes, it's like a stack bar chart. Yeah, an order stacked bar chart. So, I'll look into this because to me, this looks a bit complex, maybe because I don't understand it right now.
+
+
+It's, it's not complex at all. Um, just consider like to, can you bring it up once more? Yeah, just consider the left part here. Yeah, um, yeah. So, this part here I can contains another stack partial. Yeah. So, for example, here you have a ranking of University, uh, academic reputation and Equity whatsoever.
+
+
+World University ranking. Yeah, okay, so, um, you are interested in, I don't know. A strong contribution of academic reputation. Are you valued that higher than internationalization or? I don't know how it's Humanities, or whatsoever, yeah, and by doing so, you get your sorting of. A complex. Information setup. Yeah, so simply by ranking by the World University ranking, you would end up in a very different ranking that what you personally deem is of interest for, uh, for your ranking.
+
+
+Yeah, yeah, so now, now it makes sense. I'll just, um, do this for metrics and everything else. Now, forget about this. This is, uh, just linked data. Yeah, um. And, um, yeah. Considering like this, this first part? Yeah, okay. Okay, I'll add a stack bar chart here, instead, and have a like, let's say, score, or something.
+
+
+I'll call it. Okay then, uh, any other, uh, feedback that you? Yeah, make sure for the lineup tool you should. Include basically these indices which you have, but also like a general consideration like an aggregation of this. Um of the quality of your your clustering. Yeah, um. Otherwise, it does not make make sense.
+
+
+Otherwise, it's just like a bar chart, uh? So, an aggregation would be the. University world ranking, right? Yeah, this is the aggregational or physically the old standard or however you call it. Yeah, okay, okay, got it, got it. I mean, I would not completely remove this part, but make another tap.
+
+
+And for the evaluation, we can then. Uh, test. Participants would prefer.
+
+
+I didn't say I wanted to remove it, just depending. What I said is that the area doesn't make sense. Um, to my understanding up. Um, but yeah, for the evaluation, we can integrate that as well, um, people likely to dislike it. Yeah, okay, okay, so you mean Anya add a new tab, or just here, like a new section?
+
+
+I would add a new tab because you have. Uh, in the evaluation, they should not see it as a conversation, not see it at the same time, but one after another, and then in different ordering. Once the stack patch at first, once the area first and one vice versa, and then you can say what they prefer, okay, okay, Sparta charts, um.
+
+
+Have to read a chart on the left and the. Um, yeah, uh, bar charts with the areas on the on the right that you have, like in one line and. Can see both without scrolling up. Okay, okay, got it. Yeah. And regarding the writing part, so I had started.
+
+
+Just with the methodology right now, and I don't know if I should include the work that I did at Bosch or like, uh, should I mention that I worked earlier or did some research on that topic, or how should I proceed with the or should I just extrude it all?
+
+
+I mean. I actually not, not really, because it doesn't really fit. Yeah. I cannot remember that the the data, um, anymore. Yeah, it was mostly about, uh, clustering metrics like images of Hardware parts and I. Use the feature extractor on it, and then we did like clustering a demonstrated reduction of that, and we had to see what this data set be trainable by machine learning algorithm using clustering metrics, so the only commonality here is the clustering metric, so I don't know if I should.
+
+
+And if we can? Release all the data I had, and you could consider integrating it as a as a case study. Yeah, okay, on which you you demonstrate your tool, so you have like one, two standards, data sets, and one, uh, real industrial worlds data set. Yourself. Yeah, okay, so we I did use, um, commonly available public data set for the evaluation as well, so include, in addition to abortion, so maybe I just include the public.
+
+
+So, if you want to integrate it into the results section, yeah, that you apply your um? Efforts on this on this data set. Yeah. For sure. You can explain this use case a little bit longer, but it should not be the core of your thesis. Yeah, you should not dedicate a whole chapter on.
+
+
+Posh work. Yeah, because actually. Like, an add-on to what you what you did about the AI methods. You don't really need to implement it. Okay, got it. Got it. And just, uh, I thought of this, because, uh? I can write like 70 to 80 Pages just on this purely right.
+
+
+So, that's what I thought maybe to on the on our prototype now. Yeah, yeah. Should be possible. You will. You will introduce and motivate the work. He will then find a related work in this area. Compare your work to that. You describe the methodology you describe, the results being generated there of the one use case.
+
+
+You will then. Conclude, indicate some future work, and this will easily yield 100 pages. Okay, okay? Okay, then maybe I just include a small location don't don't? Yeah, I don't know overarchingly. Explain the Bosch data set or the? The internship as such. You can for sure, write okay. This was.
+
+
+This was. Carried out in the internship. We got the data you want to thank them or whatsoever. You can integrate them with their acknowledgments. Yeah, okay, no issue at all, but it should not be the focus here that you're describing of. I don't know 20 Pages what you're doing.
+
+
+The um, in this in this internship. Yeah, okay. Okay, then, perfect. I'll next time I'll also send some kind of draft for the writing as well. Just to see if I'm going in the right direction. And do the changes that we discussed today. Get in there. Um, I think we are not far away from the bundle faces, um, yeah.
+
+
+Keep an eye on the evaluation as well. Okay, because this will be then the next important step. How to do this evaluation? How to set it up and? Um, think a little bit of hypotheses. Now, what do you want to make as a point with your visualizations? One question, as I said or the simple, straightforward song, which we addressed in the very beginning.
+
+
+So, for example, which clustering technique is best for this data set, and why yeah? Will have to answer these questions for all the data sets, which will integrate. Um, other questions. You need to consider when you describe your methodology, how step by step your your system. Um, actually helps the user to discover what he needs in order to identify which.
+
+
+Clustering technique is better, so also that needs to be between in detail. Um, and for the explanation. It's often helpful when you use like a small synthetic data set with, like tailored. Characteristics, which you know which which you can easily interpret and then you can go to the case studies.
+
+
+Okay, okay, got it.
+
+
+Sounds good. When can you get the final prototype? When can you get the final thesis? Uh, so robot, please. Yeah, I. Have made like a timeline, but I want to do it as soon as possible, so you said you would be free after 24 hours, right? So, I plan to do the Prototype and some writing till then, but I don't know till when I should finish the writing part ideally.
+
+
+Um, I think the first step is to finish the Prototype. Did we? Maybe I'll ask this question again and again, though. Did we officially enroll with Visius already? Uh, no. So we said that we would wait till the product prototype is complete and then register the register then. Yeah.
+
+
+The suggestion is invest, like another two, three weeks. Uh, in order to put this all in place, and I think we should be there. Um, if um, yeah, Anya doesn't have any specific wishes you know, because you wish as Adidas command. Then, I think that, at least from my side, we can't help now.
+
+
+A nice story, yeah, or about where I would like to see his thesis? Um. Yeah. If we say we, we do another meeting in three weeks. Um, and some this, um, everything which we have? I think we we can enroll. Yeah, even if you're not fully finished, yeah. Involving means you have now 180 things for the delivery and for sure.
+
+
+We can deliver earlier if we, um. C2, but? I think for the next meeting, we should do the official. Registration. Okay, okay. Aside from the programming items. Um, your task will be figure out what is required from The Faculty. Yeah, but you need to deliver. Make sure that you have all the documents available.
+
+
+There's a form. Which integrates, for example, the title of the thesis and these kind of things. Some personal details in this regard, but yet, you have everything in place. Yeah, and. Will lead this documents in hard copy to sign it and forward it to the Dean's office. Yeah, okay, okay.
+
+
+Make sure that you have this all in place. Um, then you can send it to me. Or if you are here in hustle even better, yeah, I think you're still in Berlin, oh. In Berlin, yeah, that's correct. Are you sometime in person in your future? Uh, I plan to be just for the martial thesis.
+
+
+What's required? Yeah, then. Um, as I said, these documents need to be sent to me in hard copy with your signature on it. Okay for doing so. I would like to see how you filled it. Yeah, that we don't sense documents around and slight changes. At least that we should have next week next meeting in place.
+
+
+Um, and so yeah, um, then we will bring it to the Dean's office. Um, and so you will then get the confirmation that it's yeah, um, at uh at their place. And then everything starts, uh, you know, what up? And then time is starting to run okay. Um, we have to schedule.
+
+
+Then, like the presentation presentation has to be live. Yeah, yeah. Yeah, but that's basically it. Okay, perfect, so I'll start seeing what's all required. See the form and? And yeah, maybe I send you a soft copy first and then mail the hard copy. Yeah. Exactly! So let's plant that for the next meeting as a, even if this line up quiz representation is not fully finished.
+
+
+And confident that we make it. Yeah, so people to submit? Up, even then, if if this is not fully finished, yeah, okay, okay, got it. Yeah, mostly finished before that, I'm yeah, more worried about the documents, and so it should not be too difficult. However, you need to find like a summary metric.
+
+
+You know where you can, uh, relay your, uh? Custom metrics, uh, in a stacked chart. My chance to go? City here now! Yeah, and then the nice thing will be that we have like a couple of lines for each metric one. Yeah. Um, for each class string technique, one yeah.
+
+
+Um, in in the lineup, Portland, and we should have a radically indication what it's this Superior. What is inferior? Okay, got it.
+
+
+Spend enough time for writing the thesis. Um, we will do it that way that from our site, we will read it before you submit it. Yeah, so you will get some feedback from outside here on graph version, and then it's a minute, yeah. And yeah, once it's submitted, I get it back from the Dean's office, and I have like three months for the grading, huh?
+
+
+Okay, okay, got it, so we have to wait three months till the defense, right? It depends how long I will take. Okay, okay. Okay, make sense. Okay, then I guess. And. If I'm not mistaken, like a presentation, or that can happen before the final trading. Okay, okay, okay, perfect.
+
+
+Yeah, yeah. So, um? If I'm not just looking at the timeline when we say end of March finished the Prototype then, um, writing up the thesis too, nice? Me and to me beginning of June would be. Deliberate it, which will be possible. Okay. So, May June, I know this.
+
+
+Yeah, I'll try to do it as early as possible. Give us a deadline, but yeah.
+
+
+Okay, okay, then? Yeah, thanks a lot for the meeting. Okay, you're welcome. Looking forward to your next update. Yeah, sure. Okay, Danielle. Okay, have a nice day guys. Thank you goodbye. Thank you bye.
+
+
+Thank you very much.
+
+
+Ability.

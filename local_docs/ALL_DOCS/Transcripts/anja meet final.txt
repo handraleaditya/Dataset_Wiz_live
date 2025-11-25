@@ -1,0 +1,235 @@
+﻿Oh, hello.
+
+
+Uh, can you hear me? Hello. Uh, hello.
+
+
+Hi, hello. Hey, uh, can you hear me? Yes, okay, okay, perfect. Um, so, yeah, I. Uh, made a lot of changes since the last time that we spoke. I mean, I tried to address everything the feedback that I got, so I'll just share my screen. Sure, yeah.
+
+
+Can you see anything? I can see your screen this. Okay, okay, um? So, let's start with, uh, by selecting a data set. So, this is the wine quality data set. Uh, and the first change I made is that I made the bada chart, uh, B first in the flow of the tool.
+
+
+It does take a bit of time to process, so maybe till then? Let's look at the cluster notation. Uh, so since the last time Professor said that, uh? There was no, like, comparison aspect between two of the dimensional reduction methods. So, this time, I what I did is, I made it two views so that you can directly compare two dimensional deduction methods.
+
+
+Yeah, let's see how it looks like. So, let's say we select PCA versus Disney. And then we have to give the number of clusters. Um, so let's say four or five. And then we select the features that will be visible for the cluster annotation here. So, for example, let's say I want to see the quality of the wine and the alcohol percentage.
+
+
+Uh, then you see two different columns with. Two different methods that you want to compare and without any. So, a basic scatter plot would look like this. Oh, it's harder to kind of gather information or make correlations just by looking at the scatter plot, and so the first thing I added, uh, yeah, was the cluster hulls.
+
+
+Mean. I removed the cluster holes and added the cluster density. So, for example, here, you can see, like, a density view where? The lines are have more distance between them as the density reduces. And for this, I use like the D3 inbuilt function for the density. And, uh, yeah.
+
+
+So, let's look at the cluster annotation. So, for example? The one more feedback I got was that it wasn't clear what exactly this, uh, cluster annotation shows. So I added, like, a average. A marker that at least represents that. It's like the average of all the feature values. So, how to read it is basically the same if the bar is really high.
+
+
+So, for example? Means of the orange cluster has a really high values of citric acid, on average, compared to all the other clusters. And, uh, one more change I did was that when the value was like, really high. So, for example, here we can kind of see it's 129 percent.
+
+
+The bar was going above the annotation. So I just added like a cap here, which represents it's kind of going way above. I'm not sure if they're so appropriate, um solution for this, but it kind of works. And. Yeah, let me just apply this. So, what's the upper limit 100?
+
+
+Or, uh, yeah. So, whenever it's more than 100, it kind of. Shows the arrow. And, uh, yeah. So, now, let's see how we could use this to kind of get more insights into the data. So, I just applied alcohol and quality, so all these annotations will also have the alcohol and the quality.
+
+
+So, let's say you want to see. Um, if higher alcohol percentage correlates with higher quality. You can make those kind of observations here, for example. Uh, in this, we can see that the. Highest quality is in the orange cluster, which means that, um. The values for the quality are highest here, and we can even kind of see.
+
+
+So, the last column says quality 7. Eight, Etc, whereas if we go to this green cluster, which should have lower quality quantities. So, it does have five, six, four, uh. So, in the data set, it ranges between four to eight, I think. But yeah, that way you can do some correlations as well.
+
+
+One question, yeah, um? How do you color the Clusters, for example? Other orange ones. Do they have some? Similarity or something or other randomly colored, uh, no, yeah. So, uh, this was one of the doubts I wanted to ask you so what? Uh, so I had to decide between two things, so either I do the clustering in the original high dimensional data set, or I do the clustering in the reduced dimensionality data set.
+
+
+So both have their advantages and disadvantages, and I chose to do the clustering, the labeling in the higher Dimension. Why exactly I chose to do that? So in this, you see that you can see that both of the orange clusters are? Uh, clustered in the high dimensional data set, so that it's easier firstly easier to compare here.
+
+
+So, for example, you can see the orange cluster has 261 points, and even in this method, it has like 261 points. If I didn't do it in the higher Dimension, if I did clustering after doing the damage heart reduction, it would be kind of harder to compare these two these two views.
+
+
+So, yeah, that's the first. Of point. So, let's discuss the pros and cons of doing dimensional reduction in the higher Dimension. So, firstly. Ensures consistency because same clusters will be. Comparable across the two views. Um. Then, let's say. If we do it like this, we are doing the clustering in the higher dimensional data, so it's actually related.
+
+
+The clustering is related to the data. Whereas if we, if I had done it after the dimensional reduction, it would. About the visualization technique and maybe? Maybe it creates some clusters? Which are, which don't have any relation in the original data. For example, it might create some spurious clusters which are, but just appear after the dimensional reduction, but maybe in the original data set, it doesn't mean that much.
+
+
+Uh, but on disadvantages of this would be that, uh, if the data is very noisy and reliable, all those will be like all those clustering mistakes would be propagated, uh, throughout the data set. And. Yeah, so it's harder to kind of, uh, see the clustering tendency of the dimensional reduction because we have done their clustering earlier, so we can't really.
+
+
+See that? But yeah, and for doing the clustering after the dimensional deductions, the advantages would be that the glyphs. So sorry, the cluster notations here would look different. So right now, they would look same because the labeling is from higher dimensions. So those would look different, which was something I thought would be interesting as well.
+
+
+And. Yeah, so it's harder to directly compare the results if I had done the clustering after the dimensional reduction. And. Yeah, we may miss some high dimensional relationships if we do it afterwards. If we do the questioning afterwards. So that was kind of. I had to decide between doing the clustering earlier or later, so that's why I decided to do the clustering earlier so that we can at least compare the two views.
+
+
+Otherwise, it would be completely a different clusterings and. It would have been less use. Let's say that's what I think. What do you think about this? I think you have some good explanation for your choices. That's very good. Um, I now think so. You do the clustering in the high dimensional space completely fine.
+
+
+Um, but how can we now, uh? Compared PCA to tsne. How could we then say which technique now better suited for this particular data set? Uh, okay, okay, I got you. So, I also tried to, uh, address this. So, for example, I. I've added one more feature. One more functionality to this view, that is, I added like a clustering metrics right here.
+
+
+So, for example? Um, let's say I am comparing PC versus Disney so? So, to see exactly, which is better. I decided maybe this would be the correct way. So, for example, here I can see the silhouette score calendar and done index for, uh, these two separately. Let's say a silhouette score for this is 631, whereas for this is 633, which says that there's not much difference for the silhouette score, but this is higher.
+
+
+And I also added, like the raw, I normalize solve the value so that, uh, because Colleen's here about goes in hundreds or something like that? The raw value as well. And, for example, here higher means better clustering. And uh inverted, all these Matrix the case. Oh yeah, so I inverted the Davis Boolean index because.
+
+
+Yeah, usually, that is, like, opposite of the others. So, higher scores generally mean higher, except for this. So, I inverted that. Uh, and, uh, so here it's. This feature is kind of the mix of Bardar chart. Because here. Also, you can see. The area occupied by these metrics, so higher area would mean a better cluster.
+
+
+Uh. So, for example, here we can, uh, see that in terms of clustering metrics. TC produced the most area, which means that it was the best method for clustering, let's say. As PCS, number second, and mds's third. So, I thought that, let's say, if you want to compare to seeing them side by side is good, but you also need to see if it actually is better so that I included these metrics here.
+
+
+Yeah, very nice. Thank you very much. So, I was thinking, maybe it's too repetitive, but I think it still makes sense to have these here. Yeah, for sure, wouldn't change that. Very nice. Okay, okay, uh, so, uh, other than that, let's see MDS. So it does. Since these are like high dimensional data sets, it does take a little bit of time to kind of process.
+
+
+Um, a few questions about your. If which we should not call Bluffs, I think, yeah, yeah, I mean, exactly. Yeah, I changed the terminology to cluster annotation. It just sometimes okay, good, good, good? Um, how's the positioning done? These annotations. Uh, so this was even, uh, the last time we discussed about it.
+
+
+So, what I did is, I kept it at the center of the cluster. It's not the center of gravity, so it's not related to the, uh. To the density. But yeah, right now, it's the centroid. I also tried to do it the center of gravity. But it wasn't. Um, there was some trouble doing that.
+
+
+So, what do you suggest, which is better? Should I place it at the centroid of the? Shape, or should it be where the it's more densely located? Um, I think, uh. That's not that important. I think it's okay as you do it. I think the. More processing problem or explanation.
+
+
+You should have is, what do you do if the clusters overlap very much and those annotation also overlap very much? What the standard strategy to? Inch position or redraw The annotation somewhere else or? So, yeah. In the last version of this, I had it so that, uh, I mean, it's still there.
+
+
+The feature, let's say the two, two of them, are like, really overlapping, uh, you can click that to reveal it here. And let's say I want to compare it with the orange cluster? So, it's kind of a side by side view, but I don't think it's like the. Nice.
+
+
+I like this very much. Mia, but? I mean, in this way, you can at least compare the horizontally. But that's why I like it, but I don't know if it's the correct solution for the overlapping. You know, because let's say here it's over again, but it's a nice alternative, so I like it.
+
+
+Or, I could also do this where I, if I keep zooming in, uh, this kind of, uh, becomes smaller. Size of The annotation. So, for example, here it would be reduced. Let's say 50 percent, so that even if it is overlapping when I zoom in, it would kind of cancel out and not overlap.
+
+
+That sounds also like a good strategy. Okay, let me just write that down. Uh, okay, and. Yo, this is the bar chart which is, and so I was thinking of, let's say, replacing the done index with some other clustering metric, because most of the time in real world data sets, it's very close to like zero.
+
+
+So, I think, yeah, at least the shape of this would kind of change if I use some other index instead of done, and it's. There's no others. The egg done is better than the others. It just depends on what your kind of calculating. So, yeah, I was thinking of changing done.
+
+
+So any, um, any like, changes, improvements, or like feedback that you have for this? Or, like, can you scroll again here to the clustering?
+
+
+Um. How many? Did you test how many attributes you can show? Unless the the annotation gets. Uh-Huh words to read yourself, uh, so I didn't test it. So, uh, when I started, I just wrote three to five. I limited the user to like three to five, so that, uh, it doesn't get too crowded.
+
+
+So, it just says that. Please select three to five, uh, I don't actually test. How much would look good, but I just guessed 5 would be like the upper limit, let's say. Um. If you just allow three to five? Do you give the user any hints? Which of those?
+
+
+Three or five are the best to look at. To try and error. That, so right now it is. I don't give, like, any kind of hint to them. Uh, you just have to, like, see which, once you're interested and then, like, kind of visualize them. But how, how would I give, um?
+
+
+And another question in the clustering. You, you? Use all attributes for the clustering, or do you also trust cluster according to the selected attributes? Uh, no, so these are just for, uh, showing on the cluster annotations or showing on the, uh, the detail view. So, either changing these won't change the Clusters because it's already done in the higher Dimension.
+
+
+Yeah, okay. I maybe tell them which are more important, but again, it's like for. Different types of data sets this. This tool exists, right? So, I'm not sure.
+
+
+Maybe you could somehow compute where the? Biggest differences are with some Matrix. Um, yeah, maybe the one with the highest variation or maybe differences. I put them in the first. Yeah, okay, okay? And then somehow highlight them. Oh yeah, okay, I think that's a good idea that I can Implement.
+
+
+And let's see the clusters.
+
+
+So, the for example, the green cluster in the PCA is also the green cluster in the NDS, uh, yeah, so we can ensure that, let's say here, it's 261. And here, I'll switch like, 261. Okay, yeah, yeah. Um, can you know hide the annotations so that I can get the clusters?
+
+
+And can I now somehow select the subgroup of the cluster? For example, in the MDS. You. On the right side, there are a lot of outliers of the green clustering. Then, I somehow brush them and get such an annotation for the brushed region. So right now, no, maybe one way would be to.
+
+
+Kind of increase the number of clusters and hope that. Hope that it kind of clusters them. But right now, no, there's no, like, brushing technique, uh, where you can select some points most you can do is maybe just zoom in on them and see the stats individually. I think that would be another good.
+
+
+Thing for a visualization because you need? One more interaction technique. I think that. Uh, represents who will like this very much, because then you can compare. Points of other individual clusters, which were chosen by the user, so you get it's more flexible. I see, I see, and that would increase your novelty approach.
+
+
+Got it, girl? So if I, let's say, yeah, sorry, go ahead. You can, maybe also in inside of the number of clusters, which now just guessing is the first thing, and then you could. Um. The user can in a in a new run, then specify. With a little bit of knowledge about the data of how many clusters there could be.
+
+
+Actually, I. Um, so I think it would be. Easy to implement. Like, technically, if I just brush over these, like, maybe a square, and it just adds another annotation, compares the average to the others, and uh displays them here. Yep, yep. Okay, okay, got it, got it. And that would mean if I select this green cluster.
+
+
+It should not change this, right? Or um, it would be nice if it would not change it so that I can compare a subcluster to its parent cluster. For example, that would be cool. Okay, okay, got it. Uh, so what I've written down is, uh, firstly the brushing technique, uh, to add another annotation.
+
+
+Then the other one.
+
+
+Whoa! What was the other one that you suggested? Um, I think before we talked about how the pressure selection could be. Um, facilitated for the user when he has to just pick three to five. Yeah, I got it. So, um, yeah, make these somehow, um. Prioritized or have them like in some yeah.
+
+
+Access the user. Okay, so that the brushing and I think you. Something else as well.
+
+
+About to energize?
+
+
+Okay, I'm not sure, uh? No, I can't remember what I said. Like halfway, but?
+
+
+Okay, maybe if I remember? Implement. But yeah. Look, I think that's perfect. I wouldn't change anything. Maybe the change you said with, uh? Another technique is the done index because it's always zero. Yeah, yeah, okay. But otherwise, I think the battle chart is finished. Thank you very much. Okay, okay, got it.
+
+
+Um. In the brushing, I I just said with the annotation that it would be nice that if you brush a subcluster that the parent annotations not change, but an additional annotation is added so that you can compare parent and child okay, yeah. And I think I remember, uh, the other one was, if I like, zoom in, yeah, the positioning.
+
+
+Yeah, yeah, so that the overlap is minimized. Yeah, okay, okay, got it, got it. Uh, it's okay. I'll try to do these changes and. Kind of, maybe set up. Set it up with directly with Professor. The meeting, uh, a few more comments. Yeah, just go back, sure. So, how many dimensional reduction techniques do you have, uh?
+
+
+So right now, I have three, but I could add, uh, let's say, umap. Um. Yeah, I think the number is not. I think three are enough if you if it's easy to add. Edit, uh, I think what's more important is why you chose exactly those three for implementation. It would be good to have a reasoning.
+
+
+Okay, okay, I got it because there are a lot of out there, so why exactly those three or four of them? What else? If you do not detect the number of clusters, remove this. Oh, yes, the Hansel will. Yeah, yeah, we'll ask this again. I'll remove this. Yeah. Then, it's nice to change the number of clusters.
+
+
+I think for the MDS, you do not. Do you? Can you change the number of clusters? Um, I think so, right? Okay, then it's fine otherwise. I would tell the user for which techniques, he says, which class a number of clusters? It's used. To the use of what would be good to look at first, some prioritization, very nice.
+
+
+Then, I think I like the density. Um. Representation very much, and I think that's also what Professor Hansel meant the last time. Yeah, I think so. And um, maybe because? Maybe check again? What your visualization can do now, and what your research questions which you formulated? Uh, previously, if they already match, because then I would prepare.
+
+
+Um, the presentation for Prof Professor Hansel. In this way that you can always check those research questions, and that gives a nice flow in the presentation. Okay, okay, got it, so I'll make the presentation for the next time. And um, make sure that all the resource questions are addressed.
+
+
+Prepare two to three, uh? Different data sets, because that's the number you will have to describe in your thesis. Okay, yeah, got it. Got it. And. Yeah, I think that's all the most important points. Okay, okay, and um, I mean, you always say that. It's like, kind of, you have to tell a story or something, right?
+
+
+So, should I like, kind of? Address, like how a researcher? Find something in the data set or that's not like necessary. For example, give some example of how something could be apparent after using this tool. Yeah, yeah, uh, that that would be very nice idea. Just prepare this because I think that's a very good idea.
+
+
+Also, you can then use this story in your thesis already, so you don't have to come up with something something new. To warn you a little bit. During, uh, discussing them your example. Professor Hansel will ask questions in between, uh. Also, if you handled this problem accordingly, just so you know that you're not surprised.
+
+
+No, no, no exchange.
+
+
+Yeah. Otherwise, I like it very much. Very nice progress, um, one question for the detailed cluster analysis. Can you also compare several watches? For each. So right now, it was just. Uh, so, yeah, I have to deselect this and select another one. So you cannot compare annotations of the same few, but just of the different views, oh no.
+
+
+So, since the clustering was done, uh, in the high Dimension, both of the views will have same annotations so. Okay, yeah. Uh, yeah, but yeah, that's something that, uh, he might ask as well. Yeah, no, yeah, he might ask this. Yeah, that's important, but then you, it's it's enough.
+
+
+If you just display, always choose two. Okay, okay. All right. So, should I add more or just do is? Now, I think that too is enough. Okay, because they're the same in. I mean here, like, should I add, like, I know, okay, yeah? If if it's easy, you could say that the most is that you display.
+
+
+All in all, beside each other. Yeah, but uh, then, if it's like eight clusters or something? Yeah.
+
+
+But okay, I'll see, uh, I'll see if it's like, easy. And if it looks good, maybe I'll have the ability to, you know, add, like, click one, and select three here or something like that? But yeah, I think more important is the overlapping issue. If there's like eight clusters, how will I handle that too?
+
+
+Okay, okay. And that would be the most important thing, I think.
+
+
+Yeah. All in all, very nice too. I like it very much. Oh, thank you. Uh, so okay, I'll do these changes. I'll, uh, create like a presentation, uh, for the professor, and maybe even send them a meal to like, schedule a meeting. Okay, and uh, do you have any, um?
+
+
+Preference for timing or something like that. Or no, I'm flexible, just write him and, and then I make time. That's no problem at all. Okay, okay, great. Yeah, thank you so much for the feedback really helps. You're welcome anytime. Okay, great! Then, yeah, I guess I'll see you in the next video.
+
+
+Yeah, thanks again. Thank you, bye. Bye.

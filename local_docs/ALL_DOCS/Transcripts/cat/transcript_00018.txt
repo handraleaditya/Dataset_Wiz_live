@@ -1,0 +1,337 @@
+﻿Organizations cannot do. Okay, I'll start with the related book then. I also the related work, you can look for visualizations you want to describe and which are similar to yours and the disadvantages. You can for sure write also down The problem with the next chapters is the methodology where you write, what you've implemented, how your visualization looks.
+
+
+And if it's not finished yet, it's difficult to write this chapter. So therefore implementation based should be finished. Okay, we're starting to write this. And, Yeah. And um sorry go ahead. No go ahead. Hello. You're first. Uh, nothing. Nothing. I was just saying that, I, uh, just had a like, first.
+
+
+Look at the papers you sent. I didn't have the time to, like, kind of go through them, but I'll, uh, Uh have a look through them and maybe discuss it the next time as well. Because yes that's a good first source for some similar visualization techniques. And, Yeah. Wait, I'll write him.
+
+
+So yes. So the related work chapter, you can for sure start uh maybe uh you will also have Um, a section. I would say where you describe your data, that could also be already written. Okay, so I'll start seeing which data sets would be you know a good representation or something.
+
+
+Okay I think Professor problems which come with visualizing this data, okay? Good morning Professor. So hello. Hello. So how's it going? Uh, yeah, it's going. Well, uh, and yeah, as I was just telling Anya that I have like, kind of a small injury on my forehead. So, is it okay, if I don't turn on the camera?
+
+
+I'm having a difficulty speaking for like a long time. I was about to cancel the meeting but then rescheduling would be like super hard so I just figured I'd present whatever I've done. Okay, then, uh, so yeah, since the last time we discussed I tried implementing like, whatever, uh, features that we have discussed.
+
+
+It's not all the features have been implemented, but I tried to, at least do the comparisons and the main features. So I can also just start by showing you what it looks like. Now, the application and maybe we can discuss, like, which views are left or which views should be used.
+
+
+Yep. Let me just. Uh, yeah you can see the screen, right? Okay, so uh here the flow is the same that we upload the data set first earlier. It was like image data sets, but then we like decided to move towards like CSV data set. So Just show you like a normal workflow.
+
+
+So, we just choose any random meter. So just, for example, let's choose the Iris data set. I will also have a demonstrate a other data sets as well, but So, yeah, as we said, we want to like kind of dig down into the data set, right? So I wanted to, I kept the layout such that the first few will show us like, just the general stats of the data set.
+
+
+So here you can see that. There's 150 samples. There's like, six columns, we can even see like the, uh, which columns are actually numeric, which are like categorical as well as the class count, uh, for these columns. So I was also thinking of making it so that. Uh, so right now, it just takes the last column in the data set as the target variable, but I want to make it so that if we click here it automatically updates, The View according to the class count of that variable.
+
+
+So, for example, buckets of sepal, length would be made and shown here if I click here, but right now, it's at this stage where the first few would be just to get an overview of what the data set is.
+
+
+Analysis or like the correlation heat map so Let's have a look there. So, this is just a basic correlation heat map. That helps us to identify the important features or like, what kind of relationships are stronger or, which are like negative. So, nothing novel here, uh, just, uh, just, uh, just to give like a better understanding of the data set to the user.
+
+
+Also have the distribution analysis. Yeah, yeah. So here you can see that. It's just tells you like the distribution. Of the value. So for example we have selected the simple length centimeter so it has like four to five features this data set. So simple length Can see that. Okay, the blue colors which is Iris setosa has like a lower has a super length of four to six centimeters and then maybe we can see, okay.
+
+
+The iris vesicular, which has a simple length of, let's say 4.5 to 7.5. So immediately just by looking at this graph, I can say, okay, maybe the maybe the flowers with like less seeple length could be Iris setosa or I could do that with like I don't see it for example, at the value of five.
+
+
+Oh yeah, true here. Yeah, so for this histogram, I used a plotly so I'll look if I can make it somehow transparent or add some kind of alpha only. So We can see like the behind the blocked view as well. Yeah, because when you when you stack um the histograms you always will run into problems of.
+
+
+Yeah items in front. I think another items. Typically, what you're doing is when you have three distinct histograms, which you visualize accordingly, and we are integrating all in one may look nice at first sight. But if you're using that for enterpower analysis, Integrate a visual bias and this is not really what we want to Target them.
+
+
+So that wouldn't be a solution using currencies. When you're using transparencies, you will run into another problem so you will run into the problem of color mixing. Which will give you a hard times of dividing to which data sets the respective histogram belongs to. Yeah. And this may not be the case for three historians, but if you have more than you will definitely run into that problem.
+
+
+Yeah. Yeah. In this data set it's like less number of, uh, features that's where. But in the larger data sets, I have seen this view is like, and other views also. So, that was also my one of my questions. But, yeah, it does get like too confusing. If the data set is too big Some kind of like dotted line.
+
+
+I was thinking, but that also could have like color mixing issues. Like, I don't know. Okay. But uh, yeah, that was the idea that of, um, in terms of comparative visualization, this is what you're actually doing here. Um, you have three concepts available, the other one is, um, the A superposition.
+
+
+The other is the juxtaposition. Um and then you have some exclusive encoding if you really want to integrate everything within one Graphics. Yeah then you would need to go for explicit encoding and show just the variations between the different bars, okay? Um, Okay. So a way that you can say, okay, for example for um I don't know a specific uh simple length.
+
+
+Um, The different classes between Very similar or as, for example for um yeah higher links. You don't have any contribution for for the blue plus, for example. Yeah, Okay, okay. So you should think about that, but a superposition as we see there is not always the best choice. Let me praise it that way.
+
+
+Okay, I'll look into the explicit encoding and maybe try to show just the variation as you said. Yeah. See if it's like better than this. Yeah, yes. I mean uh, in the first place would go for um, juxtaposition. I would just stay these histograms on top. Of each other so that we can see the blue one, the red one that you can see the green one.
+
+
+And the distributions you have still on top. Yeah. Okay. Okay. Uh, okay. So Just made a note of it, and Okay. So this was like, the second view. I was thinking and the third one is, uh, the kind of the scatter plot View and here. I've also implemented as we discussed, like, the last time.
+
+
+Uh, we somehow connect the points, to the original data set and also have like some kind of groups where we can compare, uh, two groups so that it tells like a story about the data set. Uh, so here we can see like, uh, just the normal. This is a PCA plot of the, uh, And plotting here.
+
+
+So as you can see, I have created like a tooltip here which connects it kind of back to the original data set. So for example, here you can easily Uh, just get a preliminary view, for example, you can see. Okay, I can see maybe two or three clusters. So I I'll just go here and see.
+
+
+Uh, if there's some distinct characteristic I can see. But that's just the tooltip part, but I have also implemented the selection part. So for example, uh, if we select this cluster, It will show us the all the points and the average like values. For example, the in this question, the mean value for the SQL which was, uh, 3.44.
+
+
+So here we can see for all the variables. So, simple word was this and here? So again, uh, this needs to be refined so that I can just select features. So, for example, it gives ID as well, which has no relevance to us. And it also makes the other features like smaller.
+
+
+So if we remove only have selectable features, so that users can select only relevant. Maybe this visualization would be better, you know. Paddle Pro. So this was again made using plotly Of the just the selected point. And so this is just important for us to get let's say let's to identify what features are going on in this cluster.
+
+
+So for example, here I can see Simple with this, let's say around five or this is around five and if I want two, let's say compare now, this cluster with this cluster, I'll just go here compare two selections. It asks me to make a selection like second one. So let's say, I want to compare this one.
+
+
+So what it should do is again, it will plot the same thing that is plotting here. Uh, the second uh, Selection has like a simple bit of mean of sorry 0.35. So for example, here we can see that. Here, it's around like more than five here. It's like less than Around.
+
+
+But yeah, it's useful to like kind of make different comparisons. So, for example, uh, now if I actually look into this data, I can actually tell that this group belongs to Iris This cluster belongs. Two separate species. And this spin is a separate species. So, let's see if I can tell that.
+
+
+And here, even you can Give me a question. Yeah, I mean Um, when you go up to the to the PCA, which you are applied, yeah, so especially when you have five dimensional data, then the embed in place a big role. Why did you use a two-dimensional embedding here?
+
+
+Just for Simplicity or um, So, like multiple reasons, but firstly Simplicity. And and I think since, as we had discussed, like many times before that, uh, including some kind of 3D visualizations or multi-dimensional would cause like obscuring, it's also harder to like, navigate the data, for example, maybe there's some cluster behind this, but I cannot see it.
+
+
+Uh, I have to right click and maybe pan or tilt the camera. So that's also a reason. And yeah, Simplicity is the, uh, biggest. I would say you can like easily see the clustering. So, for example, even if it's more dimensional data, the damage reduction makes it into viewable in two Dimensions, uh, while still having like some important information.
+
+
+Out more Dimensions. Yeah. Right. Okay. So I mean we need to have strong arguments of why we select embedding, we are using and how we parameters. Yeah, maybe I can skip it in there. So the goal was we uh, we now have I think two or three dimension reduction techniques implemented and this additional visualization should show uh should help us to identify.
+
+
+Um, Computed the clusters. So what's the difference between the Clusters? So that was the overall goal. Okay. It was like Yeah, so it is what it is. So basically we we have to outline in your thesis later on why we select the embedding and some how we did that.
+
+
+Furthermore The creation of the of the embedding is at PCA. Me whatsoever. I am. This is to be laid out. Can you go up once more? And especially how can you generalize generalize? Yeah, it's just working now for the plants that data set for this,
+
+
+Of course the data set. Uh no actually yeah, it is working for others um or about willing to work. Um when you have a larger data set with more than seven Entropical cell. If you end up like in 30 attributes. Yeah. Is such an embedding steel to break one.
+
+
+Yeah. So my point is we should not Focus too much on an individual data set. Yes, we have to have this data set for designing commitments. Um, we need to seek generalizability here. Oh, yeah. Yeah, I agree. And I've also like, uh, tested on multiple data sets and I will maybe also go into them later.
+
+
+Just for a demonstration purpose, I'll show you this one first because, uh, it also does some classifications and like, trains on the data. So on larger, it might take some more time, but we'll definitely go into other like, uh, health, insurance data, search drug data sets, uh, also, I've tested.
+
+
+So maybe I could also. Yeah, and I've also seen like, Kind of helps to know what's going on in there. So yeah. So this was like the comparison View and we can easily see like this results and the dimensionality reduction they are using the the looking reasonable. So let's proceed.
+
+
+Okay. Yeah sure. So yeah. Uh, this is another thing I was trying to, uh, kind of implement. So this is like the cluster analysis. So here the idea was that it would automatically detect how many clusters there are. Again, this is like not fully implemented because right now it's only doing k means and hard-coded number of clusters.
+
+
+But if we uh, the original panels to apply other algorithms, which don't take a number of clusters as input and just show you like some, uh, What how many clusters there might be in the data sets. If it's like not labeled and you can just immediately, see? Okay, three clusters.
+
+
+So right now, it is hard coded. I it it was three clusters, but let's say if it automatically detected it you could say, okay. One, which is like Satosa. Has a More simple and than other clusters, or this one has, like the petal width of the lowest, so that could give us like more, uh, insight into the data.
+
+
+And another one view I thought of is like the feature importance. So, for example, new data sets, we don't know how which features are actually relevant or contribute to the, uh, Classification. Let's say so here, what we do is we train a small random first classifier onto the data set.
+
+
+And after training, a random first classifier, you can just tell basically which feature was used to create the random forestry. So basically telling us which feature was like more important. Again, here I need to take care of like the useless variables like ID. But you can see that it says, petal length was like the most determining in which species of flower is of.
+
+
+So this we also might be of some kind of help where there's many features and you just want to quickly see which might be the most affecting features. So yeah, this was like the um this is like all the views I think of what I have come up with, and Again, there earlier we had like a image data sets only kind of thing.
+
+
+So, uh, here, there's also like these views. Like, I don't know how to combine. These two are like, Oops. Yeah, I don't know how to combine these two regarding image, data sets and CSV. Maybe if user uploads image, he goes in this flow and if they upload CSV They go here or I just keep it this because I think this is more in line with what we want to do, right?
+
+
+Mm-Hmm. Okay. Um, My question that regards other foreign movements wherever we have technology. Yeah because basically what we, what we are having here is Where we can do some clustering and do some dimensionality reduction, requising standard, visualization techniques. This can be seen as a more applied work but what what are the research questions?
+
+
+Which we are tackling? So, the cluster comparison of the bar chart bin and all that Isn't really novel, right? What do you think? Yeah.
+
+
+Hmm, maybe I improved the uh comparison view somehow and That adds novelty because and also one one more that could come under like, a novel feature would be, uh, that is again unimplemented yet. But, uh, the clustering metrics that I did at Bosch, I still did them in the In the image data sets.
+
+
+For example, I showed all the features, all the clustering metrics that I have here in the CSV part, it's not done. So maybe I add here, like the clustering metrics that I created that we Like, for example, index or the other indexes, that could be the main point is not not about any additional visualization techniques.
+
+
+The main point is not adding additional visualization techniques main point is, what is the novelty? Yeah. Um, we have, uh, we have some additions in pre-processing. Yeah. Um, you did not any of these, uh, Techniques. So I did not have Disney. We were focusing on MDS. Yeah. So this is some some something, which we I can claims over but now, the algorithms still not know where the point.
+
+
+Yeah. So what we, what you have to do is um to figure out how we can go beyond the Ania's work, this is not very yeah. Okay and this would um point it out to the um yeah visualization of distributions. It's my question is where Which questions and what are?
+
+
+Um yeah, your goals in battery card. Uh, can you repeat the question or what are my goals in? What regards? Expression to both of you how we bring in the novelty. Yeah. Where's the novelty coming in? Maybe I start. So I've already sent a teacher, some related work. I think the main goal is to improve the Also improve to visually see the difference of the different uh Dimension reduction techniques.
+
+
+Um, that's quite a huge. Uh, Fields of research. And of course, there are already some Works out there. The symptom a few papers for first inspection, and maybe he can. Um find out the disadvantages of these techniques and improve them so that his visualization can tackle some disadvantages. These other techniques cannot And I think this, for example, in the scatter plot there, I would focus on the most because for example, on the one hand about this, Cluttering issue and why those clusters are different and of course, maybe Advanced.
+
+
+Get more insights into these differences and how and maybe then easier say what, why this technique a cluster stem like this? And why this technical system like that? Would be, I think the novelty sounds good, but you need to formulate your research questions and I think for our video that is not that clear.
+
+
+Yeah. And so whenever you can formulate like one, two, three research questions. Yeah. And basically, you know, also the goal um, To try to formulate this research questions for the next time. Uh, such status. We have, for example, a research question of How can we compare dimensionality reduction techniques?
+
+
+Yeah. Um, we are our method Superior, where are they weaker? This kind of questions. Yeah, you need to formulate these questions for yourself. In working with like a goal in your head. Yeah. That was still there. Yeah. Um, Those at the moment you keep adding additional visualization techniques which is golden helpful we will need that at some point of time.
+
+
+Yeah. But you don't have this tie ball in front of your eyes. Yeah, I agree. Mm-Hmm. I mean I also had like a really new thought regarding like uh some kind of novelty feature but this would like be a really off track. Like what I thought was regarding like telling a story or something.
+
+
+We literally add like um a large language model that Sees like the two selections, for example, and it kind of explains in natural language, like what's going on in like a tooltip here or something? But again, it's like, I think too far away from what we have done because even like, for the Bosch, there is nothing related to this that I did in the back of your minds, me is nice to have, um, if we have time in the end.
+
+
+But for now, we need to solve here. Um, the decision to solve here, the comparative aspect of the different, dimensionality reduction techniques. Okay. Yes. Catapult there can be an option.
+
+
+And um also don't Focus too much on bloodly. Yeah. Okay they have some very weird. Calorian schemes, you are fixed to very specific. Um, rocks and charts. Yeah, okay. As big as cust. I think we discussed it already with you, um, much more flexible to India. So you can really also have your own chart and serve your own chart.
+
+
+Extension of, I don't know, like a scatter plot with some annotations, some Box belts whatsoever to show the state distribution of a market area. Okay. Okay, this can be something something novel. Yeah. But until delivery easy novelty. Yeah. If you stick to blockly, you will always deliver at the state of the art and not Beyond So a custom visualization that's like adds value than the scatter plot.
+
+
+Like you said some kind of distribution or like some kind of more things that I add to this attributes. Okay. You can show for example Graphics. Yeah, so yeah. I don't know. Except for a certain selection, you can add attributes or annotations. You can do graphical annotations in this regard as well.
+
+
+Okay. And these options. Um, you were not having roughly, okay, okay? Uh, Hope what do you think of this idea that? Uh so here I select like which kind of dimensional detection I should do and then here is another plot like we discussed earlier the radar chart which would show all the clustering metrics.
+
+
+So for example then I click umap then the radar chart changes. And I immediately notice okay, that This clustering would result in a better classification. The good initial starts. Yeah. But in the end of the day whenever you want to compare a to the first thing you will do is you want to see them side by side?
+
+
+Yeah. So you will want to compare visually on the left. PCA on the right Disney for example, just to see it visually. Something, which your system in the current Forum. Cannot. Okay. Okay. You have to do in your mind. Yeah as that even easier. Way a tool is to just show this differences.
+
+
+Yeah. You can do that for for two charts. Yeah. But then color coding will come become an issue. It's the simple position. A better representation would, uh, would be an explicit encoding when Really wants to perform more. Data sets, or more things you want to compare. Okay. I understood, uh,
+
+
+A number of different clusters. Yeah but actually what you could be interested in is the reason in the regions of these clusters. Yeah, this is what we could. I don't know compare with uh, compared with Authorities near whatsoever. Okay, to find a common ground in order to do an explicit encoding.
+
+
+Yeah, you will not be able to do that with uh with Different attribute. It's also, for example, of human, you have a component, 2 npca component, one PCA component, two, uh, you will compare a apple with pairs. This is, this is not possible. Yeah, but we need to go to find a common ground of how to really compare.
+
+
+Uh, Well, okay, okay. So I'll, I'll try to like, again, not use plotly for this and maybe add like some more comparative. Uh, visualizations, like you said, uh, maybe in two columns, like umap Disney and also like maybe another view that compares like, Clusters made in them like PCS or something like that would would that be like What we are aiming for like novelty wise.
+
+
+Or would we need more? Because The document with your research question at, hence, we, it would be better advised to go back to the storyboard and really do some mock-up drawing before we Implement them and have something available which we have changed and later again. Yeah.
+
+
+Um, okay. So and uh regarding the clustering Matrix, like I again have no idea how I would like implement it like Some references in terms of comparison. Um, A comparison. It's
+
+
+So they're all comparing their best related work. I sent him, okay, I can Look for the original comparisons of, very general overview. I can send, of course. Also, that's no problem at all. Yeah. Um, so then um, then you have These techniques which are only sent out. Which have corresponding visual representations.
+
+
+Um let yourself selfish inspired by this techniques, how other people have visualized yourself using Valencia, okay. And with with your study, Always have a look at this comparative aspect of. How can compare different embeddings? There should be papers around comparing beddings. Um, this is something which we prepared on here for these Bend and bearings.
+
+
+Uh, sure. Yeah. And you did send me a few papers for like exactly that the inspiration and all, but it's my bad that I didn't have the time to like, check through them, but I'll, uh, definitely go through them for the next meeting that we have Here and apart from that close to us very quickly for the next time, just short.
+
+
+Yeah, Um, which you seem to be best suited, Um such that we can really then decide on what to implement and what to go for. Yeah. Because then the implementation will also be more effort. Yeah. If we not going for, if you're not going for standard plots, If we have like a common ground, as I said in there in the mock-up phase, what, what you want to implement and how we want to implement it.
+
+
+Um, and um, yeah, that's all, that's it. I would invest more time now here in this brainstorming phase. I Implement a lot of things and it's in the end of the day, you will have to redo it. Again, because it doesn't hit. Oh, yeah, makes sense. And I did make some mockles but those were like extremely like preliminary.
+
+
+And I think we have drifted like far from that. So for example, I had like the radar View and Readout chart view. Like do you think we should still pursue this one? Or do you think it's like Doesn't make sense anymore. Like here, as I said, I would just plot the clustering metrics for Uh, what do you say the the data set and maybe for umap, it looks like this for DC.
+
+
+It looks like this maybe side by side in Dutch scatter plot. It kind of helps you to get an and more in-depth idea. What do you think? It's like no I mean if we really think that we really can compare these metrics yeah. In a single Trader chart. Yeah.
+
+
+By one value average. He will be in the end of today. Um generator chart will do without doubts that. Yeah. So I I would rather see that. We at least need a two-dimensional, maybe a higher dimension of embedding. Need to compare with each other. Okay, okay. Uh and this comes back to the data set question.
+
+
+Yeah. Is that the smart data set the RSD? The settings are very simple one. Yeah. Adjust to play around with different visualization tools. But in the United States, the data sets will be more complex. Yeah. Understood Okay. Yeah, and as you mentioned like, in the bigger data sets, it's like Really messy.
+
+
+It's like You can't even tell what's going on and again. Features which are like non-relevant. Like I should add a feature selection here as well, like, which features I want and which I don't.
+
+
+Here, even here. I've noted the feedback that you gave and maybe I'll start thinking like brainstorming again, like have a plan before, like implementing anything. All right, first again first think of these research questions? Yeah. So that you have. Your goal in mind whenever you are selecting visualization techniques.
+
+
+Yeah. So we are not interested in like a list of uh visualization techniques. And um, I mean Such um, such a procedure you would do for example, if you have a very distinct application, when you're talking to Application specialist and they are telling you. Okay, this feature I would like to see in this particular Cloud.
+
+
+Yeah. You can use this for guiding the setup of your visualization. Still, you have to explore your design choices. But we are approaching it now from a different, uh, promotive perspective. So, actually, what we want to do is we want to First of all, Structure this around our research questions.
+
+
+If we select these research questions wisely, this will always be done later on chapters of your thesis. Yeah. And Uh, then design the mock-ups accordingly. Which we need to discuss. Yeah. And maybe extend. Um, but yeah. And we started this process ended it somehow. Um at some point I started with the implementation But yet we are at the points that it's kind of unclear.
+
+
+What is the goal? And what which if we want to achieve with the respective visualization? Correct. Maybe whether I'm doing you wrong, but Um, to my heart currently at that stage. As I would say, um, Focus. Now, the visualizations you already have and try to improve them than just adding new visualizations.
+
+
+Okay. Yeah. So Once again, you've made good progress. Um, no doubt in that regard as well. And some Expirations of these techniques. They are helpful. You learned already quite some things in these three cards. As I said, Um, however, we need to go beyond that. Yeah. And so, we will be on that before our research questions, when we design our own visual metaphors, not standard ones.
+
+
+Um, and then we will, we'll be fine. Yeah, Now, focus on the research questions and yeah, try to give like try to implement like my own some novel visualization. Then Take some time in deriving, those research questions. Um and research questions you can just send them out via email to us here and we can directly respond to those such that we can quickly in place.
+
+
+Yeah. For the mock-ups, take a little bit more time. Yeah. Consider, what we have discussed here. And basically, I mean, there's a lot of uh, a lot of structure already available in your current prototype and for sure, we will reuse that. Yeah, but it has to be brought in Focused on the research questions.
+
+
+And as said we should come up with some new visual metaphors, which are supporting our such goals.
+
+
+Then let's do it that way. Um, don't forget about running protocols, so that we have updates in that as well. How do you mean the protocol? I didn't get. So typically we are doing a running protocol with Master students so where we take note of what we discussed. Yeah.
+
+
+Okay. So technically Google talk, And we just integrate all the things we discussed such that we don't have to waste time for doing a recap as Google doc has sent out with the invitation to meetings such that we can have a look at it to prepare ourselves for the meeting and Take like I don't know five or ten minutes that we are on board, we're fresh it's like daily business.
+
+
+A lot of workspace. Wonderful people. Yeah, yeah. Of course. I'm sorry. Uh no. No, of course playing uh just with a lot of different people and you have to figure out where your highly occurrence. Yeah. Okay I'll send like some summary document like a protocol because and this time for sure, I'll also look into the papers because every time it's like I just procrastinate till the ending days and like just come up with something and yeah it's not even relevant apparently.
+
+
+Yeah.
+
+
+Important. But we need to focus on what is really required and not just pretending to work by keeping adding additional visualization techniques. So we need to do forecast work now. Yeah, sure. Okay, understood Right. Cool. Then I think we have to plan. Um, yeah. And, I think. Yeah, I don't know.
+
+
+In two, three weeks we should meet meet again. Oh yeah. Uh I mean if it's possible you could just uh book a date if So that we can all.
+
+
+22nd, or the 30th. Oh yeah, I don't know how much you can progress at the moment. I think the 30th would be suitable if it's also suitable for Anya, Sure. Okay. Okay. Um Oh sorry. Which state would pursuit 30th. If it's okay with you guys. Then it needs to be in the afternoon like one o'clock.
+
+
+Sure. Okay, so I'll just mark the calendar and maybe even send a email again. So 30th in the afternoon. Uh, what time did you mention? Uh, one o'clock. Okay, perfect. I'll be there.
+
+
+Okay, then, thank you very much for your update. Um, my calendar sent us another meeting link. Um, it's running protocol. Don't forget about the research questions that we have in the near future and focus on the mock-ups. Whenever you have to show us something to us whenever you are stuck in.
+
+
+Um, in a certain point, uh, feel free to just distribute the small cups to you. If we stick to the Google platform, We can just share here also, like, presentations or whatsoever. Such that have a look at the markets and give you some feedback. Also in between Okay, got it.
+
+
+Okay, thank you for your time as well. Both of you. Yeah, thank you very much. Have a nice day. Have a nice rest of the day. Bye.
+
+
+For some.
+
+
+What's some pros and cons living in China, ponds are, like, people still look at you as a foreigner and judge you by that, which we don't like, because during the pandemic, we were still stuck over here. But people always look down on us and never wanted to be with us.
+
+
+So that was really bad. But apart from that most people are very friendly. Nice and helpful too. After pandemic was a kind of like that. It's still like that even till today. Yeah, I take the public transportation to people act. Very funny with me, usually, but I've got, I've gone used to it, so I just don't pay attention to it anymore friendly.
+
+
+So you get things done very easily. So that's really nice about China. Well, the language is the barrier because most people don't speak English. The recent times, we have a lot of people who speak English, so it's become easier. We've learned Chinese. So, we can get by. It's very convenient.
+
+
+We like the transportation over here. What's the pros and cons living in China? Bonds are like people still look at you as a foreigner and judge you by that which we don't like because during the pandemic we were still
+
+
+Uh yeah, I don't think anyone's chasing that guy.
+
+
+Yeah, I don't think anyone's chasing that guy.
+
+
+Did you know? Then number one, predictor of anxious adult is a hurried child. Let me explain.
+
+
+Unfortunately this is a very frequent early morning scenario in major households. Unfortunately again we've become a generation of parents who want to schedule and over. Scheduled our children, not just the school activities and the extracurricular activities, but certain volunteering Works also because we want to somewhere create a perfect child and that is why we tend to hurry them around throughout the day and we are

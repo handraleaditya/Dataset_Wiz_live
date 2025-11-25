@@ -1,0 +1,214 @@
+﻿Solution in the sense for the data gateway. Yeah, i think all of all three this we don't need a resolution to fix it. We have to detect it. And if the data gateway says, oh look at your image, the lightning conditions, change a lot. Uh, for this cluster or this images, or these images are blurry.
+
+
+Um, then it would be perfect because the the goal is to set the acquisition hardware to an bring it to a level that we don't have these effects. Because fixing them. Is okay, but we have to avoid them. Um, and because of that, these effects should be. Visualized in the data gateway or highlighted But not.
+
+
+Fixed because yeah. This shouldn't be because the hardware. Can take pictures without these effects.
+
+
+Okay, so Maybe i've missed some effects, but Uh, i have a also included in the slide, the old effects that i had listed and maybe i'll just quickly go through them and maybe, Email, you can tell if something is after the lemaster. Before that, i will also like to kind of Basically give you like a rough outline of what i'm planning to do in my master thesis and yeah.
+
+
+So the first task could be to kind of compare and analyze which of these is more suitable to us. So firstly look at all the feature extractors that are present and kind of see which ones give us the best results or results that are generalized across many kinds of data sets.
+
+
+Uh, so i would explore a different variations of cnns like, isn't it? And something else. I would also like to kind of look at the auto encoders since they have In the literature given better performance than electionate or something like that. And again, i would also like to kind of look at some shit of the art things, such as Neural, clusterings, and local aggregations.
+
+
+Which kind of produced a very better. Features extracted from the image. So that's for the future extractors. I would also kind of compare different dimensional deduction techniques. Like Disney, uh, uMap and mds. And also iso map. If we kind of, if i get enough time to kind of Compare all of these.
+
+
+Uh, another thing i would like to look at is the Use of the clustering methods. So, What kind of clustering methods performed the best over a different types of data sets and for generalized, but also accurate clustering method, Like dB scan hdb scan and specular clustering is what i have currently in mind but maybe there's one or two more or less.
+
+
+And now after kind of comparing these uh analyzing different kinds of feature, extractors the emission reduction customers, we kind of want to see what metrics are suitable to kind of identify, which one is qualitatively better, like which of these methods produced a better feature space or uh but better help us get inside into this data.
+
+
+So for that i would kind of look at existing matrix that kind of look at analyze the feature space and also maybe create a suitable metric, which kind of Of these. Like, for example, one metric to end of look at the whole pipeline that which, feature extractor, which dimension reduction, and which combination of clustering methods was kind of good.
+
+
+So, the second part would be the Identifying and creation of the matrix to analyze the feature extract features extracted or the features face or the overall pipeline, i would say. And finally, this again, is more of a uni requirement since the professor guiding me, Is a visualization is individualization.
+
+
+So i would also have to kind of create some kind of Visualization technique to look into maybe the feature space or the clustering part. Maybe some novel visualization technique or i am more interested in Kind of looking into the future space and seeing what the feature extractors looked at us somehow visualizing it like saliency maps or anything.
+
+
+Like basically some kind of visualization. So this was like the outline of my master. This is So johannes. And The physics or ethics score. Um, has In the first three points, the feature extractor the reduction techniques. And the cluster methods they already use I think disney scan and So, but the matrix is, Also, we work with these setup.
+
+
+So because for, for the data gateway, it's important that the matrix will work with these kind of Yeah. Uh, set up because this is the Date of the art from the, from the physics. All you need to fix core, is it right? Yeah, so leave the matrix would be able to work on all features spaces, not like this specific pipeline, or if you have played image data, the basically there should be able to work on.
+
+
+All feature spaces, also doesn't matter if they have like 2048, Teach us like with the recent 50 or if they have like fewer or more teachers, so the metrics should be the same. Type finding number of outliers. Finding the quantitative metric for class preparation shouldn't. Um, be different for different pipeline.
+
+
+Yeah, because the the points at one probably is interesting for Optimizing or increasing the power of ethics physics, if it's the better techniques. On the market. But for, for actual for actual project, we needed the matrix for, for the, for the techniques, which are used right now.
+
+
+Okay. Yeah, and just a small question. Uh, you said it should like kind of work for all features pieces rate? Uh, does that mean that we can also input non-image data sets to the data gateway? Like Some kind of just numbers of features. For example. Actual, it's not a excluded so This can be a solution also in in the future and now we're focusing on images, okay?
+
+
+Because the project came out of the COC for vision techniques but probably yeah you can also put in other data. In future. Okay. AC. Okay. Yeah. So, maybe i'll just quickly go through the effects list that i had prepared earlier. And maybe we can see which one of motor element.
+
+
+So firstly is again outliers, which we already talked about outliers or noisy data points. Might be present you two different kinds of reasons, the images illumination variants, etc, or hardware parts. Uh, again possible causes might be again, we already discussed this intra class. Variation might also be a possible case where two images from the same class to hardware parts.
+
+
+Might look a bit different. Uh, non-convict sisters is again, some effect, we have discussed, some algorithms are good at like dB scan and the image you can see adbc can Capture non-convex images like the two moons but whereas k means can actually not handle some kind of Convex clusters.
+
+
+Again, something we already talked about. Uh, so uh, yeah. Different cluster densities. Because sometimes 30 is again i think it's touched in the point where we talked about the selection of how many features we should select. Um yeah and we are doing demonstrate reduction again. We might need to see to what point should be do the demonstrated t reduction uh because there is kind of a difference between uh, A better visualization and like it's not always that, uh, whatever the clustering we have done, uh, Might be it might be good for visualizing that but it might not be best for kind of separating them into a different classes.
+
+
+So there's kind of a trade-off between that Closer size imbalances. Again, relates to the number of classes that we have like the data distribution is not uniform more. Okay, images, less, not okay, images. Uh, majorly majority class might dominate our decisions. To solve this. We can also do some kind of augmentations where we Artificially increase the number of not.
+
+
+Okay. By doing rotations or zooming contrast, different basically. Increasing the number of samples by using augmentation. So i think this is also From the data gateway actually not the the task to solve this problem, okay? Just to highlight it. Okay, and there's another project in the CR which are Looking at data argumentation and probably there will be linked together, but in the first step it's just a task to highlight this effects.
+
+
+Okay, i see i see. Uh so again there's something called empty clusters which is uh i would say the least relevant here where? Uh, Some. Of the Clustering algorithms, produce clusters, which don't have anything. Like k means in this occurs you to The initial centroid being too far away or something like that.
+
+
+Which can be easily targeted though. Uh now clash of collision is kind of more of a visualization phenomena where when we plot the reduced dimension space into a graph or something like that. There might be clusters overlapping each other due to some kind of Improper scaling of the representation or improper culturing scheme or something like that.
+
+
+So, basically, in the example we can see, uh, The overlap clusters. It's hard to see how many yellow clusters are behind the blue one. But this can be again, solid, using some different kind of visualization technique, for example, in the image, since there are two clusters already present to kind of easier to see.
+
+
+But if this were to be two clusters, without any coloring, it's actually hard to tell which of the middle points belong to which class. But to this point from from my other thing, isn't it? Possible to just say, okay put crew one in foreground and go to a background and switch.
+
+
+It just click on the group and see the whole group. Yeah, yeah i would agree that. Yeah, it's more of a visualization phenomenon could be solved using. Like you said, switching them or kind of representing them in a different way. Okay. Uh a regular structure says, again related to the convex structures.
+
+
+Basically, there might be presence of some irregular structures which are difficult for some kind of clustering algorithms to Our clusterized. But yeah, some of them. So, this is actually differs from the non-convicts ones because some clustering, algorithms handle non-convix clusters, but they might not be able to kind of handle every regular structure.
+
+
+That is Uh, sensitive to parameters is kind of related to more the behavior of the question, algorithm, rather than effects i would say, for example, uh, Um, we have different kinds of parameters like cutoff points. A number of clusters or something. Different parameters for the question, algorithms, and a slight change in these parameter square result in a big.
+
+
+Uh, result in the clusters that we have, for example, in this small image, we can see the selection of the initial centroids results in this kind of clusters, but if we again change it to some other initialization, it kind of creates a different kind of Uh, episodes. Personalization is again.
+
+
+Like, for example, we kind of Cluster is something that is not actually there or non-existent clusters are kind of detected or basically, in the same feature space, we kind of obtain two different clusterings using two different settings or something like that. For example, here, these on the left side, you can see the original points belonging to just one class.
+
+
+But do after applying something some clustering algorithms you might It might cluster it as being three classes, whereas there was only one present there. Or for example in the right side you can see a Two different. These are the same data points, but you can see to different clusterings have been made for each of them.
+
+
+Now, again, this is kind of easy solvable, when we have, when we already know that, there's only four classes or four hardware parts. In this data set, that is a small assumption that we i guess it's okay to make that we already know how many classes are present but maybe not always.
+
+
+So This could be kind of something that affects our results. Now again next thing would be kind of the cluster stability. Uh, so for example, uh, in different runs of the clustering algorithm, uh, do the results change or do the remain consistent. So for example, let's assume that we have two classes of two hardware parts that we want to classify.
+
+
+And, uh, let's say that after doing a clustering run, we actually get to a different clusters and one of them, one of the points that we are interested in belongs, in cluster 1, but let's say we do the clustering results again, or run the data gateway process again, and maybe the there's again, two clusters, but the point that we are interested in is now lesson cluster 2 then cluster one.
+
+
+So basically how stable or the cluster validity? Is it a stable enough to do in different runs of the Clustering. Algorithm, or if we change some parameters for it, with how, how much does it affect the final result? So, Something that we could do to target, this would be to kind of do perturbation analysis, or use kind of ensemble methods, where we take a consensus vote of many different runs or different algorithms to kind of get a stable cluster every time we run it.
+
+
+Uh another one would be kind of what happens when a new data is acquired. For example, uh we already have a whole pipeline trained on one date of set uh And we then acquire some new data after manufacturing or something like that. So how would we now? Add this data to the existing pipeline.
+
+
+So one, one thing we could do is like use algorithms, which kind of support this online learning where basically, you Uh, train the data as new data keeps coming like So something like birds can handle online learning. But yeah. I wouldn't. So i actually wouldn't know which of these are effects.
+
+
+We are that are relevant to us or even our effects, you know? So It, i just wanted to Okay, kind of present. All the effects that might occur. I don't even know if these are the effects that we are concerned with So some of them. It's well, yeah. It's i think what, what's from the Usability.
+
+
+I think the the visualization is one important thing because if you get the Images, separated and visualized. It helps a lot and all the The vision expert is looking on this images so he knows what Pictures are in the data set, but it's not. Possibility to, to see. Over two five, three eight thousand pictures and get glasses in your head.
+
+
+Um, and because of that, i think it's good if it's an easy visualization and If you go to the, the plot way of the two and three treaty with others. Um, Yeah, from from my experience. 3d is always quite hard to to see. Yeah, because yeah. It's often, not To to turn it around and look.
+
+
+Okay. So if it's possible i think in 2d it's easier. To, to catch the information. Um, like in 3d because um, yeah, quite hard to to see.
+
+
+Yeah. And uh, maybe another point. Would be that. So, uh, for the separation like for uh, kind of Let's say for example, right now our processes that we condense the 1000 dimensions to two dimensions, right? And then we do the clustering on it on those two dimensions and we are selecting two because it's kind of, let's say again a easy to visualize through human eyes, right?
+
+
+And then we do the clustering. And then, we look at the plot of the clustering in 2d space and kind of see which points belong where, but Maybe it's happening that we are losing too much data when we are trying to When we do dimensional reduction, we are just using two of them, two kind of do the clustering process.
+
+
+I mean, i understand it's easy easier to for the visualization process to kind of have a lower dimensions, but maybe another alternative could be kind of reduce it to let's say 10 dimensions. Do the clustering, then again, do the visualization in two dimensions or something like that. I think the, the metric this can be calculated much more dimension than the two.
+
+
+Okay. Okay. But the, the results have to be shown in two, probably if there's a very good way in three dimensions. Uh, but yeah, it's hard to to To look at and i not know if it's possible, but if you detect an outlier or something like that in a higher dimension and probably it will Be in the cloud of the, the two-day.
+
+
+Dimension. But you can highlight it and especially if you click on it. Probably see another visualization. Where is he? Okay it's uh out of the space or whatever but I think to get an overview, the two dynamic, dimensions are probably three are fine, but calculating the, the values can be in higher dimensional, of course, okay.
+
+
+Understood Yeah. I mean uh yeah and just a general question like is there some what are like some challenges that you kind of face in the data gateway? Like i and i wouldn't say in production because it's not in production but what are kind of challenges according to you?
+
+
+For the whole data gateway thing. The problem is right now. You've you have an task, you have to solve, Uh, image problem with AI. So you go to the factory and say, okay? I need, okay. And okay. Images or plus one, two, three. So then And domain expert will give you the images and sort them.
+
+
+So then you have thousand images. Okay thousand, okay. And then uh, you start your training, make your split and this is one of the first problem. You do it by your own. You don't know if which images are are taking to trading and the test, okay? And probably, if you have just in the NOK images, one image, With.
+
+
+They are. Teach us at one image for a failure and you take it to the training data set. The assistant will pass every test and it looks good, but you're not sure if you feel find it and the data gateway will show you the the split of the data before you do your original training.
+
+
+Then you see, oh there's one separate image and then, you know, own i need more image of this, kind of failure, okay? To do a training, or i take all the the data gateway, takes this image to the test set and if you find it, it's okay, but it's not allowed to take it to the training set because then you can't test it.
+
+
+So, and this is just to to ensure that your data Uh, data set is good enough to get an And, And result, which is through and not. Yeah. Just because of bad image data set, it works. Okay, to to increase the this amount of trust to to your network, it's good to be sure that your data is Uh, is fine before you start your training, okay?
+
+
+Okay. Would it be like a correct to say that? Uh, even though we have like expert labeled Expert domain expert, labeled labels but maybe they have missed some kind of Fault or something that does not labeled. And we kind of see that through the process of. Yeah. Okay. Okay.
+
+
+Yeah. Because if you have to look through 2000 images, you probably seen all this. There's one and okay, and one? Okay, or even if you have different classes, it's much harder. And if the blood you easily see oh there's a green dot in the blue in the blue cloud.
+
+
+Click on it. Oh yeah, it's mislabeled so you can correct it. Okay, before you start your training okay i see i understand
+
+
+Okay, i think Like that was it for the effects and the current. Outline of the thesis. Yeah. Do you have any other inputs or something? Maybe Johannes m i missing something? Or is this the correct? Kind of way to proceed or am i kind of looking at something wrong or should i shouldn't focus on that or this any basically any feedback that you might have?
+
+
+If you have it. Yeah, from the from the data gateway side. I think the main focus is the metrics with the existing technology from the, from the ediFix. Uh, to chain. Um, And, Yeah, i think this is from my project side to focus. Well, the most benefit from my side is into, okay, okay.
+
+
+Just another small question, uh, because i kind of noted it down but what are the metrics that you already use in production? Uh, Or. For data gateway. What are you already using? Uh, Um, is there anything implemented router and now Johannes? Yeah, so lucky currently look at is But i also look it up.
+
+
+But for example, look at the emotional information score, Um to compare cluster labels of the true labels to see give us an indication. If a cluster algorithm is capable of identifying the correct cluster then we look old so at i think you're mentioned it Doing the last presentation at PTS 12.
+
+
+At some sort of index that also gives you like an unsupervised. Methods and how you can explore your clusters without having your true labels. That we can also calculate that but yeah, basically. Yeah exactly delivered score. And then the old look at the mahalanube. Okay. The how um the distance between clusters Um, but these are basically currently the only free metrics the implemented.
+
+
+But yeah, just for pc and the hope to get here a lot more. Okay, okay. I see. Yeah and it would be correct to say that. Right now, the currently implemented, ones are more looking at the final output of the clustering for the matrix side. Like nothing is kind of Looking at the feature space side, i mean, it is in the end related, i mean, It also kind of represents the feature extraction, but Yeah, i mean, for mahala lupus distance it.
+
+
+Mainly looks at the feature space because it doesn't Big fire any cluster labels. Okay, and i've seen to deliver it to go as well if i'm not. Mistaken. Um, Yeah, but we, yeah implemented them. Just for a pc, not a very structural proceeding. And this is what we hold to get from you with to learn first, local care, what the specific effect can happen in the future space and then to think about, okay what Good metrics are to capture each individual effect to make sure.
+
+
+That at the end, we will have like a comprehensive Summary about your feature space, also in the best quantitative metric. Um, so based on that, you get a feeling on. Okay, how well is more feature basic quality of music feature space? Um, to concept looking before i dive into like, training my iModel and then based on that, i can already Um, understand a little bit on broad challenges.
+
+
+I would need to tackle for example, like glory images, outliers and old stuff like this, okay? AC you understand
+
+
+Okay. So that was it from the, my plague presentation site is there anything that we uh, into discuss or something like that? I think from my side is this was very Very good information. Uh, what what you're working on. And i think with the with the focus, On the matrixes and data fix score.
+
+
+Um, it can be a big benefit to the data gateway project and yeah. An empty to to here, if you have something new and if you have some questions if it's If it brings the benefit, we need, just feel free to ask. So just write me in teams of You know email?
+
+
+Okay sure. Yeah, then thanks for the team for taking your time. Yeah. So i guess for us the next step, after we have typed down these effects, we want to focus on is to look more on the metric side, but specific metrics will be Able to capture specific effects in here.
+
+
+We will probably find like A set of metrics for each. Specific effect. And then based on the data sets, already provided to us, we will probably then benchmark each metric on how well it is capable of capturing effects with our Specific data. And then, hopefully, People are going to have some effect soon.
+
+
+Um, for each individual effect, that would also capable of working with our current data. Perfect. Oh yeah, that's there. Very interesting and promising. So i am. Yeah. Awesome. Then you're gonna hear from us. Hopefully very soon. Maybe keep you up to date. Then have a nice day and thanks a lot.
+
+
+Yeah. Have a nice. Yeah, thank you. See you. Thank you. Bye.

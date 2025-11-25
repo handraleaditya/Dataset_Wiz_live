@@ -1,0 +1,125 @@
+in general, when buildign a vizualisation tool to compare dimreduction techniques on high dim datasets, should I perform clustering before dim red and then plot the same clustering on the 2 dim reduciton methods or perform clustering afte rthe dim reducion methds are done,  so that num of points in each cluster across dim red techniques is different or the same points arent assigned the same clusters?? please advise me withtwhat u think is better and also maybe do pros and cons
+
+Edit
+Let me help analyze both approaches and their implications for visualizing dimensionality reduction comparisons.
+
+Approach 1: Clustering before dimensionality reduction
+
+The clusters are determined in the original high-dimensional space
+Same points maintain cluster assignments across different dim reduction visualizations
+Allows direct comparison of how different dim reduction techniques preserve the high-dimensional cluster structure
+Pros:
+
+More faithful to true high-dimensional relationships since clustering uses full information
+Easier to compare how different techniques preserve/distort original cluster structures
+Helps identify which dim reduction methods best maintain separation between known clusters
+Cons:
+
+May miss clusters that become apparent only after dimensionality reduction
+If the high-dimensional clustering is noisy/unreliable, this noise propagates to all visualizations
+Harder to assess each dim reduction method's individual clustering tendency
+Approach 2: Clustering after dimensionality reduction
+
+Different cluster assignments for each dim reduction method
+Clusters reflect local structure in reduced space
+Pros:
+
+Shows how each method naturally groups the data in low dimensions
+Can reveal different aspects of the data structure emphasized by each method
+Better for comparing the clustering tendency of different dim reduction approaches
+Cons:
+
+Harder to directly compare results across methods since cluster assignments differ
+May miss important high-dimensional relationships
+Risk of finding spurious clusters created by the dimensionality reduction
+My recommendation:
+I would suggest clustering in the original space first, as this generally provides a more principled way to compare dim reduction methods. The main goal of dim reduction visualization is usually to understand how well different methods preserve the true high-dimensional relationships - having consistent cluster labels helps assess this.
+
+However, I'd also recommend doing both analyses as they answer different questions:
+
+Clustering before: "How well does each method preserve known high-dimensional structure?"
+Clustering after: "What structure does each method naturally reveal?"
+A comprehensive visualization tool could even show both, perhaps with different color schemes, to give users a complete picture of how the methods compare.
+
+Would you like me to elaborate on any of these points or discuss specific implementation details?
+
+
+
+
+can one do pca, see the mappingn and use it to assign new samples? can the same be doen with tsne?
+
+Edit
+Let me break this down for both PCA and t-SNE:
+
+PCA:
+
+Yes, PCA creates a linear transformation matrix that can be directly applied to new samples
+The transformation is deterministic and reversible
+Process for new samples:
+Center the new data using the original data's mean
+Multiply by the PCA transformation matrix (eigenvectors)
+Get coordinates in the reduced space
+t-SNE:
+
+No, t-SNE cannot directly map new samples to the existing embedding
+This is because:
+t-SNE is non-parametric - it doesn't learn a transformation matrix
+The embedding is created through an optimization process specific to the input data
+The mapping is non-linear and depends on the global structure of the dataset
+However, there are workarounds for t-SNE:
+
+Parametric t-SNE: A neural network version that can learn a mapping function
+Transform-based approaches like "out-of-sample extension"
+Re-running t-SNE with old and new data together (though this changes the original embedding)
+If you need to map new samples frequently, I would recommend:
+
+Use PCA if linear projections are sufficient
+Consider UMAP as an alternative to t-SNE - it can handle out-of-sample predictions
+Use parametric t-SNE if you specifically need t-SNE's properties
+Would you like me to elaborate on any of these approaches or provide code examples?
+
+
+
+
+what about umap and mds
+
+Edit
+Let me break down the out-of-sample mapping capabilities for UMAP and MDS:
+
+UMAP:
+
+Yes, UMAP can map new samples to an existing embedding
+Like PCA, UMAP learns a transformation that can be applied to new data
+This works because:
+UMAP builds a parametric model during training
+The model captures both local and global structure
+The transform function is deterministic for a given initialization
+The mapping process is:
+Use the fitted UMAP model's transform() method
+New points are placed based on their relationships to the learned manifold
+MDS (Multiple Dimensional Scaling):
+Classical MDS:
+
+Yes, can handle new samples if using classical MDS
+Works because classical MDS is equivalent to PCA when using Euclidean distances
+Process:
+Compute distances between new points and original points
+Use the Nyström approximation to place new points
+Non-metric MDS:
+
+No direct way to map new samples
+Similar to t-SNE in this regard
+Would need to:
+Rerun the entire optimization with both old and new points, or
+Use approximation techniques like with t-SNE
+Summary of all methods discussed:
+Can map new samples:
+
+PCA: Yes (linear transformation)
+UMAP: Yes (learned manifold)
+Classical MDS: Yes (distance-based)
+Cannot directly map new samples:
+
+t-SNE: No (needs workarounds)
+Non-metric MDS: No (optimization-based)
+Would you like me to elaborate on any specific method or discuss implementation details?

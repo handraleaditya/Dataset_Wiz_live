@@ -1,0 +1,1667 @@
+
+
+Importing library
+
+    from DatasetWiz.loader import DataLoader
+    from DatasetWiz.model import CustomModel
+    from DatasetWiz.visualizer import FeatureSpaceVisualizer
+    from DatasetWiz.metrics import Metrics
+    from DatasetWiz.evaluation import ModelEvaluator
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+      from .autonotebook import tqdm as notebook_tqdm
+
+Setting up pipeline
+
+Importing datasets
+
+In this notebook we demonstrate how the mislabels experiments were
+conducted. Here we show PEG as an example
+
+    # mattendichtung_loader = DataLoader(f"C:/Users/hdn7rng\Desktop\Experiments\datasets\Mattendichtung")
+    # asqmm_loader = DataLoader(f"C:/Users/hdn7rng/Desktop/Experiments/datasets/ASQMM_CUSTOM")
+    # catdog_loader = DataLoader( f"C:/Users/hdn7rng/Desktop/Experiments/datasets/organic/catdog")
+
+    peg_loader = DataLoader(f"C:/Users/hdn7rng/Desktop/Experiments/datasets/PEG")
+
+    Found 1000 files belonging to 2 classes.
+
+Creating mislabels
+
+Here we artificially create mislabels in the dataset by using a list of
+percentages to see their effect on metrics
+
+    # List of imbalances to be created
+    mislabel_percentages = [0,0.05, 0.1, 0.15, 0.2, 0.25, 0.3,0.5, 0.8, 1]
+
+    loaders = {}
+
+    # Iterate through mislabel percentages and create DataLoader objects
+    for mislabel_percentage in mislabel_percentages:
+        # Create a new DataLoader object for each percentage
+        loader_copy = DataLoader(f"C:/Users/hdn7rng/Desktop/Experiments/datasets/PEG")
+        
+        # Apply mislabeling to the new DataLoader object
+        loader_copy.mislabel_data( mislabel_percentage = mislabel_percentage) 
+        
+        # Append the new DataLoader object to the list
+        loaders[loader_copy] = []
+
+    Found 1000 files belonging to 2 classes.
+    Found 1000 files belonging to 2 classes.
+    Found 1000 files belonging to 2 classes.
+    Found 1000 files belonging to 2 classes.
+    Found 1000 files belonging to 2 classes.
+    Found 1000 files belonging to 2 classes.
+    Found 1000 files belonging to 2 classes.
+    Found 1000 files belonging to 2 classes.
+    Found 1000 files belonging to 2 classes.
+    Found 1000 files belonging to 2 classes.
+
+We now run the loop to extract features, perform dim reduction,
+clustering, metrics and evaluation and store everything
+
+    %%time
+
+    # For each mislbelled dataset
+    for dataset in loaders:
+        print(f'\n\n -------------------For dataset{dataset.dataset_path}-------------------- \n\n\n\n') 
+        efficientnet = CustomModel(model_name='efficientnet', data_loader = dataset)
+        efficientnet.extract_features()
+        efficientnet_tsne = FeatureSpaceVisualizer(efficientnet,reduction_method='tsne' )
+        efficientnet_tsne.visualize()
+        kmeans_metrics = efficientnet_tsne.kmeans_clustering()
+        hdb_metrics = efficientnet_tsne.hdbscan_clustering()
+        efficientnet_metrics = Metrics(feature_space = efficientnet.features, data_loader = dataset)
+
+        #Evaluate the dataset
+        efficientnet_evaluator = ModelEvaluator(efficientnet, dataset, efficientnet_tsne, test_size = 0.3)
+        ml_scores = efficientnet_evaluator.evaluate_with_cross_validation()
+
+        
+        # Populating results for this dataset
+        loaders[dataset].append(efficientnet_metrics.metrics)
+        loaders[dataset]. append(kmeans_metrics)
+        loaders[dataset]. append(ml_scores)
+        loaders[dataset]. append(hdb_metrics)
+        
+        
+
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 60ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): 0.04
+    KMeans Normalized Mutual Information (NMI 0-1): 0.03
+    KMeans Fowlkes-Mallows Score (0-1): 0.52
+    KMeans Vmeasure (0-1): 0.03
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): 0.14
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.11
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.57
+    HDBSCAN Vmeasure (0-1): 0.11
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : 0.087
+    Davies Bouldin Index *: 3.253
+    Calinski Harabasz Index: 88.029
+    S_Dbw *: 0.959
+    SVM Classifier Cross-Validation Accuracy: 97.90%
+    k-NN Classifier Cross-Validation Accuracy: 94.10%
+    Random Forest Classifier Cross-Validation Accuracy: 95.40%
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 2ms/step
+    Neural network Classifier Cross-Validation Accuracy: 94.30%
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 59ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): 0.03
+    KMeans Normalized Mutual Information (NMI 0-1): 0.03
+    KMeans Fowlkes-Mallows Score (0-1): 0.52
+    KMeans Vmeasure (0-1): 0.03
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): 0.12
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.10
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.56
+    HDBSCAN Vmeasure (0-1): 0.10
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : 0.078
+    Davies Bouldin Index *: 3.431
+    Calinski Harabasz Index: 79.107
+    S_Dbw *: 0.963
+    SVM Classifier Cross-Validation Accuracy: 95.90%
+    k-NN Classifier Cross-Validation Accuracy: 92.40%
+    Random Forest Classifier Cross-Validation Accuracy: 92.20%
+    num claasees : 2
+    4/4 [==============================] - 0s 2ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    Neural network Classifier Cross-Validation Accuracy: 90.80%
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 57ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): 0.03
+    KMeans Normalized Mutual Information (NMI 0-1): 0.02
+    KMeans Fowlkes-Mallows Score (0-1): 0.52
+    KMeans Vmeasure (0-1): 0.02
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): 0.12
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.10
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.56
+    HDBSCAN Vmeasure (0-1): 0.10
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : 0.070
+    Davies Bouldin Index *: 3.648
+    Calinski Harabasz Index: 69.926
+    S_Dbw *: 0.967
+    SVM Classifier Cross-Validation Accuracy: 92.60%
+    k-NN Classifier Cross-Validation Accuracy: 89.10%
+    Random Forest Classifier Cross-Validation Accuracy: 87.20%
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    Neural network Classifier Cross-Validation Accuracy: 88.70%
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 59ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): 0.03
+    KMeans Normalized Mutual Information (NMI 0-1): 0.02
+    KMeans Fowlkes-Mallows Score (0-1): 0.52
+    KMeans Vmeasure (0-1): 0.02
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): 0.09
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.07
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.54
+    HDBSCAN Vmeasure (0-1): 0.07
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : 0.061
+    Davies Bouldin Index *: 3.953
+    Calinski Harabasz Index: 59.667
+    S_Dbw *: 0.971
+    SVM Classifier Cross-Validation Accuracy: 89.70%
+    k-NN Classifier Cross-Validation Accuracy: 87.10%
+    Random Forest Classifier Cross-Validation Accuracy: 84.70%
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    Neural network Classifier Cross-Validation Accuracy: 84.80%
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 60ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): 0.02
+    KMeans Normalized Mutual Information (NMI 0-1): 0.01
+    KMeans Fowlkes-Mallows Score (0-1): 0.51
+    KMeans Vmeasure (0-1): 0.01
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): 0.11
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.09
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.55
+    HDBSCAN Vmeasure (0-1): 0.09
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : 0.057
+    Davies Bouldin Index *: 4.095
+    Calinski Harabasz Index: 55.557
+    S_Dbw *: 0.973
+    SVM Classifier Cross-Validation Accuracy: 89.50%
+    k-NN Classifier Cross-Validation Accuracy: 85.70%
+    Random Forest Classifier Cross-Validation Accuracy: 84.00%
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 2ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 668us/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 2ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    Neural network Classifier Cross-Validation Accuracy: 84.30%
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 61ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): 0.02
+    KMeans Normalized Mutual Information (NMI 0-1): 0.01
+    KMeans Fowlkes-Mallows Score (0-1): 0.51
+    KMeans Vmeasure (0-1): 0.01
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): 0.09
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.07
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.54
+    HDBSCAN Vmeasure (0-1): 0.07
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : 0.047
+    Davies Bouldin Index *: 4.598
+    Calinski Harabasz Index: 44.047
+    S_Dbw *: 0.979
+    SVM Classifier Cross-Validation Accuracy: 86.20%
+    k-NN Classifier Cross-Validation Accuracy: 83.20%
+    Random Forest Classifier Cross-Validation Accuracy: 80.20%
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 2ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 2ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    Neural network Classifier Cross-Validation Accuracy: 77.90%
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 61ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): 0.01
+    KMeans Normalized Mutual Information (NMI 0-1): 0.01
+    KMeans Fowlkes-Mallows Score (0-1): 0.51
+    KMeans Vmeasure (0-1): 0.01
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): 0.07
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.05
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.53
+    HDBSCAN Vmeasure (0-1): 0.05
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : 0.040
+    Davies Bouldin Index *: 4.929
+    Calinski Harabasz Index: 38.469
+    S_Dbw *: 0.981
+    SVM Classifier Cross-Validation Accuracy: 83.00%
+    k-NN Classifier Cross-Validation Accuracy: 79.30%
+    Random Forest Classifier Cross-Validation Accuracy: 77.40%
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 1ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    Neural network Classifier Cross-Validation Accuracy: 77.10%
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 61ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): 0.01
+    KMeans Normalized Mutual Information (NMI 0-1): 0.01
+    KMeans Fowlkes-Mallows Score (0-1): 0.51
+    KMeans Vmeasure (0-1): 0.01
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): 0.01
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.01
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.50
+    HDBSCAN Vmeasure (0-1): 0.01
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : 0.023
+    Davies Bouldin Index *: 6.553
+    Calinski Harabasz Index: 21.787
+    S_Dbw *: 0.989
+    SVM Classifier Cross-Validation Accuracy: 72.00%
+    k-NN Classifier Cross-Validation Accuracy: 70.40%
+    Random Forest Classifier Cross-Validation Accuracy: 66.80%
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    Neural network Classifier Cross-Validation Accuracy: 67.90%
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 62ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): -0.00
+    KMeans Normalized Mutual Information (NMI 0-1): 0.00
+    KMeans Fowlkes-Mallows Score (0-1): 0.50
+    KMeans Vmeasure (0-1): 0.00
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): 0.00
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.00
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.50
+    HDBSCAN Vmeasure (0-1): 0.00
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : 0.003
+    Davies Bouldin Index *: 16.600
+    Calinski Harabasz Index: 3.406
+    S_Dbw *: 0.998
+    SVM Classifier Cross-Validation Accuracy: 53.40%
+    k-NN Classifier Cross-Validation Accuracy: 56.00%
+    Random Forest Classifier Cross-Validation Accuracy: 51.90%
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 6ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    Neural network Classifier Cross-Validation Accuracy: 53.00%
+
+
+     -------------------For datasetC:\Users\hdn7rng\Desktop\Experiments\datasets\PEG-------------------- 
+
+
+
+
+    32/32 [==============================] - 3s 57ms/step
+    efficientnet extracted feature space size : (1000, 1280)
+    TSNE reduced efficientnet feature space shape : (1000, 2)
+
+[]
+
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1416: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+      super()._check_params_vs_input(X, default_n_init=10)
+    C:\Users\hdn7rng\.conda\envs\tf\lib\site-packages\sklearn\cluster\_kmeans.py:1440: UserWarning: KMeans is known to have a memory leak on Windows with MKL, when there are less chunks than available threads. You can avoid it by setting the environment variable OMP_NUM_THREADS=4.
+      warnings.warn(
+
+    KMeans Adjusted Rand Index (ARI -1-1): -0.00
+    KMeans Normalized Mutual Information (NMI 0-1): 0.00
+    KMeans Fowlkes-Mallows Score (0-1): 0.50
+    KMeans Vmeasure (0-1): 0.00
+    KMeans post clustering Silhouette: 0.21
+    KMeans post clustering calinski_harabasz_index: 322.61
+    KMeans post clustering davies_bouldin_index: 1.72
+    KMeans post clustering s_dbw: 0.87
+
+[]
+
+    HDBSCAN Adjusted Rand Index (ARI -1-1): -0.00
+    HDBSCAN Normalized Mutual Information (NMI 0-1): 0.01
+    HDBSCAN Fowlkes-Mallows Score (0-1): 0.50
+    HDBSCAN Vmeasure (0-1): 0.01
+    HDBSCAN post clustering Silhouette: -0.11
+    HDBSCAN post clustering calinski_harabasz_index: 16.55
+    HDBSCAN post clustering davies_bouldin_index: 3.42
+    HDBSCAN post clustering s_dbw: 0.68
+
+[]
+
+    # of outliers : 1.000
+    Silhouette score : -0.001
+    Davies Bouldin Index *: 40.165
+    Calinski Harabasz Index: 0.582
+    S_Dbw *: 1.000
+    SVM Classifier Cross-Validation Accuracy: 50.00%
+    k-NN Classifier Cross-Validation Accuracy: 48.80%
+    Random Forest Classifier Cross-Validation Accuracy: 50.60%
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 0s/step
+    num claasees : 2
+    4/4 [==============================] - 0s 5ms/step
+    Neural network Classifier Cross-Validation Accuracy: 49.50%
+    CPU times: total: 11min 11s
+    Wall time: 4min 20s
+
+Storing results
+
+We now store all the results of the earlier loop by iterating through
+the dictionary
+
+    loaders
+
+    {<DatasetWiz.loader.DataLoader at 0x1dfd9fb1e20>: [{'silhouette': 0.08664909,
+       'DBI': 3.252536894057549,
+       'CH': 88.02874707566066,
+       'sdbw': 0.9587223308921301,
+       'outliers': 1},
+      {'KMeansari': 0.03745776495935858,
+       'KMeansnmi': 0.028300770337380817,
+       'KMeansfm': 0.5196520375140443,
+       'KMeansvm': 0.028300770337380817,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 95.4, 'knn': 94.10000000000001, 'svm': 97.9, 'nn': 94.3},
+      {'HDBSCANari': 0.13762590151571683,
+       'HDBSCANnmi': 0.110766372404896,
+       'HDBSCANfm': 0.5665450737444436,
+       'HDBSCANvm': 0.11076637240489601,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}],
+     <DatasetWiz.loader.DataLoader at 0x1dfd9fe6c70>: [{'silhouette': 0.07844322,
+       'DBI': 3.431430756588763,
+       'CH': 79.10673931587945,
+       'sdbw': 0.9626950226593511,
+       'outliers': 1},
+      {'KMeansari': 0.034382703658375154,
+       'KMeansnmi': 0.026030192660128713,
+       'KMeansfm': 0.5181174430880153,
+       'KMeansvm': 0.026030192660128713,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 92.2, 'knn': 92.4, 'svm': 95.89999999999999, 'nn': 90.8},
+      {'HDBSCANari': 0.12313127706121352,
+       'HDBSCANnmi': 0.09989406221190832,
+       'HDBSCANfm': 0.5592594852295063,
+       'HDBSCANvm': 0.09989406221190834,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}],
+     <DatasetWiz.loader.DataLoader at 0x1dfd9f8d040>: [{'silhouette': 0.070095405,
+       'DBI': 3.648284610200012,
+       'CH': 69.92578235992023,
+       'sdbw': 0.966816154846885,
+       'outliers': 1},
+      {'KMeansari': 0.0328932208407113,
+       'KMeansnmi': 0.024931172111946284,
+       'KMeansfm': 0.5173741239129077,
+       'KMeansvm': 0.024931172111946284,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 87.19999999999999, 'knn': 89.1, 'svm': 92.6, 'nn': 88.69999999999999},
+      {'HDBSCANari': 0.12032844912802226,
+       'HDBSCANnmi': 0.09779968427020296,
+       'HDBSCANfm': 0.5578506697708167,
+       'HDBSCANvm': 0.09779968427020296,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}],
+     <DatasetWiz.loader.DataLoader at 0x1dfd9f8bca0>: [{'silhouette': 0.060701903,
+       'DBI': 3.9530063463925664,
+       'CH': 59.66716251766329,
+       'sdbw': 0.9714718593358656,
+       'outliers': 1},
+      {'KMeansari': 0.030010350871039336,
+       'KMeansnmi': 0.02280547320173149,
+       'KMeansfm': 0.5159354416385056,
+       'KMeansvm': 0.02280547320173149,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 84.7, 'knn': 87.10000000000001, 'svm': 89.7, 'nn': 84.80000000000001},
+      {'HDBSCANari': 0.08919303483017206,
+       'HDBSCANnmi': 0.07470439712553253,
+       'HDBSCANfm': 0.5422007426182881,
+       'HDBSCANvm': 0.07470439712553253,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}],
+     <DatasetWiz.loader.DataLoader at 0x1dfd82039a0>: [{'silhouette': 0.056837592,
+       'DBI': 4.095058016709653,
+       'CH': 55.55738250472108,
+       'sdbw': 0.9733909252307188,
+       'outliers': 1},
+      {'KMeansari': 0.01862301449083507,
+       'KMeansnmi': 0.01442642631478411,
+       'KMeansfm': 0.5102526466546171,
+       'KMeansvm': 0.01442642631478411,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 84.00000000000001,
+       'knn': 85.69999999999999,
+       'svm': 89.50000000000001,
+       'nn': 84.3},
+      {'HDBSCANari': 0.11342548433256268,
+       'HDBSCANnmi': 0.0912846283395518,
+       'HDBSCANfm': 0.5543809585554155,
+       'HDBSCANvm': 0.09128462833955182,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}],
+     <DatasetWiz.loader.DataLoader at 0x1dfd7e8c9d0>: [{'silhouette': 0.0467857,
+       'DBI': 4.597975010705162,
+       'CH': 44.046618343763974,
+       'sdbw': 0.9787533526664998,
+       'outliers': 1},
+      {'KMeansari': 0.017517914335794152,
+       'KMeansnmi': 0.013614627044499809,
+       'KMeansfm': 0.509701151782763,
+       'KMeansvm': 0.013614627044499809,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 80.19999999999999, 'knn': 83.2, 'svm': 86.19999999999999, 'nn': 77.9},
+      {'HDBSCANari': 0.08919303483017206,
+       'HDBSCANnmi': 0.07470439712553253,
+       'HDBSCANfm': 0.5422007426182881,
+       'HDBSCANvm': 0.07470439712553253,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}],
+     <DatasetWiz.loader.DataLoader at 0x1dfda031880>: [{'silhouette': 0.039569754,
+       'DBI': 4.929143628856242,
+       'CH': 38.468583757804566,
+       'sdbw': 0.9813892752849916,
+       'outliers': 1},
+      {'KMeansari': 0.013417832601149579,
+       'KMeansnmi': 0.01060448557338786,
+       'KMeansfm': 0.5076550258813911,
+       'KMeansvm': 0.010604485573387858,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 77.39999999999999, 'knn': 79.3, 'svm': 83.0, 'nn': 77.10000000000001},
+      {'HDBSCANari': 0.07194363092133221,
+       'HDBSCANnmi': 0.05355132775149071,
+       'HDBSCANfm': 0.5335304897668101,
+       'HDBSCANvm': 0.05355132775149072,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}],
+     <DatasetWiz.loader.DataLoader at 0x1dfd9fe7ac0>: [{'silhouette': 0.023177808,
+       'DBI': 6.553138371288683,
+       'CH': 21.786823244969515,
+       'sdbw': 0.9893651482834017,
+       'outliers': 1},
+      {'KMeansari': 0.014394805201982856,
+       'KMeansnmi': 0.011321515067884235,
+       'KMeansfm': 0.5081425793188274,
+       'KMeansvm': 0.011321515067884235,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 66.8, 'knn': 70.39999999999999, 'svm': 72.0, 'nn': 67.89999999999999},
+      {'HDBSCANari': 0.009784915442959447,
+       'HDBSCANnmi': 0.00860034038511082,
+       'HDBSCANfm': 0.5022869880801005,
+       'HDBSCANvm': 0.00860034038511082,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}],
+     <DatasetWiz.loader.DataLoader at 0x1dfd8229c10>: [{'silhouette': 0.002706929,
+       'DBI': 16.59996681341473,
+       'CH': 3.406265925433265,
+       'sdbw': 0.998425060340592,
+       'outliers': 1},
+      {'KMeansari': -0.00041994325327585535,
+       'KMeansnmi': 0.00044036337968881873,
+       'KMeansfm': 0.500749350964261,
+       'KMeansvm': 0.0004403633796888187,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 51.9,
+       'knn': 55.999999999999986,
+       'svm': 53.400000000000006,
+       'nn': 53.0},
+      {'HDBSCANari': 0.001985045708878659,
+       'HDBSCANnmi': 0.004572944513900623,
+       'HDBSCANfm': 0.4983664559179187,
+       'HDBSCANvm': 0.004572944513900623,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}],
+     <DatasetWiz.loader.DataLoader at 0x1dfd8260f40>: [{'silhouette': -0.0005231844,
+       'DBI': 40.164769844869255,
+       'CH': 0.581696851073365,
+       'sdbw': 0.9995207190199745,
+       'outliers': 1},
+      {'KMeansari': -0.00041994325327585535,
+       'KMeansnmi': 0.00044036337968881873,
+       'KMeansfm': 0.500749350964261,
+       'KMeansvm': 0.0004403633796888187,
+       'KMeanssilhouette': 0.20704807,
+       'KMeanscalinski_harabasz_index': 322.6116399230087,
+       'KMeanss_dbw': 0.8707340421049359,
+       'KMeansdavies_bouldin_index': 1.7188097539703227},
+      {'rf': 50.6, 'knn': 48.8, 'svm': 50.0, 'nn': 49.5},
+      {'HDBSCANari': -0.00027323279729257527,
+       'HDBSCANnmi': 0.006496566686073334,
+       'HDBSCANfm': 0.49723135317691747,
+       'HDBSCANvm': 0.006496566686073336,
+       'HDBSCANsilhouette': -0.11293565,
+       'HDBSCANcalinski_harabasz_index': 16.547993945245754,
+       'HDBSCANs_dbw': 0.6845884887499699,
+       'HDBSCANdavies_bouldin_index': 3.4154364107439625}]}
+
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    # Extract DBI, Silhouette, CH, SDBW,  values
+    dbi_values = []
+    silhouette_values = []
+    ch_values = []
+    sdbw_values = []
+    # Extract ML scores
+    svm_values = []
+    nn_values = []
+    knn_values = []
+    rf_values = []
+    # HDBSCANExtrinsic metrics
+    HDBSCANari_values = []
+    HDBSCANnmi_values = []
+    HDBSCANfm_values = []
+    HDBSCANvm_values = []
+    # KMeansExtrinsic metrics
+    KMeansari_values = []
+    KMeansnmi_values = []
+    KMeansfm_values = []
+    KMeansvm_values = []
+
+    KMeansch_values = []
+    KMeanssilhouette_values = []
+    KMeanssdbw_values = []
+    KMeansdbi_values = []
+
+
+
+    for key, value in loaders.items():
+        dbi = value[0]['DBI']
+        silhouette = value[0]['silhouette']
+        ch = value[0]['CH']
+        sdbw = value[0]['sdbw']
+        
+        svm = value[2]['svm']
+        nn = value[2]['nn']
+        rf = value[2]['rf']
+        knn = value[2]['knn']
+
+        # for HDBSCAN
+        HDBSCANari = value[3]['HDBSCANari']
+        HDBSCANnmi = value[3]['HDBSCANnmi']
+        HDBSCANfm = value[3]['HDBSCANfm']
+        HDBSCANvm = value[3]['HDBSCANvm']
+        # for kmeans
+        KMeansari = value[1]['KMeansari']
+        KMeansnmi = value[1]['KMeansnmi']
+        KMeansfm = value[1]['KMeansfm']
+        KMeansvm = value[1]['KMeansvm']
+        KMeansdbi = value[1]['KMeansdavies_bouldin_index']
+        KMeanssilhouette = value[1]['KMeanssilhouette']
+        KMeansch = value[1]['KMeanscalinski_harabasz_index']
+        KMeanssdbw = value[1]['KMeanss_dbw']
+        
+        
+        
+        dbi_values.append(dbi)
+        silhouette_values.append(silhouette)
+        ch_values.append(ch)
+        sdbw_values.append(sdbw)
+        
+        svm_values.append(svm)
+        nn_values.append(nn)
+        rf_values.append(rf)
+        knn_values.append(knn)
+
+        # For HDBSCAN
+        HDBSCANvm_values.append(HDBSCANvm)
+        HDBSCANfm_values.append(HDBSCANfm)
+        HDBSCANnmi_values.append(HDBSCANnmi)
+        HDBSCANari_values.append(HDBSCANari)
+
+        # For HDBSCAN
+        KMeansvm_values.append(KMeansvm)
+        KMeansfm_values.append(KMeansfm)
+        KMeansnmi_values.append(KMeansnmi)
+        KMeansari_values.append(KMeansari)
+        KMeansch_values.append(KMeansch)
+        KMeansdbi_values.append(KMeansdbi)
+        KMeanssilhouette_values.append(KMeanssilhouette)
+        KMeanssdbw_values.append(KMeanssdbw)
+
+Plotting ML accuracy results
+
+    # Create scatter plots with trend lines
+    plt.figure(figsize=(24, 6))
+
+    # DBI vs SVM
+    plt.subplot(141)
+    plt.scatter(dbi_values, svm_values, c='b', marker='o')
+    plt.xlabel('DBI')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('DBI vs SVM')
+
+    dbi_fit = np.polyfit(dbi_values, svm_values, 1)
+    plt.plot(dbi_values, np.polyval(dbi_fit, dbi_values), 'b--', label='Trend Line')
+    plt.legend()
+
+    # Silhouette vs SVM
+    plt.subplot(142)
+    plt.scatter(silhouette_values, svm_values, c='g', marker='o')
+    plt.xlabel('Silhouette')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('Silhouette vs SVM')
+
+    silhouette_fit = np.polyfit(silhouette_values, svm_values, 1)
+    plt.plot(silhouette_values, np.polyval(silhouette_fit, silhouette_values), 'g--', label='Trend Line')
+    plt.legend()
+
+    # CH vs SVM
+    plt.subplot(143)
+    plt.scatter(ch_values, svm_values, c='r', marker='o')
+    plt.xlabel('CH')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('CH vs SVM')
+
+    ch_fit = np.polyfit(ch_values, svm_values, 1)
+    plt.plot(ch_values, np.polyval(ch_fit, ch_values), 'r--', label='Trend Line')
+    plt.legend()
+
+    # SDBW vs SVM
+    plt.subplot(144)
+    plt.scatter(sdbw_values, svm_values, c='y', marker='o')
+    plt.xlabel('SDBW')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('SDBW vs SVM')
+
+    sdbw_fit = np.polyfit(sdbw_values, svm_values, 1)
+    plt.plot(sdbw_values, np.polyval(sdbw_fit, sdbw_values), 'y--', label='Trend Line')
+    plt.legend()
+
+    plt.tight_layout()
+    plt.savefig('svm_vs_metrics', dpi=300)
+
+    plt.show()
+
+[]
+
+    # Create scatter plots with trend lines for NN
+    plt.figure(figsize=(24, 6))
+
+    # DBI vs NN
+    plt.subplot(141)
+    plt.scatter(dbi_values, nn_values, c='b', marker='o')
+    plt.xlabel('DBI')
+    plt.ylabel('NN accuracy (%)')
+    plt.title('DBI vs NN')
+
+    dbi_fit = np.polyfit(dbi_values, nn_values, 1)
+    plt.plot(dbi_values, np.polyval(dbi_fit, dbi_values), 'b--', label='Trend Line')
+    plt.legend()
+
+    # Silhouette vs NN
+    plt.subplot(142)
+    plt.scatter(silhouette_values, nn_values, c='g', marker='o')
+    plt.xlabel('Silhouette')
+    plt.ylabel('NN accuracy (%)')
+    plt.title('Silhouette vs NN')
+
+    silhouette_fit = np.polyfit(silhouette_values, nn_values, 1)
+    plt.plot(silhouette_values, np.polyval(silhouette_fit, silhouette_values), 'g--', label='Trend Line')
+    plt.legend()
+
+    # CH vs NN
+    plt.subplot(143)
+    plt.scatter(ch_values, nn_values, c='r', marker='o')
+    plt.xlabel('CH')
+    plt.ylabel('NN accuracy (%)')
+    plt.title('CH vs NN')
+
+    ch_fit = np.polyfit(ch_values, nn_values, 1)
+    plt.plot(ch_values, np.polyval(ch_fit, ch_values), 'r--', label='Trend Line')
+    plt.legend()
+
+    # SDBW vs NN
+    plt.subplot(144)
+    plt.scatter(sdbw_values, nn_values, c='y', marker='o')
+    plt.xlabel('SDBW')
+    plt.ylabel('NN accuracy (%)')
+    plt.title('SDBW vs NN')
+
+    sdbw_fit = np.polyfit(sdbw_values, nn_values, 1)
+    plt.plot(sdbw_values, np.polyval(sdbw_fit, sdbw_values), 'y--', label='Trend Line')
+    plt.legend()
+
+    plt.tight_layout()
+    plt.savefig('nn_vs_metrics', dpi=300)
+
+    plt.show()
+
+[]
+
+    # Create scatter plots with trend lines for RF
+    plt.figure(figsize=(24, 6))
+
+    # DBI vs RF
+    plt.subplot(141)
+    plt.scatter(dbi_values, rf_values, c='b', marker='o')
+    plt.xlabel('DBI')
+    plt.ylabel('RF accuracy (%)')
+    plt.title('DBI vs RF')
+
+    dbi_fit = np.polyfit(dbi_values, rf_values, 1)
+    plt.plot(dbi_values, np.polyval(dbi_fit, dbi_values), 'b--', label='Trend Line')
+    plt.legend()
+
+    # Silhouette vs RF
+    plt.subplot(142)
+    plt.scatter(silhouette_values, rf_values, c='g', marker='o')
+    plt.xlabel('Silhouette')
+    plt.ylabel('RF accuracy (%)')
+    plt.title('Silhouette vs RF')
+
+    silhouette_fit = np.polyfit(silhouette_values, rf_values, 1)
+    plt.plot(silhouette_values, np.polyval(silhouette_fit, silhouette_values), 'g--', label='Trend Line')
+    plt.legend()
+
+    # CH vs RF
+    plt.subplot(143)
+    plt.scatter(ch_values, rf_values, c='r', marker='o')
+    plt.xlabel('CH')
+    plt.ylabel('RF accuracy (%)')
+    plt.title('CH vs RF')
+
+    ch_fit = np.polyfit(ch_values, rf_values, 1)
+    plt.plot(ch_values, np.polyval(ch_fit, ch_values), 'r--', label='Trend Line')
+    plt.legend()
+
+    # SDBW vs RF
+    plt.subplot(144)
+    plt.scatter(sdbw_values, rf_values, c='y', marker='o')
+    plt.xlabel('SDBW')
+    plt.ylabel('RF accuracy (%)')
+    plt.title('SDBW vs RF')
+
+    sdbw_fit = np.polyfit(sdbw_values, rf_values, 1)
+    plt.plot(sdbw_values, np.polyval(sdbw_fit, sdbw_values), 'y--', label='Trend Line')
+    plt.legend()
+
+    plt.tight_layout()
+    plt.savefig('dbi_vs_metrics', dpi=300)
+
+    plt.show()
+
+[]
+
+    # Create scatter plots with trend lines for KNN
+    plt.figure(figsize=(24, 6))
+
+    # DBI vs KNN
+    plt.subplot(141)
+    plt.scatter(dbi_values, knn_values, c='b', marker='o')
+    plt.xlabel('DBI')
+    plt.ylabel('KNN accuracy (%)')
+    plt.title('DBI vs KNN')
+
+    dbi_fit = np.polyfit(dbi_values, knn_values, 1)
+    plt.plot(dbi_values, np.polyval(dbi_fit, dbi_values), 'b--', label='Trend Line')
+    plt.legend()
+
+    # Silhouette vs KNN
+    plt.subplot(142)
+    plt.scatter(silhouette_values, knn_values, c='g', marker='o')
+    plt.xlabel('Silhouette')
+    plt.ylabel('KNN accuracy (%)')
+    plt.title('Silhouette vs KNN')
+
+    silhouette_fit = np.polyfit(silhouette_values, knn_values, 1)
+    plt.plot(silhouette_values, np.polyval(silhouette_fit, silhouette_values), 'g--', label='Trend Line')
+    plt.legend()
+
+    # CH vs KNN
+    plt.subplot(143)
+    plt.scatter(ch_values, knn_values, c='r', marker='o')
+    plt.xlabel('CH')
+    plt.ylabel('KNN accuracy (%)')
+    plt.title('CH vs KNN')
+
+    ch_fit = np.polyfit(ch_values, knn_values, 1)
+    plt.plot(ch_values, np.polyval(ch_fit, ch_values), 'r--', label='Trend Line')
+    plt.legend()
+
+    # SDBW vs KNN
+    plt.subplot(144)
+    plt.scatter(sdbw_values, knn_values, c='y', marker='o')
+    plt.xlabel('SDBW')
+    plt.ylabel('KNN accuracy (%)')
+    plt.title('SDBW vs KNN')
+
+    sdbw_fit = np.polyfit(sdbw_values, knn_values, 1)
+    plt.plot(sdbw_values, np.polyval(sdbw_fit, sdbw_values), 'y--', label='Trend Line')
+    plt.legend()
+
+    plt.tight_layout()
+    plt.savefig('knn_vs_metrics', dpi=300)
+    plt.show()
+
+[]
+
+Plotting correlation coefficients
+
+    # Calculate SVM correlation coefficients
+    correlation_dbi_svm = np.corrcoef(dbi_values, svm_values)[0, 1]
+    correlation_silhouette_svm = np.corrcoef(silhouette_values, svm_values)[0, 1]
+    correlation_ch_svm = np.corrcoef(ch_values, svm_values)[0, 1]
+    correlation_sdbw_svm = np.corrcoef(sdbw_values, svm_values)[0, 1]
+
+    print(f"Correlation DBI vs SVM: {correlation_dbi_svm}")
+    print(f"Correlation Silhouette vs SVM: {correlation_silhouette_svm}")
+    print(f"Correlation CH vs SVM: {correlation_ch_svm}")
+    print(f"Correlation SDBW vs SVM: {correlation_sdbw_svm}")
+
+    # Calculate nn correlation coefficients
+    correlation_dbi_nn = np.corrcoef(dbi_values, nn_values)[0, 1]
+    correlation_silhouette_nn = np.corrcoef(silhouette_values, nn_values)[0, 1]
+    correlation_ch_nn = np.corrcoef(ch_values, nn_values)[0, 1]
+    correlation_sdbw_nn = np.corrcoef(sdbw_values, nn_values)[0, 1]
+
+    print(f"Correlation DBI vs NN: {correlation_dbi_nn}")
+    print(f"Correlation Silhouette vs NN: {correlation_silhouette_nn}")
+    print(f"Correlation CH vs NN: {correlation_ch_nn}")
+    print(f"Correlation SDBW vs N:N {correlation_sdbw_nn}")
+
+    # Calculate rf correlation coefficients
+    correlation_dbi_rf = np.corrcoef(dbi_values, rf_values)[0, 1]
+    correlation_silhouette_rf = np.corrcoef(silhouette_values, rf_values)[0, 1]
+    correlation_ch_rf = np.corrcoef(ch_values, rf_values)[0, 1]
+    correlation_sdbw_rf = np.corrcoef(sdbw_values, rf_values)[0, 1]
+
+    print(f"Correlation DBI vs rf: {correlation_dbi_rf}")
+    print(f"Correlation Silhouette vs rf: {correlation_silhouette_rf}")
+    print(f"Correlation CH vs rf: {correlation_ch_rf}")
+    print(f"Correlation SDBW vs rf {correlation_sdbw_rf}")
+
+    # Calculate knn correlation coefficients
+    correlation_dbi_knn = np.corrcoef(dbi_values, knn_values)[0, 1]
+    correlation_silhouette_knn = np.corrcoef(silhouette_values, knn_values)[0, 1]
+    correlation_ch_knn = np.corrcoef(ch_values, knn_values)[0, 1]
+    correlation_sdbw_knn = np.corrcoef(sdbw_values, knn_values)[0, 1]
+
+    print(f"Correlation DBI vs knn: {correlation_dbi_knn}")
+    print(f"Correlation Silhouette vs knn: {correlation_silhouette_knn}")
+    print(f"Correlation CH vs knn: {correlation_ch_knn}")
+    print(f"Correlation SDBW vs knn {correlation_sdbw_knn}")
+
+    Correlation DBI vs SVM: -0.847735405270691
+    Correlation Silhouette vs SVM: 0.9696105553107357
+    Correlation CH vs SVM: 0.9586324105294391
+    Correlation SDBW vs SVM: -0.9626793749012788
+    Correlation DBI vs NN: -0.8256925488801812
+    Correlation Silhouette vs NN: 0.9866504106303844
+    Correlation CH vs NN: 0.9798341054325946
+    Correlation SDBW vs N:N -0.9825261775465984
+    Correlation DBI vs rf: -0.8053071891780351
+    Correlation Silhouette vs rf: 0.9879949704112777
+    Correlation CH vs rf: 0.9811114142243603
+    Correlation SDBW vs rf -0.9837771004176471
+    Correlation DBI vs knn: -0.8687415573166278
+    Correlation Silhouette vs knn: 0.9711947572560101
+    Correlation CH vs knn: 0.9606684335198127
+    Correlation SDBW vs knn -0.964192079733048
+
+HDBSCAN Extrinsic metrics
+
+    # HDB metrics
+    # Create scatter plots with trend lines
+    plt.figure(figsize=(24, 6))
+
+    # ARI vs SVM
+    plt.subplot(141)
+    plt.scatter(HDBSCANari_values, svm_values, c='b', marker='o')
+    plt.xlabel('Adjusted Rand Index')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('HDBSCAN ARI vs SVM')
+
+    HDBSCANari_fit = np.polyfit(HDBSCANari_values, svm_values, 1)
+    plt.plot(HDBSCANari_values, np.polyval(HDBSCANari_fit, HDBSCANari_values), 'b--', label='Trend Line')
+    plt.legend()
+
+    # nmi vs SVM
+    plt.subplot(142)
+    plt.scatter(HDBSCANnmi_values, svm_values, c='g', marker='o')
+    plt.xlabel('Normalized Mutual Index')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('HBSCAN NMI vs SVM')
+
+    HDBSCANnmi_fit = np.polyfit(HDBSCANnmi_values, svm_values, 1)
+    plt.plot(HDBSCANnmi_values, np.polyval(HDBSCANnmi_fit, HDBSCANnmi_values), 'g--', label='Trend Line')
+    plt.legend()
+
+    # HDBSCANfm vs SVM
+    plt.subplot(143)
+    plt.scatter(HDBSCANfm_values, svm_values, c='r', marker='o')
+    plt.xlabel('Fowlkes-Mallows')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('HDBSCAN FM vs SVM')
+
+    HDBSCANfm_fit = np.polyfit(HDBSCANfm_values, svm_values, 1)
+    plt.plot(HDBSCANfm_values, np.polyval(HDBSCANfm_fit, HDBSCANfm_values), 'r--', label='Trend Line')
+    plt.legend()
+
+    # HDBSCANvm vs SVM
+    plt.subplot(144)
+    plt.scatter(HDBSCANvm_values, svm_values, c='y', marker='o')
+    plt.xlabel('V-measure')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('HDBSCAN VM vs SVM')
+
+    HDBSCANvm_fit = np.polyfit(HDBSCANvm_values, svm_values, 1)
+    plt.plot(HDBSCANvm_values, np.polyval(HDBSCANvm_fit, HDBSCANvm_values), 'y--', label='Trend Line')
+    plt.legend()
+
+    plt.tight_layout()
+    plt.savefig('HDBSCAN_metrics', dpi=300)
+
+    plt.show()
+
+[]
+
+KMEANS metrics
+
+    # HDB metrics
+    # Create scatter plots with trend lines
+    plt.figure(figsize=(24, 6))
+
+    # ARI vs SVM
+    plt.subplot(141)
+    plt.scatter(KMeansari_values, svm_values, c='b', marker='o')
+    plt.xlabel('Adjusted Rand Index')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('KMeans ARI vs SVM')
+
+    KMeansari_fit = np.polyfit(KMeansari_values, svm_values, 1)
+    plt.plot(KMeansari_values, np.polyval(KMeansari_fit, KMeansari_values), 'b--', label='Trend Line')
+    plt.legend()
+
+    # nmi vs SVM
+    plt.subplot(142)
+    plt.scatter(KMeansnmi_values, svm_values, c='g', marker='o')
+    plt.xlabel('Normalized Mutual Index')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('KMeans NMI vs SVM')
+
+    KMeansnmi_fit = np.polyfit(KMeansnmi_values, svm_values, 1)
+    plt.plot(KMeansnmi_values, np.polyval(KMeansnmi_fit, KMeansnmi_values), 'g--', label='Trend Line')
+    plt.legend()
+
+    # Kmeansfm vs SVM
+    plt.subplot(143)
+    plt.scatter(KMeansfm_values, svm_values, c='r', marker='o')
+    plt.xlabel('Fowlkes-Mallows')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('Kmeans FM vs SVM')
+
+    KMeansfm_fit = np.polyfit(KMeansfm_values, svm_values, 1)
+    plt.plot(KMeansfm_values, np.polyval(KMeansfm_fit, KMeansfm_values), 'r--', label='Trend Line')
+    plt.legend()
+
+    # Kmeansvm vs SVM
+    plt.subplot(144)
+    plt.scatter(KMeansvm_values, svm_values, c='y', marker='o')
+    plt.xlabel('V-measure')
+    plt.ylabel('SVM accuracy (%)')
+    plt.title('KMeans VM vs SVM')
+
+    KMeansvm_fit = np.polyfit(KMeansvm_values, svm_values, 1)
+    plt.plot(KMeansvm_values, np.polyval(KMeansvm_fit, KMeansvm_values), 'y--', label='Trend Line')
+    plt.legend()
+
+    plt.tight_layout()
+    plt.savefig('KMeans_metrics', dpi=300)
+
+    plt.show()
+
+[]
+
+    # Calculate DBSCAN correlation coefficients
+    correlation_HDBSCANari = np.corrcoef(HDBSCANari_values, svm_values)[0, 1]
+    correlation_HDBSCANnmi = np.corrcoef(HDBSCANnmi_values, svm_values)[0, 1]
+    correlation_HDBSCANfm = np.corrcoef(HDBSCANfm_values, svm_values)[0, 1]
+    correlation_HDBSCANvm = np.corrcoef(HDBSCANvm_values, svm_values)[0, 1]
+
+    print(f"Correlation DBSCAN vs ari: {correlation_HDBSCANari}")
+    print(f"Correlation DBSCAN vs nmi: {correlation_HDBSCANnmi}")
+    print(f"Correlation DBSCAN vs fm: {correlation_HDBSCANfm}")
+    print(f"Correlation DBSCAN vs vm: {correlation_HDBSCANvm}")
+
+
+    # Calculate KMeans correlation coefficients
+    correlation_KMeansari = np.corrcoef(KMeansari_values, svm_values)[0, 1]
+    correlation_KMeansnmi = np.corrcoef(KMeansnmi_values, svm_values)[0, 1]
+    correlation_KMeansfm = np.corrcoef(KMeansfm_values, svm_values)[0, 1]
+    correlation_KMeansvm = np.corrcoef(KMeansvm_values, svm_values)[0, 1]
+
+    print(f"CorrelationKMeans vs ari: {correlation_KMeansari}")
+    print(f"CorrelationKMeans vs nmi: {correlation_KMeansnmi}")
+    print(f"CorrelationKMeans vs fm: {correlation_KMeansfm}")
+    print(f"CorrelationKMeans vs vm: {correlation_KMeansvm}")
+
+    Correlation DBSCAN vs ari: 0.949171241996491
+    Correlation DBSCAN vs nmi: 0.9381355893333899
+    Correlation DBSCAN vs fm: 0.9491712419964908
+    Correlation DBSCAN vs vm: 0.9381355893333897
+    CorrelationKMeans vs ari: 0.927160105779301
+    CorrelationKMeans vs nmi: 0.9269475312600136
+    CorrelationKMeans vs fm: 0.9271601057792996
+    CorrelationKMeans vs vm: 0.9269475312600134
+
+Mislabels experiment plots
+
+    def mislabels_plot(svm_scores, dbi_values,sh_values, ch_values, sdbw_values, model='ML model', metric = 'SVM accuracy', save =False):
+        # Sample data for ResNet and EfficientNet metrics
+        mislabel_percentages = [0,0.05, 0.1, 0.15, 0.2, 0.25, 0.3,0.5, 0.8, 1]  # Add more percentages as needed
+
+        # Create a figure and a set of axes
+        # fig, ax1,  = plt.subplots(figsize=(12, 6))
+        fig, axs = plt.subplots(2, 2, figsize=(12, 8))
+        
+        # Create the line chart on the primary y-axis (ax1)
+        plt.title(f'{metric}')
+        
+
+        # ax1.plot(mislabel_percentages, svm_values, marker='s', label='SVM accuracy', linestyle='-', color='blue')
+        axs[0,0].plot(mislabel_percentages, dbi_values, marker='o', label='Davies Bouldin Index', linestyle='--', color='green')
+        axs[0, 0].set_title('Davies Bouldin Index')
+        
+        axs[0,1].plot(mislabel_percentages, ch_values, marker='o', label='CH', linestyle='--', color='red')
+        axs[0, 1].set_title('Calinski Harabasz')
+        
+        axs[1,1].plot(mislabel_percentages, sh_values, marker='o', label='Silhouette', linestyle='--', color='orange')
+        axs[1, 1].set_title('Silhouette score')
+        
+        axs[1,0].plot(mislabel_percentages, sdbw_values, marker='o', label='S_Dbw', linestyle='--', color='purple')
+        axs[1, 0].set_title('S_Dbw')
+
+        
+        # ax1.set_xlabel('Datasets mislabel percentage')
+        # ax1.set_ylabel(f'{metric}', color='black')
+        # ax1.tick_params(axis='y', labelcolor='black')
+        # ax1.legend(loc='upper left')
+        # ax1.grid(True)
+        # ax1.tick_params(axis='x', rotation=45)
+        fig.suptitle('Metrics vs. Mislabels percentage (PEG)')
+
+
+        # Define the positions and labels for the additional xticks
+        xtick_positions = [0,0.05, 0.1, 0.15, 0.2, 0.25, 0.3,0.5, 0.8, 1]   # List of xtick positions
+        
+        # Add the additional xticks
+        # ax1.set_xticks(xtick_positions)
+        # bar_width = 0.16  # Adjust the bar width
+        # num_datasets = np.arange(len(datasets))
+        
+        # # Create the bar chart on the secondary y-axis (ax2)
+        # ax2 = ax1.twinx()  # Create a twin axes sharing the same x-axis
+        # ax2.bar(num_datasets-bar_width / 2, resnet_performance,width = bar_width, alpha=0.1, label=f'ResNet50', color='blue')
+        # ax2.bar(num_datasets+bar_width / 2, efficientnet_performance,width = bar_width, alpha=0.1, label=f'EfficientnetB0', color='green')
+
+        # ax2.set_ylabel('SVM accuracy', color='black')
+        # ax2.tick_params(axis='y', labelcolor='black')
+        # ax2.legend(loc='upper right')
+
+        # # Set y-axis limits for accuracy
+        # ax2.set_ylim([70, 100])
+        
+        # # Add a legend that combines both line and bar legends
+        # lines, labels = ax1.get_legend_handles_labels()
+        # lines2, labels2 = ax2.get_legend_handles_labels()
+        # ax1.legend(lines + lines2, labels + labels2, loc='upper left')
+        
+        # Adjust the spacing between the two y-axes
+        # plt.tight_layout()
+        if save:
+            plt.savefig(f'{metric}_mislabels_graph.png',bbox_inches='tight', dpi=300)
+        # Show the plot
+        plt.show()
+        
+
+    metric = 'S_Dbw'
+    svm_scores = svm_values
+    # resnet_values = resnet_silhouette_values
+    # efficientnet_performance = svm_values
+    # resnet_performance = resnet_svm_values
+    sh_values = silhouette_values
+    mislabels_plot(svm_scores, dbi_values, silhouette_values, ch_values, sdbw_values,metric = 'all_metrics_', model = 'SVM', save = True)
+
+[]
+
+Post clustering metrics
+
+Here we experiment to see how the intrinsic metrics behave on clustering
+results vs. original labels. We observe that the metrics are invariant
+to mislabels in the dataset, and remain constant.
+
+    def post_clustering_mislabels(svm_scores, dbi_values,sh_values, ch_values, sdbw_values, model='ML model', metric = 'SVM accuracy', save =False):
+        # Sample data for ResNet and EfficientNet metrics
+        mislabel_percentages = [0,0.05, 0.1, 0.15, 0.2, 0.25, 0.3,0.5, 0.8, 1]  # Add more percentages as needed
+
+        # Create a figure and a set of axes
+        # fig, ax1,  = plt.subplots(figsize=(12, 6))
+        fig, axs = plt.subplots(1, 1, figsize=(12, 8))
+        
+        # Create the line chart on the primary y-axis (ax1)
+        plt.title(f'Mislabels percentages vs Metrics')
+        
+
+        # ax1.plot(mislabel_percentages, svm_values, marker='s', label='SVM accuracy', linestyle='-', color='blue')
+        # axs.plot(mislabel_percentages, KMeanssdbw_values, marker='^', label='Post KMeans S_Dbw', linestyle='--', color='red')
+        axs.plot(mislabel_percentages, KMeanssilhouette_values, marker='s', label='Post KMeans Silhouette', linestyle='--', color='blue')
+
+        axs.plot(mislabel_percentages, silhouette_values, marker='o', label='Silhouette score', linestyle='--', color='green')
+        axs.plot(mislabel_percentages, KMeansari_values, marker='D', label='ARI values', linestyle='--', color='orange')
+        # axs.plot(mislabel_percentages, d_values, marker='o', label='Davies Bouldin Index', linestyle='--', color='green')
+
+        
+        axs.set_xlabel('Datasets mislabel percentage')
+        axs.set_ylabel(f'{metric}', color='black')
+        axs.tick_params(axis='y', labelcolor='black')
+        axs.legend(loc='upper right')
+        axs.grid(True)
+        axs.tick_params(axis='x', rotation=90)
+        fig.suptitle('Metrics vs. Mislabels percentage (PEG)')
+
+
+        # Define the positions and labels for the additional xticks
+        xtick_positions = [0,0.05, 0.1, 0.15, 0.2, 0.25, 0.3,0.5, 0.8, 1]   # List of xtick positions
+        
+        # Add the additional xticks
+        axs.set_xticks(xtick_positions)
+        # bar_width = 0.16  # Adjust the bar width
+        # num_datasets = np.arange(len(datasets))
+        
+       
+        if save:
+            plt.savefig(f'mislabels_Kmeans_graph.png',bbox_inches='tight', dpi=300)
+        # Show the plot
+        plt.show()
+        
+
+    metric = 'S_Dbw'
+    svm_scores = svm_values
+    # resnet_values = resnet_silhouette_values
+    # efficientnet_performance = svm_values
+    # resnet_performance = resnet_svm_values
+    sh_values = silhouette_values
+    post_clustering_mislabels(svm_scores, dbi_values, silhouette_values, ch_values, sdbw_values,metric = 'Metric Value', model = 'SVM', save = True)
+
+[]

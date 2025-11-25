@@ -1,0 +1,430 @@
+﻿Uh, yeah. So uh, this right now is just arbitrary. So these don't mean in anything right now. Uh, so I have addressed this in the second option but I've also listed it as a disadvantages of this kind of radial, uh Arrow indicators. Uh, so here the idea was that the magnitude of the arrow would show, kind of uh, the importance of the feature or for example, So here it's kind of a blood heart rate heart disease data set.
+
+
+Sorry. So here you can see RBP which represents the resting blood pressure. So just by seeing at this you can see okay this red cluster has the most highest resting blood pressure compared to the others. Uh, so I'll just Briefly explain more about it. Um and here the idea was that since we are dealing with high dimensional data sets.
+
+
+We cannot show all the features in the, in the glyph representation. So the plan is to only select the most, uh, significant features that are there and display them, because, uh, as I said, it's high dimensional data. So we can't plot all the features here. So, some using something like Z scores, we could, uh, calculate the most important features and plot them here.
+
+
+So let's talk about the disadvantage and advantages of these. So here it kind of connects the scatter plot to the original CSV data set by giving real features and the means and the comparisons, whereas in a normal scatter plot, we can't do that. And we also plan to give a glyph size.
+
+
+So, for example, if the Clusters are too dense or too many clusters, what we could do is we could zoom in on the chart and instead of glyph size, 2x we could do close size, 1X or 0.5 x which would just uh reduce the size of these. Reduce the magnitude of these glyphs.
+
+
+Cluster. So, for example, if if the Scatter plot is too dense or there's like too many small clusters. We could just zoom in and still uh, take advantage of the glyphs without Without there being any problems. Uh, so here, the advantage would be that uh, we can show multiple glyphs or cluster glyphs at once.
+
+
+And, But the disadvantages is that arrow length are harder to compare. So, for example, here you can see that this arrow is bigger but we don't know by how much sure the number here helps, uh, but still it's harder to kind of see Compare like two different glyphs. Let's say And error directions to um, two things to concern in this regard.
+
+
+Yeah. In four months. I mean do you want to Um, render these um what they call youths here, The data points or without it. Yeah. So for example you have now Yeah, like I don't know, uh, 13 points per class. Yeah, others to scale. You know, if you have 10 000 points per class, Just in essence and just blue blood.
+
+
+Yeah. Would you rather render these groups together with the data, or would you arrange them individually? Seven points. To consider. So, The question is, how does the does this representation scale with data? Yeah, So for the moment you have three attributes which you visualize here. Yeah, in Um, in essence.
+
+
+With, with a given reference, maybe to the whole world maybe to another class. Um, this is not yet, uh, Clear? What was the ground truth? So what is what is the base? Yeah. Um, and this has to be to be clarified as well. Um also another question in terms of scaling, if I'm interested in four attributes, maybe five maybe ten.
+
+
+How would this representation scaled? Yeah. And does it make sense after all? Yeah. Um, I mean, very, very you, um, can use that, um, kind of representation. When you have a high dimensional data set to, for example, a principle component analysis and then show the different vectors of these of these clusters.
+
+
+Yeah. Diving vectors of this class clusters in a way to see how the cluster itself behaves. Yeah. So this would then be like a visualization of the embedding but not of the real attributes. Yeah. Um, so this is something in that regard. We should consider which we should discuss about.
+
+
+What is what this required code is needed? Okay. Uh yeah. I'm just to address, uh, your concerns. So uh, I think the problem here would come when there are many clusters rather than more clusters in a point. So for example, even if they're like uh, twice or twice or ten times, the clusters in the blue space, the glyphs still would Allow you to extract, like, meaningful information from the cluster, but exactly, but if you render them together.
+
+
+Yeah. Um, what is why should you should you render the base information below? Yeah. So if you are, if you have like more than 30 elements then you would rather have to to think of aggregating this representation. Yeah. For example, we have like a heat map of this class.
+
+
+Yeah. And so or projections or I don't know any form of aggregation. Um, which tells us okay you have here a center point and maybe there are a bit of a focus and um, towards here like RBP where the label is written, then the data seems to be a little bit more sparse.
+
+
+Yeah. But yeah, this kind of information. You see you can only see when you are just rendering it in a way that you have spaces in between. Yeah, which means that you cannot render too much elements here. Yeah. Okay, okay. Got it, I'll look into some kind of too much overlap.
+
+
+You have to think of an aggregative uh, visualization technique, if you want to show, basically, you're good together with the original data. Yeah. Okay. Or as I was telling before, Is it really the goal to show it together? Yeah. Um, because actually these Is Blues this visual representation with these arcs.
+
+
+Is already an obstruction of what is there. So why why should we Then. On visualizing their highest level of detail together with the overview. Yeah. Okay. Okay. Uh so I have uh option 1B which kind of slightly addresses this problem, but uh would you say a hull or something would also be a form of aggregation?
+
+
+Um I didn't understand that. Uh so would you say like creating a hull around the Clusters would also be like a form of aggregation or uh that's something completely. Not sure whether alone will be sufficient here because then you don't get the density information. Yeah. So okay. Something with density.
+
+
+Um, if you really want to represent the data together with this, this overview visualization. Yeah. It's an all of your visualization. It's actually not a, glucopedia the arrows as such. Yeah. Okay. Okay. Um, if you want to combine that, then I would Predator visualization. Also a technique which can show you this distribution.
+
+
+Yeah. Of the individual data element that this can be a heat map. This can be like, they hired with several segments. Yeah, with different surfaces within surfaces. But then you have the problem of No, not really occlusion but uh, transparency. Um and um, yeah in the two-dimensional case. Um, as you were showing here Um, this can be just lines.
+
+
+Yeah, the two-dimensional case would work out rather easily. Okay. Okay. And uh, regarding the number of features. So my thought process was that uh I would only show some significant feature since there can be In a high dimensional set, many data set features but I think it's also important for the user to Oh sorry.
+
+
+What is significant? Uh okay, you're asking like what I think would be significant here. So, I would first calculate uh like the mean of all the points. For example, all the points in all of the Clusters, I would calculate the mean. And then just select one cluster and compare the cluster values to the all of the points.
+
+
+And from that, I would derive. Uh, okay. So here in the blue cluster, uh resting, uh, BMI is 12 percent lower than all of the other points. So the top three or four, most uh, important points, I would say is like, significant and I would only plot those here.
+
+
+My question. What is, what is important here? Is there, something what you decide is? This something where you experience, the largest variation, what is significant? So I would say the these values. So for example, uh, 63 32 12, so all of the other feature values would be less than 12 percent let's say.
+
+
+So the top three, Highest magnitude of the features I would say, is I'm saying a significant. Okay. Okay. Okay, look into the density based and the heat map thing. Uh, but yeah, these this kind of Clusterless would fail for nester clusters. So for example, if there's two concentric circles.
+
+
+Uh, if you are plotting it on the centroid, it would. Uh, look both of them would overlap or there. So that's kind of our disadvantage or even might not this looks good for uh, not spherical circular uh clusters. But if it is like something like a line, like a oblong line, About it.
+
+
+I don't know, it might not look as good. And we have kind of added this filter, which would allow the showing and the hiding of these glyphs just to reduce the visual clutter. And uh, so this is kind of thing is not good for you. Uh, yes, yes. From the second option where we get the glimpse.
+
+
+I think I like this very much. Okay? Okay. Um, and I had Uh, this one. Okay. Uh, so this with this again, if the cluster is like, kind of, uh, in a line shape, it might not, uh, I mean, it is better than radial because here, the direction is just arbitrary like both of.
+
+
+These does don't actually mean anything. I just tried to keep it above the horizontal line would be more, but I think this is similar to kind of a bar chart, which Again, if this is the previous one, Um it reminds me quite quite a lot regarding your stop loss.
+
+
+Yeah regarding the smart plots which actually will come with link the tips of these arrows. Yeah. Um To get like a form. Yeah. Okay. Okay. And as a context information to get like the um all power distribution information as a Convection around it and a couple of layers in between Um, could be an extension of the um, of the Starcraft in the way here.
+
+
+Start product look into that as well. So, this was option 1B, but I have also So talking about comparing two glyphs to Cluster glyphs because that's also important, the comparison aspect. So here you can see, uh, it doesn't really look good for comparison. Again, the magnitudes can't be really calculated by the I by looking at the numbers you can tell.
+
+
+But just by immediately looking at this, it's kind of takes more mental head calculations to do the comparisons. Option, b, it's more easier I would say but still for me it's not ideal. So I kind of propose an another option for the cluster glyph representation, so that would be kind of a vertical stack.
+
+
+So the idea here is the same one of the Clusters, you could just hover over and click on it. So here I wouldn't show these already for all the Clusters instead, if the user wants to investigate more he or she can just click on it and this kind of appears so it would solve the problem of the visual filter or even for complex shapes and stuff like that, it would To solve it.
+
+
+Uh, so Okay. Okay. Um, yeah, I remember what we discussed last time because with Uh, start plot or radial charts. However, you call them, you have the issue of the negative values. Yeah. You cannot draw basically, inside in option, wasn't one B, you can do that. Yeah, you have nicely here.
+
+
+So whenever the error is Uh, you have changes to the positive side, whenever it's going down, you It changes to the negatives again. You can also see them how they relate to each other. Yeah. Which makes Very, very strong representation. But the other one option too? Um, you don't have that.
+
+
+Uh, that information. Uh, so quickly available. I mean, you encoded color What color is not as fast as like positional changes here. So basically, if you would align like again here, negative values and here, positive values, then you would have the same effect more or less. Yeah. Cut it.
+
+
+This would be a strong suggestion as Uh, as an encancement of that visual representation, Uh, okay. Um So again, we would only show like the most significant values based on what we think is significant. Uh but here uh yeah, only one cluster would be shown at a time which might be a disadvantage.
+
+
+Uh, but again we'll also go into comparison. So here it's uh, since it's a bar chart, it's easier to compare, uh, two magnitudes. The vertical lists are always easier. Based on like human psychology compared to horizontal list of items. Vertical list is always easier to complement. It. Yeah, so here we could.
+
+
+What we could also do is instead of just having these, uh, clustered lifts shown on, uh, predefined estimated, clusters from whatever algorithm we use. We could also allow the user to kind of select the points themselves. And Then they could see the server doesn't have to be always for a glyph.
+
+
+It could also be for a selection in a scatter plot. They could see this kind of tooltip visualization. And comparison is more easy. So for example, in this case, we compare two clusters. So we select this something like this pops up. And if we want to investigate the other cluster, basically compare these two, we will click on that and then we could kind of easily compare like what's going on.
+
+
+So for example, we could say, okay you click on box, you click on what specifically So, what I was thinking, Uh, what I was thinking is maybe. Uh, so since let's say we do clustering and we find three clusters, I would kind of have some kind of, uh, outline there or, uh, just if they click on one colored points.
+
+
+For example, if they click on a blue point, Cluster could be highlighted in some sort of way and it shows the information there or the other other option is again selection, where the user selects drags and selects some points doesn't have to be from the same cluster and then they kind of get the other Of you but that's also, I haven't decided which is better like, Having them click on predefined uh like computer clusters or having them allow them to select points.
+
+
+But something like, this could also be done have some kind of contrast background of from the cluster we calculated and or Hull. Let's say instead of a circle around the question. Is keep in mind. How does it scale? Um now with this 30 data points, yeah you can click on one.
+
+
+Yeah. If these are three million yeah uh what would you click? Uh yeah. You would select something out and something arbitrary. You have the classes like mixed with each other. Yeah. So that you have overlaps and you might get the information of a cluster which you're not interested in.
+
+
+Yeah. So, think about how this would scale. Okay, okay. So I had a kind of just given it a small thought that maybe even if there are like, I don't know, a million clusters, we could either firstly, zoom out and, uh, click on one of the blue clusters or Even for a million clusters, after we zoom out, it kind of abstracts it and they would still see some kind of cluster But, uh, in the case of intermix clusters, that's why I thought maybe allowing the selection would be a better idea or even if there are 3 million clusters, some would still be in blue, right.
+
+
+Clicking on any blue group, Show the pop-up for the whole group of the million. Yeah, correct. But at the moment it's not encoded. To which class this pop-up belongs to. Yeah. Okay, layout was here. You, um, suppose that um, in the region which you clicked For this reason. Yes, it's true.
+
+
+But if you have strongly overlap in data. Yeah. And you click on on any of those How would you, how would you encodes that? How would you visualize that? So such that you can see really. Belongs to class. A plus rate for example. Yeah. Okay, okay. Maybe something like this could be done, for example.
+
+
+I mean, this only would work for less number of classes. For example, let's say 5 to 10 classes, we have different colors. So let's say, even if they are like really intertwined together, uh, if we select the blue point, oops, it would already highlight the blue cluster and show the pop-up and some kind of shade of blue, maybe.
+
+
+But I don't know if that's the ideal encoding way to do that. I mean, uh, Changing. Nice, it's interesting. Um, you may run however into There are some issues. So, for example, if you select now green, and you have a lot of green in there, yeah. You will lose contrast.
+
+
+Yeah, yeah. Especially if you have more than three classes where you have like various uh colleges which are getting closer to each other. And then also that may become a new show. Yeah, Um, so the easiest way of doing so would uh would be to take a label and just frame it in the color of their respective class.
+
+
+They just probably. Outer Edge, Alpha of the ladle. For example, here, in red. Okay. Okay, whenever you blow you draw it in blue and you click on green. I can bring. Okay, got it. And the advantage of something like a vertical stack, like a bar chart over, a radial chart would be that.
+
+
+It would work for concentric. So, for example, uh, here in the concentric example, User clicks, the The blue area again, like we have discussed, like we haven't decided how to select the Clusters, but let's say they click on one of the points and it shows for that whole cluster.
+
+
+What was The tooltip and basically for the outer circles, when they click on it they would see the other points. But again I'll maybe work again on how exactly the selection process would work. Or even following something like two moons. It could work. For example, let's say this is one cluster and this is one cluster since we are not plotting, uh, centroid and showing the representation from there, the glyph representation we could just hover over or somehow select the cluster and still see information for that cluster without Interfering in the second cluster.
+
+
+Which can be done in the arrows example, where it Yeah, even for this, I don't know where the arrows would exactly come from. How I would calculate the exact center of this. So yeah, yeah. Okay. So again, uh, this was the options for the The this kind of tool tip the glyph kind of But again, I have created for other features that I plan to add, uh, in the, in the whole, uh, dim compare feature.
+
+
+So, for example, uh, compare visualization. So, for example, here we could allow like, the selection of some points. So, as I mentioned before, This is also just to show status before before we move on. Uh, we have now three different. Um, mockups or for the overview visualization, we should decide Which one is best in order for you to start the implementation of one?
+
+
+Uh and this um this is something Anya can answer best. Um, what do you like, most, what would you like to have? So I would recommend option 1B. Because there you, because you're drawing, you do not have to use then arrows, but you could use bars such a intermixing of option 1B and two, because you can use bars and We can use standard colors through thread and green, but we do not have to, because if the bar is dropping downwards, it's easy to see.
+
+
+So we can Store a little bit of color if we need them for the clustering part. Okay. So maybe 12. I think we will need the label. According to the name, I don't think that we will need the percentages. That could be an information if we hover over it or something but somehow we have to distinguish the different characteristics.
+
+
+So Different options, how to? Put the labeling. I think that's necessary. Also, because if we have, for example, if we use this option, we can also plot more than three bars easily beside each other, because we can, Because when we use bars, we can make them relatively small and still Compare them quite nicely.
+
+
+So, Therefore, but the new essence, this will this will be basically your option. Tune, but rotated by 90 degrees. Yeah, I think the studies around which have evaluated, uh, on whether data is better perceivable in the top down. A man over left to, right. May not I mean favor of this of this top down.
+
+
+Uh, I'm actually more Because this is like a kind of spatial data representations in the way as we are used to it. Yeah. So, I would I would support that. Um yeah. Offshito wrote it by 90 degrees and we reach optionally. Okay, okay. I think because then you can reveal even more detail.
+
+
+Yeah. Um and get some some additional textual description and especially Um this is supported by the fact when you have like 10 20 50 classes which you want to analyze. Yeah. Um Then you will need to reduce and every additional text will just the individual. Clutter So, 1B with some kind of Hover feature, And would you, what would you recommend, uh, like uh, should it should the cluster glyph?
+
+
+Be overlaid on this, or should it be, uh, visible on the side? So option two? Um, there you have like it's this thick bars. Yeah. And I think is, when you um, move with your mouse, over this Celtic Parts. You can reveal within the power, apex of 32. Yeah, okay.
+
+
+Okay, good. The actual tooltip, do you think it should be? Uh, like Visible on the scatter plot itself or somewhere outside. Um, because let's say the, when I'm thinking to use this tool as a user, then I would like to compare a lot of different different clusters. And therefore, I would like to see a lot of these tool tips and I have, I think it would be since we're then.
+
+
+Um, At the heights of the of the bars, then it would be nice when they are aligned, so that this comparison is easier. So I think, For comparison, it would be better if they are not positioned according to the cluster centroids. Okay, got it, got it. Or maybe I could do some kind of a fusion, would not be positioned in the classes.
+
+
+When there are anywhere. And then I have Uh, visually compare one bar which is placed uh here above and the other is here below and but they have also different sizes. So I think that's more difficult if they're aligned on the same level, then the comparison of the hate of the forces I think easier.
+
+
+But of course then we have the problem with how to show the connection between the tooltips of the bars and the clusters they belong to. That's true. First of all, you have already foreseen. Like this checkbox of showing the grooves of this video might have or not. Yeah. I hope they could switchable as well show based data or not.
+
+
+Yeah. In terms of, Exploration. Yeah, if I were to use this system, I would Uh maybe wants to select a number of classes. Yeah. And for this selection, I would like to have this um, this this summary might have shown. Yeah. Okay. So maybe a list I was actually, um, Count up.
+
+
+Are you here that? I would really show it in the cluster Center. Yeah, so that you have the direct link to the actual Sexual cluster, you want? I want to visualize. Yeah. Otherwise, you would need to. Kind of uh, implemented in a way that it's an annotation. Yeah. Which again then it has to be linked to a cluster Center because you need to know to which classic belongs to again think of the case that these clusters are strongly overlapping.
+
+
+Yeah, what happens then? Okay. Yeah, maybe like you said I could have uh, this all of you um I'm not not yet sure but So we we need to to have some kind of hook. Yeah. Um, where we The overview visualization to the action data. Yeah. How would we do that?
+
+
+Because we can have, for example, one bar, which is very long and like, two bars, where you don't even see the tip because there's no data. Yeah. Um, and it's um, it's then shifted off center. Yeah. So, so, how can we keep can we visualize, uh, where is the the hook of this all of your visualization which we map this data?
+
+
+So, maybe we need some, I don't know, some small circle. Yeah. Um, which The easiest case, double premap to the cluster Center. And um, Also there you can think of an off-centered rendering? Yeah. So that uh yeah also Anya is happy. Um which is just dragging um this all of your visualization a little bit aside, but still establishing the visual link somehow And I can think of a, like, a textual link.
+
+
+So, for example, I could have like, cluster one a blue cluster, two, a red cluster, three green. And there I could, uh, just have tick boxes where I could enable for those specific clusters. And again, I could have another, uh, column, uh, where I could select two of them so that they show like in a comparison view.
+
+
+So, for example, I select for comparison, red and green check. And that would just show two side by side like only red, and green. Have the alignment problem solved and I could also have sorry. It's called hard to be an option. Um, however, I would like to see that how this this looks like.
+
+
+So, Want to ask you to do another mock-up, where you Just render that accordingly. In addition. Um, I would like to ask you. To integrating your in your mockups. Also like this. Complex around the data, maybe also in different layers. Um, in order encoded, in order to the frequency of the data we have in these areas, Um, and um, yeah.
+
+
+So for example, I'll put an allocation look like. Yeah. Okay, how could we run the text? In essence, this would tell me like, Um, and all of you visualization. Yarding more spatial sense in the two-dimensional spatial sense where we would just render this outer lines. Yeah, then you can, for example, in the next step integrate, your overview, visualizations with the bars.
+
+
+Yeah. And then you can go into further details and show their actual data as well. Yeah. Um, if you want, the intermediate level of your visualization, put your put a little bit off sentence. Yeah. I think the convection will not harm the overview but On these arrows stable? Yeah.
+
+
+Okay. Okay, got it. Uh, and like you said, uh, I think you mentioned, uh, what about like, more than, uh, three, four. Like we could also show more than three four. So, uh, how would I again do that? Not too much. I mean, uh, five, Uh, um, I'm maximum we know in the we are, okay, okay, got it.
+
+
+Because then, I mean, if you have like 10, um, of these features, What would you see there? I'm not sure whether it makes too much sensor and then your argumentation. To focus on those elements where you have like the largest deviations uh will just train a shaft. Most of these methods happening these elements which you show.
+
+
+One way would be to show those with the largest variations across all the clusters. Yeah, another way would be that. The user can select. One, two, three, four, or five elements of interest. Was just simply by check boxes. I want to zpm. I want to see age whatsoever. So maybe try to see.
+
+
+I think that would be easy to implement uh just the check boxes. This is this is kind of an exploratory visualization tool. Yeah. So basically we should provide as many degrees of freedom in the exploration as we can. Yeah. To to a point where we say, okay, yes you can combine it.
+
+
+It does not make really sense. Uh, oh yeah, But yeah, so you can can construct the visualization yourself. How you would like to see it how you would like to have it? Um, Thank you for such an explorative visualization. This makes most sense. Okay. Okay. And I mean, if you are talking about the degree of expiration or freedom, uh, what again, do you think about the selection idea?
+
+
+Where these are just selector points? And only for those points, we draw the cluster glyph. Would be even. Would allow more freedom, I think, but I don't know what would be disadvantage. Can't be of interest as well. It is. Just another way of doing the clustering in a way.
+
+
+Also basically we select elements of Interest. I would not Implement just uh like a single, the simple brushing. But for example, you may want to add this one outside outlier. Yeah. So you should be able to click on it and integrate it to your group. Yeah. And the classification is it's now plus 0, 1 and 2.
+
+
+Classification, which we directly get out of PCA. Yeah. I don't know. We have we have some uh sophisticated user knowledge here and when they know a specific element just does not belong to plus one and they should be able to be select it and compute these statistics. Um also for the selected ones.
+
+
+Yeah. The supports his thought of doing like? I'll exploration visualization. And one like idea that popped into my mind is that maybe uh, here in the legend, they could just click the blue class So that, that way they don't have, they don't have to select the cluster, but it gets automatically selected all convenience.
+
+
+This would be a master feature. For overlapping glasses. There, you cannot just track a box around. Uh you will never be able to select them. Yeah. Okay okay so I'll look into the legend selection thing.
+
+
+Okay. And, Well, another way to connect it to the CSV data, I think which also would add to the exploratory analysis thing where this would be in addition to everything just that they could just hover over a point and they could see the actual features of that point. So again, this could be easy to analyze, uh, why some point is an outlier or something like that.
+
+
+Yeah. Another uh feature uh, that will be the highest level of detail. Yeah. So that such that we really have the actual data of one specific element. Yeah.
+
+
+Yeah. Another feature uh, in addition to everything is also, maybe can you, can you go back? Oh, yeah, I mean, the least is like a ball of texts, maybe. Um, Could also think of Integrating here like a simple chart. I don't know. But the other hand you want to have the actual numbers.
+
+
+So and then what you could do, you could set it into the context of the average of all others. So if you draw the average for each value and then you make a mark for this individual point you selected and which level it has. So you can compare it to the overall Yeah, there's a good point there.
+
+
+So for example, in terms of age then you are like I don't know two three years higher or lower whatsoever you immediately um which is changing and Uh, in terms of the average, okay? Okay, got it. I kind of did that for a cluster selection thing but I think I could also incorporate it here.
+
+
+Instead of the real values. And one one thing, uh, one more thing I can think of, is that instead of having, like, a long list, maybe on top of the, both, the dim compare, I have a list of features present in the data set there, they just select the features of Interest.
+
+
+Let's say they select height weight age, gender and only those could be shown in the um in the glyph as well and here as well. You know, so that Here we are already in the highest level of detail so I would not reduce inclination but because at one state you want to see really this one detailment with all the attributes we have yeah, small Thing is we have here like you know, 20 features or whatsoever.
+
+
+So you really have to seriously scan those in the legal and my question might in a direction whether there could be a representation to show this for an individual data item. Yeah um Little bit hesitant. To kind of propose something because I mean it was really really quickly you see a parallel coordinates but again that you have to have the issue of where you have the max and how it relates Uh, you would need some other kind of interaction in order to have a on top of it and see whether this is except 87.4 whatsoever.
+
+
+And here you see it? Yeah, so Um, Let's leave it for the moment. Um, we come across some nice idea in this regard. One. Whenever you render numbers. Yeah, whenever you should pass. Eventually after the comma. Yeah so 50 comma zero zero zero years. Or series one. Yes. Um, how old is that?
+
+
+Nobody knows. Yeah, this is encounter intuitive. Yeah. Let's watch out where it makes sense. Oh wait, okay, um one digit up at home, makes sense. Four Heights. Here in Europe, everybody measures that in meters and centimeters knobs 1.6. Yeah. Um, And I've been spamming it with Commerce, You don't need it at all.
+
+
+Okay. Okay, so I would maybe, uh, not show like many decimal places because for different data sets, I would have to calculate. Okay? Height is standardly this way. For some materials, it would be it would be two data set specific I think. So maybe I just show like 0.1 or something like that.
+
+
+I would leave it for the moment. We bring the discussion to that once more at some point of time for the moment. I think it's it's uh, it's fun. It's here. Okay. Okay, camera. Sorry. My camera is not informed, so I don't know why.
+
+
+The camera I did yesterday as well. So, one more feature, I had Maybe I mean I can't really see anything so I don't know. Yeah, so for the statistics, I was thinking I had thought of something like this. I mean it's already implemented but uh, I don't know if I should keep it or if I should change it in some way.
+
+
+Uh, like, for example, they could select, uh, some points doesn't have to be a cluster, can be anything. The selection would then show this, which is kind of encoded in the earlier. Uh, Cluster glyph. But uh what do you think of this like they select this and this kind of changes in real time.
+
+
+So for example, from the points you selected, uh, The way it was, the highest compared to all the other points or the BMI was really high compared to all the other points. And again statistical information but I don't know what I thought, should I keep it? Should I um, let it go or For the different attributes we have.
+
+
+Now what is what is the Baseline? What's What's do you compare it to? And like all the other points. That are not selected by the user, like a deviation from the complete. All the points versus the selection you've made and compare those two and see. Okay is a way more than all the average of you selected or is it less so a deviation again.
+
+
+Um yeah it could give interest maybe we could also visualize it a little bit.
+
+
+Yeah, I think, I think this will be maybe interesting if we then have the, the full story if this information is necessary or not. Yeah, okay. Okay, let's keep that for the moment as well, but push it back to that, um, to a further discussion. Okay, um, Week, for a moments, you have enough material to do the implementation of the initial once integrated in your prototype.
+
+
+Once you're done with that. We continue with the discussion in Industrial because whenever you were visualizing distributions, well, Anyone knows to tell a story about that. Long one. Uh, okay, so that was about the dim compare the Dual view scatter plot thing. Uh, now about the second visualization that I had proposed was the Bardar chart which is basically a mixture of a radar chart and a bar chart.
+
+
+So, it could look something like this. Where From let's say the Disney dimensional reduction, I apply all the clustering metrics such as silhouette kallenge Carabash Davis, building others. And then again, I think I talked about this last time. I would then scale the features so that always higher means better.
+
+
+Uh, yeah. That could, uh, one disadvantage of that could of the scaling part would be that it might kind of distort the real world values, or for example, some metrics go from zero to Infinity. So, sometimes it might look like, very less compared to other, uh, Metrics. But yeah, the idea here is that the thing which we run into.
+
+
+Um, using that kind of charts is always like the video area until walked up to me. Yeah. So basically, um, just check out these bars in the bottom. Yeah. You immediately see which one is larger? Even for um, this tiny Between PCA and NPS it is into an area.
+
+
+Yeah. Where some quantities are higher and in the other side they are lower. Yeah. Then you you just have to guess whether this area is bigger or not. Yeah, so positional encodings in terms of speed, in terms of exterior, accuracies. Videos since we're working better in that very hard.
+
+
+Means for now, I would not see a reason. Why. Um, the mock-up on top would be superior to the one in the bottom? Uh-Huh. So the idea was that these are one single, uh, visualization where there's the areas, as you said, are harder to calculate. So that those would be plotted here.
+
+
+Uh so these are just corresponding at these values. Yeah, one is 75 for example. Yeah. This is a value which Aggregates for example now the four attributes you have in the chart on top with a single value. Yeah. So you have a visualization in the embedded space which is highly performant.
+
+
+Um, On the other ends, especially for small differences, you will never see the difference. Because we are simply not that good in comparing overlapping areas. Um, as we are in, in terms of comparing, like numeric changes in the position in the height in the position, right? Got it, got it.
+
+
+I mean, that's why I've always not the the biggest fan of this. Yeah. Radial. Uh, plots? Yeah, another point is Um, it will look completely different if you have like additional characteristics, which you, which you can integrate into that one. Yeah. And you have Holidays for that. Yeah. So here is four elements, you have some kind of As no diamond, the rectangular shape or whatever whatsoever.
+
+
+Giving more confidence. Yeah than It will be even harder to compare the different sizes of the regions which you actually want to do. Yeah, but this is where our representation in the embedding space is. To be very thirsty. Okay. And just one thing that, uh, maybe this is more helpful, just you can see one values, but maybe this kind of shows you Okay, exactly.
+
+
+Which of these uh let's say if they want to see what the kalinsky hairbrush index was they can tell by looking at the radar also that okay it was most for Disney and very less for the other two. So I I mean just this It is definitely easier to read, but if they want to kind of dig down into exactly which metric was higher or lower, maybe they could see it.
+
+
+Look, have a look at the bar chart. Uh, the radar chart Still you could render. For example, redundant index for all three methods in bar charts and then it's okay. Um, I mean, um, We are not. The type of guys which try to integrate as many information as possible into one chart yet just to make it complex, just make it fancy.
+
+
+Yeah. In the X of today, our High School has to be. Bring the information across as intuitively and As possible. Um, and this also means that you should not hesitate using similar visual representation. Yeah. When you can argue that, they make sense. Yeah, I mean make sense. Um, okay.
+
+
+Yeah, and uh, one more idea that I had again. Would like your feedback on this is somehow connecting this to the, uh, To the dim compare where the user selects some points. And for those selected points, this is calculated. But I don't think that How the implementation of that would look, I don't know even know if that's possible.
+
+
+Just an idea that I had And here again, there's might be a problem of the blank space or a negative space. Um, but yeah, that's just a disadvantage, I think. Um other than that, I think that's it for uh this Barnard chart. Okay, yeah, let's focus first on among the initial techniques, which we discussed Um, focus on their exploration aspect.
+
+
+And once we have that in place, we meet again, we have a look at the Prototype about this. Like how it plays together? And then figure out what we're doing with the highest level. And um, how um, we can visually compare the different Um, clustering techniques either in a very simple visual metaphor or maybe a more, most sophisticated one.
+
+
+Okay, got it. And Then like, should I start the implementation of at least? What all we discuss. For example, 1B the hovering and the I think it's okay to start the implementation now, right? I mean, most of it is kind of uh, in place but I think the code base is like so messy.
+
+
+I would should just start by creating a new one. Yeah. Okay. Fine for me. Yeah. Uh, and yeah, do you have any again? I know it's hard to tell. But, uh, according to the progress that we are having like, uh, what would you suggest should be the registration date or like the suggested, at least deadline for what I should be done with the thesis?
+
+
+Because, uh, I mean, it's been, uh, more than a year now, after the Bosch thesis, Let's uh, let's see. Um, the next meeting in this regard. Yeah. Okay. Once the functionality, how nicely can we can we explore the data? Um, I think the concept as such makes sense. Okay, the thing is now how quickly you are in the implementation?
+
+
+Yeah. Um, once we have We have a feeling of that we can, we can go the next step, okay? And if you want, for the next time, we can also submit to thesis already. Yeah. Okay. It's up to you, as you say. If you want to submit it already, next time, we can do it next time.
+
+
+Um, the suggestion would be from mindset that you just show what you have, awaited the next time. And, Prepare in parallel irrespective forms which the means of its needs that we have that in place and then I mean signing and submitting is done quite quickly. Okay. Okay. I mean, I agree.
+
+
+I would um, I wouldn't want to register the next meeting. I would maybe propose to you, and as you said, it's the deadline I can submit at any time, right. After register, you can already, um, gets the templates. Yeah. Uh, check out what's our, um, the requirements, what do you need uh, to provide.
+
+
+Yeah. Uh you you will have to provide your transcripts and all these uh things. Yeah. Okay. Um, so that we have cut in place and then we agree on the data when you pass by such that I can sign it. Yeah. Um and Stamp It and please send it to the leads office and yeah, and the time is running.
+
+
+Now, lastly could we just maybe if it's possible decide the next meeting date? And what, what would you expect from me? Starting the implementation and maybe finalizing the box? Yes, for the next meeting. I expect Um, to have that functionality. We just discussed in a prototype. Yeah. Um, As minimum, all the visual metaphors, which we which we discussed that we want to go for at the moment.
+
+
+As minimum also, Interaction Concepts absolutely like the selection of the different elements and that we have a nice storytelling. Yeah. Okay. Okay. Got it. Good. For um, I'm not sure where they are discuss that with you. All supported next time. Yeah. And in, in consideration of your thesis, think about research questions, what are the research questions you are going to answer in your Master's a thesis.
+
+
+Yeah. What was the novelty? What is what is the interesting thing? Yeah. So for example, how can we compare different clustering techniques uh, visually with each other? Yeah. This is this is like a very general question. You know, you should go a little bit more in uh in details in this regard.
+
+
+These research questions. We should also agree upon next time. Yeah. Okay. Okay and just, I mean, I did propose some research questions last time and I kind of A couple of students projects running. Oh yeah. So I'm sorry. No, no worries. I think I there's still some revision that needs to be done on these.
+
+
+So maybe next time exactly what we need. Yeah. Okay, so that we discuss this. Once more next time, whether this is what um what is matching our prototype. Whether it's covered. How is it covered in these kind of things? Yeah. Okay okay and then we can have like a reality check of where we are.
+
+
+Yeah. And this gives us a rough idea of deliberation which is still required. Yeah. Okay. Okay got it. Got it.
+
+
+To my understanding. I mean, yeah, we can register the thesis uh, in in the upcoming weeks. How why not? Okay. Okay, perfect. Uh, Yeah. And uh, should we decide that date or something like that? Is that fine? Um, no, we don't decide the date. Um, I would, I would rather ask you to provide the Prototype really in a nice and Polished way so that you can create with it.
+
+
+I don't mean for the registration. I mean for the next meeting, uh, the date. Yeah, yeah. Okay. Um, Such that we really have to prototype available to play around. Yeah, okay. Um only we can figure out what is missing. What is maybe not so smoothly connected. And to figure out if and where we need additional visual metal.
+
+
+So what we can do, Certain problems. So, I don't know how long this takes, okay? Um, you have to tell us. Um, but And the latest within a month, I would like to have the update. Yeah. Um, uh, if you're if you're faster approaches Pasta. But I think. We have very clearly laid out what what we would like to have.
+
+
+Yeah, and It's not about the implementation if you need some. Some hints in that regard. We can do that via email or whatsoever. Um, okay. I think we don't need another meeting. Um, now it's time to really put that in action. Okay. Okay. So I'll work on the Prototype, let you know when it's ready.
+
+
+Another thing, another thing which I would like to ask you is to explore also different data sizes. Yeah, not just the Yeah, with 30 000 items, maybe a hundred thousand items. Yeah. Um, with overlapping classes. Yeah, um to demonstrate Um, your functionality on at least two different data sets which are significantly different different in size.
+
+
+Um, with that we can we can have a look and try to estimate whether the method scales or not. Okay, got it. Yeah, sure. Okay. So Our next meeting should be at least around. Um, yeah. 11th of December maybe. Yeah, if we want to stick with Wednesday. Okay, sure.
+
+
+Uh Take this as a temporary. It's not decided. It's on exactly 11th, right? I'll tell you that, you know, when the Prototype is ready, but, uh, just as tentative, I'll book it as 11th. I already blocked this at this time, okay? So Wednesday 11th at 12 30. Okay. Okay.
+
+
+Got it. If you are done earlier, And let us know. Um, if not, then I would like to have an update at this particular day. Sure, sure. Got it.
+
+
+Sounds good. Yeah, perfect. Then keep pushing. Um, If you have any methods available, I have also loved today at six six in the evening up. So if you are calling fast, Yeah. Not possible. Hotels here. Just reach out to us. When you're done earlier, we need a couple of things to sort out the meeting date.
+
+
+Uh, but if we don't hear back from you on the 11th of December like this, Okay. Okay perfect. Thanks a lot. Okay, thank you very much, very much for your updates. Goodbye. Okay. Thank you. Have a nice day.

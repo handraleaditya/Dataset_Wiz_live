@@ -1,11 +1,11 @@
 console.log('Loading bardar-stacked.js file...');
 
 // Color scheme for metrics
-const metricColors = {
-    'silhouette': '#ff6b6b',  // Red
-    'calinski': '#4ecdc4',    // Teal
-    'davies': '#ffd93d',      // Yellow
-    'sdbw': '#95a5a6'         // Gray
+const stackedMetricColors = {
+    'silhouette': '#111827',  // Black
+    'calinski': '#4b5563',    // Dark Gray
+    'davies': '#9ca3af',      // Medium Gray
+    'sdbw': '#d1d5db'         // Light Gray
 };
 
 // BarDarStacked visualization class
@@ -16,17 +16,17 @@ class BarDarStacked {
         const bbox = this.container.node().getBoundingClientRect();
         this.width = Math.max(500, bbox.width);
         this.height = Math.max(600, bbox.height);
-        
+
         this.margin = {
             top: 20,
             right: 120,
             bottom: 20,
             left: 60
         };
-        
+
         this.chartWidth = this.width - this.margin.left - this.margin.right;
         this.chartHeight = this.height - this.margin.top - this.margin.bottom;
-        
+
         this.colors = {
             'pca': '#4e79a7',
             'tsne': '#f28e2c',
@@ -40,15 +40,15 @@ class BarDarStacked {
         } else {
             this.methodOrder = ['pca', 'tsne', 'umap'];
         }
-        
+
         // Initialize drag behavior
         this.drag = d3.drag()
             .on('start', this.dragStarted.bind(this))
             .on('drag', this.dragged.bind(this))
             .on('end', this.dragEnded.bind(this));
-            
+
         this.initSVG();
-        
+
         // Draw charts if data is available
         if (data) {
             this.drawRadarChart();
@@ -59,7 +59,7 @@ class BarDarStacked {
     normalizeMetric(value, metricName) {
         if (value === undefined || value === null) return 0;
 
-        switch(metricName) {
+        switch (metricName) {
             case 'silhouette':
                 // Silhouette ranges from -1 to 1, normalize to 0-1
                 return (value + 1) / 2;
@@ -158,7 +158,7 @@ class BarDarStacked {
         // Get the methods and metrics from the data
         const methods = this.methodOrder || this.data.methods || ['pca', 'tsne', 'umap', 'mds'];
         const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
-        
+
         // Define method colors
         const methodColors = {
             'pca': '#4e79a7',
@@ -166,7 +166,7 @@ class BarDarStacked {
             'umap': '#59a14f',
             'mds': '#e15759'
         };
-        
+
         // Define method names for display
         const methodDisplayNames = {
             'pca': 'PCA',
@@ -174,10 +174,10 @@ class BarDarStacked {
             'umap': 'UMAP',
             'mds': 'MDS'
         };
-        
+
         const angleSlice = (Math.PI * 2) / metricNames.length;
         const maxRadius = Math.min(this.width * 0.12, this.height * 0.25);
-        
+
         const rScale = d3.scaleLinear()
             .domain([0, 1])
             .range([0, maxRadius]);
@@ -190,7 +190,7 @@ class BarDarStacked {
         for (let level = 1; level <= gridLevels; level++) {
             const radius = (maxRadius * level) / gridLevels;
             const scale = (level / gridLevels).toFixed(1);
-            
+
             // Draw grid circle
             this.radarSvg.append('circle')
                 .attr('cx', 0)
@@ -200,7 +200,7 @@ class BarDarStacked {
                 .attr('stroke', '#e5e7eb')
                 .attr('stroke-width', 1)
                 .attr('stroke-dasharray', '2,2');
-                
+
             // Add scale label
             this.radarSvg.append('text')
                 .attr('x', 2)
@@ -212,8 +212,8 @@ class BarDarStacked {
 
         // Draw axes with improved label positioning
         metricNames.forEach((metric, i) => {
-            const angle = angleSlice * i - Math.PI/2;
-            
+            const angle = angleSlice * i - Math.PI / 2;
+
             // Draw axis line
             this.radarSvg.append('line')
                 .attr('x1', 0)
@@ -225,17 +225,17 @@ class BarDarStacked {
 
             // Format the metric name
             const formattedName = this.formatMetricName(metric);
-            
+
             // Calculate label position with balanced distance
             const labelDistance = maxRadius * 1.4;
             const labelX = Math.cos(angle) * labelDistance;
             const labelY = Math.sin(angle) * labelDistance;
-            
+
             // Determine text anchor based on position
             let textAnchor = 'middle';
             if (labelX < -maxRadius * 0.1) textAnchor = 'end';
             else if (labelX > maxRadius * 0.1) textAnchor = 'start';
-            
+
             // Add a background rectangle for better visibility
             const textNode = this.radarSvg.append('text')
                 .attr('x', labelX)
@@ -246,7 +246,7 @@ class BarDarStacked {
                 .style('font-size', '12px')
                 .style('font-weight', 'bold')
                 .text(formattedName);
-            
+
             // Add a white background to make text more readable
             const bbox = textNode.node().getBBox();
             this.radarSvg.insert('rect', 'text')
@@ -257,7 +257,7 @@ class BarDarStacked {
                 .attr('fill', 'white')
                 .attr('fill-opacity', 0.7)
                 .attr('rx', 2);
-            
+
             // Bring text to front
             textNode.raise();
         });
@@ -265,12 +265,12 @@ class BarDarStacked {
         // Draw radar areas in reverse order (last method on top)
         [...methods].reverse().forEach((method, index) => {
             const methodData = this.data.metrics[method];
-            if (!methodData || !methodData.normalized_metrics) return;
-            
+            if (!methodData || !methodData.raw_metrics) return;
+
             const points = metricNames.map((metric, i) => {
-                const angle = angleSlice * i - Math.PI/2;
-                // Use backend's min-max normalized values (0 to 1, best technique gets 1)
-                const normalizedValue = methodData.normalized_metrics[metric] || 0;
+                const angle = angleSlice * i - Math.PI / 2;
+                const rawValue = methodData.raw_metrics[metric];
+                const normalizedValue = this.normalizeMetric(rawValue, metric);
                 return {
                     x: Math.cos(angle) * rScale(normalizedValue),
                     y: Math.sin(angle) * rScale(normalizedValue)
@@ -290,21 +290,21 @@ class BarDarStacked {
                 .attr('fill-opacity', 0.2 + (index * 0.1)) // Increase opacity for methods on top
                 .attr('stroke-width', 2);
         });
-        
+
         // Add a legend below the radar chart with proper spacing
         const legendY = maxRadius + 60; // Increased spacing
         const legendStartX = -(methods.length * 70) / 2; // Center the legend with more space
-        
+
         methods.forEach((method, i) => {
             const legendGroup = this.radarSvg.append('g')
                 .attr('transform', `translate(${legendStartX + i * 80}, ${legendY})`);
-            
+
             legendGroup.append('rect')
                 .attr('width', 15)
                 .attr('height', 15)
                 .attr('fill', methodColors[method])
                 .attr('rx', 2);
-            
+
             legendGroup.append('text')
                 .attr('x', 20)
                 .attr('y', 12)
@@ -328,52 +328,53 @@ class BarDarStacked {
     drawStackedBarChart() {
         // Clear existing content
         this.barSvg.selectAll('*').remove();
-        
+
         if (!this.data || !this.data.metrics) {
             console.error('No data available for bar chart');
             return;
         }
-        
+
         // Get methods from data
         const methods = this.methodOrder || this.data.methods || ['pca', 'tsne', 'umap'];
         const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
-        
+
         // Define method colors
         const methodColors = {
             'pca': '#4e79a7',
             'tsne': '#f28e2c',
             'umap': '#59a14f'
         };
-        
+
         // Define method names for display
         const methodDisplayNames = {
             'pca': 'PCA',
             'tsne': 't-SNE',
             'umap': 'UMAP'
         };
-        
+
         const barHeight = 34;
         const barSpacing = 16;
         const columnWidth = this.barColumnWidth || (this.chartWidth * 0.45);
         // Allocate generous width to bars while reserving space on the right for the Sum column
         const availableWidth = Math.max(280, Math.min(460, columnWidth - 140));
-        
-        // Prepare data for stacked bars (use backend normalized metrics if available)
+
+        // Prepare data for stacked bars
         const stackedData = methods.map(method => {
             const methodData = this.data.metrics[method];
             const metrics = {};
             let sum = 0;
-            
+
             metricNames.forEach(metric => {
-                if (methodData && methodData.normalized_metrics) {
-                    const normalizedValue = methodData.normalized_metrics[metric];
-                    metrics[metric] = normalizedValue ?? 0;
-                    sum += normalizedValue ?? 0;
+                if (methodData && methodData.raw_metrics) {
+                    const rawValue = methodData.raw_metrics[metric];
+                    const normalizedValue = this.normalizeMetric(rawValue, metric);
+                    metrics[metric] = normalizedValue;
+                    sum += normalizedValue;
                 } else {
                     metrics[metric] = 0;
                 }
             });
-            
+
             return {
                 method: method,
                 displayName: methodDisplayNames[method],
@@ -381,12 +382,12 @@ class BarDarStacked {
                 sum: sum
             };
         });
-        
+
         // Create scales
         const xScale = d3.scaleLinear()
             .domain([0, 1]) // Normalized metrics are 0-1
             .range([0, availableWidth]);
-        
+
         // Draw stacked bars
         stackedData.forEach((methodData, i) => {
             const barGroup = this.barSvg.append('g')
@@ -395,7 +396,7 @@ class BarDarStacked {
                 .datum(methodData.method)
                 .style('cursor', 'grab')
                 .call(this.drag);
-            
+
             // Draw background
             barGroup.append('rect')
                 .attr('x', 0)
@@ -404,21 +405,21 @@ class BarDarStacked {
                 .attr('height', barHeight)
                 .attr('fill', '#f3f4f6')
                 .attr('rx', 4);
-            
+
             // Draw stacked segments
             let currentX = 0;
             metricNames.forEach(metric => {
                 const value = methodData.metrics[metric];
                 const segmentWidth = xScale(value);
-                
+
                 barGroup.append('rect')
                     .attr('x', currentX)
                     .attr('y', 2)
                     .attr('width', segmentWidth)
                     .attr('height', barHeight - 4)
-                    .attr('fill', metricColors[metric])
+                    .attr('fill', stackedMetricColors[metric])
                     .attr('rx', 2)
-                    .on('mouseover', function(event) {
+                    .on('mouseover', function (event) {
                         // Show tooltip with metric details
                         const tooltip = d3.select('body').append('div')
                             .attr('class', 'metric-tooltip')
@@ -443,13 +444,13 @@ class BarDarStacked {
                             .style('left', (event.pageX + 10) + 'px')
                             .style('top', (event.pageY - 28) + 'px');
                     })
-                    .on('mouseout', function() {
+                    .on('mouseout', function () {
                         d3.selectAll('.metric-tooltip').remove();
                     });
-                
+
                 currentX += segmentWidth;
             });
-            
+
             // Add method label
             barGroup.append('text')
                 .attr('x', 10)
@@ -459,7 +460,7 @@ class BarDarStacked {
                 .style('font-weight', 'bold')
                 .style('font-size', '12px')
                 .text(methodData.displayName);
-            
+
             // Add sum label well to the right of the bar
             barGroup.append('text')
                 .attr('x', availableWidth + 70)
@@ -471,7 +472,7 @@ class BarDarStacked {
                 .style('font-size', '13px')
                 .text(methodData.sum.toFixed(2));
         });
-        
+
         // Add title for sum column
         this.barSvg.append('text')
             .attr('x', availableWidth + 70)
@@ -481,22 +482,22 @@ class BarDarStacked {
             .style('font-size', '12px')
             .style('font-weight', 'bold')
             .text('Sum');
-        
+
         // Add legend for metrics below the bars
         const legendY = stackedData.length * (barHeight + barSpacing) + 20;
         const legendGroup = this.barSvg.append('g')
             .attr('transform', `translate(0, ${legendY})`);
-        
+
         metricNames.forEach((metric, i) => {
             const legendItem = legendGroup.append('g')
                 .attr('transform', `translate(${i * 80}, 0)`);
-            
+
             legendItem.append('rect')
                 .attr('width', 12)
                 .attr('height', 12)
-                .attr('fill', metricColors[metric])
+                .attr('fill', stackedMetricColors[metric])
                 .attr('rx', 2);
-            
+
             legendItem.append('text')
                 .attr('x', 16)
                 .attr('y', 9)
@@ -521,10 +522,10 @@ class BarDarStacked {
     dragEnded(event) {
         const barHeight = 40;
         const barSpacing = 20;
-        
+
         // Get all bar groups and their current positions
         const positions = [];
-        this.barSvg.selectAll('.stacked-bar-group').each(function() {
+        this.barSvg.selectAll('.stacked-bar-group').each(function () {
             const transform = d3.select(this).attr('transform');
             const y = parseFloat(transform.split(',')[1].slice(0, -1));
             positions.push({

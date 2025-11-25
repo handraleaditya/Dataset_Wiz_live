@@ -1,0 +1,742 @@
+﻿Okay.
+
+
+Okay.
+
+
+Nice to meet you.
+
+
+Uh yeah. Cloud engineer. Devops kind of, yeah.
+
+
+Oh yeah, that's correct. That's what we discussed last time. Yeah.
+
+
+Uh no I just had created like a small slides to just recap. What we went through and even like some requirements or maybe give you more insights into what we are doing or something. Yeah. But uh, should I share it now or Or I, I mean, Oh, okay. Okay, I'll just quickly go through it because it's like 10, 15, slice.
+
+
+I think, Here. Okay. Just give me one minute.
+
+
+Uh, yeah. Can you see my screen?
+
+
+Okay, perfect.
+
+
+Okay, I just I just made some slides put together something so that you have more of an idea of what we are currently doing. Uh, so let's start with the what we are doing and what we plan to do. So, uh, the plan is to have a Source platform.
+
+
+That would be a B2B platform that offers like a kind of suite for fashion. E-commerce retailer. So, for example, a brand, some clothing brands, like h m or uh, they they would be using our platform to firstly generate e-commerce, photo shoots. So, for example, uh, Right now, they do like physical photo shoots.
+
+
+But the plan is that they would come to our platform and they would generate like photo shoots for their products. For example, let's have a shirt. They would start by uploading the product and we would give them AI generated photo shoots and other visual content. For example, doesn't always have to be clothes.
+
+
+It could be like, purses, or bags or shoes, for example. And another thing that they could do on our platform would be to uh do like the product description page generation. So for example, product description Pages uh the description text on. Listing of a shirt. For example, this Shortest suitable for Autumn or something like that because that is also a pain point faced by the people in the industry.
+
+
+And so since it's like a suite of tools, we also plan to offer additional features that are again, pain points that the industry is currently facing. For example, the garment color swap or relating the image or even lookbook generation lookbook would be like a fashion catalog where they display their products for.
+
+
+Sales summer sale for example, And our Focus like we are targeting like high-end luxury Brands and we really want to get that uh high-end fashion photography aesthetic. And uh, secondly, why are we doing this? So firstly, it would be faster than traditional photo shoots. It can take sometimes months or uh even two months to do all the planning for the photo shoot.
+
+
+Whereas here you could the idea is to generate the photoshoot images in like a few minutes diversity and representation. For example, sometimes the some photo shoots the models that they use might alienate some Target customers of the clients. So here we can Have a greater representation of the target audience.
+
+
+It's also cheaper than the traditional photo shoots. So it takes, uh, around 5 000 to 30 000 dollars a day for, uh, real life, traditional fashion photo, shoot. And here it would be, uh, way cheaper. And also, yeah, let's plan required. It doesn't take months to schedule a photographer to hire a model and stuff like that.
+
+
+And finally, like a faster go to market like, Don't have to wait for the images to be processed and like, for weeks, for example. So this is like the kind of general idea of what parallel pictures is planning to do.
+
+
+Uh, yeah. So the current plan is that uh, we would have like some kind of credit system where users would spend credit. It's it would be a subscription based model for stopper and then they would get like some kind of credits where uh each photo shoot or each even each regeneration would be charged.
+
+
+Uh so that's the kind of monetary plan right now.
+
+
+Uh, yeah sure.
+
+
+Yeah, true. That's correct. And uh traditionally like you can't do like regeneration immediately but with this platform you could do, you know, you could change. It immediately without having to redo the photoshoot. But yeah. So a general flow would be a user, goes to our platform and uploads their garment image, and then we would have a selection or a roster of AI generated models.
+
+
+So, for example, as you can see them here, and then they would choose one of the models. And finally, we they would get an output as the final photo shoot. So for example, their model selected model and the code that they uploaded, this is kind of like the basic idea.
+
+
+Um, yeah. Just to give you some visual examples of how it actually looks like. So, here on the left, you can see, uh, this is a actual hoodie from a client of ours. And here are the three AI generated. So this model is a generated and we have like three views of her.
+
+
+So after the. So this would be the input, the clothing, garment and the AI generated models, which the user just selects. And then the as output, they would get the hoodie, one on the, um, on the ASN data model as an output. So this would be like a photo shoot With some different kind of clothing.
+
+
+And even here, even complex clothing. Detailed clothing can be done so and all of these are like real world examples from the clients that we have already worked with. And not only a product, like, Fashion like, garment photography. We also do a campaign imagery. So, here we have generated, like, a campaign imagery for MCM, which is like a high quality luxury brand.
+
+
+So, currently we are working on this where they have like, themes, like underwater or over the sea, or even Mars, uh, a Mars based team that they had. So, all these images are like AI generated as well.
+
+
+So not not necessarily. It might look like the photo is just placed in the background, but it's actually also AI generators. For example, if you zoom in closely, uh, you'll see details that are kind of, you know, not exactly what's in the, uh, what's in the original photo. So all these are even the bags are AI generated by using, uh, we train like a Lora on the images of these bags and then we generated them both.
+
+
+Like, it's not like just a AI background is generated. Yeah.
+
+
+Yeah, let's say the products. Yeah, yeah. We do. Yeah. And this is like, a relatively new method. We are testing out where we, uh, just fine-tune an image generation model. Uh, but yeah. Uh so this is the method I was talking about uh, it's called Laura. But for example, these are again some Brands that we have worked with like real world examples.
+
+
+And in this case, uh, there's no Specific model image that they choose like we generate. Cloth and the model itself in one shot. So this would be a different than I'll get into the details and make it clear later. And so, how would we do it? So, There's a field of research called virtual try on models.
+
+
+Which exactly does this where they were basically made for end users like customers to see how a shirt would look on them. So the idea here we are using is that we are already creating the models as well. So it's not the end user customer that uploads their own photo.
+
+
+We just have age and written bottles and then we use these virtual try on models to do the Garment transfer. Not just our Showtime models. We also do fine tuning. We also fine-tune image generation models like flux sdxl. These are just the latest state-of-the-art image generation models, AI image generation models.
+
+
+And for the, For the content or the product description, we are planning to use large Vision language models such as lava Phi or call vlm So for example, the users will upload the image of whatever product they have and then our AI would generate the descriptions such as uh you can see here features file delivered selling tips and so on.
+
+
+And as I mentioned, there's like two methods to uh, do the photoshoot generation. Let's say first one was uh uh. Virtual ground models where we give the Garment image and a base model image. Then we put the garment onto that image but there's also another method that we are testing and Which is kind of better than the over short run method, which is called Laura.
+
+
+So basically you just fine tune a image generation model. So for example the image generation model doesn't know uh this woman, right? So what we do is we give Photos of this woman so that the image generation model learns the concept of her. So then when you enter that it would generate something like this.
+
+
+So here the processes we generate, we train a Laura of the bottle. We train a Laura on the Garment images that the client has provided, and finally, we do prompt based Generations. So for example, I would say, blonde woman XYZ are wearing the whatever word I have set for the Laura.
+
+
+So then this would be the output of the The final output. I hope it's like not
+
+
+Uh yeah so we just referred to it as right now. Yes we say AI fashion model. This would be an AF fashion model and the actual thing would be just a machine learning model or the AI model. I'll make sure to differentiate between those two. But yeah, and if you have questions at any time, Please, please just let me know.
+
+
+Uh yeah yeah. And then we would give it a prompt and generate the final result whereas with the virtual try on models it's you just give the two images, the image, you want the cloth to be applied on and the Garment image and it Output of that. So there's like differences, there's like pros and cons of both methods.
+
+
+So for example, with Laura's you have to do a bunch of pre-training. So for example, the client comes to our sauce, they would have to upload their garment images and we would have to do some training. Uh so they would have to wait a bit. Whereas, with virtual models, you don't have to wait a lot because there's no training involved, it's like, uh, zero shot training, where it just sees and processes and gives you an output.
+
+
+But here the quality with Laura is better, and for example, Some, the clients want the same model in like different poses different angles and stuff like that. So with a virtual Trend models, it's harder to get like three images that look like the same model. First generate them. And then add the clothing onto it, even the lighting of the clothing, the quality realism of the image is affected.
+
+
+So loras are like kind of better than that, but there's also disadvantages to Laurels where Or really complex or small logos are sometimes not properly regenerated. It's even a problem with virtual Tran models, but There's like currently we are exploring both the methods and one big problem with virtual Trend models is their licensing.
+
+
+So, the model switch perform, really good. Have a non-commercial license which is, of course, not desirable by us. Uh, but yeah, I'll get Uh, so virtual Trend models, there are many available, so all the good ones, all the good open source ones have like non-commercial licenses, so we can't exactly use those.
+
+
+Uh, so maybe we can, uh, train our own model, uh, gather our own data data set inspired by the architecture of, uh, sheet of the art models and, uh, generate our own virtual trial model, which is not, of course, uh, not a simple task, but it is Could proceed.
+
+
+Uh, so this again, uh so we are also planning to do full. Looks because the clients the fashion companies, you know, they want to show off their full collection, for example their bag their shirt their uh shoes or even pants. So for here with Laura's it's uh possible to do this because in Virtual uh Triad models.
+
+
+It just supports like a t-shirt and maybe sometimes pants, but here you can do uh, Laura of the bag. You can train the lower of the shoes and use them together to create a full look. So, for example, even these two images are like AI generated images. Uh, the two left images are like real world, inputs, uh, real world products as well, so, here you can see, we can do both the back and the shirt, for example.
+
+
+Yeah, let's look at like what are the current challenges that we are facing? Uh, so for example, first one would be like the government accuracy. So, for example, sometimes due to the nature of generative, AI models, the results might contain hallucinations. So, for example, there might be four buttons installed or five, or there might be some random pocket which might not be there.
+
+
+So these are can these. I would refer to as hallucinations or artifacts which often occur. Yeah, in both of the of these methods. Yeah, sometimes so the Garment image that the user might provide might be shot in a photo studio. Let's say, but the AI model image might have some different lighting conditions so sometimes the colors are not like super accurate.
+
+
+The shade of pink might be a little bit higher or a little bit lower. And uh, yeah I said before really small logos or like complex patterns are very hard for uh, diffusion models to recreate or even uh grocery on models. We are fishing is like the really small details, or like some fine prints or like logos kind of are represented, but they are not really accurate to what, what's present in real life.
+
+
+And uh, yeah another
+
+
+Yeah. Yeah, I mean, and this was like exactly what we are doing because this was, I think, uh, currently given the state of things, this would be the best approach, you know, have some kind of human in the loop which does like the post-production or photoshopping. So right now uh even for the some campaigns we have done, we did take the help of like post-production uh like external photoshoppers.
+
+
+And uh, so the current plan is to even include that in the pipeline. So, for example, Images. And then they would maybe select the ones that they like and they would get sent to like these photoshoppers and these photoshoppers specialize in this. So for example, they do e-commerce imagery.
+
+
+They know how to change colors, how to like tweak logos and stuff like that. So it is uh also currently what we are doing and plan to do and maybe maybe I'll just puts us ahead of like other competition. You know who might not give like the high-end results.
+
+
+And as a client it's obvious that you would want something which is completely accurate, you know, otherwise the client might be yeah. Dissatisfied there might be return rates might grow higher and stuff like that. So yeah, really good point. And yeah, we are currently also doing that and we also plan to include that in the final box.
+
+
+So
+
+
+Generation models are getting better so the current models like flux, it's an age image generation model. It can do text pretty well. But that doesn't mean that just by using it, we get like, perfect logos, you know? But yeah, the technology is also moving. But I think right now it is it makes sense to use like a Photoshop or a human in the loop.
+
+
+Let's say, Uh, so Yeah, and character consistency is also a problem. As I said, uh, let's say we want like some model from three different angles. A front aside a back, which is kind of common in e-commerce imagery. So there, uh, maybe from the front, the guy looks like someone, but from the side image, he the resemblance changes a bit and he looks like a completely different person and the bra.
+
+
+Of course, the clients don't want this. So character consistency, and sometimes like the posing. So for example, The posing might be a little bit tilted, some client might want a straight, uh, 90 degree. Perpendicular posing, or maybe the hands are in the pocket. Sometimes they might not want that.
+
+
+So that kind of posing is also a challenge. So, with the Laura's character, consistency and posing are, uh, not that difficult, but with virtual term models, it's kind of a problem. As I said before the non-commercial licenses for some virtual term models, limit the options that we have. So all the good ones, uh, the two best ones right now are idmvton and cat Viton and both of them have like non-commercial licenses.
+
+
+I've seen some small startups, like some websites using these models like brilliantly. I think We can't do that as we might get sued, you know? Or yeah, it's unethical.
+
+
+Yeah. Yeah. Yeah sure.
+
+
+Uh no not exactly. So the plan is that we would offer like a selection of models. The clients would be able to just uh select from that. So they won't be able to do, you know uh blue eyes brown model. They can just select from the offering that we have and internally we train the uh fashion model Aura.
+
+
+So the user doesn't see anything the user just sees upload button, select the model and internally we mix the garment Laura and the model Laura and we generate uh the final images and with Laura, so character consistency is not a problem. Because, The model knows how the person looks from all the sites because we train it using the pictures uh different pictures from different angles.
+
+
+So yeah, they they won't be able to do the prompts, like you said, like small bases or something like that, they can just select from From the selection. But yeah we are also exploring the possibility to give them like control of some prompts. So for example they can select the model but they can maybe type.
+
+
+Okay. He's standing in uh Forest environment or something like that but again it's not uh it's not solidified or anything. It's just an idea right now. Okay. Yeah. So uh training our own architecture as I said before, it's also something that you need to like gather a huge data set or if you want to train.
+
+
+Um, What should we try on model? And yeah, So currently we are also facing the challenge of uh like Computing, how many like exactly resources we would require. So for example, right now, all the process done is like manually we just set up some instances in some Cloud like runport or something.
+
+
+And we just do like the inference let's say but how much exactly it would cost to do one training or generate one photo shoot? Those kinds of factors are like not finalized yet as the Yet, what would work best, you know, the lower technology which is more compute intensive, or the virtual Crown which is less computer intensive.
+
+
+But gives like lower results so exactly paying and which gpus we would be using even right now. I if even if I calculate what how much time it takes or whatever, in the final deployment version production, version, I don't know what gpus we would use. What kind of other cloud services or what other costs you would incur.
+
+
+So that's another problem that you have. And right now it's just uh, me working on People to come and like like as you said front end developers data center, small Engineers score Engineers Etc. Really one challenge right now or is the automation part. So, as I mentioned before, it's all a manual process.
+
+
+Right now, we are using multiple tools that separately but we for the final Stars, we would need to automate all of this. Combine all the different. Components of the system into a single. A single architecture let's say. Ah, so let's talk more about the technical part, maybe about the sauce.
+
+
+So the front end, right now, right now we have a website at parallelpictures.ai, uh, maybe send you the link later. Here. It's right now it's just a landing page and Could even show you. Yeah, right now it's just the next year's landing piece that we built with maker. Join the weakness option.
+
+
+Like, we have like a gallery. Some features like case studies of what we did with real world plans and maybe a wait list. Uh, there's also like a small front-end where user can upload garments, but it's just a decorative front-end. Let's see right now, uh, we adjusted it off to give like the weightless.
+
+
+And let me just go back to these things. Okay, so uh, the front end part would be right now, it's next. Yes. And I think uh even for the final production ready version, we are planning to do it in next years which is like a JavaScript framework For the back end part.
+
+
+Be applying to use Django as all the code we use right now, even all the latest, like, AI code ml code is mostly in Python. So, all of the Django is also, uh, back-end Library in Python. So we would benefit, uh, from using the Django and its production ready like stable, uh, Um and for hosting uh egg this is probably your an expert in this.
+
+
+I don't know much about this but maybe something like AWS or gcp or something similar. We would use whichever is suitable. Whichever you question. Maybe is better. And something like stripe or link and like gpus I don't know how much you have expertise in this but yeah. Some some kind of like beefy graphics cards such as a100s or h100s or something similar.
+
+
+We would need for the sauce.
+
+
+Oh yeah.
+
+
+Uh-Huh. Okay.
+
+
+Yeah, make sense. So I think it makes sense to, like, solidify, like what exact architecture, what exact competitions, we'll be doing so that we can Decide what GPS to use. Let's hope those are available. You know.
+
+
+Just a small basic diagram of how it would look like using like some kind of virtual climate transfer. So for example, first we would build like a AI model roster so that the users can select the AI fashion models. So for example, we would have like some Given to a base model in a generation.
+
+
+So for example, something like stable diffusional flux where this basically just means generating the models that the clients would see and select, you know? So then we would store all the base fashion model images in some kind of data sets then as an end user. Comment, um, click on our site and upload like their garment image and select from the selection of like fashion modules that they want to use.
+
+
+Once that is made, that selection is made. It goes on to the virtual Garmin transfer, where it would be like a custom model, that would do the Garment transfer and it would give you the output but that will be like unprocessed. Let's say so for example, then we would need to do post processing to that output that includes upscaling.
+
+
+Not exactly by the Photoshoper but upscaling then Photoshop to fix like the some imperfections in the image. Maybe uh, the one color changer stuff like that and finally like quality control. So yeah. Um so only the good outputs which say will be shown to the user but again there's another problem here where
+
+
+The user because it may you know, give a bad impression of Our product that's here. Maybe they see some kind of random button somewhere and they completely lose faith in the product. But otherwise we can't also give all the generated outputs. The photoshoppers because that would be a waste of resources.
+
+
+Only the ones that the client likes to be sent forward. Maybe should be sent forward. This workflow is kind of to be yet to be decided but this is the current just a small idea and then they would get a final output image on the SAS. Just our basic diagram.
+
+
+Oh wait. Uh, let me reshare my screen. It's because I am on the diagram. Okay, just give me a sec.
+
+
+Just a second.
+
+
+Can you see anything now?
+
+
+Oh, okay, okay, so sorry for that. I'll just maybe quickly go through it again. So here, uh, we would first generate the base model base, fashion model images, and store them in some kind of database. Here, the end user would
+
+
+Uh, no. So Uh, yeah. So, uh, this would be, uh, the kind of architecture we would follow if we want to use a virtual garment transfer like, uh, virtual Triant model. So, here it would, this would this process would be done, um, not in real time, but, uh, done previously.
+
+
+And just, yeah, just this database would be ready so that the users have some kind of choosing. So, for example, we would, uh, let's say have an Asian model we would generate like front side back images, like multiple varieties of that and just store it in the database. So, let's say, if the end user wants to uh, Some kind of they are targeting like an Asian market or something, they'd select the model from that.
+
+
+And then we would use that image in conjunction with the Garment image to give a final output image. So yeah, I I wouldn't say it's like reactive If that's what you mean by that, but yeah.
+
+
+Uh-Huh. Yeah I think your repository is like the perfect Portuguese here. So yeah. And then in In advance. Let's see. Yeah, good.
+
+
+Hmm. Okay.
+
+
+Yeah, yeah, that that's correct. Yeah and uh yeah I think uh this is again where Laura versus virtual garment transfer comes into place because here we know what images look good. And we would do the quality control and put them into the repository. But with the Lora Happens in real time, like the generation happens in real time.
+
+
+So there's more chances of The, it being like a Not non-ideal output. Maybe some I I is like weird you know, or maybe the face is kind of blurry or something like that. So those kinds of mistakes would be um, introduced in the Laura method. I will also have a small again diagram for the Dora method as well.
+
+
+But yeah, currently Yeah, this one. This is like the what we are we were planning. And yeah, the user would get Select maybe which images you send forward to the photoshoppers and then they would do like the remove some imperfections. Maybe. Uh so the upscaling is we applying now to do it like automatically in our system as well.
+
+
+So it won't be here but yeah then the Photoshoper would do the Like, enhance the image and then the final output would be shared to the end user on like the SAS. Let's say,
+
+
+I mean you're correct in that and maybe if we build our own like custom architecture model, we could use the data from the photoshoppers like the final. Uh, To like, improve the model. But yeah, like I don't think like currently the models like idmbiturn are like online learning, you know, online learning would refer to like continuously.
+
+
+It would improve based on the results. Maybe maybe you can still like retrain the model so that the results are improved. But yeah, it is, of course, like a really good idea to, you know, show all the Final images and, you know, retrain the model so that just to improve it.
+
+
+Yeah, even I would have to look into it. Yeah.
+
+
+Hmm. Uh, so Yeah, here. The plan was that only the base images to be like fashion model images to be in the repository, so, Uh, once the government transfer is being done, the final output image, if we put that in the repository, Yeah, I don't think it would be of any use, right?
+
+
+Do you know what I mean? Like this repository only contains like fashion model base images, where we put on the new garment. If we put this image back into the repo, Not sure. Do you know what I mean?
+
+
+Uh, yeah. Yeah, you're right. Yeah. Yeah. And if we were doing like some facial, uh, Replacements or like improvements then I think. Yeah. What you said was correct. Like, put that in back in there. Yeah. Okay. So this was a just a general. Small diagram that I made. So, yeah, let's maybe talk about like currently where we're signing.
+
+
+So as I said, we have explored, like many virtual Tron models. The best ones are like, uh, IDM vitron and cat Veeton. Unfortunately, both of these have like a non-commercial licenses. There's many others, which do have commercial licenses, but maybe the outputs aren't as good quality as Ones. And we are also currently exploring a Lora based method.
+
+
+So the images I showed you with the hoodie and we were generated using the Laurels. But with Laura's again, the small prints, the fine details. There's advantages and disadvantages to both both the methods. Also have generated like a proper campaign imagery. Even videos we have generated and like photo shoots for multiple like clients right now.
+
+
+So, we are like having some traction, and like some client build clients built already. And yeah right now. So it's all manual. So there's not like some automated thing. I mean If you consider a virtual fan automated then. Yeah, but right now it's like I have to like Spaces to see, like, what images are good, what prompts, what settings to do.
+
+
+So it's all like manual right now. So it would be have to be automated. So, for example, with the Laura base method, we would have to have some default prompts that automatically get processed. When the user inputs the image and we automatically add like three views. For example, all that is done being done manually but we in the future, it needs to be like automated And multiple Lake components.
+
+
+Like tools are being used. For example, virtual term model, then for the upscaling, a different model is being used or maybe. So sometimes we also do like fish restoration. So sometimes the eyes come out looking weird or the lips are weird. So we also have like multiple components that are being used separately.
+
+
+So one output, I take, I give to the second one, but all these need to be combined under a single like program or like a single pipeline. Let's say, Uh, external photoshoppers, we are using like some freelance Photoshoper based in Thailand who specialize in in these kind of touches that removing artifacts changing the color of the garments as most of the Garment color.
+
+
+Change is like done digitally. They don't like, do photo shoots for all the colors that they are offering but yeah, this is like the current state And yeah if if we were to do a lower pipeline, it might look something like this. Uh so firstly, the user uploads, the garment images.
+
+
+So Laura's work best when there's like some multiple images, but they also work when there's like one or two images. Uh, so the client would upload the whatever images of the Garment that they have, and then we would do the Laura training. So, for example, uh, after training Alora, we get like a small file like 1815 MB.
+
+
+Which, which we can refer to as Laura. So, once we train like the garment Laura and then we also have like Again, a repository of fashion model or so, for example, it could be like a Indian model or like a European male model or a Spanish, female model, or so.
+
+
+It would be again like a repository of Laurels instead of repository of photos as stated about, So then the user would select like what fashion model they want and so what we would do is basically combine these both Laurels and do the photoshoot generation using prompts so using flux Dev.
+
+
+So for example, these are model specific Laura so these loras would only work for flux model. If we want to use stable effusion models, we'd have to train separate loaders for that. But basically the idea is that we have the both lower string, the Garment lower and the fashion model Aura, we combine it and generate the photoshoot using prompts so that those images are like, sent back to the user.
+
+
+So this is what it would look like. And this process the lower training of the Garment specifically would have to be done in real time. This fashion water can be done again in advance as a separate component. You mentioned. But yeah, this process would be like Might have to wait a few minutes.
+
+
+For the Laura training to be finished again, depending on the GPU speed available, sometimes it might take 20 minutes, sometimes 30 minutes sometimes, it can be, then like five minutes depending on the number of images. What gpus we have using Etc? But yeah, this is how a lower pipeline would look like.
+
+
+I mean, a really good really good point there. And I think since the Make the file size is not so much, it would make sense to store the trained Laura garments in our database. Again here, we might have to think about like privacy because one of the features That we were thinking is maybe we offer like privacy of their data as like a, that would be a point for us, for example, that we don't keep your data.
+
+
+We just delete everything because some of these, uh, Action companies. They might upload images of garments that aren't released yet or something like that. So we don't want to, you know, Uh, we want to. Yeah, make them trust us, you know, in that they can upload their images or something.
+
+
+But as you said, maybe they might want to regenerate in later for some other model or some other campaign. So we might have to store the trained Lara garment as well. But yeah, it I think it makes more sense.
+
+
+The option here.
+
+
+There. I think I think you're giving them a choice is like the best solution here because yeah someone yeah. Because even for us we might want that for analytics purposes. Or as you said, retraining the model we do have to store the data. But we also don't want to discourage someone, you know who's like really privacy for person doesn't want their data to be uploaded somewhere because even right now as you might have noticed like some companies, don't want the data to go to like an llm like chat GPD or like open air.
+
+
+They don't want the private data, so they don't end up using that. So I think giving a choice is like the best thing that we can do here. Okay, and technically speaking. So, right now, uh, the compute I am using is from runport. Runport is basically, um, cloud service where you can rent out gpus, and, like, rent out GPU instances.
+
+
+So, for example, I rent out like gpus, like a5000 a6000 l40, or something like that. 14, even consumer grade like 1490, Nvidia RTX. For the GUI part, we are using comfy UI and gradule. So configure is basically a node based editor that you can chain together multiple modules, for example, any python Code or like any AI code you can like chain together in an like node based view.
+
+
+So, for example, first we would do like the image generation, uh, then maybe we would do like the upscaling module, then we would apply the phase restoration, then maybe, uh, cloth based upscaling. So, all of these can be combined into a single, like node based view. So, this is good for like, creating pipelines and one.
+
+
+Good thing about it is that we can even convert all those pipelines those workflows into, like, API based The solution that we have set up the pipeline we have set up in configure, we just run it as a API, you know? And it automatically like does all of that and gives us a result.
+
+
+But yeah, currently configure is being used as a GUI to chain together, like, multiple multiple AIS, multiple tools and stuff like that. And as the image based image generation engines. So for example we are using flux One Dev which is like a really recent model and uh as shown like the best results and it is like also available for commercial uh So all the outputs that you generate using flux model are like yours to keep like the owners of the developers of flux don't own the rights to them.
+
+
+And yeah, for Laura training. Several options have been tried out flux gym, koiases Etc. Uh, yeah. What's your turn models? That we have tried are really good. Are like cat feet on IDMB town but again, there's like some licensing issues. Uh and yeah we got to do like some video that we are experimenting with where, for example, I showed you some a bag bag photos, right?
+
+
+So we just give that generated photo to like some AI video model and give it as a start frame. So for example, the bag is floating up in the water, like we have some videos generated for again, MCM as a campaign where. Yeah, because clients are asking for, uh, AI video as well, you know, like AI is so hot right now.
+
+
+You know, every everyone wants a piece, you know, every company is like, asking is wanting to do something and air videos. Like, even more, uh, hot than every generation AI image generation, I would say, And you also have to do captioning that is labeling the image. So for example, for the lower training and stuff, not just images, you have to give as input, you also have to capture those images.
+
+
+For example, you have to tell the model that okay, this is Blonde model standing in a white photoshoot background for example, just so that the model has more a better understanding of what it's training on. So for that, we are using automated captioning tools, such as Florence or Depot.
+
+
+And this is what uh comfy UI workflow would look like. So for example, You can zoom in here, but, uh, you can just select various workflows. You can like add an image here. Give a prompt here, then have like, upscaling workflows. Maybe, yes. And all of this can be like, you know, converted into again, API, as I mentioned.
+
+
+So you can just automate all of this. Oops, and this is gradio. Again, it's a popular. Ge a library for making interfaces for like ml models, AI models. It's just a python framework that people used to create GUS. For example, here, this would be like a gradual interface where you could write a prompt here and get the image here.
+
+
+So, for example, uh, this is how like Laura's would look like, you know. This is the low right in MCM silverback V2. We would add that floating underwater colorful colors or something like that. And get a final image like this. And coming back to like, a more like SAS requirements, maybe.
+
+
+This is more relevant to today's meeting. But yeah, so these are just like basic uh requirement uh like abstract requirements I put together. So for example, firstly we would need like some kind of GUI like front-end for the photo shoot generation. So for example, a form with like a upload image button, Select the model view maybe.
+
+
+And finally like how exactly the tool would look like in terms of the GUI. We also need to build like some kind of credit system and like payment integration. Authentication for Lake login. Users um, creating accounts Etc. Have some kind of dashboard where, maybe they can see all of their, like previous generations.
+
+
+What all they generated and uh, Maybe select the Laura as you said, previously trained Laura for a new generation and also like in conjunction, we also would want an admin dashboard where That's a customer support represent is representatives or like administrators could. View into what's going on, see like user generations.
+
+
+See what uh or maybe resolve issues like credits or something like that. So some kind of admin dashboard as well. Uh, file storage, uh, some kind of file storage solution. I don't know. S3 buckets, or something like that. Uh Securities also, like kind of a concern because You don't know what kind of images, someone might upload to the SAS platform, right?
+
+
+Maybe it's not like, say for work or something like that. So we would need some kind of screening of those or maybe someone's trying to abuse our platform to, you know, you know, is trying to just create images using our platform or something like that. Just mild practice or something.
+
+
+We should be. Um, Then again, it's the orchestration part. So for example, How many gpus would we need to be deployed? Like, for example, when a user selects one generate generate button like which instance should the request? Go to whatever there's like multiple concurrent users or what happens. So everything like that Gpu management as you can.
+
+
+I said like maybe maybe one GPU can do two tasks in parallel, maybe we need more. And finally, like logic, so, As I said, uh, maybe we need to have some default prompts for example. Model X standing this way side view in a white background or something like that.
+
+
+Just so that it automatically fills in whatever the user has selected, this model and this shirt and it automatically generates that. So some kind of default templates or automated prompting Um, yeah, and, uh, just so I just quickly put together these slides so, um, might not be like, super accurate.
+
+
+But yeah, so user Journey by speaking. Um, let's say the user must be able to register and kind of be on board there onto the platform, maybe a small guided tour or like, you know, registration like login by Google or something like that. They should be able to upload their garments virtual model selection.
+
+
+So they should be able to like select what kind of model they want their clocks to be put onto Maybe. Yeah, to even sometimes they want some companies want like a specific shade of backgrounds, for example, hashtag efe gray. They want exact that shade. So we should be able to do like the background selection as well, or maybe they want some creative backgrounds.
+
+
+Like as I mentioned, like in front of a school or like something like that, so background template selection that they just a screen where they might select the uh from a pre-default options. Preview, maybe like what it might look like. For example, before sending it to the Photoshopers, they might have at least some kind of preview of what what's going on.
+
+
+And yeah, find an image generation. So Should be like the user Journey. Let's say yeah.
+
+
+Oh yeah. Yeah. Uh, the fashion model selection. Let's say yeah.
+
+
+Uh, so in the lower sense it would be like similar. So for example the user would also upload the Garment he would also hear it refers to like maybe he selects the uh Indian model let's say for example and then they uh Background. So in the background we are still training Laura's and generating the final image generation, you know.
+
+
+So for the user, I mean, this. Would be the same just that they would have to wait a bit when they do their garment upload, you know, maybe we send them an email when their training was ready, that okay. Government, your photoshoot is ready or something like that, so the user Journey should look the same so it should be indifferent to the user.
+
+
+What kind of we are doing in the back background?
+
+
+Yeah. So for the user it should be just the same upload and select the model and get the result. Uh,
+
+
+Yeah, and I agree. Maybe it also is like more efficient as we don't want. Images that the client wouldn't select send to the photoshoppers right here. So the preview part, I think you have to work out. Again, as I said, maybe it leaves a bad impression on like the of the product, you know?
+
+
+But I think still this is much that we need to have some kind of preview.
+
+
+Yeah. Yeah.
+
+
+So, I think that, of course, like the most desirable would be as fast as possible. But again, uh, I think, since we are dealing with like, high-end, like luxury Brands, they really care about like the small level of details, the aesthetic and stuff like that. So I think that's why it would, it would be kind of, okay, with having like a bit more time than, you know, a few minutes or something.
+
+
+And even in the traditional photoshoot pipeline, uh, they give the images to the photoshopper and that takes a bunch of time, you know? So I think, Ready. They're like they're expecting some kind of process or I think they would be okay, uh, with a longer process. And yeah, I mean They're paying.
+
+
+I mean these images are like uh would be on their website for a long time or something. Like so they really care about quality. So I think they would be making like the Tradeoff between time and quality. But again, I I really haven't thought much about given that much thought.
+
+
+But yeah.
+
+
+Yeah, I think so. I think so, yeah. So you had, uh, just let's go quickly to the core features and we just have a couple of stages left. So here are some product upload. But uh, so again, this prompt field should be provided to the user or not is uh, write down or decided.
+
+
+It's just an open possibility that we might be providing some from feel. Maybe this is useful. In the case of Laura, you know, for example, models standing in something, something more or less sitting, or there's trees in the background or something like that. Betting for the MVP. Let's maybe it makes sense to keep it, you know, just not Chrome paste, just usually selects the image or like selects the default like setting and then it happens, they don't have to enter the prompt So and yeah, when you provide prompts, there's even more possibility of something going wrong, you know, maybe they type some weird prompt and it's like, show some weird like two heads or something like that.
+
+
+And yeah, it's just It's more risky. Let's say to give them the access to the prompt.
+
+
+Okay, okay.
+
+
+Mm-Hmm. I see yeah yeah I mean makes sense here. Definitely we can do some kind of like hybrid of But yeah, one thing with like a background Replacements is that maybe when you replace the maybe the image is generated like Studio writing, let's say for example and when you uh maybe change the background to like let's say a night setting or something, they might like not match, you know the color it might look super fake.
+
+
+So that's why I was thinking maybe we give them the prompt. So that uh, with Laura's when we ask it to generate that fashion model that government in night setting, it might also affect the lighting, but yeah, again, I don't think it's like an important point right now. We should be should be good by sticking to like as you said, maybe a drop down menu or something like that or non-promp based approaches.
+
+
+I I see I see what you mean now. Okay, okay, yeah, yeah. I think it's a good idea.
+
+
+Yeah. Yeah, yeah. Sure. Yeah, I mean yeah it's a it's a really good idea and Yeah, then we would have to have like some buckets of like General prompts, you know, like as you said, maybe some night background or some play background, but yeah, I think it's so idea but definitely considering because that would be like a good approach to
+
+
+And yeah. So uh, sometimes Like the clients have, like, large catalog of images. So they might have like, 10 different t-shirts or like, in the same release or something like that or like in 10 different colors or something. So, it would be desirable to have, like, maybe, uh, Automation where they upload like five images and select the models and we do like the five of them like some kind of batch processing.
+
+
+Uh yeah and uh virtual model Gallery. I mean, it's nothing uh too complex. I think just some kind of selection screen or something like that. Background template selection, again a very trivial image preview with various process generate funnel on model images. Yeah, this is more like the user Journey.
+
+
+Let's say. Uh yeah. Uh so speaking about some like General requirements uh should be like a really simple uh interface where it's like minimum amount of buttons possible minimum like friction by the user. Oh, yeah. And we are like, for all of these like high fashion Brands, like even like normal fashion brands, the aesthetic is like really important.
+
+
+And I think of, one of our, like, separating feature would be the high-end aesthetic, because right now, there's like a specific like AI, AI image aesthetic that you might have noticed, you know? It's like some Plastics, can or like really generic like, AI influencer kind of like, we don't want that.
+
+
+We want like some high fashion photography like uh really like abstract or uh you know what I mean? Like really high and uh aesthetic. Some like again, if we decide to use like, prompts have some tutorials regarding that but again, we should have General recommendations regarding what kind of images they should upload, you know, something like please upload the image of your garment with like a clean background, there shouldn't be too much noise in there or, uh, it should be well lit images or like let's say, more images.
+
+
+Work better. Those kind of like tips or like some kind of instructions. Let's say. Premium model that, you know, so the users can like try test out our product before uh deciding to buy. Um, yeah, performance optimizations, uh, real-time previews. Uh, I don't know like exactly what. Uh This would mean, but yeah.
+
+
+Maybe that we show the user before sending it to Photoshoper for hours or maybe days even And yeah, uh, so yeah, driven insights and suggestions again something that we Companies said that we should do, you know, some kind of analytics, maybe Maybe which model works good in like which kind of area or like uh maybe this kind of model box best with this population or like these age groups or something some kind of insights again it's not uh not really planned out and thought out but yeah this is a general brand request.
+
+
+Let's say talking about brand requests. Yeah, go ahead.
+
+
+Okay, I haven't seen the movie but I've heard of it though. Okay.
+
+
+Yeah, I I think you are completely correct like uh even right now they do go through like revisions and stuff like that and uh yeah I think even just providing like more options is like any day good you know there they would be Be with just one getting one image or like one thing rather having more options is always good.
+
+
+And so, right now, uh, for the photoshoppers, we also approached the company called dupik, they do like Kind of, you just upload the images and select all the requirements. Maybe you say, okay, I want the color to be exactly this. I want the background to be removed. I want the nose to be this way, or something like that.
+
+
+You give the requirements like this. And then they do the Photoshop photo shoot, and they give it back. So it's also like a SAS platform base, so I think something like that, you know, like where even for, you know, our Source platform UI, they could say, you know? Okay.
+
+
+I don't like this version. Uh, now please make the Something like that, you know? So that kind of thing definitely would be required and would be definitely desired by the current clients as well. Some versions, versioning regenerations like that kind of stuff, even some like text based feedback that they give to each image.
+
+
+Yeah, I think it makes sense. Complete sense. I think now it's just one side more. So, yeah. What brands are like, kind of requesting for us. From what we have seen is again, they want some kind of like data driven thing. Like we don't know exactly how we would do that.
+
+
+Like for example, we won't know exactly which model perform what, image model? What uh photo should we generated perform best in what area because the sales would be happening on their client. Uh, I don't know how we would get like those data for us or maybe we just do some kind of like a b testing and like these kind of models work best in these scenarios or these populations or these uh physical locations or something like that.
+
+
+Uh, but here. That would just give the clients the confidence that okay, we we kind of know what works best where, you know. So Again a bulk product upload. So since as I mentioned they might have they might want to digitalize their whole like catalog. So they might want to just upload many images of garments and like automatically get like multiple uh outputs.
+
+
+So like batch processing. Let's say there's also something that Of. Uh, customized virtual model creation. So this again, Is not like, Kind of finalized yet but maybe some client wants like some exact specific model, you know? Some, afro hair, maybe they want with like green eyes. Let's say. So we might want to have like some kind of ability to do that.
+
+
+Maybe, maybe that. Maybe if maybe as a service if someone wants to have like a customized model, maybe we offer that but I don't know if you should you know, have it in the sauce itself. But yeah of course they would want like some virtual model that's specific to their brand image.
+
+
+Let's say and we should be able to kind of provide that but maybe as a service and not as Like,
+
+
+Yeah, yeah, that's exactly right. And yeah, custom backgrounds. As I said, like some background images, they might want change so we work with a client. Which specialization like printing printing, images onto hoodies and stuff like that. There's websites where you just upload the image and they print it and send it to you, right?
+
+
+So they want some exact specific background like exact color codes, they might give us Uh, even those cancers, they are printing, they won't exactly like perpendicular to the camera. They don't want it a bit tilted or something, because they would be just, you know, adding the picture or something here.
+
+
+Yeah. And as I said, uh, We need like some diversity. Some people want like more representation these days, you know, uh like just going to some online. Um, e-commerce website and seeing like some I don't know, really super thin model or something like that, that would definitely alienate users more diversity.
+
+
+Would, you know, they might think. Okay, this looks Maybe this color, how it looks on this type of skin or something like that. So of course, they also want like as much representation as possible in terms of body types. Diversity, that kind of thing. Customization and editing tool. So for example, uh, yeah.
+
+
+So Earlier we were thinking that uh maybe the maybe let's say extra pocket is generated or like extra button is generated or extra hoodie string or something like that. Maybe they can just select their, like make a circle or something you're thinking, maybe have some kind of end painting.
+
+
+Maybe some basic editing or like, you know, just changing the background or some kind of small editing, but I don't know how much we should give. Control to the users or have it done by the photoshopping team. But yeah, some basic editing, maybe some crop or something. Like, some really basic editing image editing, maybe we provide to the user.
+
+
+Yeah, data analytics as again I said or maybe some kind of dashboard view. These are requested by the branch and some kind of yeah support where if they are not happy with the plan or like they want some Additionally, help or something like that. So we should have like some Kind of support chatly customer support.
+
+
+So that the clients feel like You know, they're working with something just Fulfilling that request. Uh yeah. So this is what I think. The next step should be like we should finalize like solidify exact what features we want from the MVP? Uh, develop like the proper technical uh, architecture for the all the automation.
+
+
+Registration like how many concurrent users will be there, like putting all all the tools together into a single like umbrella, uh, pipeline model or something like that? Have some kind of a project timeline already because as, you know, like there's like so much so many companies, so many startups doing AI stuff right now.
+
+
+Even like every day, even in terms, in the field of virtual Trion models, or image generation models, like each day, there's like so many resource papers. So many new methods that are working better than the old ones. So I think it's really essential to have a timeline and uh, like The results fast like time to Market and that kind of stuff.
+
+
+So have something like solid, a proper timeline. And yeah, just start the development process because right now, it's like there's so many Like service based requests people want their clients want to do like this kind of fashion campaign and all that. So I'm kind of very busy doing that.
+
+
+And then the proper actual SAS development is like, left out, you know, in the back end. So Yeah. And yeah, just to end it like a final, maybe some questions to you guys that uh, Very direct questions here, maybe. But yeah. Uh, so after now that you have like, some kind of idea of what we want to do, uh, what do you think?
+
+
+Would be like the timeline suitable for this? Like how many people or like, what kind of efforts do we have? Or again, uh, the kind of financials that people would require like how much money or something like that? Just a rough idea, maybe or something. I know it's difficult to tell all this just by a small meeting, but yeah.
+
+
+Of course. To that eternally and come up with. Some estimations, but a lot of it's going to be very, very difficult to give you like a full process, of course. Yeah, a lot of it's gonna be sort of estimations and yeah. Okay. Okay, got it. And I will also uh, sorry.
+
+
+Go ahead. I think when so there's in many ways we could approach. Uh, get into a scope and one way is to try and be accurate about what you need and how many people you would need to do that? That's like, We honest quite um, quite difficult to get.
+
+
+Right. Uh, up front. And so another way of approaching is to say, well, And if we, if we have a team of ex people, what can we do in this many months, right? So so it it kind of switches the the picture around a little bit. Um, I think one thing we can do maybe in the remaining time to Georgia's point like will I have to digest what we look here, but some of the things that are popping through my head, to kind of identify, I was talking about it earlier the modules.
+
+
+So, obviously, um, I'm just kind of so so you can see where I'm going with this. I want to kind of understand what the ethics might be right? So the Obviously the front team, right and you've given us some nice ideas about what upfronting must do. Based on that user Journey, like very something we understand that at a high level, okay?
+
+
+Then, um, from uh, that's different, right? And then there is the, um, Pipelines. And I'm going to call him. Ml pipelines, right? So I asked earlier um about whether we can create in the background the images of the the fashion model. So um I feel like there's a actually you used the term virtual models since I'm going to use that here so you can have a pipeline.
+
+
+That's working in the background. That is just basically, Um building virtual models. So it fits there and it's like waiting for input and the input we give it is. We want a Caucasian 30 year old person in these poses. Please go ahead and do it and then it it's And so that let me just see what I'm yeah.
+
+
+So, The, the kind of pipeline that I'm eating occurs from input. Be it forms? Uh basically and through a sort of generation of the model then I guess curation of the model. So this is making sure that it's not but six fingers Etc. And then um, In the model to the repost.
+
+
+And I basically all this is doing has a kind of separate thing. Uh is automatically generating models, whenever you feel the need to virtual modules and you feel the need to do that, right? Yeah. Um, So, I feel like that's that one pipeline that we can involve. And, and the idea is that You know, someone can pay attention to this or some set of mints can pay attention to this and kind of create it like a product if you will.
+
+
+Um, and so that's the one piece the other pipeline. Is. And punch remember which one it was now. So this is, um, not the virtual models but the virtual trial Model pipeline. So Uh, this is based on your user input. So user says, What they want was from a virtual model.
+
+
+And the background artist there was the other point. Wait only one background. Pipeline is really we taken input from. And so, the idea is that we could regenerate a bunch of Uh, backgrounds so that we could present them to users on the screen. Hey, pick a virtual model. Hey, pick a background and then The next step is for these things to be smushed together which would be more real time.
+
+
+So I'm going to put this and this is a background thing. It's going to happen in the background. This can happen in the background. Um, But this is Uh, triggered by user input, right? So these what they want, they pick, so user picks. Virtual model. Uh, these are Um, Background.
+
+
+Um,
+
+
+As an electrical that triggers a model plant and was that must be the v-tone model. Put them together. Um, So then, There must be some. But once images are generated. There must be some curation.
+
+
+Um, Duration. One foot and No, this is basically um not adding to the repo but providing to a user. A review. So these are these are three kind of um ml pipelines that are running to just generating stuff whenever you feel like it because you might say, A monsoon backyard.
+
+
+That background has its own life and its own curation process so that you have very high quality backgrounds as well. And the same is the same is true for the vitam. So you want a human at the end of And to make sure that things look bad but they must be overseas.
+
+
+Those are the ml pipelines, I can think of Yeah. Um, I think it's pretty aligned with water. Even I am thinking, but yeah. I hadn't thought of like the background as a separate pipeline but I think it makes sense to Consider it as well. Yeah, because if you think about in my mother, at least if you think about what you're going to monetize, it's the combination of the virtual models, the background and the switch thing together of these things.
+
+
+So like the more backgrounds you have, The better it'll be like. Um, You know, I imagine you could you could easily generate a hundred thousand backbones and you have such a great array, you say Beach. So for example a beach image with three umbrellas and a sunny day, no clouds in the sky a beach image with three clouds in the sky and no umbrellas, you know, feet in the picture, for example.
+
+
+So um, that gives your users a wide range of say. Flick through a gallery. And all eventually they may get a point with taken, right? And that trunk matches to one of these three generated images. That's just a bit of trickery. It's not really a prompt. It would be more like a search, if that makes sense and the categories.
+
+
+Yeah, exactly. So is nothing is nothing. That, but it would look clever to the user. So so yeah. And I think we can generate those those assets. Uh, in the background and have their own lives. Now, if I think about the So we we just kind of lost over the front end and it all kind of Um, Uh uh it involved as as much so maybe a fourth one would be um the video.
+
+
+So for example, the person wants to now just see Image as a 360 image. Something that simple. So, it's got to be something over there, but very simple. Yeah. I mean, could be. Yeah. So right now uh The video generation uh just like two, three companies are doing like the best like for example Runway or like cling here.
+
+
+Have to use like their apis of course like we can't trainer like the open source video models, we did test somehow but those were like uh really bad. The head would do like a 360 or something like that. So yeah, we would have to use like some apis of that.
+
+
+But yeah, I think with your generation Paradigm makes sense, it's not sure. Uh, I'd have to talk with like Jill and all but uh, not sure if you want to include that in the MVP, but it's definitely something. If we decide to include video, we would need this. Yeah.
+
+
+Yes, I'm adding that as a switch, I think it can be. Useful. That's in Canada. The front end then I mean we've got the sections, right? So obviously there's a sign up. I said, I want to reheast them because I've had to use the journey here, right? So, Sure, we understand that.
+
+
+Que the ammo pipelines. We need to make sure that so those exist, I think there is the back end which is basically the The hosting environment. Now I I don't think you're going to have tens of thousands of users. So I mean, could it be like And use a They would generic images.
+
+
+Those images be hosted on their site, which could, you know, managed, however many users they want. Yeah, of course. And There might be a world in which you actually host the images and charge them for that as Okay, that could be a sitting down alone so it would be hosted like on our like storage bucket or something.
+
+
+And they would just Embed it onto their site or something like that. Yeah, okay. Okay. That would that way you have? You have much better analytics about How many, how many times this image was viewed. Um, you know what I mean? So you could gather more data like that but it does come with a much higher cost to you.
+
+
+Is you have to manage all that that traffic. Yeah. And and it makes things a lot more complicated you need cdns like me as you say post it on a bucket put a CDN in front of a load balancer as well. That's a second level. Who was switchable down around?
+
+
+Yeah, I see I see. Yeah, because we would have to have like proper uptime or uh serving speed should be like really fast. Otherwise. Yeah, they might open the page and image doesn't show. Yeah. But I think it's a good point that if we host image, we could do like some kind of analytics, you know, some embedding stuff.
+
+
+Yeah, so there is Right? I mean that's something. The analytics we might want to think about a feedback loop so that we know when the image is being used. Even if it's not posted on. On our side and I was thinking some kind of you know in emails you add some kind of link or something, where whenever someone opens it you get a like a callback where, you know, that but I can't figure out how to how you do that with like multiple sites.
+
+
+Like not every site. Would use like similar framework, right? Maybe some use And methods or things like that. Yeah and and then you yeah it just it's so much more complicated because if you do that, if you're posting the image because then on their side when they insert the image, you can just get them to call a URL on your server.
+
+
+Uh, just then you No, so if we do host it on our own server, Uh let's say we give it a link to whatever the e-commerce site maybe when when there's like a grid view where our image first shows up, we get like We have a request but maybe when the user clicks on it, there's another request.
+
+
+So they would have to set it up in some way. You know that uh the request only goes when you click it. I mean it's a really interesting idea. I think we should think about it because Yeah, I can't think of any other thing where we we would get like some data back, you know.
+
+
+Is so valuable to you, from From a data and analytics point of view. Um, so But this comes another technical complexity, so let's let's keep it in mind but I don't know that's what you want. For the first iteration of it. Like it's it sounds like the not an MVP kind of feature.
+
+
+Certainly something valuable down the line because that's data that you want. And and you could actually present to the user to say this image was seen this many times. Yeah. Um, Yeah, but it does require a lot of it will, it won't cost a lot. Maybe some yeah, members are good, true.
+
+
+Or maybe we do some kind of, a b, testing one like, uh, users uh, separately. Like, Show like two images to maybe some we pay someone and Okay. Sure. Thanks for the time and the attention. Yeah. Um, Yeah, so let's keep that one on there. I'm kind of road map.
+
+
+So I'm thinking about, um, the back ends. Obviously, we need So for the website we would want hosting that's fine, we would want databases to hold the virtual model or the backgrounds generated. And images that users can select it and Be shown that way and I use the word database latitude.
+
+
+It could be a cloud storage thing, you know buckets. So yeah. Obviously, there are things like, um, Uh, load balancing. Because of no, that that might not be necessary our friends because they'll be so few users. I mean, without doing anything too special and it's not the kind of thing.
+
+
+People are doing every second, you're not going to receive 35 000 queries. This evenings like true they understand that there's a Time process here. Um and yeah and because we since we are using like cues let's say, Problem, like, even for AI video, generation people just even when there's like, no resources available, it just goes in a queue, you know, I'm thinking like the from the front end you you'd say, okay, show me, show me all the scenes you have, okay?
+
+
+Then it'll be like a bird. Say I like that one. Okay. Then you move on to the next step which is like um um show me all the model, the virtual models you have uh okay like that one and then it says okay cool. What we're going to do is generate uh the the scene as you've selected this background and this one you've uploaded this garment now um, Village.
+
+
+It will say something. Like, what did you know, once it's done. Yeah and square. I'm sorry. That might be something to think about. So kind of a notification uh, when um, image generation. Is finished. Um, And that would be some kind of back in need. Um, so I've added this web application file here just as a kind.
+
+
+Um, standard thing, you can do that with the CDN like cloud fan. You can do it with. And all the cloud providers, have some kind of thing that allows this and that's really just to stop people. And the most common threats would be taken care of, like roadside scripting and stuff like that.
+
+
+Um, And so that, that's what I can think of in the back end for the moment. And I think then there's a piece about automation here. Which, which is I'm thinking of Automation in terms of devops. Um, so On the front end or the the website itself, we should have kind of a release process.
+
+
+I'm thinking yes cicd um you know if someone is writing the website in next two years it's actually code rather than You're doing something on WordPress where you click and stuff, so there's actually code and that's being done here. So, figuring out to really release process by that. Also, figuring out the release process for the back end.
+
+
+So obviously, um, automation would be, uh, kind of cicbe, but we also want to make sure of things like monitoring When I talk about monitoring, I want to make sure we cover. The front-end issues. For example, if There are dead links, so things like this. Um, back-end issues and this is kind of Um, I don't know as an example.
+
+
+Um, database issues like the database is not feeling well, whatever. Yeah. Um, But as an example, a name, the the ml pipeline monitoring But this is useful from two perspectives. One is
+
+
+We want to make sure we understand like, Duration of processing. Um, which is
+
+
+Like, how long does it usually take? How long is it taking now? The other ones to think about are like Emma specific. Attributes. Things like, A model drift. Uh, things like that so that we, we make sure we keep that up to date. So, This can be anything. Um, you know, there are many off-the-shelf teams to use like the fauna and Prometheus, that can help us here, but it didn't even be that complicated.
+
+
+It could be Um, And as I suppose something to think about, you want on your friend name, unnecess front end. Do you want a section where you can administer things or do you want the operations of this to be outside of the website? Hmm, so I'm gonna say operations, I mean, this kind of thing the the monitoring and stuff like that.
+
+
+Uh, yeah, I was thinking that uh, on the same back end, we just uh, host like some Like some kind of view or like something that would be on the same website, like,

@@ -1,0 +1,463 @@
+﻿Okay, so should we just start? Yeah.
+
+
+Okay. So, uh Last time i discussed the Project with Timo, who is kind of the Our client for this data gateway thing where he uses this in the production to test different kinds of data sets, etc. So after talking with Timo and the boss team, it was kind of clear that the main focus of this thesis is on applying the metrics.
+
+
+Uh, two kind of assess the quality of some kind of feature space or in general assess, the quality of some kind of data set to Know if it is kind of suitable for a downstream tasks. For example, classification. So, i kind of went back and Wanted to kind of look at the what the primary objective was so that i don't kind of get lost in exploring different techniques or something.
+
+
+So the primary objective would be to assess the quality of the data set to detect things such as outliers, or how easy is the, how suitable is the data set for training of future classification or clustering algorithm etc? Do this, we would apply firstly, a different types of metrics that exist.
+
+
+That kind of give us the Uh, quality of the feature space, and we also apply, not only metrics, but methods such as future extraction, dimensionally reduction and clustering, and also visualization to Again, assess the quality of this data set. So before this, i was kind of looking into what kind of combination of methods will be the best for Uh what all combination exists and what will be kind of the best for this but the thesis with a research work with Bosch is more focused on kind of What what are the matrix available to analyze uh to quantify this feature space and to check the suitability of the data set for again further ml tasks.
+
+
+Yeah, maybe um, here in the last sentence i would also include The future space, okay, okay, as you mentioned, verbally, And so, maybe for the metric side, but also for the suitability, of course, ultimately, the feature space also be present the data set and of the quality of the data set.
+
+
+But then the end, it will be like a And combination of the data patent and also the feature extractor. Okay. So In this case, you can more And look on the suitability of the future space. Because based on that, Toyota machine learning tasks will be trained on. Okay, so i'll kind of work on the wording here, i guess.
+
+
+Downspace. But otherwise. I would say spot on. Okay. Okay.
+
+
+Okay so uh as the main part is metrics, let's just stopped with the start with the matrix and what kind of matrix they're already exist.
+
+
+Yeah. So uh We kind of need a way to evaluate the latent space or the feature space of any of some kind of feature extractor. So, in the literature there have been Uh many studies which compare different kinds of feature extractors. And usually how they do it is they kind of use the extracted features from each feature extractor and they train some further clustering or classification model on it.
+
+
+Uh, And what i was hoping to find was some kind of a metric or some kind of method which just looks at the feature extractor latent space, and kind of gives us a magic number. Like, this is the good feature extraction it. Uh, Feature space. But This is not possible since, uh, the It's kind of dependent on the application that we want to have.
+
+
+For example, if we want to have a application as a cluster or classification of some kind of hardware parts, the Uh, method to analyze, the feature space would be different. So, most primarily in the literature, it was found that most of the papers, they used this kind of methodology where they extract the features, and then train some further algorithms such as random, forest, k and and, or whatever, to kind of look at the accuracies of these and then see, which of the feature extractor was better and Meaning that they also analyze, which of the feature space quality was better for this kind of task.
+
+
+So, there are also In the literature, they discuss the How to measure feature the quality of extracted features. For example, there are theoretical properties, such as repeatability invariance robustness etc. It is kind of hard to quantify these properties, but it was found that repeatability is kind of the most important quality because it is affected by all the other qualities.
+
+
+For example, if we increase the robustness of our features, the reputability of the features would be increased or same with invariance. For example, if we are features extracted features are kind of invariant too Scale, etc. It will be the features. We get will be more repeatable. So, now let's kind of look at the effects that can exist in the future space and what matrix could be used to capture them.
+
+
+So firstly, let's talk about outlets which is kind of the main crops of our problem here because we want to know, what kind of outliers or how many outlets are present there. So, for example, if we see that there are too many outlets in the data set, it can be said that.
+
+
+Uh, there is no good separation between them. Also, this data set cannot be trained. For some kind of clustering or classification algorithm as we as there is too many outlets present or for example outlets could also present. The also represent That there are anomalies present in the data set and it can also represent that there are mislablings in the data set.
+
+
+So for example, uh, The exports cannot label hundreds of images accurately and there might be some kind of misabling etc. So basically for detecting outliers, there are different methods and the method we chose was a number of outliers which is a kind of a simple metric but Another option was maybe the percentage of outlier presents outliers present.
+
+
+Uh, but maybe the outlets are usually smaller number compared to different data, the normal data point. So number seem, to be a better way to Address that. So how do we capture? How do we basically detect outliers? So for example, we chose different approaches to perform outlet detection Uh, different complementary approaches such as density, based approach would be hdb, scan, Uh, and ensemble based approach would be isolation forest or robust random cut forest, which is kind of the improvement on isolation forest.
+
+
+And finally, we also look at uh state of the art methods, neural network-based methods like efficient ad or analogen. Now let's talk about the cluster overout overlapping separatability. So for example, if you extract features from a data set, using some feature extractors Uh, if you see that the Similar features are kind of.
+
+
+Group together and they are separate from the other class features you can tell that the features extracted are good and the quality of the feature spaces, good since there is no kind of cluster overlap they are there are separated well etc. So for this, the most popular one is the silver score which is an internal validity metric.
+
+
+And also nmi normalized mutual information which is kind of external meaning that we need to know the ground truth label of the clusterings. So for this, we yeah, maybe a small remark here for the cluster overlap and separability measures, make sure to get a symmetric one. Symmetric one. Okay, tricks are not symmetric.
+
+
+So the order in which you put in the clusters and this can get very weird over time. Okay, so i look at symmetric. Yeah. I Don't exactly remember. If mahala nobles are, this is jm is another, which is if it is symmetric or not, but i will look into it.
+
+
+Then Okay, so Yeah, i mean interpretation of this would be kind of high salute score suggest more dense and well separated clusters. They can also be a problem that there is presence of subclusters, which kind of, from Distance. Looks like one simple cluster. So here we could apply matrix that kind of work in the presence of subclusters.
+
+
+So in the research paper, uh
+
+
+Yeah, in this research paper, they kind of Compared different kinds of metrics internal validity matrix to See, which of them worked in what cases. So, for example, in the presence of subclusters, many of the Internal, what did validity matrix? They checked kind of failed when there was some clusters present.
+
+
+So kalencia, had a bus index is something that Uh, worked accurately to detect the number of clusters present, meaning that the score was higher. When the accurate number of clusters were detected. So for this we can use the challengeance index again a popular uh measure for the popular metric for assessing the quality of plus strings.
+
+
+So these three are kind of less relevant. I would say but still kind of important. So um it might be that different clusters have different densities and from all the matrix that were analyzed or done syntax first found to be able to kind of determine the clusters in different kinds of densities.
+
+
+Non-convex clusters again, another thing that could happen where firstly we could either do a visual inspection. See that the results of clustering, look kind of non-convicts. Or there is also, i found in one. Like article, there is no proof for it but it mentioned that high davis burden index is kind of indicative of presence of non-constructure, but i don't have any source for that.
+
+
+Again, one thing that we are interested would be The data imbalance that is Some. Some classes might have more examples and some might have less. For example, if we have a data set we want to analyze will this be trainable can be trained? Our machine learning model on this for classification or whatever and we see that?
+
+
+No, this class only has 50 examples file others have thousands, for example, so this might be a problem one kind of training a classifier, but again, this is not as relevant. I feel because there exists some methods which kind of Few short learning or something like that where we can actually learn a better even with low number of losses.
+
+
+Or we can also do something like augmentations if necessary. But again, it is a good indicator to kind of tell, if the Uh, data set will be trainable, for example, if the Data scientist. Looks at the inputs, the data set and kind of gets how many percent is of class exist for how many instances exists for each class.
+
+
+And he sees that this instance has this class has very less number of images. He can basically Uh know that it might not be a very good idea. Um, one thing you may be want to take care of in the table beforehand. Okay? Is for example, for cuttings is If you use a hierarchic, during the clustering method, like http scan, it will get rid of the subclusters.
+
+
+So then the score will look exceptionally good, even if there are subclusters. Okay. Okay, kind of take care that. The metric suits the methods. Okay, so I think it should not be used for the db scanner some density based, which kind of eliminate subclusters. I'm not sure about the density based, but at least not for the hierarchies.
+
+
+Try to get coarser clusters from subclasses, okay. It's one point of using them. Okay. Support your thesis about exactly like to see such a table. Um, i would also like to see you argumentation my prefer one metric was over the other. I would also include those three metrics in the bottom section.
+
+
+But just giving an adamentation, why you excluded them? Um yeah, you have enough space for that in the related work section, okay.
+
+
+Yeah, i would also argue for just including them and maybe you will also find like different, very To capture a different metric for the effect again and then doing your teeth, it would be very interesting to look on our given data set just to see like which metrics or specific metrics are very how to capture or calculate the metrics.
+
+
+A better for our current data sets than others. Okay, so yeah. Yeah, the plan was to keep them but just that from my perspective these seemed more important but again. As you said, these are also What looking at? Yeah. Maybe you can integrate like another column. Um, in terms of cue the ability now, that's okay.
+
+
+Because before I think this would be helpful as well. Okay, sure.
+
+
+Uh, yeah. And in this uh, comparison of different validation Like metrics for clustering. There was a method called sdbw that kind of performed. Well in all the different categories that they tested. For example, a category, they might test would be a different where Uh, densities of the clusters or one category could be the different presence of skewed distributions or Presence of subcluster etc.
+
+
+So some of the matrix kind of failed in many of the tasks but sdbw, kind of performed well in every task. So i think this is kind of a good metric to Uh, use in our data set. So Even in the presence of subclusters or something. This might still give us a good analysis of the feature space.
+
+
+So again repeatability was again as discussed good indication for quality of future space and in the in this paper, they kind of quantified that by Applying different. Transformations like here, you can see the different angle, they kind of rotated it. They scaled it, they added caution noise or gaussian blood to the images and kind of checked that If the same image had the same kind of extracted features, even after the transformation.
+
+
+And let's also look at some other things that we can explore, uh, So if the extracted features are good, that means that we should have a low distance between the i mean the cluster present should be dense. That means low intra class variation and the the Kind of distance between two clusters should be a high.
+
+
+So this can be, uh, Quantified by something like f ratio or even some other scores like silhouette score. Also, there is Oh, we can calculate a distances between the Uh different features without actually performing clustering first for example, uh, mahalan nubis distance is a good measure that can Kind of give us the Uh, similarity or dissimilarity between two features.
+
+
+So, for example, if you use two feature, extractors Uh, and The calculate, the difference distance between two different classes. A bigger distance which are feature extractor. Gives us a bigger distance. Would kind of be a better for us. So this is the kind of hypothesis There is also jeffrey smartwatch heater distance which i found recently which kind of is improvement on butter distance and provides a good intuition on Uh, how good our data set is.
+
+
+So for example, it's used in the literature for a feature selection. And then again, if we use autoencoders to extract the features one metric we could use is the reconstruction loss. So for example, auto encoders, kind of A compress the image into a Uh, compressor image and then our, we use that compressed representation to kind of reconstruct the original image.
+
+
+So, for example, when the, when there is some kind of anomaly present, the reconstruction loss will be high, which means that It was harder to kind of Create the original image meaning that there is some kind of anomaly present there, etc. So here we want to also Uh, apart from just applying matrix, you also want to add translations like transformations, like noise scale, etcetera, to kind of test the repeatability.
+
+
+Since this was kind of, the most used repeatability was kind of the most important. Way to assess the feature quality. Again domain specific metrics can be used, like for some hardware part in the data set. We have We detect if the there is a bubble present in the liquid.
+
+
+So number of bubbles present, or a number of defects present could be a metric. But again, this was not generalizable since we are using different kinds of data sets. And we want to some kind of framework or method which works for all of these. Uh, it's not a very advisable to use domain specific metrics.
+
+
+Okay, so to summarize the matrix, so we will be using things such as a stbw number of outliers lowered score, currently index card index which was again, one of the Uh, so in many of the surveys for clustering methods and all they use the jakarts index to finally In the final tables to compare different methods.
+
+
+So maybe jacquard's index, we could also look at Uh so the focus should be on internal variety measures where we don't know the ground truth instead of external ones. Uh, because When the data scientist is kind of analyzing the quality of the data set or something. Uh, we want to find outliers etc.
+
+
+And that means that it is assumed that the labels are not very good or something like that. So focus is more on the internet quality measures but we will also use external ones to kind of verify the results that we have acquired. We also proposed to distances like maharanobis and Jeffreys Matoshita to kind of We will also explore them.
+
+
+A reputability experiments will be performed to kind of again. Look at the Quality of the feature space. Uh, Yeah, so the assumption here was that i should. We should kind of test multiple metrics since those are not very hard to implement. And maybe later we find out that these matrix are kind of give us the are more suitable for us than these ones.
+
+
+So we can later like eliminate the ones that Um, are found to be redundant, for example? Yeah, so, before we move on to the clustering, uh, Does this look appropriate for the metrics or any kind of suggestions or something?
+
+
+I will say yes. So it looks fine for me. At least the metrics i know. I'm Well, not, i'm not sure, but i'm fairly certain that they will work to certain degree, because depending on their special method. And if they're suited for the method, like we talked about the hierarchical stuff, Um, And, of course, you would also need the So you would do the one external measure to verify the quantitative results and i guess, especially for the thesis it would be important also to to get the visual interpretation.
+
+
+Yeah. Can we derive a visual feedback from these specific metrics to the tell us something about the data set in a nice metaphor. So Okay, for my side, this looks appropriate. Because every site section you could bring up your table once again. Um, and integrate like A very simple icon saying, okay, i'm suitability or whatever.
+
+
+Plus plus means, or Most of your thoughts and tasks usable so that we have like, Um summary table. Yeah. With your remarks saying, okay, usable for this, and that's gold, but not usually in that purpose. Um, so this would be an interesting learning. Also, by the, for this kind of data, Yeah.
+
+
+Okay. Got it. And yeah, and here we can all like we leverage our diverse data set to currently have and then try to also create some hypothesis for example, to previously mentioned, okay? If i don't know this system, my hypothesis would be a training of a classifier will not Work test page rather than if i have like a high mahalo nubis distance between my cluster, it should be kind of easy to Their train classifier and also very important step of the you should maybe also add in your methodology that you also have the ability to ask like our POC user.
+
+
+Um and can really dive with him into also the interpretability of specific metrics because for us it will not help. If you have like a really, really computed method. The end users ultimately will not be able to interpret. And a lot of them you could be also, like an additional sector to take into account, okay?
+
+
+And then for the current sets of metrics, Adjusted. I would agree that they look. Um, already kind of good. I would try to include at maybe some specific effect. I think you only currently have included like one map, one metric. I would try to at least, For every specific effect at least have like two.
+
+
+Different type of metrics that, okay? Maybe are also like Different in their very holiday compute or come to the result. For example like okay you don't get like density based out by a detection compared to distinbase out there detection. So then you can really compare specific metrics of each other and based on just different Kind of data sets of featured spaces.
+
+
+You can then kind of pay in this case. This metric will be more comprehensive and the other case Umadometric might be more comprehensive. Okay, okay, sure. Well Looking for integrate this hypothesis in the in the table or the metrics description, then we should also have the Verification of qualification of these hypotheses in your research section as to this integrated in.
+
+
+Yeah. A result, table, whatever on this matrix? Yeah. And then also to touch on the visualization. So again via also like very interesting and that Um, interested in debt because for us it is also like way for our data, scientists to explore the data set of feature space. Um because ultimately the goal is to give them like initial understanding of what type of data or what type of features they currently working on.
+
+
+Um so before they take the time to come up just like crazy complicated, AI architecture, they can investigate. Okay, at my feature test already good enough to start with, or should i attend like a specific kind of problems or effects and currently having like outlier but also like, um, For example, that your classes are not built separated and the quantitative metrics are like a good weight.
+
+
+To also have like the initial gut feeling for the high dimensional teacher space. The next idea bait training or behind the quantitative metric but also parts would be interesting to see what you come up with the visualization part because here we also like use like very, very basic Um, basic scatter plots based on his needs or probably there might not be like A lot better and more comprehensive free.
+
+
+Um, grew up onto that.
+
+
+Yeah. I mean, i I think visualization part is something. I have like least explored i would say, but again, we'll come to that. I have a few questions regarding the visualization parts to Uh, so moving on to clustering. So i have tried to kind of reduce the number of variables that we are going to test just to make the thesis more concise, and not to kind of divert too much or go too much of it.
+
+
+So, for example, earlier, it was suggested that we would use dB scan, spectral, gmm, etc, but after looking at some results, hdb scan is kind of improvement over dB scan. So no point in kind of testing, dB scan and uh, something like spectral or gmm fail on different toy examples of a concentric circles or something like that.
+
+
+So if you feel hdb scan is kind of good clustering technique, but to not just have one plus string. We also will include some different kind of So, Subspace clustering is also kind of a Uh, good thing, uh, that can look at high dimensions because maybe it might be that, uh, you might miss some kind of correlation or some something, uh, Is only visible in the high dimension and when we do damage nut reduction, it might be that we might lose some information and we might lose separatability of the clusters or separatability of the features or clusters.
+
+
+So, subsequious clustering is also something that we want to look at. So here in the classic literature is mafia, click and find. It are some famous algorithms, but these are kind of very old. So instead we'll use something state of the art, like elastic. Net subspace clustering, which has shown good results on amnest and fashion amnest data set, as well.
+
+
+Uh, So here, the two approaches, we are applying to use for the clustering would be hdb scan. And, The elastic. Net subspace clustering. Hdb scan can also be used in a lower dimensions and higher dimensions. So the http scan kind of works between 5200 dimensions or till it works, well, for those dimensions also.
+
+
+So people would also look at not just the clustering in the lower dimensions, like 2d space, but also something in the higher dimensions and maybe the hypothesis, here would be that we find out that it is better to do clustering in the higher dimensions. Yeah, so maybe for http scan, i guess the advantage is that it has like the easier set of parameter, but it's like very important because for the metrics we want or the user doesn't want to find tune, any parameters to get like a good set of metric, so it should be able to develop the box.
+
+
+So, just would also be some thing to Yeah, include and look at But of course yeah benchmark it again elastic net subspace clustering. But as a type keep in mind. Or also touch on the time. It takes or ideally, it shouldn't take any time at all. To tune any parameters automatic Okay, okay.
+
+
+So i don't know if this method request evening, but i will definitely look into it. Yeah, for http, scan So i personally have my troubles with interpreting the parameters there because in your high dimensional case you would be required to give some radius in some 100 dimensional feature, space of some sphere which would then be like the next neighbor candidates for clustering.
+
+
+And and get very weird. I'm not sure if i could interpret. What i'm actually doing. Therapy sites. Trying out a lot of stuff and then looking at the result values, Okay. So uh, is there anything that you would suggest would be a better? Uh, Thing then hdb scan, or just another algorithm, which i should kind of include and test.
+
+
+Well, i would typically tend to at least, to a comparious mode to a baseland with the Gaussian mixture models, okay? Okay. Since the only parameter you would have there or one of the only parameters would be the number of clusters. Okay, this is a whole lot of topic but typically if you look at the data visually you can guess the number of clusters back to a clustering is Awfully.
+
+
+Slow. And very cumbersome to compute. So i guess with larger data sets, this won't work reasonably with mixture models you, but do that, but be wear. It also will take a lot of I'm for the training. Okay, okay. So i think i'll kind of also focus on the parameters that we need and something that works kind of out of out of the box.
+
+
+So, i guess, i'll look if gmms are kind of suitable for this. Kind of clustering also. A type into that a little bit deeper if i'm currently not mistake and i guess hdb is again. Doesn't need like Um, distance. Like The between the data point. This is like the difference between dB scan, hdb, scan, So, i guess https can only need the number of Points in a cluster and DB scan needs this apps from value, which is like, Um, multidimensional, distance between points.
+
+
+But yeah, good points and a teacher made, he just died into that and keep that in mind, but this year exactly what we mean to look at metrics that have like the easy set of parameter which hopefully doesn't need a lot of tuning. And in the best way, the default parameter with the metric should work on the You know, provided to your system data plates.
+
+
+Okay. So talking about our dimensionality deduction techniques, so tc is currently what's being used? And it is a good choice, but some literature shows that it's not very good. When we want to perform a clustering as it doesn't preserve distances very well and looks at the nearest neighbor insert.
+
+
+So, We should also explore uMap which is kind of better than teasny in this regard. And apart from disney and uMap. We are also looking at multi-dimensional scaling. And many surveys were looked at, and these three were kind of in the top of the Uh results on image data sets and anonymous data sets also.
+
+
+So we can kind of decided to use these three damage set reduction techniques teasny uMap and Mds. So, Yeah. Now talk, let's talk about the outlier detection, which is Kind of the A main problem that we are going to tackle. So this would be used to kind of detect the number of outliers that are present.
+
+
+So again, we want to test the different Approaches to outlier detection. So, the first one would be clustering based approach, which is hdb scan, which is kind of what we are already looking at. Another approach should be something like ensemble based like isolation forest or a better version of, which would be robust random cut for us.
+
+
+Which was a State of the art method proposed by amazon. And, Another thing we could look at is the reconstruction based method such as autoencoders, or a conditional variation auto and good, encoders, And again, one of the best performing methods right now. Is the efficient ad net. Uh, Efficient ad, which has the best performance of all the Currently existing methods on some anomaly detection data set like mvtech.
+
+
+So there were also many different neural, network-based techniques found such as triplet loss or things like that, but It would be. I don't know if it would be suitable to kind of test all of them in this because outlier detection, is already kind of a small part in the In the whole bigger picture.
+
+
+Uh, yeah. So Okay, for me, i would just Delete the first time since one of the main goal for data. Gateways to detect out life, okay? Because you also look at outliers. But as a sat, like the main goal to get like your initial understanding of the feature space for the data, scientists to see, Um, if the data feature spaces already good.
+
+
+To work at an older than at the end reflector automatic documentation of your featured space and how you did your training tested which will then or can be used doing the approval phase for the deployment of machine learning models to production. Okay. Well, just remove the Main goal was detecting outliers thing.
+
+
+Yeah. Okay. Now let's talk about the visualization part. So right now i don't have any clear direction of what kind of visualization, uh, Do are we expected to do for example? Are we supposed to focus on the visualization of high dimensional data? Or do we actually look into the feature space, like look into the latent space and kind of visualize the features there.
+
+
+Or some different kind of other visualization is expected. So personally we want to focus on. I mean i want to focus on visualizing the latent space uh or basically the interpretability of the results. For example. Uh, if this is detected as outlier, why why exactly is that image and outlier?
+
+
+So, for example, we should expect to see some kind of localization like a some kind of segmentation or uh it shouldn't be interpretable. For example, the data analyst should see in this image this part or this particular set of pixels is why it was a Outlayer, for example. Uh, so We could also use things such as attention, map, saliency maps, pixel attribution integrated gradients.
+
+
+You kind of visualize, or kind of interpret, why why some image was classified in a certain way. Or what, what causes what are the features that are actually being looked at, when a future extractor is applied. Uh, maybe we find out that it's looking at some wrong thing, instead of what we actually wanted to look like, Uh, but we also want to kind of focus on visualizing high dimensional data.
+
+
+So, As mentioned earlier, maybe disney or looking at doing damage, short reduction, and Bringing it to a lower spaces, already visualization method but i don't know if that is like a suitable enough to call it. Method or something like that. So some frameworks and tools were found in the literature like dim scanner clipboard etc that kind of Uh, Are allow us to explore the high dimensional data set, like visual exploration, but those who are kind of Tools are more like frameworks with their own different kind of ui or something like that.
+
+
+So i feel like we should i should discuss the visualization part more with the university. Uh, regarding the master thesis. But if you guys, if you have any, um, Input on this like where i should head with the visualization part of the Dimensional of the master thesis, it would be great.
+
+
+When i mean, From your very first bullet points. This the second question includes the first. So if you want to visualize the feature space, you have still the option of doing it. Low dimensional. Meaning like 2d. Or you can apply some visualization methods for the high dimensional data. From my cat feeling.
+
+
+It's it's still is the focus to visualize the latent space to give the interpretation. Hey these Clusters are separable with respect to these features, or with this. Dimensionally reduction technique, and the only exception to this would be the outlier detection, whereas you have written typically attention maps, other way to go.
+
+
+Okay? Okay, i mean, in terms of visualization, Typically, the first thing to do, when you come up with new visualization, technique or method, Is to set up the tasks for which the visualization should be used to to set up the tasks various level. You can buy level tasks, you can have low level tasks.
+
+
+Um typically this is always done together with the application people. So actually the question is, what do they want to see for? What do they want to? Uh, use the visualization. Yeah, so if this is The, the feature space or any. Two-dimensional. Representation of our two international abstraction of our dimensional data space, Um these are very distinct, visualization techniques, you will apply.
+
+
+Yeah, so first of all, um, you should come up with a number of tasks which you get in the discussion together with Bosch because actually you Um, will meet the visualization at part, to understand the data to understand the matrix to understand the clustering. What do you want to see?
+
+
+Yeah. Um, But in the general sense, not in terms of the visual motifs. Yeah. Um, So this has to be defined at first. Um, what do you want to see for which purpose do you need to visualization? Yeah, if it's Understanding the input output relation. It's a completely different thing than doing comparative.
+
+
+Visualization of clustering results. Yeah. Um, so i can tell you a direction where to go here first, we need those tasks. Yeah. And these tasks, you will get in the description with the domain specialists. Um typically i asked the people to come up with a number of there are three to five tasks.
+
+
+Um, which are Typically in formulated in open way. Yeah. So Yeah, this could be how can we detect outliers in feature space? This would be such a task. Yeah. Then they will tell you, okay, they're very easy way to do so would be a scatter plot. You use the visualization channel of colors, maybe of size to just visualize these outliers somewhere in the two-dimensional space.
+
+
+Yeah. Um, but these tasks you need to define once you have them, we can think about visual metafras because it will be a very different visualization. As said, if we do that on some aspects of the high dimensional space. If we do that on this distributions, if we do that, in the dimensionality, we use space.
+
+
+Also, there we can go for distributions and not for the individual data points. This is not clear to me. Yeah. Um, are you interested in? On the exploration system, which gives you an overview where you can then dig deeper into the real feature space. Um or are you interested in some comparative nature of a specific space?
+
+
+Now, this is very distinct and for all of these areas i can give you at least 10 techniques which is usually in this area now. So for example, if you want to Yeah. Visualized like features in the hydimensional space. You can go for paralegic coordinates, you can go for stop route.
+
+
+For example, you can also go for a scatterplot matrix now just to give you a couple of examples But try to nail those tasks down. What is required for? What do you need visualization of your data and then we can sit together and think which techniques as usual in this respect.
+
+
+And also try to evaluate, which kind of Analysis, purpose lies behind that visualization because typically Um, the the most benefit you get from visualizations when it's when it's interactive. Now, when you can brush a certain selection and you can get them highlighted in a different visual representation, then people can explore the data and can actually learn from the data.
+
+
+Yeah, but this has to be discussed. This should not be coming from. Now, especially since visualization is called camp, which should come from the actual domain. Okay? Okay, understood. And another question, i wanted to ask you was, uh, so, uh, regarding the visualization part should we Focus on applying pre-existing methods or should i kind of?
+
+
+Look at something new or something? I mean, would just using something like start plots or something existing methods, be enough for this. This is really nice using things thinking from the perspective of the visualization specialist. But actually, Keep it simple and stupid. Yeah. Okay. If the scatter plus forward, every reason is the best possible option.
+
+
+We go for that. Yeah. We only invent new techniques if we cannot find a solution with the existing ones, Nevertheless, you will always have some interactivity. There are typically you will not be. Doing the whole part of your your job. With one simple plot. I also you will need different once.
+
+
+Different representations of your data individual metathlas, Um, and This should be linked with each other so that you can explore the different effects. Okay, okay. It makes sense and another small question regarding the visualization part. So I know it's not your specialty but would this make sense to like look at attention maps or something like that?
+
+
+Would it come under? Which visualization Well i mean mapping is one one goal of visualization yeah mapping in whatever features space is important it's one of the eight all the local colors of visualization. Yeah okay okay so um If this is the task. Yeah we'll find a solution of how to visualize it.
+
+
+Yeah. Okay. Okay. Um try to nail down this tasks. Yeah. Um and try to give an overview for the next time of what is actually required with visualization. Okay. Yeah, makes sense. Okay, now then i would also suggest maybe Let's take. Collection of requirements for the visualization into the next discussion with our POP customer, there can get like an inside and requirement.
+
+
+But here, i guess i would also be interested in exploring like, at least two different kind of ways. And for me, like one way, could be probably a lot more basic one that a little bit more based on the requirements of our current QC customers. But then, on the other hand, as i had, By currently i guess we are like, didn't Dice very much into the visualization.
+
+
+This is like by we use current library basic stuff there. So we would also be at least for my point of view interested in like what kind of another Debate, they are. Or is kind of mean. Maybe try to prove that one. That's Of the basic. Um, radio currently working with It's maybe not the best way.
+
+
+Um, so to go more in the little bit in the direction that exports had. If you would have after people, they would what they want. They would have told you that they want to have, like, half the horses. Um so i can get that there are like a lot of things that you mentioned like interactive ability and stuff like this.
+
+
+You're currently decking of imagining. Um, maybe after you show them, it can be done, they might be Impressed, or Yeah. Expanded that i couldn't mind. Okay, okay. Okay, um, so the visualization will not be for you and your department. Um, yeah, as i said, like the currency, we just use like basic, just me.
+
+
+And then show the two dimensions, the github plot, and then have like different color. Um, then we have like the native interactive. Stuff that you can click on the data point and then we'll open up the image. So what we currently have, Um, but Plus all of the different methods to just mentioned, reflect the downloads and stuff like this, i have not looked into that and probably our customer to plan data, scientists have not looked into that as well.
+
+
+Um, for maybe Just like a better way to explain your data set and view. Currently do not know it. Oh, that would be for me like the interesting point to maybe as like two different type of visualization. Like what will be basic based on the requirements you can get from our POC customer and there may be like one, okay?
+
+
+As like a visualization expert. This is what we would come up with. Also of course keeping your mind what we've tried to want to achieve and then you can present it To the customers, or They called us. And then if they say, okay, this aspect of the visualization we really Light and this might be something interesting to conclude in our default pipeline.
+
+
+Um, so I thought their visitation would be for you. Um, if it's also to be used for others, we need to have a specification of who is actually using the visualization So we'll do some if there's some, some end users, some customer who actually buys whatever the totally up and it has to be much simpler than it's then if it's for you internally and exploration tool to understand the data in its entity.
+
+
+Yeah. Um, so, um Please try to nail that down. What are the customers? Um, for you design? The visualization. Um if these are different groups, also need that down because then we need some overview which is intuitive and something some more detailed components. Um, And some in addition together, both the link to Yeah.
+
+
+General design study paper. Which is abstracted. Yeah, basically doing this S&P. So then necessary steps. Uh when you set up your visualization tools, it's should be helpful to Yeah, step by step, think of how to. Come up with visualizations, visualization tools and yeah home to include in the end of the day.
+
+
+So i think this should be helpful. Now. Okay. So i think just a few slides are remaining, i'll quickly wrap them up since we only have like seven minutes meaning, Uh, so this is the just a kind of example of And normally localization, which is here on the left side, you can see that the input was a MRI image.
+
+
+And the finally, the output is kind of highlighting of where exactly there is a normally. And on the right side you can see Again, the same tiny clustering. So for example, in the red circle, red cluster Uh, we have the good images or non defective images and outside at our images, with defects, for example, leather has some dent or nuts, have something like this.
+
+
+So, uh, let's talk about feature extraction quickly. Uh, so resonant, 50 is currently being used and it is also found that for metric learning resident. 50 architecture is still being used, and is one of the top performers as a feature extractor. So we proposed you use a resonant 50.
+
+
+Another suite of the art, is the dyno v2 which is an open source, model by meta, which is a kind of currently the best performer. It is based on wizard vision transformers. And surpasses many state-of-yard models. And another feature extractor, we are interested in exploring is a variational autoencoders or conditional variation auto encoders.
+
+
+Since these can be visualized, these also the respond to dimensionality reduction internally and they are more interpretable because we can kind of visualize them or reconstruct the output or actually see what the network is saying. Apart from these three feature, extractors There is also method for boosting the Uh, embedding feature for example, local aggregation is something that improves the embedding set are generated.
+
+
+So, for example, We can use any embedding function for example. Here we might be able to use ResNet to give it the images and using local abbreviations. We can kind of Separate this similar instances and make other similar instances, come together, essentially boosting the quality of the Uh, the feature space.
+
+
+So, here's maybe regarding the feature extractor plus it would be important that it's already pre-trained because Tricks. Go our data sets or keeping this from like the office. You don't come to train your model at least from our current perspectives. Yeah. And then yeah, exactly. I mean, i like the two different architecture, the resident in the dyno especially if the dinosaurus like transformer base, like more movie and also maybe include a look at different data sets used for the pre-training because that would be something or interesting to touch because like breastmate 50 like just reach trained on image reps.
+
+
+Yeah, and this are like just typically internet data with playing card at some stuff like this. It's often even works for our data set but maybe you will find like open source pre-trained speech extractor. Originally p-check that it has been pre-trained on industrial data because that would be like, really, really interesting to look at additionally, And especially like the quantitative matrix you came up with But be like a way to Benchmark like different feature.
+
+
+Extractors okay okay this was a kind of a interest for me. Also since the start to kind of, look at, if the pre-trained data the data set, you should retrain, it is kind of important. But then i thought it might not be of relevance. But now i will kind of look into it.
+
+
+Uh, so just to summarize, uh, These are the kind of things that we want to test out. For example, different feature, extractors then inside reduction methods. What matrix will use? Uh, visualization here. I just wrote. What could be done? This is not exactly final. But yeah. And, Um, maybe something visualization.
+
+
+Watch what you should also think of, when you describe the tasks is, Um, description of the data you want to visualize, okay? So for example, for the role data would like to see a general description of the data For example, we have, i don't know. We have The calament time step we have a column of value, abc this I don't need the the detailed.
+
+
+Uh, naming software of the values today after the after, Data values, but i would like to see like a dig. The characteristics are these categoric data artist, cell, numeric, data artist, ordinal data. Okay. So that we have that in place and This should be done forum. The other the data to be visualized.
+
+
+Yeah, if this is not dimensionality reduced data, set. Also here, what are the values? Yeah. What, what is to be expected? Um, maybe you have eaten ranges. Yeah. Um, and Uh, this will define the techniques which is suitable, okay? Make sense. So, i'll also Describe the data characteristics but just getting into that it's all numerical based on the future extractors general.
+
+
+Um needs like i don't know. Uh, like a description of the, the original data value. I don't need that. Yeah, but to know. Okay, we have 10. I've no ordinal values which we need to visualize or three categoric values. 10 ordinal values. Um, this makes a difference, okay? And this would like to know Yeah.
+
+
+And at least this complex data, yeah, which i would expect then also nearly done and directly. Well, yeah, how can for example, overview? Look like yeah, i expect this will be the dimensionality where it used. Um, no data how it. Look the the detail data.
+
+
+Okay. Uh so last time it was also mentioned, i should kind of create a extended abstract. So right now i am working on a rough draft of it. Uh, but Uh, so here is kind of what i should include or maybe you guys can give me some feedback. So firstly, we define the matrix that will be used for assassin.
+
+
+Feature quality not just metrics also methods for example to cluster it damage start reduce and then look at if it was good or bad then we also compare feature extractors compare different dimensional reduction techniques. Compare clustering algorithms. Then maybe touch on the method to boost the quality like local, aggregations.
+
+
+Then we find a suitable combination that offers the best performance using the selected matrix. And finally, we Perform visualizations talk about interpretability and maybe in the results, we address the hypotheses that we looked at. Is this what a Action lab structure should look like, i mean, Right again, in terms of visualization, i mean performed visualization.
+
+
+It's not just applying your feet. They are instructed the tasks which it describe here is explored the data analyzed the data or i don't know a derive. Some some aggregations there are? Yeah, this is what we want to describe here. Not? Okay, perform visualization. Yeah. Okay, that makes sense.
+
+
+Now i want to agree maybe to focus more on the end goal to get the explainability in the initial feeling of the feature space. Okay? For that. You would use like quantitative metric the high dimensional space. You would also type into like different ways of visualization. Um, and then, for example, you can also just compare our feature extractor Um, or also like investigate.
+
+
+Different data set as a way of Evaluating your treatments because when you look at like different data sets and then the metrics, you computed, and then how well like your machine learning model performs, you can then say, okay, Um, my methods are comprehensive intending you before you start the training process.
+
+
+If you are featured spaces already, good enough or not. And the same goes for feature extractor, so this would be done more. Like the way how you can evaluate your set of metrics and visualization to then. Test your processes. Did i understand my future space correctly? Okay. Yes, this is a very methodology driven consideration of the problem.
+
+
+Yeah. Um, but you should be distractically a bit more. Yeah. Not just focus on the individual techniques but one is the problem. Yeah. Why are we doing that now? Why is it timely wise? It important was necessary. Yeah. How do you approach it? This is exactly what you have described here.
+
+
+Uh, and maybe The awesome, some hypotheses of what they have off their overall thesis. Yeah, much about to to solve. Oh, okay. This is a way of how you can. Now, right, such an extended abstract, Okay. Uh, so just the last. Yeah, maybe a small. Answer to one of your two questions in the very last one.
+
+
+I think that 0.5 the methods to boost the quality of the features base are a little bit out of scope here because you don't want to modify it. You want to use pre-trains feature extractor and boosting the quality of the feature space means modifying, the feature extractor. Hey hey, so if we boost it, it won't be relevant for further clustering or water because they might not boost it.
+
+
+Okay. Okay, makes sense.
+
+
+Uh, so just the last slide regarding some random discussions. Most of it was clear from the Discussion we had, but So when does, when should i kind of end the literature reviews face because it's like, it keeps on going and According to the gant prepared earlier to, i should be in the implementation phase right now but it still feels like i need to do more research, you know.
+
+
+No possibly. I think till the next meeting i should kind of finalize the literature review, but any thoughts on that or So um, i think you have a broad overview of the literature with you about already up. Well it's still missing. Is this uh prioritization aspect. Yeah. What metric for example is suitable for what purpose?
+
+
+Yeah. What do we want to attack now? Yeah. Um, this would be needed down step by step. I cannot tell you when the literature study will be finished, maybe we bring a set of people that are very end of this project. Yeah, okay, no. Um, so um, there will not be a hard portal.
+
+
+Okay, now we have stopped that. Now we proceeds For sure. Um i think now it's the time to The first implementations because yeah, results are necessary. Which, Yeah, verify or forced by your hypotheses. Yeah. Um and um white may become necessary to a study additional literature. Yeah. Um, so Um, this is what i would see, is the next step to a prioritization argument.
+
+
+And yeah, Then initiate the next steps but the visualization we are completely at the beginning. We did not even think about the literature study. Yeah. Um, so the tasks and data description is even before. Um, so yeah, there's no outline that, okay? Okay, i make sure and since we are already, i think out of time, i think this should be, uh, we should kind of end the meeting.
+
+
+But yeah, these were the main concerns that i had. Yep. Perfect then thanks a lot and see you next time. Right. When do we have to next meeting? Uh, The date should be 23rd of august. First t-shirts and there i am not public charm. Okay? Okay, uh, Yeah, so maybe we have some bilateral meeting sometime when you have time to discuss more the visualizations, i guess.
+
+
+Yeah, we should do that when money is available, so that we can see whether We? Could even use her techniques on your date. And clear to me, whether this is reasonable or not. We should plan that for yeah, early September some time, okay sure. Okay then, thank you for your attention feedback.
+
+
+Yeah. Have a nice day. We don't have a nice day. See ya.

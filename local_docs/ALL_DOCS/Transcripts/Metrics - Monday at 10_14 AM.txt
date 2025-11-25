@@ -1,0 +1,355 @@
+﻿This is that. You have a lot of images from one and okay class and they're all looking. Similar. Yeah, then you have to just some Different looking ones. So this is And something you didn't see if you go through the images. There's no, for example, you have always the scratch on the bottom of the bottom left, something like that.
+
+
+Because In the factory. This is the area where where the defect happens but then you also have one or two parts where the scratches at the top or slightly different. So i think the This can be. Big issue, because If you pick the two with the defect on the other orientation, To the to the training data set.
+
+
+And, It all works fine but probably you never will find them. Okay. Did, it's not typical? Issue. And, I also think the mis labeling is one one pretty big big topic because if you have to label thousands of images, You didn't see them. So because this data said, i'm labeled manually by hand and Taking a lot of.
+
+
+Work into it. But as you can see, there's still mislabeled. Yeah. I think, um, And as you, So right now, the The high dimensional outliers. Probably, i think is nothing a human, will see? Because your focused on On the position of the part, but didn't have a look at At this kind of failure, because It's not in the scope, but if it affects the the classifier I think it's good to know, at least.
+
+
+So, Um, okay. Yeah, i mean i even saw the The kind of location of the defect in this PG lateral. For example, in the bottom cluster, we can see only at the left hand side like eight o'clock, there's a defect. And for example, there might be a samples for that or more samples for that.
+
+
+I'll definitely also look into the okay. And okay, like distribution of the classes, which can be definitely affected, which are metric should capture that. There is some kind of class imbalance going on. Uh, yeah. So, Yeah, i think i'll look into these effects as well and how they affect our matrix, Yeah, another question i had not just for email, but in general.
+
+
+Is that, how do we kind of exaggerate these effects in higher dimensions? For example, i was thinking of creating a synthetic data set, So in 2d, its kind of simple to if we Create two points to Clusters, which kind of overlap, but Since i am also calculating all the matrix that i have in higher dimensions.
+
+
+How would i kind of synthesize or synthetically create a cluster overlap in a higher dimension? So, Like, i don't know, maybe I use some kind of different data set which we know has cluster overlap and higher dimensions. But uh, I don't know how to kind of exaggerate these effects.
+
+
+So i want to exaggerate things such as cluster, overlap exam, for example, to see how the effect are metrics. So currently, i have no idea. How do i exaggerate these effects or create them synthetically in higher dimensions, in lower dimension? Sure, i can create them just by a creating some blobs and Yeah, calculating matrix.
+
+
+If you have any idea.
+
+
+Maybe sabrina, you have any input on this? Yes. Sorry. Um, i set the extreme case would be random labels. Then you definitely have an extreme level of your classes. Okay, guess something more. They're more, come more complicated. It's tough. Yeah, i mean i kind of thought of doing the thing, as you said, for example, just Copying the some of the images in the n.
+
+
+Okay folder and kind of paste in them in the okay folder to simulate the class overlap and higher dimensions. I think i'll definitely investigate that how it affects. Yeah, and i don't know, it's not the same exactly, because the feature spaces are still very far away, right? Basically, then it's rather misleveling than true true.
+
+
+Yeah. But i think if it's something that you cannot see, and That's going to be super hard. I mean maybe the easier way would be actually asking people if he remembers any data set or has one, which was very hard to train a classifier because the data was too similar somehow Um, i think one of the hardest was the pg because there you have some images where the defect is very, very tiny.
+
+
+Yeah. So and yet you have a lot of shading, lightning reflexes. So the crazy thing about the data set it just is just complicated because they choose the wrong illumination. Because the white dots on the pg is just a reflex on the light. So this data set is totally scrapped by take by the image acquisition, but i think a cool one for testing something like this because here you have a lot of reflexes, the white ones, but the failure is just there is some, some images has a very tiny cray area.
+
+
+Um, and this is also a defect one because yeah, here, the gray area is quite big on you. That's a little smaller here. The gray area is not. Covered by liquid. So this is kind of Liquid material, which is sealing, i probably i think that surface And the gray areas are not.
+
+
+For example, you have a very tiny one and there are some Even more smaller. And this was very, very hard to train and especially It's mostly that trust that get detected by the the halo light above, because you have the ring, It's By effect of the Surface. So it's mostly not detected by the grade gray area of a tiny defects but just by the ring, which is Building around.
+
+
+And, Yeah, i think this is, um, Was one of the hardest because we didn't get a good result for the pg data set. Okay. Booster classification models, where? Yeah. And i also had that problem. So, for example, in the pg data set, i wanted to remove some mis labeling.
+
+
+So actually see if these points that were overlapping where most labelings but i myself couldn't tell if it was a okay or an okay, because the gray area was so small So currently, i am assuming it's like, mostly There's no misliblings in the data set. But yeah, as you said it is kind of hard to know if For example, how would we know if this is a This is an okay because that is an okay, you see the gray.
+
+
+In the living area on the left. Yeah. And the other image didn't have the gray area so it's okay. But Yeah. Lightning reflexes are quite similar. Okay, i see i see. Yeah, i also looked at the I mean, i downloaded the es q. Mm data set, i think, which i haven't yet extracted the features and plotted it But if you're saying, Any other than pg is like difficult, for example.
+
+
+And we had other use cases, but this was not just the classification. It wasn't. Um, Pigmentation use case. So that's quite hard but doesn't make sense. So yeah, actually. Yeah. I mean, for now, i'm just using matte conditioning and pg but i wanted to use more bosch data sets in addition to some other data sets as well.
+
+
+So, yeah, maybe i'll use the ASQMM one. And see how the features are and then decide whether to use it or not. I i think teamwork is not familiar with the as okay because we got that from another colleague. Oh no. Um different plant. So but here i mean, at least, this is actually a good point that here, the clusters are overlapping, right?
+
+
+And the i mean we have to assume that there are also very close to each other in this high dimensional space. Yeah, so you could try to do experiments from here. I mean you cannot exaggerate the effect but you could take the real one as the like worst data set you have and then you can still manually remove some of these like very hard cases to create easier data sets like you could still have a progression from the one.
+
+
+You got to something that would be very easy. Yeah. And good idea. I hadn't thought of just deleting them to kind of Exaggerate them, but i will do that then delete the ones which are kind of very hard to classify. And see how our metrics are kind of affected by it.
+
+
+Or i remove the easy ones actually, now that i think about it, that will also make it even harder. Okay, so everything that's Most of the orange would be deleted using and just look at the With the blue ones in the orange cluster.
+
+
+So it just generally i mean if there are areas where there's no overlap, you could delete these areas, okay? Okay. Your gradually and up with the data set which is just super complex. Okay, i see. The ultra both things. Deleting many of the samples both hard and easy and see how the effect
+
+
+Uh, yeah. So If we look at the, In the previous tables, for example, when we removed mis labels and Before the miserables original data set. I've also kind of seen how the person changes for the matrix are So, for example, In this table, we can see that usually index showed the most changes when there were small changes or small perturbations in the data set.
+
+
+Um, Yeah, even in the when the blood was blur and mislibles were removed, we can also see that color bash's kind of Most sensitive to small changes in the data set. So it is kind of a good measure to use when We want to see if small changes how greatly they affect the data set.
+
+
+But it wasn't found to be performing really well on synthetic data sets and even in different use cases in a study. So, Even though it is kind of sensitive, i wouldn't say it's the best metric to be used to evaluate the feature space. Yeah. And overall davis burdon and silhouette were found to be better than done index or kalencia, abortion, index, etc.
+
+
+And most of the data sets, But they the studies that i looked at were kind of performed on lower dimensions, for example, two eight, 10, or sometimes, even 50 dimensions, but we are kind of dealing with around 2000 dimensions. So, it will be interesting to see if the same Uh, same findings in the studies.
+
+
+We can recreate in our experiment. Uh, so your davis build in index, was another study showed that it was not very suitable for real world applications where there is a factors such as cluster, overlapping, dimensionality or noise contamination. Yeah, and some studies, same study showed the silver score was better than divisible and done.
+
+
+As i said, most of the studies were in lower dimensions. Some studies also had, like, 1890 dimensions, which i have mentioned also, Uh, yeah and i said our feature spaces are usually larger in 2500 thousand features for each image. Oh yeah. Some clustering measures the traditional ones have a strong bias towards giving a good score when the when the shape of the clustering is spherical or a hyper spherical in the The large dimensions.
+
+
+And uh, yeah, so currently we are using db scan and sometimes so dB scan also, Label some points as a noise. Which we are considering as outliers. But most of the clustering algorithms, do not take this, these noise points into account, they just look at the cluster labels. So, dbcb is another measure, which is kind of interesting since it takes the noise points into account.
+
+
+It's also showed to perform well in studies, and it is in the range. So for example, it's syndrome of minus one to one, which is more easier to interpret because some matrix, like the current security Bound to infinity zero to infinity. So you can't just see the number and tell if it's a good score or a bad score, So i will also implement and test the dbcv.
+
+
+Uh, yeah, it also takes into account the noise points. So since we are using db scan, it might be beneficial to also use dbcv2 because it will take into account the noise points and give us a better quality of the feature space. Yeah, another study showed that Extracting like if we get a high score on the external measure, that means on a supervisor the major which has labels Provided to it.
+
+
+We cannot Like, we cannot conclude that, uh, If our external measure is a low external measure, has a low score, that means that the clusterings are bad because sometimes even on Um, Even then, the clustering is bad. We can see that there are higher score on the external measure.
+
+
+And finally, they also found out that imbalance. Clusterings are Usually score well because they only separate a few points from the others and give it a cluster for example. So currently, i'm working on implementing actual measure such as AR and MI and AMI, amongst others. I'm also working on implementing the dbcb asset and another metric is firm, which is not exactly a clustering metric.
+
+
+It is based on clustering but it It kind of It's used to capture the quality of the feature space. It is related more to the transferability matrix, but it will definitely be an interesting paper. Look at, since it's very recent and the implementation is not the, but i believe this is more relevant to what we are doing.
+
+
+And this is something different from just clustering based measures of a feature space. So, i'm also using a dense layer as a classifier. I mean, currently working on using a dense layer as a classifier, and maybe we find out that A dense layer as classifier performs better. And is representing the feature space more than normal machine learning models.
+
+
+And finally, i'm currently working on using more data sets. From bosch to kind of recreate all these findings in the study to confirm. If a major is good, of if a measure is bad, if it suitable in the conditions of different effects, etc. And so, For now that was a kind of the work i am doing and the in the direction i'm heading in.
+
+
+Yeah, so any Feedback questions.
+
+
+Over all is there. Do you see the chance to, to get a kind of? Threshold for this specific. Values that you Can set for example a value above. This is Bed use case or or not, or And you can just show the differences between this similar use case if it's sorted or not sorted.
+
+
+Well, Oh, is it uh do you see a chance to say, okay, a value above one or two. Probably, i didn't know. It's always a good one. Okay, so that's one of the problems with these metrics is that we need some kind of comparison like two metrics on two different feature spaces to kind of see which one is better.
+
+
+Like if i just give you one few metrics and told you these are the values you cannot. For some matrix, it's possible to say if it's a good clustering or bad. But for some it's like can kind of hard to say. Since these are like comparative. So for example, we do some tweaks and find out.
+
+
+The score is better, but there is a paper which kind of looked at around two, 47 data sets, and has the mean and standard deviation values for all the different metrics, which will be useful in this case because we can know at least what a good metric What a good score can look like.
+
+
+So there is a definitely a Benchmark for what is a good metric and what is a bad metric? I would say. Um, but i think the question was Also about so not a good or a bad metric, but a good or a bad data set. Okay. You know, so if you have one data set and then you get all the values, okay?
+
+
+Typically they're hard to interpret. So for a lot of this course at least we can say what's the theoretical minimum or maximum value that it can take. Oh, so i think that, i think the question is if there's something more we can do, I'd like to help people that judge what this means.
+
+
+Now, Is the normal vision expert is putting the the training data set into the The data gateway and he Get, get the value. She didn't know anything about. So he must get an hint, probably. Um, You a value x y set. Probably is lower than the the medium data set.
+
+
+Please have a look at your Distribution of blariness or what else, some interpretation of the world use because this knowledge, the normal vision expert didn't have. Oh, okay. Yeah, i mean What i'm saying is kind of related because i mentioned the One people had lyric around 250 data sets, which they kind of plotted the values for these metrics, the mean values in the standard deviations.
+
+
+So from there, we can interpret that. For example, this data set had Uh, metric value of this much. And our new data set also has a Or value around that. So that means it's a good data set. But a problem in doing that is again, those 250 data sets were not all image data sets.
+
+
+Some of them were just Uh, data sets with numerical features, etc. So there is a list of Good scores like scores for this metric. This score is good and this score is bad so we could kind of extrapolate that. But again since the data sets are fundamentally different i don't know if that's the Like correct.
+
+
+It would be if it would be the correct. Extrapolation, let's say. I think it probably would will be also interesting. You just have a few data sets but It would be interesting if you get Similar results from the matrixes. If you cleared the data set, So you put out the blurry ones, you put out the mis labeled ones.
+
+
+So, And the outlier is probably and then you, Nearly have a very good data set. And if you do this ball for all your, for the pg, and for the mutton, and for the other ones, probably. Uh, just compare the three, these three ones if the values are Slightly similar because i think they are typical bush data sets the trees.
+
+
+Three ones. And If we can see, okay, there you just have a range of plus minus Something you i see, first rough number where we're good data sets. Uh, oriented from the values. Yeah, i think i think i'll do both is Do the cleaning on the wash data shirts, and see how the metrics change and also include some of the Standard numbers for these metrics and see if they are good or bad.
+
+
+Yeah, but just a just a like thought of mine. Like, i don't think. Like i don't currently know of anything that is that That we just give it a data set and these numbers are good because it depends on the data set and what kind of image it is that For example.
+
+
+Metrics for, for example, let's say silver score for One data set. Is 0.2 and the slur score for another data. Set is let's say eight point eight. But it might also mean that, The one with the lower score can be more, uh, Easily classified. So there is sometimes Kind of opposite, not opposite effect, but Yeah.
+
+
+Like even though the two data sets have the same metrics, it might not mean that they'll have the same ml model performances, what i'm trying to say. But definitely, that's what i'm kind of trying to figure out by running these experiments. Because i think this is one of the most important outputs we need.
+
+
+Numbers, which are Yeah, let's say. Interpretable for for non-experts because Yeah. Not all vision. Experts are so deep into this topic. Yeah, so uh, we need values where i can say, okay. Probably it's done. But yeah. Uh, red green or orange? So yeah. Yeah, easy interpretation. Uh, if the data set is going in the right direction, i think what's quite cool if you Uh, safe, for example, okay?
+
+
+You have some outliers, please remove them or At them or increase the number of images or stuff like that. You can see the I think that's easy because it then we can see if it's getting better the values. So i think this is okay. But also, for the first start.
+
+
+It should be some value, which given feedback to the to the user. Yeah, makes sense mixins
+
+
+Yeah. Yeah, maybe there could even for each individual data set, that could be something like, if you use the same data set with random labels that you could get something which is Not as bad as the theoretical minimum of the score, maybe, but also something to compare to like, how far are you from a completely random thing?
+
+
+Okay. Yeah, i think i'll We'll do the I'll do this with all the data sets that we have like see the scores for a bad data set by doing random some Like random labeling or something. Yeah. Okay, but i will definitely focus on the interpretability and Kind of see how we can just look at the numbers and see if know if the data set is good or bad like personal instinct was that we might not be able to Do that.
+
+
+But maybe it is possible by looking at the numbers after the experiments that it is possible to kind of just Look at the numbers and know if the data is good or bad. Okay. And i also think i'm since you're looking through these different settings, maybe you find that the number of outliers, okay, that's also a score you have, right?
+
+
+But like maybe there are effects which mainly affect one of your scores and they do not affect the other score here. So if there's any sort of link, i guess this could also be helpful. If there's at least a description like to improve on this score, likely you should check.
+
+
+If there are I don't know very images. Yeah. Thereafter that effects like this, like that. Yeah, yeah. I mean i see i i was kind of trying to i was hoping that maybe reducing the blur or remove doing this. Removing the mis labelings, only affects one kind of metric but just a using, the one experiment that i and i i found that one matter captures, many aspects of the data there does not a metric that just captures cluster class overlap or just capture some specific aspect, but it might be that some of them capture more The affected are affected more by that effect, and i was also look into that and see if Yeah, one metric is more sensitive to one type of effect.
+
+
+Okay, so that was it from my side for now. So, as More experiments are being done and as i get more results, i'll keep you guys updated. Okay, thank you ugly. I would actually maybe we want to ask lorenzo who has been listening. I think to the first your first time to anything in this project.
+
+
+Do you have any questions or something? You would like to ask Timo or Adi while they're online. Oh yes. So first of all, it's cool work. Definitely is super interesting. You, you're looking at the this feature space and try to evaluate how good is that, right? Yeah. So it looks super nice.
+
+
+Uh, one thing that i may have missed doing the, your, your presentation is that. So now what you're trying to do is you have all set of metrics that you carefully selected, i guess based on some existing paper, right? Um and then you want to evaluate those matrix, right?
+
+
+So the question you're trying to solve is what if i what happens to these metrics if i make my Feature space more clean or like better in general, right? How do these metrics behave? Um, which is cool. And then i see also the problem that all these metrics are probably not interpretable at all at the moment.
+
+
+And i feel like most of them also, depends on the number of features and the number of data points which is even harder to compare between different data sets or even models. Um, but yeah it's like overall, it's cool thing. I will probably i will be working more or not data point based data wise rather than feature-wise Okay.
+
+
+And i actually would like to ask question to teamo. So my question is more, so you said at the beginning that you have, like these scratches They're often had been on the let's say, bottom left. Right of the device. Yeah, so you have a lot of Potential outliers like that or potential.
+
+
+Issues like that. But sometimes you also do have other scratches like even if it's a minority like one or two, or Little bit more. But also you have sometimes scratches that happen on the The top or right or Other parts or they never happen. Sometimes they never happen. Yeah.
+
+
+So but Probably you have one and didn't found them. That's also typically, so because you It's quite easy to to. Get real failures. This is i think also, one topic why we didn't have too much AI systems running in field. Because you set up a new product. You. Build.
+
+
+Let build a machine for this. And, Till then you didn't have any picture so you didn't produce the single part. So, you don't have okay or an okay, pictures, but at SOP, you have to have an Working. AY system. So, and because of that, From my side, most AI systems.
+
+
+Uh, increasing existing aoi. Systems with the classical approach because mostly you're not. You're not able to set up aoi system at the beginning of product because it didn't have any images. And because of that you you often use images who are sorted out by a classical Vision system. By your customer claim.
+
+
+So, but this isn't good. Good approach i think because you get a single one. For custom customer claim. And then you have just a single image with a failure, probably with the housing around, or stuff like that. Um, And because of that it's sometimes you have very less in okay images.
+
+
+And, Also, just a single one, and From a failure. You didn't know that. It happens. So because of that It's sometimes very unbalanced data sets for eye systems. I see so maybe one more general question so if like none of the potential faulty, They called the images. You have.
+
+
+None of the potentially faulty images. Then how do you Know that in the future something like that can happen, maybe like things that you want to prevent. They will never happen. But potentially, So, even like for the test, you say, i'm going to prevent or i'm going to detect Something faulty, but then that thing never happens.
+
+
+Like it never, you never have a scratch on the top, right? Because, Yeah. But, Classical vision systems, which are based on algorithms, You, you made? Before production begin you. You get together with the development department and the production planners. And then you discuss okay what kind of failures can happen?
+
+
+And then just build them manually in the in the part and with this, Manually set up dummy, parts. Uh, you start programming, the algorithms. And if you set on set up an algorithm, for example, for scratch detection, you didn't set them up for specific area. You look. Okay. Where is the area?
+
+
+Where can this happen in which areas? I see with the camera? And then you, You do the algorithm for the whole area, where the faded. Probably can happen, but you don't know if A single graduated button or the top will happen in future, but You don't program those specifically like an AI algorithm.
+
+
+Because if there's just a scratch, At one position, probably just learns it all. Probably not. But Um, i manually you you. With your expertise, you will do it. That it looks everywhere. And, Yeah, because of that, i think it's sometimes. Yeah. How to know where failure will appear or not?
+
+
+But, On the AI data set, you have to present it. Ideally, on all positions, where it can happen? Um, And because of that, i think it sometimes tricky, if you have a round part, okay? It doesn't matter than just, Rotated. Yeah. But, Now you may end up having a lot of false positives, right?
+
+
+You say something is wrong but actually it's not wrong because you're forcing to to detect all this potentially wrong behaviors. Yeah, and edit. Sometimes at the beginning of a AOI system, here, you have a lot of fault positives, but then you can optimize your algorithm and probably get them down and everything is fine.
+
+
+But, Yeah, i'm not sure how to to set up a completely. New product with an AI system. I never did it before, because Oh yeah. I have no idea how to do. Okay. All right, thanks. At least this is a very cool introduction for something as that i wanted to show.
+
+
+I hope you actually see my screen. Yeah, so because team movie also abused, your data set a little bit for this. Um, and and i mean, so, you know, the phd data set obviously, And the end result that a colleague of mine actually came up with here is that you can with these new foundation models and language models in AI, we can now add text something like at a small defect on the bottom, right?
+
+
+And the system has previously been trained, so it needs to know sort of what a defect means. Um, and then So the the integer we enter here, that's just the background image. So the okay image and then it will take this, okay, image and try to add Like in this case, the small defect on the bottom, right?
+
+
+Um, which i think in itself is quite cool. So you can also vary the text a bit, and then you would get multiple ones. And it's randoms. If you generate this again, you will get a different defect on the bottom, right? And now, why what made me think of this?
+
+
+Is that And for this experiment, the colleague only used 32 images. I, i know that's much more than zero. But so at least this is something that we're currently looking into how to Yeah, start with as few images as possible, and then somehow have a system which learned this and then can create a data set, or Can somehow help you and Create like if you say there's only happens on the real data set, it only happens in some location but now i want to put it somewhere else.
+
+
+Maybe it can have you to generate these images. That's cool. Interesting. That the original image isn't same. And none. Not on the bottom, right? So it's also changed image in on the yes. Um, so actually, there is this value here between zero and one. And this would be the true extremes.
+
+
+So if you put it to zero, then i think it exactly preserves the original image but you don't get a defect at all. And if you put it to one, it basically only considers the text. So you definitely get a small defect on the bottom, right? But with a random background, And then you can play with this a bit to increase the impact of the background.
+
+
+So if it's really important to you, you would probably have to decrease the temperature. You click. So unfortunately i don't have it running. I just took a screenshot with the colleague presented but i thought this was really cool. Yeah, i think that definitely makes sense because You know that?
+
+
+That the failure can happen also at the bottom, right? But you don't have a single part of it, okay? Here, you can rotate it if you have a lot of, but Some failures such as can flip, rotators do something like this? So it is quite cool because, yeah. If you start scratching with, With a knife or something like that.
+
+
+It was the totally looks different than the retail but Right now, mostly this is the only thing you can do. And, I think that this Looks way more like a refailure like doing it physically.
+
+
+Okay, but from my understanding, Is there a kind of risk that if you train? A network with an with network generated images. That it doesn't. Really bringing benefit to the real world. So yeah, super generally. Yes, there is some risk with it. And so, If you have real defects, they are always always more useful than the synthetic ones.
+
+
+So because even if this looks really good to the human eye like on pixel level somehow, it's still a tiny bit different. Um, we do find that if you have some defects, it often really helps to So, in particular, if you have only very few defects, it still helps to add a few artificial ones.
+
+
+So it's just like better than nothing effect. Basically But there's typically a limit. So if you would use this and generate a million of the defects, then i think you're really right that it can be actually worse than training with the viewer real ones that you have, okay? Because the network.
+
+
+Um, identifies. The Or the specific. Look from a generated image and just trained with. And then then maybe the question is, if you generate a lot of images using a network and then you train another network, then best case scenario. The model, your training, learns, perfectly to model, the other network.
+
+
+So why not to use? Just the other network as a model. Right. Instead of training something. The mimic the other network.
+
+
+So this, but the set up here like, to generate this defect, it's like a diffusion model and has some text encoder and i'm not sure if and how that can be used directly to do a classification, Actually. But then so technical question. So i think so, i see the principal you want to find out like If it's somehow possible to use the same like one single model, it's better yet.
+
+
+Yeah, and that's why i agree that you should generate some but not Aliens or billions it would be meaningless.
+
+
+Yeah, but i think it's, it's a cool, it's a cool feature. If the, for example, on the data gateway you see, okay, You have. A lot of failures from this, and Now. There are some missing of the Of the Of the outlier area stuff like this and you just able to add some And yeah, it's better than just the thing of failure because in in real world it's no No solution to delete an outlier.
+
+
+You have it so and you can just delete it from the data that knows. Oh, the data said now is better, but in real world you never will find this kind of failure. So okay. Then it's better to to generate some images and Oh, okay. At least it learns a bit or probably i can At this generated images to the to the test set.
+
+
+So, So i can use the the real failure at least for training. So i think it's Going hand in hand so i think
+
+
+Across each other. Yeah, so i think um when we are a bit further maybe with this you would do another demo anyway and maybe talk a bit more about what we could do with it. Yeah. And assume it used clip, right? Or is it something else? And for the text embedding, it's clippings okay.
+
+
+Yeah, so i don't know teamo. If something comes up in your daily work, where you're like, i would like to try if i could generate these defects, we would be happy to do that. Actually it's a Because we are currently trying to think about like, where can we Try this on like so if there's a real problem we can help solve with it or Have a look?
+
+
+Yeah, probably. My name. Name. The business so bad. Your female colleague also from cr. Yeah. Yeah. Yeah, for many of them. Yeah, i thought so. Back, he got the data set from the Welding theme. From. The 48 world battery housing. Um, And, Right now, we, we solve it with Classical 3d vision approach from from Kian's and it will work.
+
+
+But the big issue is we are we didn't get enough annoy case samples for the capabilities. Though, because it's very hard to produce the NOK parts. Because some failures are like welding, if the welding explosure explodes and you get bubbles. So, No one really knows when this happened they put on Oil and liquids and everything on the area.
+
+
+But sometimes it happens. Sometimes not and a single part coast is about 500 euros. So, they are not very happy to Damage a lot of them. So. And um, I'm not sure if it also possible to The hard thing is by the system you have to generate the 2d in and 3d image.
+
+
+I'm not sure if this is possible or not. But if this will be possible, that's very, very helpful. Because then we say, okay, we have, we have an okay part and can Produce 25 synthetical images, and check the algorithm, not a, not a, i system. But the classical algorithm Because it procedure 7, you have to use a lot of anno k parts, but we didn't have them.
+
+
+So, And i think, i think it's much better to have some very, very Very end this. Of the failure like just use the single one once so. Yeah. Um, And now, okay, this is the 3d vision system, but we also have two vision systems in line with just 2D images.
+
+
+So i think there will be probably easier, but we have to same problem that the parts are so expensive that we didn't want to produce. And okay, parts. And hardly can produce them, but I'm not know how many temples you really need to generate other. Failures. I mean we also don't have much experience with it yet, like we only tried it on this data set.
+
+
+Yeah. And there we used 32 as an As a starting data set. Yeah. But yeah, lower has the data set already and Just got trying, you can also work at least at a 2D image. So Then it didn't have the real use usage now in field, but you also have a data set with a Real background and a real issue because Yeah, we're not able to produce so much.
+
+
+A failure parts. And, The use case is not for training a ioi system right now but for for the capabilities of a classical, Vision system. But i think this is also a big pain if you can do this, right? Yes. Now, that's a really good point and we're working with lava, and she also already knows the system, so actually i can just ask her.
+
+
+Yeah. And it's doesn't have another name or is it just the? So 48 volt battery and the housing you said, right? Yeah, it's station 3180. Oh dip, it's called like the station. Okay. Um, Yeah, but we have two other stations. Uh, one with a 46 megapixel camera. And look at the some Fully and try some.
+
+
+Um, And another system who is looking for the For the Welding seam of the battery packs. So, And that's also, it's quite hard to produce a lot of failure parts and they're just just 2D images. I think. There will bring definitely a benefit for our capabilities. So it's the colleagues out there.
+
+
+To other colleagues make this stations. And if they have a, some amount of pictures of this, probably we can send them. To lower to you as well, to have a look probably because When the systems you were able to put in, Images with the same resolution and format like the original one.
+
+
+And, Check them virtually. So you can check your algorithm and say, okay, it's not the physically camera check, but you can make the capabilities for your algorithm. I think it's way better than just doing it by 25 times the same part because To to get it. But yeah, it's the only way we can.
+
+
+And so, That would be cool. Okay. Yeah, and i think it's also for you a good broad project because on the 84 48 world batteries system. There's Some kind of focus. I was, i heard about that, and so i think at least for the smoothie camera systems it would be a huge benefit to ensure to vision check.
+
+
+Great then, thank you very much timu for your time and feedback. Yeah, so thanks for your work and Yeah, it's always interesting. What? What there is possibility to to calculate out of this matrixes? Yeah. Yeah. Thank you guys. Bye. Thank you. Good day.

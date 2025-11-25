@@ -1,0 +1,430 @@
+﻿Hello. You know, i was going. Yeah, it's going good now. I'm doing the writing and all there. It's all coming together. I feel like The thesis. Oh yeah. Yeah, how's it going for you? Yeah. Also doing great for me. Um, so what on? What have you decided for your Um, currently advising about the A quantitative metric path and of course that the already benefit you for your final masterpieces for university as well.
+
+
+Right? Because you can just like this chunk and then put it in the marketing as well. Yeah. Yeah. Great. So right now, i was Writing the implementation. I mean motivation part. But i don't think if that comes under the Matrixing, but i'm still writing about. Everything like just refining, my notes and trying to put everything in a Like formatted manner.
+
+
+Hey, hello. Hello. Yeah, so i did some more experiments with using more data sets. And maybe i can quickly show them to you. Yeah, of course.
+
+
+So for now i have currently taken seven total data sets and Most of them. I mean right now, all of them are industrial data sets for example. Boss data sets as well as metals screws and things from mvetic ad. So two of them are bosch data sets and five are the embled egg data sets.
+
+
+Uh, so most of them are multi-class classifications, but some of them are binary as well. For example, pg is binary. This metal. Net is binary. Okay, not okay. But others are multi-class, for example, the matter and distance and bottle, which has four or five classes. And i made sure to use some of them are, like, kind of easy data sets.
+
+
+I would say, easy for a feature extractor, or Clearly separable in their features. For example, i think matter understanding i would classify as an easy data set, because Yeah, it doesn't have many. It doesn't have many intricate details or something like that. Uh, so here we can see the Three random samples.
+
+
+This is the screw data set where the end is bent. And for this this is a okay, a normal. Okay sample. So more samples from the data set. So this is the bottle data set where the first one instance is a Okay, or good bottle. Second one would be contaminated.
+
+
+This is third. One is a broken large. Where a large chunk of the bottle is broken. And broken small is again, as the name says, small part of the bottle is broken. And i, i think this would be kind of representative for the industrial data sets that bosch would use maybe.
+
+
+Uh yeah, the second one is the Oh, capsule data set which again has the classes. Like poke or something, like a misprint printing error. Or scratch and a squeeze. So just a general overview or about the data sets, i've chosen so Most of them have different class distributions. For example, this is the matine system class distribution, where every class has equal amount of data.
+
+
+Uh, this is the pg where Okay. And okay, have different amounts of data and most of the data sets and mtech ed had. Good class had a large amount of pictures compared to the faulty or an okay classes, which is i think, which was kind of good. Because in real life, we might have that many of The images, we have our good but not okay, or fault image are very less.
+
+
+So most of the classes distributions for mvtek ad will be like this where the good images are a lot and whereas the other For each other classes are low.
+
+
+Yeah, so right now this is the kind of overview. I have of what i will do in the implementation phase. So in the In the black font in the darker color you can see the things which are kind of already almost finished. Whereas the gray out ones are the ones i'm planning to use but they are not implemented for example, uh, these cores are i am going to test them but for now they are not Implemented.
+
+
+Uh in the future extractors these three are i am currently using and as suggested, i am going to slip and maybe variation auto encoder. Same with them in models. So what do you think? Would three models be okay, or should i pick more? For the ml models. Yeah, so actually if you have all of these neural network feature, extractors it would make sense to also train a linear layer.
+
+
+Like in a deep learning way. Okay, okay. Yeah, makes sense. Like a dense layer or something, right? Okay. Uh, And for the data sets, i've as i've told My attendation pg, and the other others are from the embed.d. But i would also want to maybe use some non-industrial data set just to Uh compare the metrics on how they work.
+
+
+Maybe something like organic like you suggested last time birds or something like that, which is not very industrial, kind of data set.
+
+
+Uh yeah. So right now i am creating a framework for library for conducting like experiments like these quickly. Where i will where i have already built like a pipeline for a loading, these data sets. Virtualizing the data set as well as the feature space using TC. Are doing the model evolution and the matrix like quote unquote automatically.
+
+
+And yeah, so this tool i will also be reusing for the uni requirements where i am kind of building a Visualization tool, which Uh, does things such as Virtualizes, the data set tells how many classes there are or something. Or even to look into the feature extractor, for example, what is actual feature extractor looking at?
+
+
+So i had a talk with the professor about this and he was fine with me, building a visualization tool and some kind of Looking into our visualizing, the feature extractor, like, cnn or something. Because he said that, that's where something novel can be done. And which i also agree and is also kind of an interest of mine.
+
+
+So this tool can also be later used for that. And yeah, right now i have Everything is plug and play. For example, the new metric i would implement, i would just add the code to the class and kind of get results for everything. You data sets, new feature, extractors new metrics.
+
+
+And the final goal is, yeah. I just click once and every parameter in the last table. I Uh, pure gets executed and the results are generated automatically so that Even for multiple tests and stuff like that, everything remains consistent and nothing changes. Oh, say i will just go into the results now.
+
+
+Uh, yeah. So For now, i've just Written. All the code for the framework here and i am just executing it. From here. So i first load the data set visualize the different classes. For example, here we can see the matron distance data set With different classes. Then i use a Three different feature extractors resonant vgc and efficient net.
+
+
+B0 So, after extracting, the features using uh, carrous All right then do the feature reduction? I mean, dimensional introduction and plot using TC and plot. The high definition features in two dimensional feature space. So, here we can see the class operation for matron distance is actually really good. As i said, i think this is one of the easier data sets where two different classes are can be separated.
+
+
+A nicely. So, this is the tC visualization of resonate 50 features. Here we can see for the VGG 19 features. And one interesting thing i found was that the shapes for the classes. For example, for an unturned here, we can see a small protrusion in the yellow class and even it's kind of similar for the different feature extractor, for example and BCG also, we can see like a small protrusion here, which could actually mean something in the image.
+
+
+So i'm also planning to kind of visualize these by just hovering over them. I found a package called bouquet, which does that So maybe we can also Extract, more meaningful information from this. So here we can see for the efficient net and as you can see, for all the three or the clusters are quite well, separated, Uh, then i calculate matrix for all the three feature, extractors alert score number of uploads.
+
+
+So for right now, the number of outliers, i was using the local outlier factor, which isn't performing very well in higher dimensions. So all of these out, number of layers are kind of wrong. Some of them in the Like maybe in the higher dimensions, they are correct but i'm not sure about this.
+
+
+Metric. As of now, So, i am also. Calculating the salute score davis, pulled in index, kalencia and sdblue. So in this mattan distance example, it's kind of hard to see but in the other data sets, we can actually see that these two correspond. And then i after calculating the matrix for each of the features space, i Duo evaluation where i train a KNN random forest and an svm and i'm for now, i'm printing out the f1 score.
+
+
+I was earlier printing out everything accuracy f1 sports and all but it just what confusing to. Kind of know what's going on. So i i thought f1 score would be a good idea since It performs well, even with a class imbalance. So, let's just look at the different data set to kind of
+
+
+So i mean basically the pipeline i think is clear right? The question is a bit, what can we actually learn from this? So like now you can compute some numbers, right? So with the inside and okay, okay. So, i kind of tried to I ran the experiment on all of the data sets and so this is how i was thinking i could evaluate this.
+
+
+So for example here we can see one data set like maternal distance. And i plotted all the accuracies and all the metrics and i also. So in the green, the green background tells that, which of them, is the highest. For example, in the svm scores efficient net got the highest score.
+
+
+Same for silhouette. So which of these silhouettes course, is actually the best. Okay, so what i thought was that For example, for PC data set, let's look at this. In pg data data set. Efficient. Net is actually performing the best. If when we give those features to svm, Same with k&n and random for us.
+
+
+So for random forest, vgc performs better. So, the idea was that If the silver, if the matrix kind of match with the best performances we could, Say that, yes. These metrics are kind of actually capturing the feature space quality, because feature space quality is good. That means the results of the ml model will would also be good.
+
+
+So, Right now, the results i have is all of the seven data sets with Uh, Yeah, seven data sets with these three feature, extractors, and, and i have kind of labeled everything, which of them is the best. So generally i would say, for easier data sets. It's kind of hard to tell what's going on.
+
+
+Uh, even though vijiji had the best metrics it, had it had the worst performance amongst all of the other A feature, extractors. But another thing is that there's like, really low difference, there's a really small margin between these performances since, as you saw the Clusters were like clearly well separated.
+
+
+So i think it makes sense to look at some of the harder data sets. Where the Clustering is not so good. Sorry, sorry, i think i disagree a bit because i'm still see in the data set that there is some stuff going wrong, right? So there are still samples, which are somehow labeled wrong.
+
+
+We do have these like the areas that you showed where the class is connected. And so, This should be reflected somewhere in the metrics because if the user just uploads this and the evaluated, we should realize are like there are some things to take care of. Okay, if you don't better for the classification in the end but you remember the goal is basically that somebody uploads the data set and then they get some sort of evaluation of how well is it?
+
+
+Person. So observation one is, there are issues. If you just look at the Disney plot, So, If you like, let's say manually, you create like a clean version of the data set without these issues. You should see the difference in your Geometrics. Or maybe not at all but at least in some Okay, okay, i see, i see.
+
+
+But another thing is that so number of outliers would kind of be that metric, i didn't include that because i wasn't sure if it was either implemented correctly or if it's the right way to go. For example, uh, let's say a number of outliers in resnet was like 10 or something.
+
+
+But Again, as i said, We don't know if the number of outliers in the higher dimension, and this thing will be same rate. For example, maybe these these three or four blue points in the higher dimension, maybe they are. Not outliers. Yeah, thank you. That's why we do a thesis about it, right questions and that's where you should dig in.
+
+
+Like that's where the interesting questions are, okay area. Yeah. But did you compare via the outliers? In the city plots to like add an additional label next to the class labeled encourage outlayer and then, Have all the outliers in the testing plots being gray, for example, and then you could compare Um, Based on the visualization.
+
+
+And then based on the outliers found in the higher dimension. Do they match or do they don't match? Okay, i think i haven't done that yet but i will do that. So saying like label these uh, outlets in 2d and in higher dimensions and see if they match, right?
+
+
+Yeah. Yeah. So used the higher dimension outlayer label and then in the 2d Tiffany club, gifted like the separate label and then on, for example, here on the left picture you would assume that's The. Dots may be in the wrong cluster, but maybe we regarded as an outlier, that would be an interesting.
+
+
+How positive Especially like the Um, But for the blue dots, the dots that Out of the class and emerging of the yellow. Um dogs, maybe they are regarded as an outlayer that would be interesting to look at and then investigate. Okay. Okay, i will surely do that then investigate like what exactly these outliers.
+
+
+Are here and like see if they also correspond in the Or higher dimensional data set. And also, something is a clean, i think, mentioned it already last time. And now, um, Again, if you go and then based on the visualization, Um, try to improve your feature space. So, When you see, for example, especially in the perfect cluster, they're like multiple dogs.
+
+
+Um in the wrong cluster. What will happen if you delete them manually out of the higher dimension feature space, And also the blue dots that merge with the yellow cluster. Um, just delete these. For instead. Are not perfectly. And then recalculate. You are metrics on the higher dimension. And then you could see or at least what you would expect is that they improve and then would also be interesting for example, just go off currently was 0.4 is then 0.8 or is it like on the small department?
+
+
+So much. Um, once the impact of these few mislabeled, or in the wrong cluster, dog. And then they also, for example, regarding the local outlier Um, Detector. I'm not sure what you mean that you're not currently sure if the captures the outliers correctly because i think also have hdb skin be found multiple outliers.
+
+
+But boss was interesting for us and we also use the broker plot for that before. Is that um, The dots for the mutton dish term, that are closer to the center. So they are some of the cluster merge the best and these pictures tend to be a little bit more blurry.
+
+
+And some of the blurry images. Grab regarded by the hdb scanner from outside, which was like fighting interesting finding, so, Um, this is what you mean. I mean, would be definitely interested for interesting to investigate. Um, To look at the pictures and then try to understand. By things and the higher dimensional feature space, that this is an outline.
+
+
+Okay, yeah, i understand anything. So i and then this could be an experience as well. Then if you say, okay, if i delete all the images manual as well, that may be my Um, i'll buy detector things outside which are maybe. For some reason, all the blurry images, or just this impact, again, my quantitative metrics, Okay.
+
+
+Yeah, when i said, i wasn't sure. Like what the elephants doing right or wrong because in some data sets i found zero outlaws even though i could see them in the reduced to 2d plots. Uh, for example, maybe i can find one, but
+
+
+But yeah but also even go one step further still. So like that's all good direction because it's really about understanding what the numbers mean and what exactly is the effect Like just computing them and having them in a table. Like that's obviously the first step, but then you need to do some interpretations of what you see and Something that we also see is that the performance is not 100 percent.
+
+
+So there's definitely at least one or two images. Somehow is classified. And it would be interesting if those are exactly the outliers. And i would actually expect that. Okay, okay. Yeah, that would be very surprised if the one or two images that it cannot solve in. This task would be like the you know, usual ones in the middle of their cluster, that would be a bit weird.
+
+
+The most likely also the like error images. Are somehow linked to where they are in their future space. Okay, okay, i see i see. And so just, uh, just from this. I mean i found out that different data sets. When i do the clustering, i i mean we see different kind of feature species for example.
+
+
+This metal nut. Has two different classes, which is okay and not, okay. And here we see that this class, like one type of defect is kind of very far away, whereas a the others are kind of mixed with the Uh, make sure the good examples. And general observation, i found that.
+
+
+The. Efficient, net clustering, even in Disney lover, dimensions, looked good and even had a good performance. For example, all of the the third column is efficient network, most of the green Most of the best accuracies and best metrics. You see are In the efficient net, which is also represented in the 2d visualization.
+
+
+Now, for example,
+
+
+In this bottle data set. This has four classes where the first one is the resonant. Disney clustering. Whereas the Official. Net. Clustering always looks good in my opinion. So i think i will definitely like see what the outliers actually are. How many they are and see how they affect the Final metric scores.
+
+
+So here you also have some special effects actually due to the type of data set like contamination. Basically, just means that there are additional things in Yeah, and obviously, depending on what this additional thing is, it visually looks very different. So it completely makes sense that there is not a cluster of features for contamination because it's like this.
+
+
+Everything else class. Yeah, makes sense. Yeah.
+
+
+And yeah, this was for the screws one, which was a very weird kind of a teeny plot that we get. And as you can see, this is the resonant one where vgt looks better and even the matrix, if i remember correctly, uh, Were kind of better, but This is the one i got for the.
+
+
+Using the efficient network, the matrix square. Best out of the three plots. So i have definitely i think that i need to investigate more on what's happening in the plots, like by doing some changes, like deleting outliers, maybe your some, things like that because right now, this is what i have done.
+
+
+Till now is just like written down all the experiment results and kind of So i don't even know if this methodology is the correct way to go of like seeing if they match up, that means the metric is good and we should use it. What do you think about that?
+
+
+Is that the correct way to go or like? Question is, how can i actually evaluate if a metric is good or bad? I actually think that there is no good or bad question is, what does it capture? Um, so And most likely there is also not a single number, which captures everything that could potentially happen, but, Unlikely red.
+
+
+Um, so for me, the question or the the goal would be a bit more just understanding like pros and cons. Okay, i don't know. Maybe silhouette score. It's very sensitive within one data set, but the number is hard to compare across data sets. I don't know, maybe it's very sensitive to a few outliers or it's Completely insensitive.
+
+
+And if it's only a few outliers it doesn't change much. Okay, so i would more think of this pro and cordless like what can they do? What can they not do? And then maybe in the end, you would come up with the recommendation saying like In our data set.
+
+
+There were i don't know five main types of effects like some outliers that was classifications some just Like grouped up feature space, like the, the one we just look at. Um, Like, you could have a number of effects and then go through, like, How they affect each of your scores and then maybe in the end you would say if we look at let's say three out of the in the m7 scores you tested maybe three of them give you a good feeling and will detect all of the effects that we had.
+
+
+Actually. And another question regarding this is. So in the 2d space, we can see something like To like cluster overlap or something like that. But in the higher dimensions like it's very hard to kind of visualize, right? What effects are currently taking place?
+
+
+Like, i don't know how to So, i think For doing that, i would also need to Calculate the metrics in the 2d space and then compare with the high dimensional metrics. Because right now it's like in the 2d plots we can see. Okay, here there's overlap. But how do we say that?
+
+
+Uh, this overlap is why the higher dimensional metric was like this for example?
+
+
+It's not a bunch of improve. Yes. So that's why i was like if i just look at the high dimensional matrix, i mean
+
+
+Not exactly. But that's why i was thinking that in the high dimension matrix. We really don't know what's going on. So would it even be correct to kind of look at the lower dimension and Extrapolate that, this is why. But but i will do testing for more testing for that maybe just calculate matrix for 2d as well and see if they kind of correspond to each other or something like that.
+
+
+Yeah, so one way is to do that you want. I mean probably it's not too much effort which is computed there's something interesting. The other thing is that you have to Okay, so i imagine that by looking at it, you would get some hypothesis. Like, maybe this is because like, let's say, because the image is actually wrong labeled or because Because there are these outliers which are just super rare and not represented anywhere.
+
+
+As in the data set. And then you would need to find some sort to measure that like Johannes said earlier. If it's about the outliers, you can take the outlier out of your training data set and see what happens. Or if it's in your test data set you can check if it's exact like if this corresponds to the one that also the feature is factor in the end class the classifier did wrong.
+
+
+But most likely, it's also somehow still in your high dimensional space and outlier.
+
+
+Yeah, so but that's a it's actually a hard task. It's also the part where like we need you in this case like to think about that's really not like you just look at it and say like others a solution, you know, that's Like digging and thinking about it. Yeah.
+
+
+Yeah, definitely. Yeah, and another question i had was regarding the extrinsic matrix, so i thought about this like, let's say we use some kind of extrinsic metric on a, some kind of clustering like this to evaluate rate, but then we would be evaluating the clustering algorithm or the thing that we used to cluster the metrics, right?
+
+
+So we wouldn't in the end, evaluating the feature space. But like right now i don't have any, uh, intrinsic. I mean extrinsic clustering matrix, because I can't make any sense in my mind that how would the extrinsic metric be useful, because we would be Measuring how the clustering performance was right, which is nothing to do with the feature space quality.
+
+
+So i think we discussed this also last time, actually, And, So you are right that it mainly evaluates what the clustering looks like. Another question is again, what? Can you learn from it? So if you go back to one of your feature space, yeah. Um, ideally As a human being, you immediately see that?
+
+
+This one is somehow a bit weird. Uh, given that you should have seven classes. This is weird shape. So, but the question is, how do you measure this weird shape, right? And one way to think about it is that if you apply clustering, Clearly this but not end up with well, separated clusters for each of your classes because like they're not even classed together.
+
+
+Yeah, yeah. So if you evaluate the outcome of your clustering, it should be really bad because the clusters The class, the labels in the end were not correspond with the labels that you have in your data.
+
+
+So, but it's assuming you already have a working clustering. So of course if there's the back in your clustering you're just always end up with a bad score but assuming you have like a default clustering, you take it from some trusted library and it will work. Then the assumption is that.
+
+
+If you find, A good clustering, it probably means that the features are like nicely arranged in your space. And if you do not find a clustering, it probably means there are somehow entangled. Okay, i see i see. Yeah, i think that's the metric that could be similar interpreted. As, for example, the f1 score for supervised learning approaches because the clustering would be And supervised learning approach.
+
+
+That does not take into account the label, but focuses more on the distribution of the data, you can be like a better interview like something as like another processes. To maybe evaluate. Um, that it does not. Without knowing the label focusing on the data distribution and then your cluster metrics.
+
+
+Assuming that to the airports, go to the supervised learning approaches. Okay, okay. I see. Estabina said, if your data would be separated perfectly, Then your cluster, i mean algorithm should perform very well and that would be re assembled in the Um, clastometry. And then if your clusters are not very separationable, then your classroom metrics.
+
+
+Should also not be very good. Okay, okay. Okay? I was just also one comment is that uh so Even in some of the clusters were even in some of the 2ds neat, the snip plots. It looks like There will be only one or two clusters, but in the end, the ml model actually performs quite well.
+
+
+That's why i was thinking that. So, general observation was that even though the clusters don't look good. The performance is actually quite good. So, yeah. Maybe in the high dimensional clustering. If i do it, clustering in the high dimensions, we can actually learn something using this hypothesis. Which was the data set.
+
+
+We're looking at here. So this was the screws data set where There's some forms between 60 and 80 percent, right? Like that is far from good. In production, like you would consider using that. Okay, makes sense makes sense. But, i mean, even other data sets, which kind of Initially don't look good kind of perform good for example PEG.
+
+
+Maybe which is has like 90 percent accuracies but still. Uh, yeah. But still there, really. I think we also discussed this last time, so we're talking about production here and if you end up like, let's say you use efficient neck because it mostly performs well. And then you would have like 96 Percent in the end.
+
+
+If this was would be like a critical let's say, Bosch safety product, you use here for a car, it would mean that four percent of all cars will break a motorway or so that's not a risk. You take Like i know like 96 sounds good, right? But the issue is it's actually still too high.
+
+
+And so classification and deep learning. They are really advanced methods for typically, we are able to get to 90 something percent relatively easy. Super hard to squeeze out these last percentages. Yeah, yeah, makes sense. So for the person who actually needs to do that. So if you think of the engineer in a plant, like they somehow need to get to like 99 percent from this.
+
+
+And that's exactly the point where you have to learn more about your data set, like you need more insights. What causes the trouble? Like why wouldn't it perform better? And most likely it's not the classifier because they are like super good. Actually most likely it somehow your data. Like maybe there are super rare cases that you only see Like that, you don't see often enough.
+
+
+Um, maybe like something else was screwed up in the images. You took like, maybe, you know, there was something on the camera or like some other issue. A lot of that and that's why we do this whole project, right? So that people would look into the data set itself and understand a bit more about what makes it difficult.
+
+
+And so it's really important, even if it's only 96 percent that we try to dig and see like Still, what's happening like which are the four percent of images that go wrong? And why do they go wrong? I didn't mean to say that 98 is, let's say if we see 98 it's good.
+
+
+It was a hypothesis that even though the clusterings Uh, i mean, for example, uh, Like, in this, Maybe a clustering algorithm sees, two or let's say even just one cluster, right? Or even three clusters. But that would not mean that It's a it performs badly for the ml algorithm is what i was trying to say.
+
+
+But i will definitely like test this hypothesis of mine and see if the actual entrant. I mean, extrinsic measure also. Gives us some insight, i think. I think you have like, this is maybe a nerdy explanation that maybe you have to scale a bit, the effect that you're expecting.
+
+
+I think in principle, you're right. So if you have two perfectly separated classes, we all expect 100 percent, okay? And now, if they get a little bit closer in our tiny bit entangled, maybe you can resolve this issue because you're actually working in more dimensions So still even though the clusters are not super perfect, it would get very close to this hundred percent, right?
+
+
+But if it's a feature space like this, It's already a sign that it's not perfect and get ending up with 96 percent is a sign of not perfect. So it's really it's still just small effect, i know, but they're actually worth investigating. Yeah, make sure to make sense. So i think i will kind of see how changing some things.
+
+
+Like removing out layers or something, affects the scores and how much does it affect this course? Yeah. And also add any other. So if you look through this, like maybe with your new book here, plot next time, right? And you have any sort of idea, what could be the root cause for Something then you just try to think of how could i test this?
+
+
+So because looking at it and then you have this idea, it's always delightful. This is, but maybe there's something you can do like, I don't know at the date at the data. We label it, like do something to check if your idea could be rent. Okay, okay. Yeah, definitely.
+
+
+Start working on that part because right now, till now, i was just busy in the implementing. This framework kind of thing. But i'll definitely like play around with the data and see what i can, what more things i can find. And maybe, yeah, i'll add a couple extrinsic metrics also, so i already have them researched.
+
+
+I just didn't include them because i didn't see the exact point. But now i will definitely add a AR and MI and uh, folk smiled everything. DC were the kind of best and even v major. Extrinsic matrix. So i will also test out the extensive matrix for the next time.
+
+
+Not. And also, if the playing around with the data set, my recommendation would be to really take a systematic approach at it because like this is what you are research, part of your teachers, should be read about because like expecting the features visualizing them, that's nothing new. But really, really finding out these food courses and there you can go back to the beginning.
+
+
+Um, big bounds or define some effect that can happen in a feature, space outliers class, overlap and i'm really, really take them And maybe kind of formulate them into hypothesis. And stand one by one, evaluate them to take a data set and then you Manually, delete all outside because that one effect.
+
+
+You identify can happen to feature, space beforehand. And then you look at what it takes us. Have on your quantitative metrics and maybe altogether bond square. And then the next step would be The class overlap and then you delete all the data that's overlapping of the data to you have like perfectly separated glasses in the higher dimension, piece of space and then you look at your metrics again and then you can really read it, see how these effect, you identified beforehand effects, your and quantitative metric.
+
+
+Okay, okay. I see. Yeah, and this effect, so i am currently thinking of creating some synthetic data to exaggerate these effects and see the results. But i don't know how these results are kind of work in high dimensions and lower dimensions. I mean that's why that's for what i will investigate and what i'm supposed to do.
+
+
+But yeah, for example, class overlap. Could maybe in vc class overlap in a 2d plot, right? But in a higher dimensional space again. I can't think of like what effects could there be in the high dimensional space. Like for example outlier is when i can think of. But again other than that like overlapping is again.
+
+
+I mean, definitely overlap could happen in higher dimensions as well. But what other things do you think i can test, or I mean, so you could have a space that's just super sparse. And you could have done two main clusters and then i don't know a number of samples in a Like not in a cluster but just like very sparsely.
+
+
+Um, You could have. One class, which somehow has a weird shape in the sense of like maybe there's one class here and then the other class has Who clusters, which are, you know, And unusual arrangement basically. Yeah. I mean in 3d and something i can imagine that but again in like high dimensions just like so many uh the distances are already super large it's already very sparse, right?
+
+
+And even. Like you said, one cluster and two, right beside it. I can again imagine in 3d, but in like, 2000, dimensions or something. How could be like Kind of see that or visualize that Yeah, i would expect expect actually that the fact would be quite similar and a standard is probably harder to imagine them.
+
+
+Um, but also, for example, when you look at the two dimensions and you'll take a report detector machine Dance. Probably harder to find like a hyperplane to apply the good decision boundary but once you go into like a very, very high dimensional piece of based for example, west net, and you have 2000 48 dimensioned.
+
+
+Probably the SVM finds like really weird position boundary to all the dimensions and probably for that we do not have Enough test data to really make sure that like they will not be a taste where like Test point verbial, applied of the We actually shaped decision boundary in the 2048 dimension, because they have a lot of more freedom to differentiate the data.
+
+
+Um, but then that actually would be interesting again to evaluate and probably maybe here like Unsupervised learning approaches which then look less on the label and try to find like the real decision boundary and look more onto the data distribution. Can maybe give you like a better indication. Yeah, but i never, i would imagine that the class over that.
+
+
+Um, probably still be happening all in the 2048 dimension. Okay, probably the supervised learning algorithm times like, Um, And one dimension like a real decision, boundary to still differentiate between the training data and i'm probably itself. Due to random, you will not end up happening. That they have like the data points that does not set the decision bond, being your test data.
+
+
+Okay, okay. I see. Yeah, definitely also look into it more because just because i can't visualize, it doesn't mean that It might not be of relauncher term. And something else that is related, is a bit, of course, depends. A lot on the exact tests that you have. I mean like if there are samples like data sets with very few outliers, it matters a lot of your outliers in the training or in the test center, right?
+
+
+Um, so i actually think Statistically the more clean way to do this would be not only used this one 37 split between some sort of cross validation where you have just multiple random splits Yeah, and i remember you also mentioned the confidence intervals and all, which i'm also planning to kind of implement because Uh yeah just one type of results from one seed doesn't really like tell us anything.
+
+
+And i so earlier, the test train was even uh, different. For example, i tried with like, 2018 and all, but the results were like, really, i mean too good to like, kind of compare. So that's why i decided to increase the test value so that i can at least see that some of the Uh, some of the margins are kind of changing Yeah, and even i tried 80 percent test.
+
+
+Up. Do you have a hypothesis by that would be. So what exactly happens if you increase or decrease your test set? So like many things could happen for example, some of the Not like some of the class images that we might not actually have the data to predict also.
+
+
+Right. For example, i even tried 80 percent test data set and still the results were like really good. So, i would think that the feature extractors are kind of already separating the space so good that, uh, Even if we have like 80 or 90 percent as a data test data set, the results are still good.
+
+
+It was it 11 to what you asked for. Yeah, so i the point there is that it just does now again like you just trying different options and see what happens to the numbers. But i will be encourage you to think about the why. Okay, okay, i see. So because basically it doesn't matter so much i think how much what your test drainsplit is Um, if you get Let's say, extraordinary results with a very small test set.
+
+
+Typically, it means that whatever makes the difference is very rare. So maybe um, if you only choose 10 percent test set, then in most of these data sets, your test said only has easy samples and then you get to like 100% performance He would notice, however, if you then am like, if you have multiple splits, And then, the test set of only 10% includes outliers that you performance will also drop more drastically Okay, okay.
+
+
+I see. Yeah, make sense. But the thing is, like i said, i also tried 80 percent test and i'll still the results were like really good. Yeah, because if you have 80 percent of your data set and you only have few outliers Only your outliers cost like bad scores.
+
+
+Then basically your result like the accuracy or even the f1 score just goes up because you only have very few that went wrong, right? Yeah, i mean, this was also seen in the case where class had equal distributions, but again, i need to i'll play around with different. Distributions like tested distributions and see.
+
+
+And again like not look at numbers but yeah, kind of see why this is happening But yeah. I also found that happening in the Where the distributions were same for all the classes like not just that outliers are small in the test data set or train data set. Yeah, and then also, when you're think of Others are good.
+
+
+Symmetric on what? It's not i think f1 scores like a good starting point but especially with the data set where you maybe have like okay and an okay samples You could also look at how the model performed for the equity on on the different classes. Because, when you think of production again, Um what happens if there is like a sample at okay, and your modeling is not okay, that's Going to be thrown away.
+
+
+Of course, the cost money. But That's like not a huge problem, but if they're like, Um, sample of n, okay? And your monitoring that's okay, that could be very very dangerous at the end, like estoxina mentioned, maybe it's the car break and then your model does not detected and then it will end up in the car.
+
+
+So that would be the Biggest mistakes for just a state, normally very state manufacturing. Your model needs to have like the one and just 100% accuracy. Um, for this type of f1. Okay, so That means i should look at like, recall, precision. I mean, First one is precision, it's like the true positive and false negative rate.
+
+
+Now, i also can do the logic which of the errors, which is something, but it's your hardest explained for the dangerous thing is, if something is wrong and we don't catch it. I see. Yeah. Yeah. And then like maybe Thank you. Have to evaluate that like very relevant for your masterpieces but just put to give you like the better feeling.
+
+
+If you say okay this model to form 3D well then maybe just look at it if it detected like all of the allocate samples like 100% correctly because if they're like maybe just one or two sample, they got mislabeled then your mother will probably be not allowed to be put into production.
+
+
+And then the quality engineer would just say no. And then Trying to think that come back. This better model. Okay, i am
+
+
+Yeah. So i think this was like really helpful because i think i was going in the kind of wrong direction or like focusing on wrong things. But now i have like something to kind of focus on and Do something that's actually relevant. Yeah, great. And i also don't think that what you did is irrelevant and it's, but it's only just one type of measure.
+
+
+Yeah, completely makes sense, but it doesn't give you the full picture. There's an even a lot more to explorer. Yeah. Yeah. The way to think about it, So, Yeah, just to recap i think i would Try different kind of extrinsic matrix also. And kind of see why this what exactly affects the matrix that i have chosen by doing experience like deleting outliers or exaggerating the Features or something effects, or something like that.
+
+
+Did you actually talk to Timo and the meantime? Uh, i actually have not i think on Sometime in october, the meeting was scheduled, but Yeah. Do you recommend? I should talk to him before that? So, i was just thinking if you're not sure, Like which effects to expect. He would be a good person to ask because i think he would have some intuition of I don't know.
+
+
+You know what? Effects come up in this daily life? Okay, yeah, i mean in the initial meeting that we had, we did talk about effects. Like i remember him saying something like Like a camera blur or something was kind of not so important, or Because they have i mean sorry resolution or something is not important.
+
+
+More important is like blur or something, but i think i will also again, ask him about the about the effects that That we should be able to expect. Yeah, i really but also encourage you to catch a meeting within And on, because i think the meeting in october you referring to was the Adoptil's tops.
+
+
+Like AI update meeting then would be with all stakeholders in the project so it would be not the right place for you to talk. Okay. Go for some questions to have a chemo, actually. Oh yeah for that. Okay.
+
+
+If you like you can also invite me i guess for Johannes. We always have this time shift issue now but if i'm free few feet, feel free to just invite me. Okay, sure. I'll invite you also in the meeting with teamo.
+
+
+Um, so yeah, i think most of this we already discussed. Uh, yeah. Just I mean, when we're using clip rate, It we also have to give a text labels, right? So i don't know, there have been examples where we generate, some labels using distal birth or anything like that but i don't know what what it will be in the case of hardware parts.
+
+
+Like what kind of labels you don't need a text? Basically i was just referring to the image part. So like clip has been trained. Originally, you're right. Of course with text and images. But then, once like the idea is just to use the pre-trained waves that came out. And you can use the image encoder separately, so you only give it an image, same as like Resnut or any of the other methods.
+
+
+Oh okay. Okay, so i'll just yeah, use the image encoder of the clipton. Yeah. Yeah, any other recommended to do is like that i should do. Before the next meeting or like in the near future. I also really think that this like digging deeper into some aspects, it's basically more valuable than just extending this to more benefits.
+
+
+Yeah, okay, definitely. Like if only your table gets bigger, it doesn't tell us as much, but if you find any details which like, where you can really show some effect and maybe learn about these like pros and cons of our measures, that would be helpful. Okay, understood And the reason i'm saying this actually is that you're still running out of time, right?
+
+
+So the time is really tight and focus, i think that's yeah. Probably the most important advice and that's why i think it's important to also think about what's really valuable and what can be maybe skip somehow. So definitely i would recommend to go deeper Rather than like, blindly extending the table.
+
+
+You know, definitely makes sense. Yeah.
+
+
+So yeah, i think that was it from my side. If there's anything we need to discuss or
+
+
+And you kind of feedback or something.
+
+
+Think we gave a lot of detailed feedback. Yeah. So just thanks for the update. Yeah and let me know if you have any other questions. Yeah, sure. Okay, then awesome. Yeah. Thanks for the meeting, guys. Yeah. Have a nice day. Bye.

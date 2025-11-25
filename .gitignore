@@ -27,6 +27,8 @@ npm-debug.log
 uploads/*
 !uploads/.gitkeep
 
-thesis_notes/
-thesis_knowledge_base/
-local_docs/
+# thesis_notes/
+# thesis_knowledge_base/
+# local_docs/
+# THESIS_DRAFT.txt
+# TODOS.txt

@@ -1,0 +1,220 @@
+﻿Hello. Hello. Hey, good morning. Uh, How are you? I'm good, I'm good. How are you? I'm fine. Thank you. Okay. Uh, so yeah, I did some, uh, there was some progress since the last time we spoke. But it's been around like, 10 days, I think. Uh, not as much as I would have like but I do have some working prototype to show you and like the plan.
+
+
+So I'll just maybe started perfect. Yes. Oops.
+
+
+Okay, can you see the screen? Yes. Okay, perfect. Uh,
+
+
+Uh, so earlier I showed you the previous design of the tools and now, I have, uh, added the functionality to upload a CSV data set as well. So there's no link right now but I'll just go to the URL. So here you can now upload any Oh, CSV. So for now, we'll choose the Iris data set.
+
+
+And if you're, I mean, you must have seen the data set. But uh, this is the four features it has and the four species name.
+
+
+Yeah, so once we upload it, firstly uh, I made it so that you can see like the overview starts as you told, uh, in the mail as well. Um, so first, you can see like, the basic stats as number of rows, the number of columns, what exactly are the features here and in the other view that I had for the image data sets.
+
+
+So, I am planning to combine these two views in a, in a manner that's like most beneficial to the user. So for example, I haven't shown any class distribution here or any kind of uh the tree Maps or the bird's eye view. I'll add add it to this later but right now it's just focusing on the CSV and the damage charity reduction.
+
+
+Dimension rate deduction would be like the first overview uh to get like the most inside or the database. I think So here I've created it so that you can choose which method you want to use as a damage side reduction and you can also see like the features that are here in this data set.
+
+
+For example, let's say we want to use the simple length and supple width as the Um, as our feature. So you have to select two features. If you select one, it asks you to select two. And once you do, I selected PCA, uh, it shows you like the dimensional reduction version and here, you can also.
+
+
+So firstly, you can see how many approximate clusters there are, maybe you see here that there's like four distant clusters. So uh, it helps you that way, but you can even select the target. So, for example, uh, using the Target, it colors the values based on, um, Of the species.
+
+
+If we select it as a Target, it would show. Uh, which points are, uh, which pieces basically and we can even change the, uh, We can even change the variables used to do the dimensional deduction. We can even take all of the variables so not species because that would that's Categorical, categorical variable, I have only selected the numerical variables, and then if you do it, you see the dimensional deduction version.
+
+
+And I've also included other methods like Disney and umap And yeah. And here, the idea was that, let's say if I'm new to this data set I just can see. Okay, if I choose these two features as the principal components are the separation is like really good. And I I understand that these two features Are the most distinct feature or help separate the data the best, you know.
+
+
+And I've also added uh yeah it's not a formatted correctly but I've also added all the data set statistics that I could imagine you know for example. If you do some kind of PCA, it also gives us the clustering score. So for example, silhouette score, it will show us.
+
+
+So higher would be a better one. So immediately here I can say, okay, I've selected these two variables and the similar score is let's say 0.4, but if I select these three, Uh then the select score changes, you know, it, uh, it lessens so I would say, okay, maybe I should not take this variable so it could be helpful for the analysis.
+
+
+Same case with the kalinsky harabash and Davis boldenberg So if it changes more than two three, we know that, okay. Uh, this string is better than the last one, you know. And, uh, yeah. So these are The ovariance ratios which we are used for principal component analysis. So I'll be asks like most of these uh I just added for the sake of it.
+
+
+I don't know which ones I should keep but I think clustering and Uh, variance is important. I don't understand exactly the variance how it works and all but I just thought it would be good to have it and then there's a correlation Matrix. So for example, uh, If you want to see which features are most correlated.
+
+
+So, for example, people with people with Or would be. So, all the diagonal values would be one. And finally, I have this is not completely done the outliers. Outlast calculation. So for example, I was planning to use HTB, scan or some other any other algorithms. So for now it is a basic simple, uh, two three line code for Interquatrial distance.
+
+
+So if it is more than some specific value, it will say it's an outlier, but I need to redo this to use some kind of algorithms, you know, to do the outlier detection. Oh yeah. So this was the current kind of Idea. And what I did from the last time.
+
+
+Yeah. And maybe just just for them. Oh, sorry. New information. Very good. Okay. I'm not a few information. Very good. So yeah. Yeah, yeah. I have lots of visualize there and it's easier. True, true. And I'll just show maybe your different data so just so that. Clear that it's working properly.
+
+
+Uh, so there was also another data set for URL phishing, if the URL is a phishing URL or not, it had many features. So for example, let's see. Has like 32 features with different things such as if it's a finally fishing link or not, does it have links in its stack and other things So, even Should work and since here most of the features are -1 plus one, uh, and like that.
+
+
+I think that's why it looks like this. Yeah, and even the Disney and other things work. So yeah. Uh, what do you think of this one? Any kind of feedback or what's yeah. Yeah, I like the computations very much okay. Because now it kind of visualize, a lot of things.
+
+
+Um, maybe right, I have to look, Goals.
+
+
+So so I think I tried to do the overview first details on demand details on demand part. I don't think is exactly done or is clear, but yeah, I was trying to get the overview. I was focusing on the overview visualization. I think the the part of the dementia and action fastering, you've fully fulfilled.
+
+
+I think we have enough of this now. Now we have. Okay, how we can. Uh visualize it in a new Advanced way which is not already published so that we can publish a master thesis. Yeah. Yeah. And you're currently using a scatter plot. Um, Um, You could also try to now visualize, these PCA results with the visualizations, you've showed us last week, or the last time and Uh, and Link those so that we get, Um, further Impressions, for example.
+
+
+Okay. Uh, you also did some nice numerical values tables and so on some things, maybe we can also visualize this so that we get away from these tables because we are visualizing. Oh yeah, yeah. I was thinking maybe a heat map here but then again, it's still a table.
+
+
+I don't know. For example, yes, that's a good idea. And for example, if we now look at the scatter plot again, Then we see there's a lot of over plotting, and we cannot. Yeah. Really see. Now how many points are these? Which What data is this? Exactly. You know what I mean?
+
+
+How is this happen? Now defined, what does it have in common? Yeah, when we make those PCA u Uh, variables to our real data. Yeah. And uh, Yeah. Just, what do you mean by the PCA? Visualization, I need to connect it to the The original view, I don't have.
+
+
+Okay. When we now look at the scatter plot, we see yes, we have some groups here. But what does? Group mean, you know, maybe just because of PCA computation. But we now want to To have a connection between our real data so that we can better interpret it. Ah okay okay I got it the other visualization techniques you've already implemented.
+
+
+For example that we then uh use
+
+
+Hello. I think the voice broke off me. Oh, you're sorry. Some is But get more details visualization. Sorry, okay. Okay, no, nothing. The Voice had broken off. Oh, yeah. And I tried to incorporate the selection. Uh, I think you mentioned that in the email as well, so I wanted to also do like some kind of selection, you know.
+
+
+Um, for example, select these or at least hover them to see, like the link between the data set, you know, maybe it shows ID number or some kind of value. Yeah, and maybe I could add like some selection. Uh but what, what to do next with this election? For example, I selected let's say points from these two classes or only one class.
+
+
+What? What next? Um yeah maybe the problem is So if you have some specific data sets, we now want to have a certain information out of it. Yeah. Um, And since you're not able to load a lot of different data sets, it's now easier to Stick to one special and then get some detailed information out of it.
+
+
+So for example, if we now then take the data set Professor Hansel, Suggested for this. Challenge. Okay. Um another doubt regarding the challenge. So I looked into it but uh I couldn't find the airplane materials. Yeah, I think the data sets will be published in two weeks. Okay? Okay.
+
+
+Because I found some geothermal. Okay, okay. Got it. But what you can do until then is Implement the selections and so on. And Um, for example, you're now using, uh, the PCA. Yeah, and there it is. Calculating the like because you're doing it in 2D. So the first two order, Variances.
+
+
+And these are very abstract so because they're out of a computation and so on and Uh, and now we want to know why those data points are grouped and not because of the PCA results. But what because what do they really have for properties? So that they are grouped, you know what I mean?
+
+
+Maybe some info regarding their features, like why? Yes. Okay, okay. So that we get more insults inside. Okay. Um, maybe also if we use the TSNA instead of the PCA because it usually makes also quite nice clusterings and for example, What would be interesting here? Why are those clusterings?
+
+
+Why are those data points clustered? Um, in one cluster and not in the other. So what is the difference between the Clusters and showing? According to their real uh, features and not according to the tsne values, okay? Quite difficult to interpret those values because they're just the result of the tsne which is not that grasp for the users.
+
+
+Yeah. Yeah. So for example, if you then select a cluster in the tsne I want to know, what do these data sets sets have in common so that they are clustered this way and not according to the TSN e value but according to their real data, okay? Okay. Got it.
+
+
+Got it for example, for that Iris data set, maybe because of the the pedal or I don't know what. Yeah, the simple pedal and yeah, yes. So why are those uh, together? Okay, I got it. If you then make a If the user can see, both the scatter plot and then you select something, and then a second visualizations emerged in beside And we can select and then visualization updates and through this selection and updating the user can get more details about The clustering process.
+
+
+Okay, okay. So maybe, maybe I'll do this. I'll add some kind of visualization here. Here, you can maybe select the points. And uh, yeah, so first thing I was thinking of is firstly just for one point I can maybe hover over and see what the actual values are. That's like one way to connect it, and yeah, maybe.
+
+
+Oh yeah, groups would be even more interesting. And also for visualization, I think Um, to get more new insights. So that's the new feature of your visualization for your master thesis. Yeah. So Or maybe also. Um, so that we can Really, uh, show Professor Han to a great step.
+
+
+Great. Next steps would be, for example, multi selection, so that you can compare the blue cluster with the orange cluster, okay? Okay. Even be better, that would be high end. Okay, so uh, user has to select like, for example, drag the blue points or has to select the blue coins.
+
+
+Uh, best would be so that he can really select the points, he wants from Blue and then orange and then get the visualization about the Inches of the blue ones and the features of the orange ones and they can really compare these. Okay. Okay, I see I see so manually selected, right?
+
+
+You mean, like a drag, or maybe click approach? Yeah, that would be the most flexible one, that would be. Then the one you can generate the most differing, visualizations and get the most insights. So I'm just trying to think of what kind of visualization I could show here. So for example, if I select like these blue points, many blue points, What exactly would I show like some bar chart or like?
+
+
+Like what kind of visualization would be a good start. For example, if we now stick to the part chart, then we can say you have a bar chart for the blue points, and you will have within when you, then select the orange ones, you will have a partial for the orange ones.
+
+
+Okay? Now I want to have the visualization where I could best. Compare those two five shots. What, what would be in those bar jobs like just feature name and Average value. Uh, maybe that is, for example, the distribution of the sample length or the sample width, Distribution of the okay, okay.
+
+
+So you can do it for, uh, one dimension of this point. So that the bar charts show, either the staple length or, the width or you could do. Mighty various visualization so that we can see all those attributes at once. Okay, okay, if you select a few blue points, then you get the distribution of the sample length, the distribution of the sample.
+
+
+With all the features, there are features So that would be the details view for For one specific cluster and if you want to compare the cluster, this would be a next step. Then you would have A group of distributions of the blue. Points you selected and a group of distributions of the orange points.
+
+
+You selected. Okay. Got it and then compare know what I mean. Yeah. And we have a lot of data that would be perfect for visualization. Yeah. Yeah of course. Yeah. And what of like let's say if the data is too high dimensional, right? Then the list of features or distributions would be like so big and That's a very good reasoning.
+
+
+And, Um, So, even here Um, one the the most simple approach would be that you can sum that the user then can somehow select, which attribute which you want to compare? That would be the most simple and the other things. You. Um, you could, for example, Uh, compute. Uh, Similarity.
+
+
+Of. Attributes. And visualize them according to this. Okay. Similarity of attributes between like two selections, right?
+
+
+Okay. And compare the similarity.
+
+
+Yeah, and one thing about the over plotting, I did discuss this with Professor heinzel, I think you were, uh, I think uh, yeah, it was just us in the meeting. So for example, for the over plotting, we were planning to like, I mean, I was planning to First method.
+
+
+I thought of was I do lines instead of uh, circles so that In these. Uh, images are identical with like similar number of clusters. But here you can actually count and see how many lines there are. If you count here, you cannot get how many lines error but uh this was inspired by something like this, a fish photo.
+
+
+But Professor said that uh yeah instead of doing like the lines, you can do something like a hull, you know. Like just the outline of this would give you some kind of information. Yeah so I was also planning off that maybe Would be great for the scatter plot with the perfect.
+
+
+Yes. Okay, okay,
+
+
+And what if, for example, uh, here are the Classes are like mixed right? Then the Hull would overlap each other. That's okay. Right. I mean because of this hard computation, um, Far as I know. And depending on which method you're using to compute this High, you could there are mostly often some hyper parameters.
+
+
+You can select. So that for example, those three green points in the middle of the orange, could declare this outlier and could be drawn as points. And the rest is a huddle. Okay. Also be possible such a combination so that you can see outliers and the how and then overclothing would be reduced very much, so that would be fully, okay, okay, got it.
+
+
+Okay. Maybe to some up because I think we've already a lot of things to do until the next meeting. At this over plotting for the scattered but with the convex size, then the election or mighty selection. And then some detailed visualization for the selection of in this capital, okay?
+
+
+Okay, got it. Then, Very nice overview. First with the house. And also with the selection, then a detailed view for the zoom in and filter thing. Okay, okay. Uh, so yeah, once I complete, let's say the detail view with, um, the selections and the features and the hull. Then what, what would remain that would be the whole thing, right?
+
+
+Is that correct? Or that would be? Yes. When, when you can then show us and maybe also add the heat map table for the correlations, uh, the least map table. Back correlations. Yeah. Yeah. I know. I know it was a last minute. I wanted to. Yeah, stuff on you.
+
+
+No problem. No problem. And I think if you can, then show us two, use cases that your visualization is working. I think, And we have to talk to Professor Hans, if it's enough but I think it's it's Uh, we're quite a very good progress. I think them. Not a lot of things are left to implement.
+
+
+Okay, okay, perfect. Okay, then I'll start working on the detail, view the whole Statistics visualizations also and maybe start thinking about use cases. One more thing about the data set so I think in the last last meeting uh you guys said I should find image plus CSV data set but yeah, it's kind of hard to find.
+
+
+It's not longer necessary to use images when you are having so much CSV data. Okay, okay and then visualize so much then it's not long unnecessary. Yeah. Okay I think Yes, from the data where it is enough. Okay, okay, got it. Okay, then here I'll also uh, regarding the challenge.
+
+
+So I was really interested but I definitely gave it a thought but I don't think I could, you know. Um, give time to do it properly, you know, because even the thesis is like, very hard to do because I'm working also right now, this is a problem, I think Professor science, just wanted to motivate you, okay?
+
+
+Because SSC now, the data sets for this challenge will be applicable for your visualizations. So I do not see any problem there, you can then use those data sets as a use case and describe them in your thesis and that's completely. I'll also use the data set once it's released.
+
+
+Yeah. But I just don't want to commit to saying that I will do the challenge or anything here. Yep. Okay, no problem. Okay, then I guess I'll start working on these Let's have our next meeting. Whenever okay. Um, didn't we already? I think. Uh, let me just double check the data or something first.
+
+
+Yeah, uh, I can't remember either so No, but I do not see or maybe. Writing an email. When he has time for next meeting. Okay. Also propose some dates where you have already mainly finished or things we we discussed. So then that we can get a lot of feedback from him.
+
+
+I think our efficient, okay? Yeah, of course. Um yeah. I don't think I we planned a meeting. I'll email him. Um, okay, okay. Um yeah, I think the best way would be writing an email when he has time. Okay. I think next week is already quite busy, but I think in two weeks, Uh, sorry, uh I think the voice got off.
+
+
+Hello.
+
+
+Uh, sorry the voice had cut. You said, uh, he's busy this week but could be free in two weeks or Yes. So I think next week he's quite busy but in two weeks there's for sure some schedules left if you're that fast. Okay, okay. Um, I think the best way just write in a few Updates, you are available and you will answer when you have time.
+
+
+Okay. Okay. So that you can show him as much as possible. Yeah, yeah. Okay, then be, what progress you did? Yeah. Plan to do at least the things we discussed today, so that, yeah,
+
+
+And I'll also, So, I'll also send you the email or like should we take me in CC and then okay, okay, perfect. Okay, got it. Okay, then uh, yeah, thanks for the meeting today. I think And we'll see each other next time. Okay. Yeah, thanks. Have a nice day.
+
+
+Bye.

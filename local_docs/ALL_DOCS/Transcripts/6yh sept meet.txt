@@ -1,0 +1,448 @@
+﻿That I should start with the implementation of these. So this time I have actually made some mock-up not mock-ups like actual visualizations using D3. So maybe I can quickly, share those with you. Yeah, sure.
+
+
+Are you able to see something? Yeah. Okay perfect. So uh, this was the kind of um a mock-up design I made for the uh, image data set tool. And uh, again a disclaimer that this is not supposed to look like this actual, uh, final screen should look something like this, but this is just an early prototype of the design.
+
+
+So I'll just start with Yeah. So First page lead server to the data uh the dashboard and here he can upload any kind of image data set, doesn't matter the file extension or something like that. So for now let's uh just Name the data set, we choose a file.
+
+
+So this has to be a zip file for now. And I've created some small testing sample data sets. So for example, we can see, uh, the zip file in which there are classes and uh, they contain images. So, if I just select this zip file, And you upload, um, it gets processed in internally as a tensorflow data set, and that's how I'm I'm using the helper functions to give me number of images.
+
+
+The classes, the Labels, Etc. So in this first, uh, First view, I wanted to show the user. So all rounded kind of small statistics of the data set. For example, how many images there are in the data set. For example, there can be many classes, many folders, and this will just provide a general idea and also number of classes.
+
+
+So, I also plan to extend the screen to show other statistics as well that I can think of that, might be helpful to some users. Yeah. So this was like the first view of the of what the user would see. Uh then again uh I have implemented some of the Visualizations are some of the next steps, but not all of them are implemented and I haven't still decided the order, which would be better.
+
+
+So, just arbitrarily, this is the second, uh, view I thought of showing the user. Which is the class distribution. Just a simple bar chart, that shows, which class has which amount of images. So in this sample data set does equal this In all the classes. So you can see here with the legend that this class has these many images.
+
+
+Yeah. And um maybe you can see immediately that okay, the red class the sunflower class has a very small amount of images. I need to do something to that. So I need to maybe augment it or something like that. So this would be like kind of a useful view for that.
+
+
+I feel So yeah, this is very simple. And the next one, the bird's eye view that I had proposed. I've also kind of implemented. So this will be again. Uh, this is the novel uh, feature that I thought of that. Each image would be shown as a small abstract Square, for example.
+
+
+So for example here you can see Daisy has like here. Most probably you said it already but how did you do to the cloud stream? Right now, the clustering is only clustering is not done. It's only based on the true class labels. So here, So it's pre-classified that oh yeah, yeah.
+
+
+And I think I haven't still figured out how I should arrange them or even the mathematical. So for example, I was planning to here have 10 in a row maybe but As the number of images also gets bigger, it show or maybe bigger data set in the next example.
+
+
+Uh, but yeah, the basic idea is you see just in a glance, you can, I see which classes have more data or something like that. And even there's a hover functionality. So I would maybe I want to inspect Rose classes. So I would just hover over rows orange and it will pop up a image with the class label and the file, which is being used.
+
+
+So this is super helpful for This is this. No, very tailored to this specific application case here. Um, so I was we're currently working on. Some Acura Scientists, uh, available within a month's time. So actually this capable be part of the upcoming scientific visualization challenge of the Cyrus conference 2025.
+
+
+Okay? And this data will be material science data. Yeah, Similar as here. It's a high dimensional data set which you could visualize in similar representations as you have it here. And and that's why I'm a little bit has tent to focus too fast on the specific application area. Because this High dimensional data, it does not feature like, Also image data.
+
+
+Yeah. Okay. It's just a setting. I mean, I cannot show you too much about that one but
+
+
+Um, oh yeah, which we could explore here in this context as well. Um, so can you see my presentation? Uh, yeah. So um, the contest will be called the material Discovery Challenge. Yeah. And physically the use case um which they have is um they have Um, scrap aluminum, okay.
+
+
+Yeah. Um, scrap aluminum materials which are used for combustion engines. Yeah, You did something happen to the design. I don't know what is from here. Anyways, aluminum in combustion engines. Yeah. As you know, we are currently shifting to e-mobility. Yeah. So these are highly tailored Alloys. Yeah. Uh, purposeful for this specific case, right?
+
+
+And the question is what we can do with this alloysia. Can we use them for future purposes as well? Yeah. Okay, so what they are doing here is, um, they are applying Mixtures of this alloy components. So for example, here you have one, two, three different Alloys. Yeah. Which they are mixing in several shares, zero 100, zero.
+
+
+Um, the other ones and then you start mixing it. Yeah. Okay. And um, here you have the elements which are covered in in these mixtures You also have a number of predicted values which they simulate. Okay. Um yeah, so a very high dimensional data in the way that we have like At the moment, 2,000 lines and 67 columns.
+
+
+Um, and later on, we will have hundred thousand lines again with, uh, more than 65 67 columns. Yeah. And what they're using at the moment is, uh, just this scatter plot. Yeah. And, uh, Uh other visualizations where they are using for example, 3D plots of specific. Um, characteristics. They are interested in and that's it.
+
+
+Yeah, okay, okay. So far they are at the moment. Yeah. And Uh, starting the design with uh, with this Um, how's it called together at this this planet to set out this is flower. A very good way but we could also design it in a way that your techniques are applicable in a more General regime.
+
+
+Yeah, even for that kind of data and the status that will be available on the 14th of October. Okay, I see I see. Oh, and this, this is the day when the, um, The Challenge will be published. And um, yeah. Researchers worldwide would have access to it. Okay, okay, so the aim is to develop some visualization technique.
+
+
+Sorry, the aim of this challenge is to develop some novel, visualization technique, right? Yeah, okay. And the aim of the contest is that you also can submit. Um your results. Yeah. And to this to this contest and then you will be evaluated against this result against the other submittance.
+
+
+Yeah. Okay. Um so um in this Challenge kind of setting up. You will see where you are in the international context so to see. Yeah. Okay. Okay, I see. It definitely seems interesting to me, it's not something which I want to bring to the table. Um, and which to my understanding would uh, still Now cover, uh, the goals which we have in your case.
+
+
+Yeah, because we need some clustering. We need some overview visualizations, we need some Uh, visualization that the clusters intend the final details and um, yeah could be of interest. Yeah, just for either buying the data or if we have some, something really good. To even go for the change.
+
+
+Okay. Okay. So uh Personally, I am very interested in the challenge itself, but like the only problem I'm seeing here, is that? So till now, I was only focusing on like image based data sets, uh, like not, um, just pure data. Uh, so I don't know, even though a tool I had built in mind to have for like images, but in technically it would work for the, the clustering methods, the clustering metrics, and all the metrics would work for the the alloy thing as well.
+
+
+But I don't know. I'll be like very Frank in that General way we can use. Also the visualization on the posture area. So, um, Should consider. Okay, okay, not in the in the marketplace and I think If you can go back to your presentation, I think with the current setup of what you have, Um, We can just consider these additional data and in the design and have like one, two, three different use cases which would support the generalization aspect of your techniques.
+
+
+Sure. I mean, I could just modify the code slightly to support like non-nable data sets as well. Am really actually generally interested in the challenge as well, just to compete, but the thing is, I really wanted to get done as fast as possible. That's why I'm like, kind of second thinking if I should actually go for it.
+
+
+You know, because I would actually want to be properly involved in the challenge as well. Like, not just do it halfway, you know, So we will design our website on the challenge. I mean, I can I can share with you, the currents. Oh, just a minute.
+
+
+So this is the 12 chat here somewhere. Oh yeah, yeah. We do uh on the bottom right. This is the link to the current challenge. Uh, as I said in the middle of Cobra, this will be the same link. But with 2025. Okay, I see I see. And yeah, is there like PhD students and all uh doing it right?
+
+
+It's not just students. No, okay. Any research structure? You can download the data, okay? Okay, and we expect to set off, I don't know between four and ten submissions in this regard. And, um, There is even a price for the best visualization technique, which will be Yeah, I mean typically it's uh, like Yeah.
+
+
+A height here in video card. Yeah, okay, good one. Definitely look into it. And yeah, I think with some slight modifications, we can still use this to Yeah, maybe you have to come up with some new visualization, as well then. Yeah, I mean, we have to gradually implement the system and according this record.
+
+
+Um and um yeah. Um you know now we never people are visualizing that high dimensional spaces are. What they typically do is similarly bavania was doing Functionality reduction between offer lower dimensional embedding in Anya's case. This was like one-dimensional embedding. Even for this. How many Dimensions did we have?
+
+
+25 25. Yeah, yeah. Different approaches for, for example, but two-dimensional, three-dimensional embedding. But the thing is to really come up with something with an embedding people can imagine. Their data living in this. And this imagine I think this embedding now, okay. Um, Be something. This could be something of high worth by value.
+
+
+Yeah. I don't know. Um, But it's it's a a matter of time. Yeah it's a matter of time. So if we want to go for this kind of challenge, You will have to take. Time. Yeah. To be internationally competitive. Yeah, we just submit a standard technique. Just deliver. Stand-up technique.
+
+
+I would not submit it. Yeah, because to sort it out immediately. Um, Look at look into it. Yeah. But the time aspect is the really. Yeah, let's just keep the dating in the back of our heads. Okay. Sure for the moment, try to keep the development as open as possible, okay?
+
+
+Generally with that five-dimensional data in mind, which are not integrating image data at the moment. Yeah. Um, in the longer term. Yeah. What you want to do is stay for sure. Want to really do this mixture switch. The systems are giving mixing, those avoid components, and then to democraces, for example of this alloy components, okay?
+
+
+You even have three-dimensional, spatial data, okay? So, this is on the long term. Now, this is not in this challenge, not within the next year, but, uh, for certain components, they're already doing that. Okay. This initial trial, which is 2000 lines. Yeah. Okay. I identified already.
+
+
+Reserve the rights on it. Yeah, okay. Okay, Syria characteristics. And if we come up with a system supporting term to find these specific types, This would be a real lesson and they're only using visualization to find these Metals like Alloys. Not some kind of other deep I'm using We are using AI techniques for sampling, the the mixture.
+
+
+Okay. So at the moments uh in this preliminary study, they used that in hypercubes to have like this. Assembling of the parameter space, but the For the large data set, they want to make six difference. Alloys. Yeah. Okay, I've got him and um then you have a really huge A space, which you would need to sample.
+
+
+And this is why they are monitoring integrate AI techniques. But that's what they are doing on their side. We don't have access to that because each and every combination of these noise. They have to simulate in terms of the physical characteristics. For example, brickliness or rule resistances kind of things.
+
+
+Yeah, okay. Okay, got it. Okay so I'll just Everything general for now I guess and consider the challenge as well. Yeah, this would be this would be my recommendation and if we want to switch to this this other data sets, we can we can decide to do that. Yeah.
+
+
+Um, and um, yeah. In the other case, we just stick to the data which we have. Yeah, so after that, I'm stopping. Yeah. Okay. Yeah, so this was the bird's eye view and I also kind of implemented the zoom but it wasn't working correctly. For example, if I zoomed here, it would enlarge the blocks which is not what we want.
+
+
+And I also have to figure out how to arrange these, you know. Uh, like for example, maybe start a new line for here. Or base the grid upon, what kind of image? How many images there are? This view, definitely need some work, but this was the basic idea that I would kind of hover and kind of see what's going on.
+
+
+So, for example, if I already want to see is all the ones in the red dandelion, I can see just by hovering and just get a quick look at the detail. So this was You that I was kind of planning. Uh, and then there's also Image data set preview, which is just small accordions where you can actually see the data.
+
+
+So for example, you just upload the data set but you never actually get to see the data. If you're just working programmatically you would have to plot it using matplotlib or something. So here you can just quickly have a look at what kind of data there is maybe. Want to add like a zoom functionality to everything.
+
+
+Maybe here also. A limited amount of images, get shown instead of all of these But yeah, here you can just see just dig deeper into the data set if you want to see how it looks. And then another thing we discussed last time was the tree Maps, which I hadn't, uh, thought of before.
+
+
+But, uh, you told to use some kind of image attribute, uh, Other tree map. So what I did here was I Selected resolution for now uh, as Um, attribute to order it by. So, for example, uh, the biggest Imagine the tree map would be the one with the highest resolution.
+
+
+So for example, here you can see The total pixels are 21. A million or something. But and the smallest one is the one with the smallest resolution. So maybe in some cases, it's helpful to identify The imagery resolution is typically, I mean you have to have a look at it from the analysis perspective here.
+
+
+So the resolution of Or the setting General, the setting of how you do an experiment is typically of no interest. Yeah. Or what is of? Interest are the different classifications. So why we ended up in these three Maps is that we said we have some clustering. Yeah. Um, we have some clustering for example, of Little length, or Different classes of characteristics which we have.
+
+
+And with this kind of pre-maps, we could explore these characteristics. Yeah. Okay. And um, this is only just functional and helpful if we have an hierarchical hierarchical In the way that we have. Um, Yeah. Watering in various levels. Yeah. Um, and which we can use for the exploration. Okay.
+
+
+So, um, yeah, for sure. I know you have this, uh, this Size of the images available and this is where the tree maps are typically used. So, for eye sizes, for exploring like space, on your hard drive Um, but for such an analysis I would say this is not helpful at all, so which we could go for other characteristics.
+
+
+Other Uh, features. Yeah. And this is of much more sensier. I agree. I agree. I don't know. Low immediate and high Peter length. Yeah. Then this could be something for example. This plant guys would look into. Okay. Okay. So the uh that's like definitely helpful like if we do it on some kind of feature and then do the tree mapping start resolution earlier.
+
+
+I was doing it on file size but that medieval lesser sense like this was kind of better. But the thing is like uh, let's say for this. So I was building like a general uh, image data set tool and for uh let's say this. Like, how do we know that?
+
+
+Okay, in this flowers data set, uh, the user wants the Petal length as a feature. Like, how would we we know that since it's just images, right? Maybe if it was the tabular CSV data and like the IRS data set, it has mentioned specifically that Peter length or I don't know some seed size or whatever like here, I don't know, right?
+
+
+We don't know profound so we don't know. And for that reason, we have to make it flexible. And the reason we need to implement the clustering ourselves When you say, okay, you're interested in the beta length. Yeah, Benson clustering. Magic is being none. The number of classes is being identified And the results is being made available during the treatment.
+
+
+Okay. Actually maybe we could also yeah which can be provided. Uh yeah. As such an in the, in the very beginning. Yeah, this is exactly where you're right. You can just visualize what you, what you have. This can be file, sizes, or image sizes. Yeah. But, For the actual application.
+
+
+What I would like to do as an analyst, I Want to select a specific characteristics. Characteristic I'm interested in either. I know the number of classes beforehand. Yeah. Then I can specify it. Yeah. Then you can select the specific classification techniques such as they means or whatsoever. If I don't know the number of classes then um the system should suggest a specific class string technique applied and then I get the respective data in a suitable visual metapha.
+
+
+Yeah. I was also thinking maybe uh we do some kind of clustering and maybe group these in terms of the space between them or something like that, maybe the coordinates or something like that. Like, I don't know which exact I should select if it's just images, you know. Yeah.
+
+
+Um, Can you show the the basic data once more? Um, this one from this, uh, Um, From this plant State, they are Should have various. Yeah, a various additional abstract data available like Um as I said like repeated links that like the links of roots or whatsoever. Yeah. Um.
+
+
+Is this available with you or not? Uh, so no. This data set wasn't the one with any additional information. We just have the images. So this was used for classification. So for example, given an image tell if it's Daisy or something else, Um,
+
+
+Uh, I just noticed.
+
+
+Um, the Irish flower. Oh yeah. I mean in the case of Irish where it's explicitly stated what the characteristics are, then I could do something. That's useful to the user. So I, I imagine that this was this data sentence. These images are just, uh, coming with this data set.
+
+
+This was my assumption. Oh, okay, okay. Yeah that's the thing maybe we do it on some useful feature. We ordered by some useful feature but it doesn't have to be specific to the data set. It can be more generalized, like some kind of distance, maybe or Some extra number of extracted features, but that would be still chamber.
+
+
+But I but I do get what you mean. It's not so useful for the analysis, maybe just for the file sales analysis, it's good. So everything which you computed so far? Was based on this two-dimensional images. Oh yeah. Yeah. Okay, okay, okay. And then uh, so since I also did like clustering metrics and Bosch, so I also implemented uh like the pipeline.
+
+
+There was we would get like nuts and bolt image data sets. We would take our image feature extractor and we'll just get classes and image names. We'll take an image feature, extractor, like, resnet, Just for each image. So, this is also what I did. So, for example, once you go to the Our clustering Matrix, it says calculating and in the background, it's like calculating for all the images and once it's done it.
+
+
+Gives you the. So here only two or three scores of what I had tested or implemented, the easiest ones. So here you can see silhouette score, Colleen, Shearabash, diverse, Boolean, index, and all that. I think yeah, another question I had was how do we visualize this? So the one of the ideas was to use a readout chart but that's still not implemented yet.
+
+
+Uh and we had some discussion of what would be the pros and cons of using a radar chart, maybe? Skins are different and all that, but yeah. So the idea here was to give them the questioning metrics, maybe four to five. Even more metrics and then somehow visualize them, either by a readout chart or maybe a bar chart or something like that.
+
+
+What are these courts now? Uh these cores are for example uh select score. Sees the inter cluster distance and intra cluster distance. So for example imagine This is the Disney that we calculated using the resonant. So each image, each point is an image and then silhouette score is basically the interact cluster distance and the inter-cluster distance.
+
+
+Oh yeah. Uh yeah, yeah. So I just calculated based on, uh, this clustering I did. Yeah, okay good. Um Yeah. Uh, so I mean, I, I think you're you're on a, on a cool track. Um, however, at the moment, everything is a little bit mixed. Yeah. Oh yeah. So you you're mixing like um, heated pews with overfuse?
+
+
+Yeah, I think something with all the few data. So, for example, this forces are all a few data, huh? The classes were identity identified as I mean, actually, it's just one class. I don't, I, I don't know which one. Um, this is, yeah, how you set up your your clusters?
+
+
+Yeah, so I think, um, we have to go, uh, one step before and, um, for all the pipeline first. Yeah. Okay. So, um, at the moment we have image, uh,
+
+
+Uh compute specific characteristics. We do some clustering industry that we are visualizing. Yeah, yeah. Um, that we can use for the tree Maps. We can use for the bird's eye, uh, a few and sometimes. Yeah. The way of how you showed it in the beginning was that you start already with objective visualization, um, without having completed cluster metrics or Telling us how you clustered it in the end of data.
+
+
+So a visualization should always stay tell a story. You start off with With data. Yeah this is your your loading uh, Uh, Matrix. So we say also you you looked your data and then what is the next step you want to do? Yeah. Um, this can be a pre-complication, a clustering whatsoever.
+
+
+This can also be on the other hand, Initial overview of what you what you're giving other usual one detailed image the other very first one and they can browse through its each element or You give an overview of, of the complete series. Yeah. Okay. Okay. In um in the menu you have them available so if it's images yeah this will be small thumbnails of all the images.
+
+
+Yeah. So that visually you see what is available in your memory? Yeah. And then some magic is touching. Yeah. Then some clustering magic is going up. Um but according to what do your clusters that is not clear to the user at the moment. Yeah. Yeah. Um so um You could.
+
+
+Um, yeah, I have a selection of various clustering methods. Yeah. Where you communicate for weak purpose? You're using this clusterings? Yeah. Yeah. This point, yeah. You could make a junction and say, okay if you have abstract data available, yeah. And then this abstract data could come in here. Yeah.
+
+
+For any subsequent clustering. Yeah, now this can be done in the abstract data. Of your Additional data as we set, for example, for this service contest data, War from day to be computed from your image data. Um and this requires additional visualization that needs uh enlarging the analyst pipeline.
+
+
+Yeah. Okay I see so. As I said at the moment, I like, And what you, what you did so far with different visualization techniques, what can be still? Improved is to keep the user on track. Yeah. Because now you know of what is the pipeline? What is being computed?
+
+
+The user does not know that. Yeah, this is not not scored. Yeah. And as soon as you go for more abstract date, they are no classification skills will become available. Yeah. Okay, for now you can do the clustering on the images and compute. A similarities between the images include Europe's course within the clusters that you know the clusters.
+
+
+Yeah. But what is happening if you don't know these clusters yeah yeah and get two clusters. Um, in the end of the day, it would be nice if we could start with. A series of images? Yeah. Um Bradley Beaver as you arrive. The image metrics then also abstract data out of the images.
+
+
+Yeah. Or go for this hybrid approach that we say, okay, we expecting, which is indirectly called for the um, the animational data actually. Okay. Okay. Yeah, maybe in here, I could also uh, do the Predicted number of classes and the actual number of classes. If the user doesn't know, you know, by clustering, maybe we got five pluses, but in the actual data set, there's only three classes and there's a feature that could Identify classes, which is better for prediction, you know, maybe here I could also do Predicted number of classes and the actual number of something like that, you know?
+
+
+Uh, yeah.
+
+
+Try to avoid as good as possible. That We are tailored to one data set. Yeah, because your Technique will just work on the state setting for every other data set. It will not work. Oh no, right? Why would that be Um as as we are at the moment focusing just on image data.
+
+
+Yeah. Yeah. Which data offers specific characteristic which we even assume to be clustered already. Yeah. Um Could become an issue. Yeah. Um, I have for example that uh, images and they do the clustering. Out according to specific characteristics. Yeah. But to your classes. Yeah. Can you go back to the classes?
+
+
+Yeah, fast solution. Um, You would not have any means to distinguish truly from a basic. From the image sticker, right? So so the Assumption here was that uh, this is like a classification image data sets with With them having two labels already. Like for example, Daisy images would be stored in Daisy folder, you know.
+
+
+Yeah, how do you get to sleep? Yeah, so for example, if I have a completely different data sets, yeah, with um, docs and humans. Um, where I don't have these labels. Uh yeah, it will not be a favor. Yeah, I mean, yeah, the Assumption here, which I should have stated was that we have already two labels for all the classes.
+
+
+So for example, humans would be in one folder and dog should be in another folder. Yeah. That's I should have made that clear. This is what we we should think of where what we are starting here. Yeah. And for most image-based data sets, they're coming without labels. Yeah. Yeah.
+
+
+So even if we apply a standard technique to extract labels. Yeah. Um, which can be any machine learning technique, which can be Basically in clustering technique. Yeah, but this step is missing at the moment and we cannot assume that these labels are coming from. In terms of logic for your thesis, this is a step which we need to treat somehow.
+
+
+Okay. I consider what if there's no labels and plan according to that as well. Yeah. So then here I would do some more metrics and also try to mock up the radar chart and see if it's like giving any usual useful information or not. Uh but yeah, these are the currently the planned uh not planned like mocked up uh views.
+
+
+So for example the next view is scatter plot view which is basically a Disney of the images which would show you groups and this would kind of forgive there's no labels. Uh so it's not implemented right now but uh this is what it would kind of look like. I had implemented it in Python Library where you could share hover over and see the images the label and all that.
+
+
+But so yeah, this would kind of go in that server project friction. Maybe give the idea of how many clusters there are as well. If there's no just by seeing maybe they can, Uh, this catalog makes sense if you have. Reasonable number of items in their visualize. Let's get the product.
+
+
+Sense. If you have like, two, three, four items in in there, there may be better techniques to visualize very low numbers of elements. Um, this is something which you should consider but apart from that, yeah, it's kind of about this straightforward technique.
+
+
+And uh yeah maybe maybe in the in here. I could also have like a button or something which could just show the hull of the like we discussed here. Uh instead of doing lines for instead of points, we could Just do the outline of them and maybe that gives you some important information.
+
+
+For example, here, they would see just a blob and this shape is not same to them and maybe something is wrong. So this would be a further abstraction of a stable, number of elements. Um, such an abstraction does also not make sense if we have a very low number of elements, if we have just like two elements in the cluster Computing, Health doesn't make sense.
+
+
+Yeah, if you have like, 300 of them and it makes sense. Yeah. Thank you, I don't know, but a reasonable number. Yeah. Okay. Uh, yeah, in contrast to that, as you have the radius chart in there A rate of charge does not make sense. If you have quite high number of elements in the area, radio chart, makes sense, for example, for 10 elements for 25 elements.
+
+
+Still make sense. If you go above 100 elements, then you would not see the distributions and you would have to integrate aggregation techniques. Yeah. Um, so that you can see the, the frequency of of elements. For example, for example, here in this, Uh, in this image in F1 score, okay, I plan to have maybe four or five like, uh, the four or five metrics in the point.
+
+
+So I wouldn't go above five or six further points but yeah, I'll have to see no, but raise a child, would lend itself. Um, Exploring a specific cluster. And one area of this cluster, we have a limited number of elements. I mean, the general, my what I was thinking was, uh, so the metrics I have the four metrics I have Uh, the five or six Matrix would Point here and there would be only one hexagon in there which would denote the quality of this data set.
+
+
+Yeah, but I'm not sure if that would be useful, you know? I mean, Um, Same here. If you have just one element to show, Yes, you can employ. A radio charts.
+
+
+The thing is that these techniques are typically used for comparison. Yeah, true true. But yes you can use it for the detailed. Visualization of one specific cluster or one specific element for example. Yeah. Okay. Um okay so uh this was like the current plan so maybe we can talk about what?
+
+
+Exactly I should keep working on. What should I remove and what? Like next. Any comments from your site. Uh, yes. I'm Writing down all the information currently what we are saying because I think there's a lot of information and I'm stretching them a little bit so that that That you get a hint.
+
+
+How To restructure your framework, so that we get the workflow shortly. That's what, what was I am currently doing. And therefore, I completely agree with all Professor Hansen said, and if Devices or so. Yeah, sure. Sure. Your PhD, the student. You have to question everything. What I'm saying? Uh, yes, I can't Crush everything.
+
+
+But um, For example, um, Because of these, Of this clustering scores I think they only make sense to use them if the user can also select different clustering techniques. Otherwise this information will not provide valuable insights because if you cannot choose a different technique then all even if the technique is bad, you just have this one so you have to use it.
+
+
+So the information if it's bad or not is not crucial in this. In this scenario. So I would recommend if you can use any lips for clustering, then it's easy to provide, several Factory methods for selection for the user. If you're implementing them yourself, maybe then just skip the scoring.
+
+
+Oh yeah, I wouldn't Implement them myself. Uh you mean ellipse like a radio button or Uh, no, I mean the classroom methods. You said you were right now. Came in, uh, first question, which method are you using? So I right now, it's like k-means and Okay, okay. So, Use further passing technique or skip the scores because they do not bring any value.
+
+
+Oh yeah. Okay. Then I would really get strongly recommend you some paper sets with more information because then it's easier to to analyze them deeper. Because if there's no information, you cannot analyze. Yeah. Yeah, makes sense. I mean, I only had the metrics because I did them in Bosch like, Feels like a addition extra Edition which doesn't go here, but I was just What we could do to get more complex information used as the images and then apply some methods to get out some future information.
+
+
+About this future information. Like what? Like, the battle? I don't know if you use some, some Edge detection or something. I think there are some scores or something. I think about that's very abstract information. So I'm not sure how much insight this will bring to visualize this very abstract machine based information for a human.
+
+
+So I would go with the data sets with some CSV uh additional information like to settle length or something because then okay way easier to make some to create some visualizations for it. Yeah. The actual Irish law data which is thank you uh the link to um accordingly. And there you have all this data which are measured so and extracted for each individual five.
+
+
+Yeah, yeah.
+
+
+Is people with? Pedal with uh, and respect distributions in that. And if you work with this kind of CSV data, and You are working with abstract data, you have generalized information. You can apply different abstract data in this regardless value. Yeah, okay, okay. Um, so State that they are important but only they are linked to the abstract data.
+
+
+Yeah, this is something which we should take care of. Yeah. Um, and have a look at Because as that if you, if you're too early, fix yourself to image data and you run into a problem that you are just application specific in your, in your design. Yeah. And this means that all the clusterings you have to do yourself.
+
+
+This means that Whenever you extract features, you are extracting. These features just for that data set. And, The generalization is simply gone. Yeah, yeah, okay. Um, but yeah, uh, as I said, We can follow two tracks. Yeah. Computing these metrics directly from these 2D images. Yeah this is as you did it for Bosch.
+
+
+Yeah. As you can do it for this for your planned image data set. Yeah. But what I'm suggesting is to also for more abstract data, which we can load into the system, okay, as additional data, which can be linked with each other. Yeah. And this way, we would have some more Channel review on data.
+
+
+Yeah, I mean, I've got it. I I think I'll head in the other direction where we do get like features, we do get rows and columns instead of just images, you know. Yeah, I mean I was not completely scrap everything now. Okay. Yeah, but he's a distinct parts of the pipeline.
+
+
+One is for image data only and the other one. At some point either extract itself abstract data or integrates abstract data uh, by loading a CC CSV file. Yeah. Um, aspects are important. Yeah. Um yeah, for the CSV data, we will need them at some point. In any case.
+
+
+Okay, even for you in which data. Yeah, you know, from all these flustering Matrix, these are just three values, but actually, we want to visualize much more so we are already. Now in the problem that we, uh, we have just, uh, very limited number of abstract data, which we can visualize.
+
+
+Yeah. And we would circumvent this problem. If we are going for this classified CS3 data as, uh, sent you in the data. Yeah, yeah, good good.
+
+
+Anymore from Anya you really nicely focused. I I really like what we what we see here I think we are on a very good track. You change a little bit of orientations. Um, by intermediate results. You generated and be present presented. And this is the process we are currently in.
+
+
+Yeah, okay. Good. So um, my suggestions for upcoming work is capital of the radio. Charts will help you. Yeah, we will need that. Always. Okay. Is that I think of some clustering techniques. Yeah. Clustering techniques which work on images but which can also I work on the abstract data.
+
+
+This can be different clustering techniques. Yeah. Can it be in your current setup of different tab? Yeah. Yeah. But yeah, we need those clusters uh in order to compute and the respective Heights around that person. Now and also visualize, for example, the this classes in this capitals in the radar charts and the clusters.
+
+
+They will also make available um Of the respective tree Maps now because then we have these subdivisions All for example, the retail links. Yeah. Okay, I've got it. Order the tree map by one of the features or something like that, right? For example, yeah. Okay. Put I think what what is always required is to maintain the discussion.
+
+
+As I said, for the next appointment you have with Anya, I have But I think the general mode of action is uh is clear so you can have a more technical discussion in two weeks time. Yeah and we will talk again in let's say a month's time. Yeah to see how the Prototype developed.
+
+
+Yeah. With all that information we have nailed down today. I think you should be a good step ahead. Okay. Yeah, sure. Uh yeah I think that should. I don't think I have any more questions but yeah. Was there any more feedback uh from you Anya that? Missed after. I think I said, if I remember something, I write it in the email and I'll send you the email.
+
+
+Okay, perfect, perfect. That'd be weird. But I have to leave for the next student. Sure. Yeah. Means. Yeah, I would like for everybody this, this evening amount of time. Yeah. Of course, of course. I will leave to meeting now. Okay? Sure. Thank you so much. If you have questions, feel free to reach out anytime, okay?
+
+
+Keep us in the loop, uh, with, uh, with developments. And what also could be a good suggestion, right for yourself, the the current track, which is the freedom. Yeah. Soul and with that, you can say, okay, yeah, this uh I'm the specific item is implemented. It's functional and you know yourself how you are on track in this regard.
+
+
+Okay, good with that. Thank you very much for your updates. Thank you very much for the um, for the results. You have been presenting. As I said, I think we are on a good track. Yeah. And I'm looking forward to your further results. Yeah. All right. Thank you so much.
+
+
+Professor. Have a nice day. Thank you. Bye. Bye. Um, you're implementing everything in the free, aren't you? Oh yeah, python and D3. So, for example, Django Django D3. I would, I wanted to ask this because you can use a lot of fat methods for the computations and then oh, yeah, yeah, I'm doing exactly that.
+
+
+Yeah. Also have a gift paper or something. Do I also have what Uh, keep people. Yeah, I do. I do I do. Uh, should I also share that? Oh yeah, that would be great if you could do that. Okay. Okay. I'm regularly committing and also maybe some more comments, then sure.
+
+
+Sure. Okay. I'll share that also in conjunction to the PPT. Okay. Okay, fine. But that was also my last last question. Yeah, yeah. No, of course. Very nice progress. I think uh, Professor had liked the progress very much. I know sometimes yes, some new ideas in the middle of it.
+
+
+No, it's obvious. I mean anyone would have right here. It's way easier also, if you have more information to visualize more, so yeah, everything gets easier. That way. Yeah. Yeah. You don't have anything where it takes this stuff. Yeah. Okay. And one last thing I want to like talk about is like, so how do I start the writing now?
+
+
+Because I'm like kind of. So, so deep into it. I haven't yet properly started writing the draft, like I have. Filled with notes and all but I don't know how exactly should I start the writing? You know. Implementation is easy to start. But yeah. What do you mean with writing your master species.
+
+
+Oh no. The thesis the final thesis. Yeah. Okay. Um so uh, What would you and in the beginning, you've written, uh, you've read a lot of literature, right? I have here two times and the literature stage happened, it would be something. But you could already start to write, write your related work chapter.
+
+
+Okay? Because in there, there should be some, uh, Description of other Frameworks of other visualization Frameworks which were already published which do also visualize the same kind of data. And then it would be best that you write down some disadvantages of this of these techniques which your framework is able to keep.
+
+
+Okay. Got it. Hopefully, So that would also be very useful. Now for, for example, for if you uh lead, then some more advanced uh stuff for your visualizations that you can then integrate in your visualizations. What others cannot you know what I mean? Yeah. So therefore writing this related workshop so that would be a good start.
+
+
+Okay. Okay. With the related work. Yeah. And what, what comes next after? What would the sequential progress? Be like, what should I go after? You wrote the related work and I before writing anything else, I would, uh, Implementation. Okay. The next thing, the next chapters in your master thesis would be the methodology methodology in this.
+
+
+You would write down everything you implemented. What your framework is capable of? Uh what data sets, your framework can handle and so on. So there you're describing the work you're currently doing in this implementation phase? Yeah. And then you have the results chapter and then in this research chapter it would it would be great to have two or three uh different data sets.
+
+
+And in this chapter, you show how uh, your visualization is used for the state asset. Okay. In this video, in my framework, we can now see this in the data and depend the data. And this was not possible before in, with using other Frameworks in the result chapter, you should describe two or three use cases.
+
+
+Okay. Okay. That's the official word for it. Okay, okay, yes, so, Just as an introduction and you can get some usual stuff about. Uh, what's the biggest problems currently? We're visualizing those High dimensional data sets and so on and the related work, then the methodology, then the results and then there's a discussion and in the discussion there are also for examples as for example.
+
+
+There's a limitation chapter in it. So what is your framework? Not capable of what are some disadvantages? What are in the discussion we also should point out again. The advantages of. Of your framework and then we have the conclusion. Okay. Okay good. So introduction related, work methodology results, discussion and conclusion.
+
+
+Okay, okay, perfect. Perfect. Got it. Okay then yeah, maybe maybe one last uh, what? Should what do you expect from the next meeting that we have like, what should I Do immediately, you know. So um, I would say the most important things are. Oh wait, how do we structure it best?
+
+
+Um, Choose a data set, which you really want to use, okay? Because standard rest is easier. Then. For it. Uh, if you've chosen the, the set choose some clustering techniques that can be applied to it to free or so, then we can also use the score implementation. You already did, okay?
+
+
+Um, Um, And this data set, I choose a CSV one this time, right? For the uh features, you can choose image data with CSV or okay, okay? CSV as you like Um, The bigger and the better. I mean in a second range. Yeah, I didn't have to, uh, not Uh, not enough Dimensions.
+
+
+Yeah. So that clustering or dimension reduction, makes it make sense? Yeah. Got it. And, So to State the steps choose appropriate, clustering techniques, okay? And, Um, Yeah, then we are back in the mock-up phase where we, you are already implemented. Some basic charts. Very good. But to get even deeper insights and to go beyond those already published visualizations, we need some Uh some specific tools.
+
+
+Just your visualization has you know what I mean? The the the the the originality of your work noveltier that we have an advantage of the others, okay? And therefore of course um, Easier as we know that our data set has some some Special characteristics or so that we want to extract with our visualization.
+
+
+So that we want to highlight which is not capable of other things of the other visualizations. And The next thing would be. How could we? Uh, yeah, I think this call might end in two seconds. I can't seem to stop it, okay? Uh, maybe I'll send you one for two minutes, I guess.
+
+
+Yeah, sorry about that. Okay. Yeah, okay. Um Uh, you're talking, yeah, who's the data set? Choose, a proper clustering techniques. According to the data set. Ask yourself, what could be the most interesting thing about this data set and then, um, redesign a scatter plot or some basic visualization to highlight this interesting stuff of your data, okay, got it.
+
+
+Then we are back up in the mock-up based for the visualization. Okay, I would recommend. Start implementing if we discussed these mockups because otherwise you're implementing. Then it's not that good. We have dreams. Yeah again and I think that's way more efficient. Yeah. Okay, I'll maybe also create final, not final but like almost final markups and show them very finally.
+
+
+Okay, of course, you do not want to take this too long, of course? Yeah. So, I would say for the next meeting, if because then this cup is mock-ups already, then you could start implementing. And for the next meeting, with Professor Hansen, we could show him. Okay? Almost finished visualization?
+
+
+Yeah, make sense. Okay, then Good. Uh, everything's all right. Oh yeah, information today. Yeah, true. Okay, but if you have any questions, feel free to write me an email anytime we can also make A meeting earlier and so on. So no problem at all. Okay, okay, perfect. Then I'll get onto it.
+
+
+And, let's see each other on 17th. Then, Okay, yeah, thank you so much. Have a nice day. Bye. You're welcome. Anytime.

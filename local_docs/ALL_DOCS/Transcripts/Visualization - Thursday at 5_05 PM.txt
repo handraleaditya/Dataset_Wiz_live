@@ -1,0 +1,478 @@
+﻿Space industrial method to perform better in a less dimensional space. It should be probably true. You can maybe think about Applying all to like dimensional reduction, but i mean just for them and then you say okay. Um based on digital or my experimentation, i found out that like 100 features are like best YouTubers for http, scan or something like this.
+
+
+Okay again average and then Um, you'd say okay, every time, if i look at http, scan clusters, I compute, like hundred features. Um, Yeah, but that this would be just some thought of mine, okay? Then at the end, I mean, Yes. Sounds really interesting. Um, to also compare feature extractors of each other Um, but at the end, But you should always help me at the aim for it to see if the quantitative metric and also maybe already the visualization part will give you like a good indication on how well Your data and feature inspectors have worked because either Um, your data quality, can be good or bad and your feature extractor can be good or bad and And the best case.
+
+
+And you have to good data quality and you chose the right feature selector and then you will end up with like a good feature space. And the quantitative metrics should be a way that So you okay, you have like a good feature space. But also my camp, you can have like bad data and a good good feature extractor.
+
+
+Didn't probably will also be like a bad feature expected can also have like good data and a bad feature extractor and of course, you can also have like bad data and the bad feature extractors. But this is like, what not? I would focus on, don't find out the root cause like if my data is better, the feature extractor i will more focus on the key.
+
+
+The resulting feature space. Is it good? Or is it bad? And the quantitative metrics? And a visualization part should give you like an indication. That if you look at them, you say, okay, this is good or this is fair and then ultimately, you can help your hypothesis. Um, that you train like very, very Simple.
+
+
+Russian learning algorithm on the future space and then you can see if it has like a good or bad performance because if you have like really, really good features. Um, very, very simply feet of machine learning algorithm, should be like good enough to Not like good accuracy on the task.
+
+
+Okay. And regarding this, To kind of prove this hypothesis as you said, i would have to train one, simple machine learning model, right? But uh yeah what about the like? Parameters for those, like, Like maybe if the feature space quality is actually bad but the machine learning model somehow like learns it, you know, Yeah, but i mean, this wouldn't not be possible, right?
+
+
+Because If your feature space is really bad and you can't see any data situation in your feature space, That like the data is overlapped with each other from different classes, you have like a lot of overlap Um, Then, of course, you can overfit your machine learning model, and then it will have like a good accuracy on the training data, but then you will have like the band access you on the test data.
+
+
+So if you have like really, really bad intra space, Directly, you should not be possible to train machine learning with. Okay, okay. And for example, we will be using different dimensions to see how the feature space is right. For example, if i use 100 dimensions, right? And evaluate that the future space was actually good.
+
+
+But then during the training, i might use a different dimension or So, Can we really verify? If I mean, i don't know how to put this part up. For example. I use 100 dimensions evaluate the cluster quality as good bad. And in the, when i train the model i give it like a 1000 dimensions.
+
+
+Let's say and the model actually performs good then. It would be like uh, Opposite rate, we set the feature quality was good but the model, uh, Performs opposite way or we say it's bad and the model performs differently. That means we would have to use all the features to Evaluate the quality, right?
+
+
+Or does that make any sense? What i'm asking for? Yeah, it makes sense. Yeah. I mean On the event one hand. Maybe you can do like very, very quick research or maybe like one hour, i would not put more time into that. Um, to find if there are like any basic machine learning models, That are capable of handling higher dimensionality.
+
+
+Because just, for my knowledge, i know that http scan Um, or all density-based cluster method, they Driving that if it's like high dimensionality but maybe a random towers classification of forward speaker as a basic machine learning model maybe that is capable of handing like A higher feature space but I currently don't know, but i think if you just like do create google search, then you should probably find Um, very quickly results.
+
+
+Yeah, i mean the question i i don't think is more of which machine learning algorithm, will be able to model the data properly. Uh, so for me, i think it's more about, uh, Uh, Like, i don't know how to put this, but it just give me a second. So we are evaluating the cluster clustering quality, right?
+
+
+So whatever model that we train, it on doesn't exactly use those kind of uh Use those kinds of methods. So for, for example, it does not actually Exactly. Represent the clustering quality is what i'm trying to get a Like that. Yeah. Yeah, i mean That this would be then interesting to evaluate because like, My gut feeling would say.
+
+
+That if you are able to easily cluster, Um, or find cluster in this feature space. And the conduct the neighbors. Do share some mutual information with fewer class table. Um, then like the basic machine doesn't matter if it's For example, support vector machine, or if it's like a random power space machine learning model, the Easily.
+
+
+Able to. Yeah, find out the correlation of the data, network standard data, and It's able to create like the If i have to say good accuracy and some sort of classification task, for example, Um, But if you find out, okay. Density-based clustering algorithm is really, really, really good in finding clusters, but the random forwards that they really, really bad.
+
+
+Um, because it does look at the density distribution, then That would be. Interesting finding as well and maybe you still have like some time left to introduce like either a different metric or you can maybe also think about training like different. Um, Uh, different basic machine learning, i wouldn't for trying like a random power training for vector machine at the end and then you can also compare them with each other, okay?
+
+
+Yeah, dealing with say that if you have like a really good feature space, then like a really basic machine learning. I wouldn't and it doesn't or shouldn't not matter. Like, um, Um, how it works should be capable of finding like A good accuracy, okay? Okay, makes sense. So I will use a simple machine learning model, and even my gut feeling is that it will work.
+
+
+Well, if the clustering is, well, And regarding the new metric. I also found a couple new metrics which were not exactly clustering based. So there was a recent paper called firm. Which was like they proposed for matrix like form one form two, which were Which look at the Uh, Which look at the feature space and just Evaluate the quality, which is like, kind of exactly what we need.
+
+
+It does. It doesn't perform any further, fine, tuning, or for the classification. They just look at the feature extractor and the feature quality and they tell that if a new target data set can be well trained or not on it. So i think those are very relevant for us.
+
+
+So i am planning to also you use those two firm matrix here. And apart from that, yeah. I also found something called a transferability score, which is uh, But somewhat relevant to us, which also talks about The current feature space that we have. Will it be transferable onto a new New target data set or something like that.
+
+
+So these are some metrics which are apart from the basic clustering matrix, so I'm applying to use those as well. I'm not, i mean it sounds really promising young, especially to look at them because ultimately, maybe you will find out and One metric, it's like not very suitable because it will not give you like a good indication.
+
+
+If your machine learning model, will perform good or bad but maybe like address and metric, it's like really really capable. Um maybe you'll find like one metric that says it all and that would be like The best case scenario because there's only need to look at one metric but maybe you will have like Different cases and they are the interesting that you look at like different data sets compared to like with different feature, extractors because maybe like, That's like a certain type of resulting feature space.
+
+
+Like one metric will perform goods, but the automatic will not perform good and hence it makes sense to look at multiple metrics. Yeah, but yeah but at the end there will be like one metric that's like comprehensive and able to work with all data and feature extractors, then of course, that will be perfect.
+
+
+Yeah. And i think form is came really close to that because in the paper they also compared these clustering matrix at your planning to use like a silver score. Golden index or challenge, and it kind of outperformed, all of those metrics when talking about transferability from one data set to another, So, i don't know, still, we need to like verify because there was only one paper that i could found, and even in that paper, they Mentioned that no research.
+
+
+As far as they know, has been done in this area of Kind of scoring a feature space. So that's why my plan was to kind of select four or five clustering matrix select these firm, these two firm matrix And also use the transferability matrix, which Is which was just one score, and which Uh, kind of outperformed different transferability scores, and didn't also required to train a data set, finally.
+
+
+So my approach was to try different types of metrics and see if they all Kind of tell the same thing or not. Yeah. Okay. Yeah. Hmm. So and another question just a second. I will
+
+
+Oh yeah, so uh what should be my like contribution to this research. So i don't think i am. So right now we are just talking about comparing different types of metrics or seeing, which metric suits us best. So should i also propose a new metric like I mean, in the form paper what they did was they just took the something called the fisher score and instead of you create euclidean distance there, just added something like cosine, similarity in it.
+
+
+So maybe i was thinking to modify that and he tried to use Distance or something like that to kind of come up with the new metric. Because right now, i don't do any novel stuff, right? Or I mean that would be probably something better to cut this culturally professor because like from our bosch side of you.
+
+
+Um, we would also be Trusted quite happy about just like a good set of metric because i know that your profile felt like really focus on the visualization path. And if the professor type, okay, i want you to do some novel innovation stuff within the visualization part. Like my advice would be, i would focus on that um, to make sure you don't like Take like too much work on you.
+
+
+Um, But yeah, of course, if you do have like some good ideas on how you could improve a metric, as you said that, you okay, they use like cosine similarity and then based on that compute, something else and maybe either you would like, mahala, nova system, and then compute something on that or maybe you are kind of way on combining these two scores together.
+
+
+Of course, that would be interesting class as well. Okay? Um, Yeah, i will definitely ask this question more towards your professor because From the masterpiece of site, ultimately, he will end up creating it and deciding if the Innovation part. It's like Big enough contribution for like a masterpieces and he if he had like this is that's what from what i recently get.
+
+
+Um that he's like a lot more focused on the visualization stuff and yeah, maybe It makes sense to introduce some innovation within the visualization rather than in the metric, okay? But yeah. Yeah, makes sense. And I mean regarding the visualization part, what i was thinking was to Kind of we have a feature space which we evaluate the quality using metrics, right?
+
+
+So i was thinking to also, since our all our data is image just like visual data, we should be able to also see what kind of features are being selected by the extractor to kind of separate two classes. For example, for example, what part of a screw it is looking at to classify it as a screw.
+
+
+So something like pixel artribution, like saliency maps, or something like that, which will can kind of highlight. What the features are. What features are getting captured. Exactly on pixel level, and that might also give us a uh, insight into if the Trainable because if we know, right features are getting selected to separate these classes, then the model will perform well So i was thinking in terms of visualizing the feature space, but again, i will still have to talk with the professor regarding the visualization.
+
+
+Now. I mean, of course, explainability is like awesome, interesting fear to look in. Um, but again my suggestion would be first of all cuckoos on your core task which is like finding a good set of metric, okay, finding like a good way of visualization and feature space. And for my opinion, this is already like the professional of tasks, okay?
+
+
+Um, if you really do like an excellent job in that, i mean, for my perspective, that would be already enough for Master Jesus, okay? I would First of all, try to like really achieve like 100% in these topics. And then if you still like, have some additional time, And of course and it's like an interest of you.
+
+
+As you can also look and like heat maps for explainability and stuff like this. But first of all, i would more focus on the Metrics. And Visualization part. Okay. Okay, makes sense. Make sense.
+
+
+And i think from my side question was, oh yeah, i i have a meeting with a assistant of the professor to discuss the visualization part. Next month, starting up next month. So, is there any kind of goals that bosh wants in terms of? Visualization or that i can use to discuss it with them or something.
+
+
+Yeah. I mean we could maybe we'll also find a spot for that before your meeting next month. Okay. That's another meeting with um, Uh, that's a team of yours. Um, the expert we previously talked with and then maybe within, um, you can clarify some requirements. But organization part, i think last time Timo, like gave some hidden.
+
+
+So mentioned already something for example, like from his perspective, Um, you prefer like a two-dimensional bay because It's like easier. Yeah. To see at first hand because other parts would weak fire. Like that. You'll scroll through the three-dimensional space and then grab the problem that if you want to document the feature space, and then want to create a PDF, for example, out of it, it will not be like Exploitable anymore and stuff like this.
+
+
+Um, but yes, i may be just had like the last time of the professor from our perspective. Um, i would create like a set of requirements based on what teamo it suggesting and i can already imagine that they will be Kind of basic requirements. So he's not going to ask for like really really fancy and cool and innovations and novelty because the visualization stuff but maybe take a speak requirements.
+
+
+And then also especially look into more, what really state of the art and this organizations of your professor talk with her statistical system. And then maybe you can come up with two different base or visualization. And multiplication space made one really, really basic based on our requirements and then another one would be state of the art and then you can present both of them and maybe Um team or is saying oh wow, i did not know that some connective as possible.
+
+
+This is like really, really cool. Um, i could never have imagined that Um, because it's like similar to app can be force, has that? And if you have after people back in the day, when what they want, they would probably have taught you. They want to have half the horses and what they don't tell you, okay?
+
+
+I want to have the car because the car was not like event or a thing back then. Yeah. Um, Now, because they currently be, Um are like or like a lot of knowledge in movies organization path. And maybe this is like by the occurrency not capable of imagine like what's possible.
+
+
+They're make sense. Okay, so I think right now where i'm at i have selected like 10 matrix that i think are going to be suitable and i have made sure to vary them so that it's not all. Or one type of metric or something like that. So now, i have also Kind of decided the feature extractors, Uh, so What else do you think i should kind of solidify before?
+
+
+Not moving on, but starting the Next phase like not moving on from literary. I would say but still to begin the next thing. What what all should i solidify or what are the next steps? Basically? To kind of make progress. Yeah. Yeah, that for maybe. I think we are.
+
+
+Getting. Like, close to the target picture, but just to make sure that everyone's on the same page, especially or maybe your professor, that's enough. My suggestion would be, maybe you can create like, For the methodology part, i'm really basic thought of physical organization so For example, you can say, okay here you have like Your data set of images.
+
+
+Okay, can imagine that. I'm writing an image.
+
+
+These are your images and then you have all to like a feature expecter, which state normally has like encoder. Um, typed by i want picture and quarter here and then based on these together, you then like device A feature space. Um, And since i don't want to give like any hiddens on the dimensionality, um, just like what maybe like The connector here.
+
+
+Um, so this plan would be like you are Um, future space. I'm not sure if that makes sense. Maybe you can also put like A three-dimensional skin here, because then, To vectors only like one picture and of course you have like multiple pictures, but i don't want to give any buyers on how the visualization part should look like.
+
+
+So, But but at the end, you do have like a feature space. And then on your one hand You have, like, You are quantitative metrics.
+
+
+And then you have also, um, your visualization And then based on that, Um, You're gonna have, like, Um, human, because he can look at the quantitative metric militant. Also look on the visualization. So Human should be possible. Against. Um, Yeah. Uh, Quality of fitter space. On quantity of future space.
+
+
+In this case means, Machine model will have good accuracy. Take something similar to this. Probably you can find some better words for that. I kind of imagine. Um, but then you're gonna hold for based on the future space then as a next step train like Basic machine model.
+
+
+For example, i put vector machine or random. Flowers. Like either one, but maybe you can also find like A couple, but Please keep in mind. Don't speak too much milk. It's at the end, you just focus on the random power and you're able to show really good results based on that.
+
+
+Then there's also will be fine, okay. But if you have already some downs that you previously mentioned okay. What do i do? If i look at the density based clustering algorithm and then my random power doesn't perform that there may be, you can incorporate like different models. That look at different aspects because the support vector machine is more spatial-based the random powered as more a decision tree, um, diet.
+
+
+And to make sure that You don't take like this for better machine and it will perform bad. Then performance would have performed really good but then at the end you do have like an accuracy or f1 score or whatever you want to look at. Um
+
+
+And then, you can compare. Um, these two of each other. And at the end, if you To have like a good. Quantitative metric. Because i can already tell you probably some of our data sets. Um, in combination like the pre-trained feature extractor, that will have like a bad feature space and then if you are quantitative metric sites, okay, this featured space looking like really really bad.
+
+
+You would also expect to have like the bed, f1 score our accuracy over here. But for example we already have now know that as well we have like data set compared or pierce with like the rested 50 cradle image, net the have like a good feature space. Then the quantitative matchbase and also the visualization part to give you an indication, okay?
+
+
+Your feature space is good. So, um, and then you would also expect to have like a good exit in upon school here and
+
+
+A good metrics and good visualization. Because Um, if they are bad and just because innovation looks shitty, then you would also expect like to have the bad efforts in a front squat and vice versa, and this is like something you could investigate, okay? Okay, i mean just a small question here so i always thought that the basic model referred to some kind of Resonate, like deep cnn classifier, or something like that.
+
+
+Like our deep learning model. So, i always was thinking about in that sense that If we use resonate to, Generate this feature space. Will this feature space on a new data set using a CNN bullet perform well or using another resonant classes as a classifier bullet perform. Well So yeah.
+
+
+But for example, the rest of 50 would be an example to project vector here. You would have like a red, snap 50. Um, on imageNet program. Or, i'm not sure. How this visualization or transformer based? Encoder called something. And the child. Um something similar to did. Um and then you also for example you need to have it like pre-trained i'm not sure.
+
+
+If it also pre-trade on image net. Yeah. Okay, but just for example, for my perspective but also be something interesting to incorporate here. So i mean my suggestion would be not to have like 20 different variants here, that would be definitely very much because if also take you some time to expect the features and train and everything and you still need to focus on your writing your chief, thats back, but For my perspective.
+
+
+So i would at least, Used to rest at 50 because this is something we use a lot. We use okay and on image net and then i would also definitely use like, transformer base model at least one. Um, Like i would all stay include at least like one model that it's that is not trained on imageNet and maybe you find a model a pre-trend model that has been pre-trained on daytime image data.
+
+
+That more remember, Industrial commission. Yeah. I'm not sure if you, or if you will find something there, there's something already available. I mean, if not, then of course don't use like um, Much better weeks on on finding like just because maybe it's not there. But maybe it's still like, have a look into it.
+
+
+Um, because like, for my perspective, It would be interesting to also see if there's like a big public industrial image data path that my gut feeling will tell you that maybe the features. You're gonna expect, there will be like better than the features you're gonna expect on identifying a plane or a cat.
+
+
+Okay. Okay. I mean i think my basic question was, uh, i mean, Why i use our machine learning model instead of some cnn based like, uh, deep neuron network based classifier. I mean, when the results be better, if we if you just use the Complex model. But you mean, um, He had this top.
+
+
+Yeah, that part. Yeah, i mean Um, under one hand. Um, since at this stage like only have like a one-dimensional, Future space, like, for each image, you're only like have like, one dimension. And then, for example, for the rest in 50, it's like one dimension and then 2000 48.
+
+
+Um, So i mean of course you can also use like a convolution in your network under one dimensional. Um, data set, but i think for my perspective convolution in your network, Perform the best if you like have high dimensional. Um, data, for example, like the images. There, you have like two dimension And then you have like a lot of, um, Correlation.
+
+
+Um, between like the individual pixels from left to right and top to down and stuff like this. Um But, for example, I mean, this is by about Use like, Basic machine model here. Um, because if you have some good features already, Then you should not a. Need like very very complex stuff over here because if you would need like a lot of complex stuff here, Um, Than probably your future space is not.
+
+
+Really good. Um, because if your data type really, really easily separated, you should be able to just like train a random house on that. Make sense makes sense. I mean technically even if we use resonate here, only the last few layers would be doing the task of classification, right?
+
+
+So i mean it will be also be a simple model but i understand what you mean. But i, i always thought it made sense to also use a resonate here. Uh, because i mean train the resonate on a new data set. Or do fine tuning because even the extracted features space was generated using resinatorade, but even this method makes sense to me.
+
+
+I mean, And it might even work, but just my attention was to also, User has net model and fine. Tune it on the new data set. And then See, because we want to see. Downstream trainability, right? But i mean, this is also, this also box, i guess. Yeah, i mean i mean my suggestion would be to first focus on this one because i think this will be Fight.
+
+
+Easier to do, because Um, currency, you do not have any proof that if you find tune the rest in 50, it will improve your accuracy. Yeah, Because now, if you would decide to focus on the topic and then we'll work for the next. One and a half months on this and then if you were not achieve like, very good improvement, and yeah, probably, uh, Um, Yeah, tax that.
+
+
+To could not show like any promising results. So that's a flight via would suggest, maybe first, focus on that. And then, if you have done this, You can already also talk, maybe about on why? You could improve the structure. I mean, i do already have some Ideas on that, but I promise you would suggest.
+
+
+Um, focus on this pipeline and this is what i would also maybe, Pay for our next meeting with subscreen. On the professor prayer, prepare some sort of utilization for the methodology and can also send your screenshot of it. Um i think that you're okay. Um, you know, because that then it's like easy to discuss and maybe yeah, we do.
+
+
+Um, or will make some small adjustment or changes. And you can definitely also come up with something. Um, but yeah. I i would suggest because you do not have like a lot of time and my suggestion would be And first of all, focus on the basic stuff and then if you have done the basic stuff, Um, we can look into weight on how we can extend the approach, okay?
+
+
+Okay. And actually, it makes sense to use a simpler method for like comparison and distance because Here. Again, if we use reznet as a basic machine learning model, there would be so many parameter changes that we can't. Uh verify the ground truth. So again this goes back to when i meant how can we actually verify if the model is actually called like, Does it correlate with the feature space?
+
+
+But i mean, totally makes sense to use a simpler model here. We eliminate like many variables too. Yeah. So this makes sense. So, i don't know how transferability scores. I think they should still work. Even if we don't plan to use a Even if we don't plan to use the same feature, extractor on a new data set, but i will definitely look into it.
+
+
+So, yeah, and just another question like i Just to play around. I took the data set from winnerscb, uh, like i think the martin disk strong and pg data set. So, uh, To extract the features. I was thinking of just using a PyTorch resonant model or do you think i should?
+
+
+Try to get data gateway running, like as a library. Um, No, my suggestion would be for the experimentation parts to do your own implementation. Okay. I think it's faster. Yeah. And then, first try in finding some promising, results in there and then Maybe if you are interesting interested in how the data gate will work, then all the interested in some of the engineering and how you can Move like, In Jupiter notebook form of experimentation to like industrial machine learning pipeline which is supposed to become production.
+
+
+We can also look into that if you have some additional time and there may be Um, just if you want, you can also try at the end to incorporate Your results into the restaurant pipeline. Yeah. I would suggest. Just use your own implementation because it will probably be faster.
+
+
+And then based on the framework, i mean, it's up to you, if you want to use python if you want to use. Yeah, red. Um, So, um, Yeah, use whatever you feel more comfortable with. And also maybe i'm not sure, i think the rapid customer will probably be available for 10 to the floor.
+
+
+And so i thought, for example, um if you find like in And he checks factor, maybe the Um, which giant one, i don't know, is just available in Pythorch or something like this then. You know, you need to use Python for that. But then i mean if you need to switch between And a framework for my perspective, it's also shouldn't be a problem, okay?
+
+
+Okay, i mean, whatever feature extractors i chose, i made. Sure there were available both for, uh, pie torch and tensorFlow. So i think shouldn't be a big of a problem. So yeah. So do you recommend? I should just start with the Like experimentation part because the quantitative matrix, i have already Like, i don't know without actually.
+
+
+Putting them to just theory ways, they are good, but i don't know how they will perform in practice. So that's why i want to start the quantitative matrix first, at least. I mean at least start something so that it's not like i have two less time for the coding part and i get stuck because the literature review and all i'm just doing it side by side.
+
+
+Now, Yeah. I mean, definitely makes sense. Yeah, i would already start on the implementation path. Um, and maybe you can also for example, Uh, begin. That's just like this part. So, I i mean, i would definitely Suggest and you you need to taste like these expected features because you don't want to compute them, anytime you start to put a notebook.
+
+
+So you need like to make. And checkpoint here, anyway. So, i mean, all the first cars could be that you Um, use all the data set and then all the feature extractor and then you create like for each pair of data set and feature sector. You create like a data set for the accepted features and then save it as a tsp5, for example, okay?
+
+
+Okay. And for regarding, selecting the data sets, like i could only find, uh, documentation on or docuPedia for matron destruction and pg, i think. Is there any other place where the there's like, a more documentation about remaining data sets? Because in Windows, the cpi could see a bunch more data sets.
+
+
+Which looked interesting like c4 edge or something like that, but any recommendations for data sets? I should choose or something like that. Um, No, i mean probably. This would be something to ask the pina because i think since time i've left maybe they got some additional Data set, but i'm not sure if you have the win sdp open right now.
+
+
+You can also yeah, i think i do so Because i think there should be a folder called data, gateway, or data. Gateway data or something like this. Yeah, i think i'm This one, right? Yeah, second. Yeah. And then if you go into it, From my perspective, all these data sets, Both the Or you should be or could use them, okay?
+
+
+But the only thing i would ask a cleaner. For example, the augmentation either fixed baseline. I think it's like not an original date of specs actually. Yeah, exactly. Um, Something they have computed based on the mutton dish, strong and phd. I mean, i think that just use some basic rotation, but they're also use some machine learning based augmentation stuff as well.
+
+
+Yeah, i can create some extension of the data set, so what not focus on on that one, currently, i think even this one is the same, like it's generations using VA or something like that. What i found was that these three were like, kind of a Looked relevant. I mean, just a second.
+
+
+I Attendition pg. And i also decided to choose something like non-bosh related but also industrial so mV take ad was like the most popular that i could find. Yeah. That's a good one. Yeah, yeah. And uh, this also looks good but i need to kind of look into it more.
+
+
+So i was thinking of, at least four data sets. So, Do, do you think these two should be? Like, these are like good to go. Should i solidify them or 100% use, and again next time or you can also buy something. Yeah, okay, she can respond to you. Um, Because i think we should have like more additional data set to this point, maybe the evil top but maybe they see also have some other data sets as well.
+
+
+Yeah, this this also looked interesting but it wasn't in the data gateway. So i The edge, i think, which Is basically like i just this edges kind of A defect here and some of them. Okay? I just don't have a defect or something like that. Yeah. Okay, i will still our subrina for like Data set advice or something like that?
+
+
+Now, and i will also, i had made a small ppd so i was just send it to you which has like uh, Current research till now and a few interesting papers and stuff like that. So, i think i might be able to present this in the next meeting or Something like that.
+
+
+So Yeah. Okay. Yeah, then also free just sent me the powerfind, and i made have a look, especially on the feature extractor because that busy, maybe something you're gonna focus on. Um, doing the next time in extracting, maybe some feature because i mean, at least for the pg and mountain dishton my perspective, you can already start with our without waiting for The cleaners feedback because these data set, three can one-hand percent use Um, Yeah, and also you can maybe already start with the mvtech data set the publicly available data set as well and then just extract the Features out of them and then store them as a In the csv time.
+
+
+And i'm not sure if How much you have clipped into the pre-check structure part. But, for example, for the rest nets, It does like have like a lot of multiple layer and then the rest not trend on the image data set. They have at the end like 1000 different classes for like saying cat dock and stuff like this.
+
+
+And if you're um, expect features to normally just discuss the last layer, And the layout previously to that. Should end up with 2048 dimensions, for the rest of 50. And these are then the expected features. Yeah. So, i think i should, i will just start with Doing the Generating the checkpoints for the features and stuff like that.
+
+
+And i mean, just to just to reiterate. So the next steps would be to Get started with the. Implementation part, right? And also have a discussion with I mean, after you have talked with teamo about visualization and also discussion with saborina, for the data set part, is there anything else that i should do?
+
+
+I mean that's recommended to do Because i'm really struggling to like, Know what what i should do next door. Like i don't have any concrete steps planned. Any guidance in there? Yeah. So my suggestion would be to make like a pretty clear version of the screenshot i have just sent you that.
+
+
+Methodology part? Because this could be like a really, really good baseline to start discussions from. Um, but for my perspective, i mean this approach would be fine. Um, so Um, you definitely can start expecting the features. Right now, because you would need them for Whatever you want to do after that.
+
+
+Yeah, but I mean, From entire perspective, you should like really, really um, nail down the methodology, okay? Um, I, i mean, i've just showed you my suggestions but maybe it was all to be interesting to hear that cleaners and your professors and so on forth on that as well.
+
+
+Um, But, Yeah, just But i would suggest. Um, and if you have made down this methodology, then you could just Yeah, great results based on that because you i mean, you do have to map it. You do already have some data sets, maybe you. Get some additional ones from the cleaner then you already have found some promising feature, extractors Um, he also of costly future expected.
+
+
+I would love into a couple, but do not pick, like, too many because, like, for each data set in combination of, feature extractor, we also take some time to expect the features. Yeah. And then We have like a lot of teachers basis and then probably some of them are good, some of them are shitty and then hopefully your metrics.
+
+
+And visualization method can capture if they're good or bad and ultimately the decision if they're good or bad will be shown by the equity or account score by like a machine learning model trained on the Expected pizza. Okay, okay, but all we got the basic machine model. So Just pipeline like really really normal raised for like images.
+
+
+Um you often like use like Big tree, trained, feature, extractor and stand assumption is that you have expected good features and they're normal. You trade like Um, Smaller machine learning model on it. Because like you are hypothesis is that if you have some good extracted features, then you will have like a good equity and then it doesn't make sense to use any like, big deep learning stuff at the end because it's very just introduce a lot of complexity.
+
+
+Um, and um, if you do not have any good features to this point, then probably you should improve your data quality or should improve like the feature expecter. Um, Okay. Okay, makes sense. And uh, i think i should also All right. Work on the extended abstract, i mean, i tried to, like, come up with extended abstract, but i still wasn't clear about the visualization goals or even though what my contribution is or even the general methodology.
+
+
+So, i will still try to work on that. And, I had a small methodology like summary, so maybe if we can just look at that in two minutes and maybe you can tell us if it's like the correct video proceed or not.
+
+
+I mean, it's just a two, three liner, but still Like compare the pool of all the feature, extractors evaluate them using the Feature space metrics on different types of data sets. So this was kind of my main goal or the methodology of the Whole research paper. And since we also needed to see how the source data set that was used to pretain these feature, extractors after quality, we will also look into that.
+
+
+And finally, we also look at visualizing the feature space using something like this, but i don't know if this is exactly what we need to do. So i think it'll be more clear after the visualization discussions. But then again, i think this we talked about that, how to do damage head reduction.
+
+
+I mean, that's what i was trying to figure out how will this fit into here, like So this seems like the main premise or the main thing of my thesis, right? So can i just add another section which i also look at how damage it reduction of effects. The feature space or
+
+
+Um, yes or no. So i mean for my perspective Um yeah manage the reduction. The definitely have like an effect on the feature space. Budget question is. Doesn't apply for the machine learning part because I mean, my gut feeling, if you would give me like Industry data set now and will say, okay, i need to have like the pollution.
+
+
+Um, for example, specification by the end of next week, Um, i would use like the pre-trained feature expecter. It's like my features and then train a machine learning model base on these expected features. Um, but i would not apply any damage knowledge reduction because you also going to lose some information there so it's like the trend of between using information.
+
+
+And if you, for example, look on how the Investment 50, and probably all of the other feature tractors have been trained. So they have like this method. 50 architecture. Um, and then they love, they are these 2048 Teacher, we uses our feature space. And then they use like another layer, which is like a fully connected layer.
+
+
+Basically, then take a classification layer or something. Exactly. So it's also like a my perspective like a basic machine only models because it's like a very, very small new network. Yeah neural. Net neural network of, just like one layer. Exactly, exactly. Yeah. It's just a simple one layer, which is happening, so that could be done by a simple machine.
+
+
+Learning model to shouldn't be make much of a difference. Yeah, it take you. So i mean, it's also where we basic, you could also use steps as well, for example. You can use like the support vector machine, a random post, but you can also use like in your network.
+
+
+Um, that would also work. But in the end they just use like a basic machine learning model for the training. Of the restaurant 50 as well. And they also do not. We do with the 2000 48 dimension, because, of course, 2048. I mean, a town a little bit, a lot.
+
+
+Um, but Of course, i mean they also have like, a thousands classes so compared to that, maybe it's not that much. Um, But yeah, so the slide by my current feeling would say, i would not use like a damage energy reduction between textured features and then training machine, learning model.
+
+
+Um, So all the clustering metrics are all the metrics should happen in high dimensions. Is that what you're saying or not? Exactly. But i mean i for my point of view. Ideally, you would use it in the high dimension space because Um, including like the dimension, it's reduction before would Also introduce a lot of parameters to find you.
+
+
+Yeah. Because then you need to decide on Um, i'll meant, how many reduced dimensions, do you want to use? It should be 100 to be 200. And then, even if you, for example, use hdb, skin is still need to give him some hyperparameters for the minimum number of templates in the class and stuff like this.
+
+
+Um, and then you cannot again pay Based on your quantitative metric. Um, But, But it's a result bad because i have like bad parameters for my dimensional detection or Um, it's my future space, not good enough. So i would try to avoid Including too much complexity and too much parameters, which has like insurance on the retail.
+
+
+Yeah. But the outcard that you pay around a little bit and then find out that hdb skin is not possible. At all to compute something that makes sense in 2048 dimension. Then maybe, but only if that's really, really, really okay. Um, i've introduce dimensional introductions Um, if you can show that on all Data set in all feature, extractors.
+
+
+Um, using dimensional reduction. Um, that improve the clustering. And he again. Improving. That's not mean always that. To find like better cluster. Um, improving. In this case means that you are quantitative metric. Is the better indication on the later on machine learning accuracy. Of course, you can increase the Um, clustering.
+
+
+Um but it's exactly. Will then perform a bad feature spaces and good feature spaces then it will not be like a good indication for your accuracy of your machine learning model. Yeah, makes sense. And our only thing, They are probably the 100% need dimensionally reduction is doing the visualization.
+
+
+Yeah, exactly. I was just thinking that only for visualization would be need to do damage meter reduction just to interpret the results. Otherwise i'll just try to stay in the higher dimension lake, whatever the output was okay. Now, and this is also what you're currently doing with the The data gateway plugin.
+
+
+Okay. Okay. So yeah. To make sense and i don't have any more questions. So i should be like have a meeting next week sometime then. For discussing. Yeah, definitely. Um, just if you can go back to the presentation. Yeah, just showed. Um, i also just want to clarify before your satellite, the first part of like, the main Kind of ketosis?
+
+
+Yeah, it would decree probably that will be the path taking up a lot of time. But for my perspective, still, the main part of the features of your thesis is finding durable quantitative metrics, okay? And evaluate them. And not only finding them, but also evaluating if they like So, i promising data sets and each extractor.
+
+
+And also finding good faith. For visualization that also gives you guys a good understanding of your feature space because ultimately, you want to understand your feature space before you go and train some machine learning model and For that. It would be interesting. Um of course odds to look into visualization of the feature space but also to have like some quantitative metrics because they are probably better in Um, capturing what's going on in your high dimensionality because it has helped I mean visitization, part is all 3d vvd got some very, very important but here you have like an additional step of complexity with the dimensionality reduction because here even if Your visualization log city.
+
+
+Um yes teacher space could still be looking good but just in the higher dimensional feature space and you don't know if it looks bad because of the feature space or if it looks bad because of the dimensionality reduction, there we are. Makes sense. I agree with you.
+
+
+Okay, i'll just send you this ppt just in case. Yeah, perfect. And anything else we should discuss or one? Yeah. Yeah, one last question. So, i mean, i can try to find a meeting together with teamo before. Um, the end of the month or before you will have your discussion on the visualization path, okay?
+
+
+Um, Uh, and then you can ask him for some requirements for the visualization. Um, My question would be, do you always already want to show um or get some feedback from him for the quantitative metric? Or not. I mean, you mean like a separate meeting from the visualization? Or you can make a meeting of One hour and then half hour, gonna get some requirements from him.
+
+
+And then the rest of the meeting, you can present geometric I mean, from my perspective, I mean, I would not face a lot of time in just showing him or not. So cool, we have done something already. Um i would only do it if you really need some feedback from him.
+
+
+So if you really want to have some additional information from him, maybe it says okay that's matching looks really promising but the end i don't know what i can do with this because that will be also something maybe interesting to look in because you can have like the Quantitative metric, but if the Human is not able to interpret it at the end.
+
+
+Then or might multiple to be helpful as well because at the end human should look at this and then increase your click. They do have like a good job. Edge, feature space. Okay, okay. Yeah. I mean technically or the matrix that i looked at and there were in the results table of the papers.
+
+
+So, I didn't find them very interpretable myself like because they were just numbers and usually not even normalized between zero or one, so they were just like random numbers. But i mean, It needs to have some kind of comparative so that we can compare that it's better than this.
+
+
+Um, Like it's better than something else. Just looking at the numbers. Like i personally couldn't identify them very interpretable. But the numbers matched with the quality of the feature space. So All to be something to look in or in finding like a good trait of. Because if i now pay you, okay metric one has a score of 3.41, then.
+
+
+This is good. Or is this bad? Of course, you can compare it to something but sometimes to do not have Something to compare to because true. Of course, you can make some changes to your data set. And then compare, Um, is it now better? Or is it worth? But if you plug it just in the first time, i want to have an indication, this ismetric, good or asymmetric, not good and Yeah, for example if it's the mahala nova system of course the bigger is the better.
+
+
+But also like what? Times would be reached until it's good or not. Um, i mean, it doesn't not mean that we do not include these metrics at all, just something else to maybe think about. Advice to interpretability of the metric on its own because i mean, i think they are some ethics.
+
+
+Also, i think the silhouette score which is between like, minus one and one and then one would be good, and minus one would be bad. And then you can say, okay, if you have to go out, you open my mind and probably just going to be good and i feel scores minus 0.5 and just go as well.
+
+
+Probably going to be good. Okay, our make sense, makes sense. Yeah. And regarding the question you asked, i'm not sure. How to proceed there, but i think it will be better if we combine the both meetings instead of having two separate meetings or something like that. Okay. Yeah. Like, i don't know if we were planning to have a discussion with him.
+
+
+Independent of me, or like, Should i beep there or like? I don't know how you had planned it already. Yeah, i know we should definitely do it together and i want to want to put you in the meat for that. Also for the getting the requirements for the visualization part.
+
+
+Yeah. So you would also need me to prepare for that and to find some questions you want to ask. And then ultimately Um, Some key point you want to address, because Um like the easy one would be how many dimension in the dimension, you want to want to avo, what do you want free?
+
+
+Um and then you can use in the answer that's but also probably there will be a lot more stuff that we currently do not have on our mind that you might need to put some time in. Also. Okay. Um, How would you do we want to do the colorization as when it be the cluster labeled?
+
+
+Should it be the true labels or something like this? And then Um, Yeah. Do do you want to have like transparents get our points or should they be? Um, Not transparents and stuff like this. So yeah, i mean probably just like a lot to That's in mind. Uh i mean these questions are just like currently on a very detailed level.
+
+
+I'm probably. It also make sense to start like on a more higher level. And understand, like ultimately what he tries to understand based on the Um, visualization. And then if you take okay this is what you want to know. Then also from that you might be able to divide some metrics as well.
+
+
+Okay, understand. Yeah. And then also as i said like for the metrics part, i mean we can also Um, split the meetings and then bait a little bit until you have like, Um, search results on that metric. Produced box number. But if you say, you want to have to feedback now because you don't want to Have some double work because Maybe it's had this metric of Not important and then you can keep it out damage for my perspective to make sense.
+
+
+But the question would be Like what information do you want to get from him? Because if it's just to show him or look, i've found some really pretty magic But i have not adopt into them currently then he's probably been saying, okay it looks really good and promising but You, you don't get any additional information, that helps you Um, Speed up.
+
+
+Yeah. Yeah. Annotation understood understood. I think i just needed like a couple of goals from Like bosch in general, doesn't have to be teamer himself just so i can have something to like just so i have something to talk about visualization goals in the In the meeting i have so nothing really specific.
+
+
+I want to like ask like i don't know if Even our discussion, the detailed discussion with teamo would be like productive for him or like, would it be just a time based like, i don't know. So, even like, doesn't have to be him even if you or sabrina or someone just tells, if these are the goals of visualization, I mean, i would be fine with the Titan.
+
+
+Okay that i'm i will suggest. Let's just do like the 30 minutes to make him and just talk about the requirements for the visualization. And then, Uh, and because chemo ultimately, as the customer should be the one who gives you the environment because i can tell you now stuff for my perspective, but at the end, i'm not going to use that.
+
+
+So, yeah, and tell you anything. Yeah, so i think 30 minute discussion sounds perfect just Small requirement gathering kind of thing. Okay. Got another excited, like the 30 minute meeting. Um it's just how you need 40 or 45 minutes, that also fine, but if you take 30 minutes will be enough, i will try to find the spot for 30.
+
+
+I think 30 should be fine. Okay, perfect. Yeah. Awesome. And then As a pet like, just like anything you need our input from. Um, just reach out, get your meeting with me, the cleaner teamo, whatever Um, i don't want to to sit and say, okay, i don't know how i should proceed because i don't have any input on this or that.
+
+
+Um, this is like what we are we here for. And The definitely make sure to find some time. So don't hesitate. Um, if you clear your stack somewhere, Um, just schedule a meeting. Looking our calendars. And then let's try to Yeah, really push. And get up to speed. Yeah.
+
+
+Okay, i do that then. Yeah. Perfect. Okay, so Should be end this meeting or Yeah, if you have not anything, that's then Yeah, i don't think. Yeah, right now, i don't have anything that will like Stop me from progressing. Okay, perfect. Otherwise i just said just reach out and then Um, yeah.
+
+
+Yeah. Gives you the answer. Okay. Awesome, then thanks a lot. And then wish you Productive. First, we looking forward to your results. Yeah, yeah. Thanks. And yeah, hope you have a good time there too. The video job already start or Hey, i started I i write on Sunday and i was in the office on Monday, so okay.
+
+
+Already started. Okay, okay. Then best of luck for that then. Yeah. Have a nice day. Yeah. Thanks, thank you. Bye bye.

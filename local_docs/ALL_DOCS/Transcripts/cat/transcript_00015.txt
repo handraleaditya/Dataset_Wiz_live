@@ -1,0 +1,250 @@
+﻿Is of any sense? Yeah. Because actually this is Yeah, just send information. Um, Which is simply not there because we don't have the information between the metric of precision versus accuracy. For example. Yeah. What is, what is in between if we are connecting like regions in disregards, Uh, what does that mean?
+
+
+We are suggesting that there is something that there is nothing actually. Yeah, I agree. I agree and for this I was bankkeeper just single Single line as You would compare two different radar charts, so that we don't have the over plotting. The filling would make sense in a way that we would combine, uh, for example, different.
+
+
+Um, areas in the Echo stripes also for example, areas of So Acro Stripes, you know, the actor strikes. Uh, I've skimmed the paper. Yeah, the vegetation, for example, you have like, yellowish areas where you have a lot of these points on your axis, okay. Um, so what you could do is, you could combine, uh, um, like um, the yellowish areas.
+
+
+Yeah. In an area between precision and accuracy, for example. Yeah. Okay. This this has some meaning because we say, okay in this area, yes, there are some points but these points are just on the lines. Yeah. Just on the lines of the respective metric. Yeah, yeah. Okay. The question is, what is what is this information will bring us.
+
+
+But the same issue we have with the with the radar plot with an individual radar plot as well. Now, what does this link mean, um, which means connection? Yeah. Yeah, so it's just a visual link that we have now five points on these axis. Yeah. And we we connect them to one.
+
+
+Uh, one Class 1 element. Yeah. Um, by a closed loop line, you know. I mean, I know it's in all cases, will not be aligned if you go for Echo stripes or areas. Yeah, okay. Same thing, we just indicate. These are the areas where we have a lot of visual representations or a lot of these points.
+
+
+But yeah, when you go for from lines to areas again, you will have the issues of overclothing. Yeah. Because you will have intersections of these classes. Yeah. Yeah. And how do you do, we deal? Um, with that I have some one side regarding the over plotting, but a quick hypothesis that I just got was that maybe if you have two radar shots, we intersect them.
+
+
+See what area uh, is more of, which one, you know that serves as a metric, you know that the 80 over 23 more. So, this is a better data set or something like that, since We have areas. But yeah, it's untested metric but I mean, um, Regarding the overall idea of, why were you doing that?
+
+
+Yeah. Um which is the exploration of the metrics and see which metric is suitable to encode like similarity? Yeah, yeah. Um, I think you will have a more intuitive representation with a scatter plot than you will ever have in such a fancy greater area chart combination. I mean, what what we could do, what you could do is Take like, From Anya, Echo, Stripes representation.
+
+
+Yeah. And draw some mock-ups of how this could look like. As a radar chart representation. Yeah. Okay. Okay. Um, it just take arbitrary, arbitrary elements. Yeah, with arbitrary elements of this, uh, of this Echo Stripes, Was run into the problem that you have like intersections. Okay, so just project so that we have to visually available and that you can see.
+
+
+Okay, this looks nice or okay, this is distracting we cannot do anything. You got imperial. Um, To have a look at the Just the moment. Yeah. Um, So, this was the paper, which I was referring to before. Um, Are you sharing something? No? Right? No. I'm still searching for it.
+
+
+Okay. Um, This will be more for and the other one is That one? Yeah. Okay. Okay, I don't know that it was the wrong one, okay? This one moment. Yeah. Um, so I just post. Do we have projects? Yeah. Um, so this could be um, interesting one, okay. And the other one.
+
+
+Um, is that one? So the second one which I just sent you uh is the original uh, paper where we were exploring this segmentation. So, Nation of segmentation algorithms. Yeah we use with large parameter space questions how to to analyze that. So you have like 3D information. You want to compare the information with each other and this could be also linked to like the image metrics and 2D images as you are doing out.
+
+
+Okay. Second link the archive. Paper was Work on that and exploring the sensitivity of certain parameterizations. So, for example, you do a slight change parameter. What, what would be the result on the file, uh, segmentation? Yeah. Is there a strong influence? Is it drugs able these kind of things?
+
+
+Look at these papers in terms of how the similarity was. Um, encoded in this regard. Yeah, what Matrix We were using that then any use of that something like that and how was the similarity being encoded or The Matrix being encoded? Yeah, in this regard, we were using like this, Uh, schedules.
+
+
+Okay right? And yeah, since we're running long damage, just two more slides. So I think we'll quickly go through those Yeah, this is another visualization I mean Disney exploring but it's not not really not anything new But yeah, so the idea is to since this was also done a lot in Bosch and it just makes sense to do it.
+
+
+So since lower dimensional data is easier to visualize and understand what we would do is like we would reduce the dimensionality of the data using pre-trained feature extractor, such as resnet, or vgg16 and bringing it to like two Dimensions. Apply TC on it. And Uh, so there's Even for example, in the image, you can see that there might be some giveaways for.
+
+
+For example, there might be some protrusion and if you actually go and look into this, this was all blurry images in the nuts and bold data, set that Bosch had. And yeah, you might also see some mislabels for example, randomly inside a blue cluster. There might be a orange, uh, point.
+
+
+So that's also kind of helpful here and I plan to do the interactivity. For example, if I hover over it, which is actually already implemented in Python bokeh, not in D3, but if you hover over it, you can see the mini preview of the image. Uh, that's also really good and for the over plotting, uh, that's a challenge or overlap.
+
+
+That I understand what you want to visualize. Yeah, it's like an embedding space of certain features. We extract from the images and normalities whatsoever. Yeah in essence what you're showing is a scatter plot. Yeah. Yeah. So scatter block is nothing normal, the embedded space and how to explore this uh this inventing is still a challenge and various Um, um, so um, what we can have a look here is Yeah.
+
+
+Visualize visualization of embedding spaces. Yeah, typically they are coming with parameter, space exploration uh problems. Yeah And there is numerous approaches in this regard. Yeah. Okay. So check out visual parameter. Space analysis approaches Um and um yeah figure out how they are visualizing this. Embedding figure out answering problems and uh, And think of how we can integrate this into our program.
+
+
+Okay, okay. And, and I also had one, what I think is novel solution for the, uh, over plotting. Maybe if I incorporate that into the TC, it might be novel enough, but let's see because, uh, yeah, this is very important. I feel as always an issue. But uh, it's with, with all these projection techniques.
+
+
+Yeah. It's it's actually solved, I would say. Yeah, so it's, it's nothing. Uh, cool novel. Unless we're coming up with some some great clustering technique, uh, some great visual encoding of the Clusters. Um, we have to figure out what we can do with that. Yeah. Um, Is have a look at visual parameter, space analysis techniques, the art reports in that domain.
+
+
+Uh, to get an overview in the very beginning and figure out the challenges, what are coming with the visualization of such engaging spaces. Okay. And I mean here you're going for a two-dimensional. Uh embedding maybe this will not be enough. Yeah, when we go for a higher dimensional uh embeddings It was too hard to explore right in 3D.
+
+
+It's always like, you have to zoom and, uh,
+
+
+But is for Disney. A two-dimensional embedding enough for encoding, this problem. It would give you a good idea of what the basic clusters are, right? So this is all before someone has even trained on it. So For data set analysis. I think Disney makes the most sense to me at least as a and I don't doubt his name.
+
+
+Yeah, but what I doubt is the visual representation of this, Disney resides in a two-dimensional domain whether this is enough for comparing images. I mean, because we are no more in a spatial domain which we need to follow. Yeah. Um, and um, with higher dimensional embeddings, maybe we can see more we can cluster better or compare better.
+
+
+Yeah. I mean, um, I just said that I did them in higher dimensions and in lower Dimensions to see how they correspond and sometimes some clustering is different in higher Dimensions because some points are missed. Yeah, yeah. Would be for now guys. Time is running out. Okay, we'll find those ideas in the in your concept.
+
+
+And sent these uh, updated Concepts around. Yeah, to me and also to Anya. So that we are on the same. Lebron after our discussion now. Yeah. Um, describe this this idea of overview first then details. And then focusing. Um, In context and details on demand. Yeah. And that this will be your uh proposed prototype of this visual analysis uh idea.
+
+
+Okay? Okay. Sure. We have a very nice uh storyline yeah. Which we can use uh, throughout the at the master thesis. Also dig deeper in your prototypes. So you have shown like some ideas of how this can look like in a real application. Go into details there as well, and start coding.
+
+
+So that we have something available here in this regard, I have some early prototype as well and just one slide. I wanted just your two sentences feedback, maybe on. Uh, so I was thinking of this kind of a solution. So for example, when this plots multiple dots, right? It's really hard to tell how many there is.
+
+
+So, even if I count, I can see seven of them but it's actually only eight. It's actually eight of them behind, uh, in the both the Clusters. So if we do angle lines, instead of dots, so you can actually literally count this like easily, eight of them, and it still preserves, like, the density of it, you know?
+
+
+It's not like the density information is lost. Even the spatial structure is like, there's two clusters. There's still two clusters here. What do you think of this? And it's inspired by nature for example, where I mean,
+
+
+Element. It will work. Yeah. If you have like 800. Yeah and you run into the same problems with the lines as you have now for this, uh, for these structures. But maybe if we like since it's SVG, if we really zoom in the distances and sense is infinitely, zoomable, as we zoom in the distances would kind of separate, you know, like it does with any TC plotters like that.
+
+
+So maybe um, so what you can use is internal structure and I'm not sure where the lines are the correct structure. But you can use like Pattern of of this feature. Yeah. What you could do is Maybe maybe if you go down now to this to this fish example.
+
+
+Yeah. Um, I mean um at a certain point you don't see the individual fishes anymore. You can see this large structure. Yeah so you can compute is The the Hull around your elements. And visualize that. Yeah, okay. And this can be done. Um, either by a, as I said, by a projection, Of this, this element.
+
+
+So where you have more then you have for example a different color or you're just Computing the height. Yeah. The the uh, Yeah, so the circumference of all these elements. Okay okay yeah. So we leave aside everything which is internal you see just the structure. This is a um, Especially what you see.
+
+
+For example for this fish swallow. When you, when you are adding more distance to you. Um, and this war yeah you find in the end of the day, the shading of this wall as well. And this is like a like the behavior of an individual object in this regard.
+
+
+Yeah. Even though it's like thousands of individual elements in there. So, um, You can go for the projection. Yeah. Um, For the example of the fish form, you just don't see through. Yeah, you consider like interior elements and stuff and then exterior elements. You, uh, go for shape. Yeah.
+
+
+Okay. And then you just compute the outer shape? Yeah, yeah. Could be something, um, to find over ploting, but I think this is a secondary problem, which we have to fight in a later point of time. Yeah, okay, okay. Got it. I think it's that's it. So yeah, you can refine uh, your slides stage here to slides you presented today as a basis.
+
+
+Um refine them with the ideas. We uh discussed. Yeah. The question would be to do that today. Yeah, because now your memories are fresh. When you waited you will just have like 25 left and each day. You wait more. Um, the information is getting more more limited. Yeah. And so try to extense this presentation and say to me and Anya so that we have it available and some that we have a common ground for discussion.
+
+
+Yeah. Okay. As I mean for, for loading, the data for creating the overview, visualization. I think we have a good plan so you can My understanding already started the implementation of the Matrix of this overview. Visualization. The ordering of the images. We may change. Yeah I'll check to the metrics.
+
+
+And um, step by step, okay? Okay, sure. Okay, cool. Then my suggestion would be that we have a meeting in the larger round together with Anya and the beginning of September, okay? So as my calendar is already filling in September. Yeah, I would suggest to Agree on a meeting date right now.
+
+
+Yeah. Um, and for example, we could do On Friday, the 6th. Of September September Friday. I got it. Yeah, I'm working again. At nine o'clock. For example, sure. So Friday, 6 September, nine o'clock. Yeah, so um please send around an email with this appointment, okay? Yeah yeah sure with a meeting link earlier.
+
+
+I just took a note here so that I'm not here uh using this meeting link. Yeah, and we continue to discuss now. Okay, well yearly, we have the overview. Visualization at this time in place else. We can have a look at it. Um see how far we'll get and especially the World Cups.
+
+
+They should you should. Draw them now, okay. Yeah, custom and um okay yeah sure. Okay. Cool. Yeah, I think we have a plan looking forward to your results. Yeah, we are on a nice track and this will be Have something very nice. Yeah, yeah, sure. Thank you so much.
+
+
+Yeah, have a nice day. Thank you. You're welcome. Goodbye. Goodbye.
+
+
+Hello.
+
+
+Hello.
+
+
+Hello.
+
+
+No.
+
+
+Uh, no, no. It it is only there for one day. Uh, and next day it's not there.
+
+
+Not yesterday, uh, like this Monday. But
+
+
+Yeah. Uh, not late there. It's in inside the car. So I have to remove the papers Yeah.
+
+
+No, no, no only on Monday by Tuesday. It's gone. Yeah, only on Mondays like, only one day, I have to remove it.
+
+
+No problem.
+
+
+Work. Okay. Okay. Okay.
+
+
+A la cisto.
+
+
+Okay.
+
+
+Give up.
+
+
+Number length here.
+
+
+Okay, okay.
+
+
+Buenice girlfriend for each student. You take 40 people for fun.
+
+
+I don't know executives.
+
+
+Actually, I
+
+
+You you in here?
+
+
+All right, behind.
+
+
+Blue, Maria la adesa Martin.
+
+
+All right.
+
+
+The overall in the
+
+
+Okay. And,
+
+
+Oops.
+
+
+Hola como salad.
+
+
+And then work, guys.
+
+
+I,
+
+
+Anyway.
+
+
+I think one package is completely adopted and the packaging material is all specified.
+
+
+You Korean European, bro.
+
+
+Uh, next catch the rule.
+
+
+You want to stay for?
+
+
+Okay. Maybe squirt, specifications.
+
+
+And they were closely.
+
+
+Leave me here.
+
+
+It's ready, bro.

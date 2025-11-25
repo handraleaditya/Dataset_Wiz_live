@@ -117,64 +117,19 @@ def compute_dimcompare(request, dataset_id):
         kmeans = KMeans(n_clusters=n_clusters, random_state=42)
         clusters = kmeans.fit_predict(scaled_data)
 
-        # Calculate clustering metrics (raw) for the chosen method
+        # Calculate clustering metrics
         silhouette = silhouette_score(reduced_data, clusters)
         calinski = calinski_harabasz_score(reduced_data, clusters)
         davies = davies_bouldin_score(reduced_data, clusters)
         sdbw = calculate_sdbw(reduced_data, clusters)
 
-        # For consistent normalization across views, compute raw metrics for all
-        # supported methods to derive min/max (per current dataset + n_clusters)
-        all_methods = {
-            'pca': PCA(n_components=2),
-            'tsne': TSNE(n_components=2, random_state=42),
-            'umap': UMAP(n_components=2, random_state=42),
-            'mds': MDS(n_components=2, random_state=42, n_init=4, dissimilarity='euclidean')
+        # Normalize metrics
+        metrics = {
+            'silhouette': float(silhouette),  # Already in [-1, 1]
+            'calinski_normalized': float(calinski / 10000.0),
+            'davies_normalized': float(davies / 2.0),
+            'sdbw_normalized': float(1 - min(sdbw / 2.0, 1.0))  # Invert and normalize S_Dbw (lower is better)
         }
-
-        all_scores = {
-            'silhouette': [],
-            'calinski': [],
-            'calinski_log': [],
-            'davies': [],
-            'sdbw': []
-        }
-
-        for m_name, reducer in all_methods.items():
-            rd = reducer.fit_transform(scaled_data)
-            km = KMeans(n_clusters=n_clusters, random_state=42)
-            cl = km.fit_predict(rd)
-            sil = silhouette_score(rd, cl)
-            cal = calinski_harabasz_score(rd, cl)
-            dav = davies_bouldin_score(rd, cl)
-            sd = calculate_sdbw(rd, cl)
-            all_scores['silhouette'].append(sil)
-            all_scores['calinski'].append(cal)
-            all_scores['calinski_log'].append(np.log1p(cal))
-            all_scores['davies'].append(dav)
-            all_scores['sdbw'].append(sd)
-
-        # Compute normalized values for the chosen method using min-max (with log for Calinski)
-        def minmax(val, arr):
-            mn = float(np.min(arr))
-            mx = float(np.max(arr))
-            if mx - mn == 0:
-                return 0.0
-            return float((val - mn) / (mx - mn))
-
-        silhouette_n = minmax(silhouette, all_scores['silhouette'])
-        calinski_n = minmax(np.log1p(calinski), all_scores['calinski_log'])
-        davies_n = 1.0 - minmax(davies, all_scores['davies'])
-        sdbw_n = 1.0 - minmax(sdbw, all_scores['sdbw'])
-
-        normalized_metrics = {
-            'silhouette': silhouette_n,
-            'calinski': calinski_n,
-            'davies': davies_n,
-            'sdbw': sdbw_n
-        }
-        # Aggregate score: mean of normalized metrics
-        score = float(np.mean(list(normalized_metrics.values())))
         
         # Calculate cluster statistics
         cluster_stats = []
@@ -223,16 +178,7 @@ def compute_dimcompare(request, dataset_id):
             'points': points,
             'cluster_stats': cluster_stats,
             'features': selected_features,
-            'metrics': {
-                'raw': {
-                    'silhouette': float(silhouette),
-                    'calinski': float(calinski),
-                    'davies': float(davies),
-                    'sdbw': float(sdbw)
-                },
-                'normalized': normalized_metrics,
-                'score': score
-            }
+            'metrics': metrics
         }
         
         if auto_detect:
@@ -343,27 +289,25 @@ def compute_bardar(request, dataset_id):
                 'sdbw': float(sdbw)
             }
             
-            # Normalize scores between 0 and 1 (min-max), with log for Calinski
-            def mm(val, arr):
-                mn = min(arr)
-                mx = max(arr)
-                return 0.0 if mx == mn else (val - mn) / (mx - mn)
-
+            # Normalize scores between 0 and 1
             normalized_metrics = {
-                'silhouette': mm(silhouette, all_scores['silhouette']),
-                'calinski': mm(np.log1p(calinski), list(np.log1p(np.array(all_scores['calinski'])))),
-                'davies': 1 - mm(davies, all_scores['davies']),
-                'sdbw': 1 - mm(sdbw, all_scores['sdbw'])
+                'silhouette': (silhouette - min(all_scores['silhouette'])) / 
+                             (max(all_scores['silhouette']) - min(all_scores['silhouette'])),
+                'calinski': (calinski - min(all_scores['calinski'])) / 
+                           (max(all_scores['calinski']) - min(all_scores['calinski'])),
+                'davies': 1 - (davies - min(all_scores['davies'])) /
+                         (max(all_scores['davies']) - min(all_scores['davies'])),
+                'sdbw': 1 - (sdbw - min(all_scores['sdbw'])) /  # Invert sdbw as lower is better
+                       (max(all_scores['sdbw']) - min(all_scores['sdbw']))
             }
             
-            # Aggregate score: mean of normalized metrics (invariant to axis ordering)
-            # More robust than polygon area, which depends on arbitrary metric arrangement
-            aggregate_score = float(np.mean(list(normalized_metrics.values())))
+            # Calculate area (average of normalized scores)
+            area = float(np.mean(list(normalized_metrics.values())))
             
             results[method_name] = {
                 'raw_metrics': raw_metrics,
                 'normalized_metrics': normalized_metrics,
-                'aggregate_score': aggregate_score
+                'area': area
             }
         
         return JsonResponse({

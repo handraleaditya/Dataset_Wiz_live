@@ -1,0 +1,409 @@
+﻿Okay. So, just to give some contexts about the results i used 10 data sets out of which three were bosch fiber from mptech, and I also used to non-industrial data sets just to see how the results would be very such as a cat source or dog, dogs. And, uh, small version of amnest.
+
+
+Oh, yeah, and some of these data sets were altered. So for example, from the ASQM data set, I only took two classes. And from the amnest, i just took the test set because 40 thousand images was just taken too long. And just for one of the mbtech ad classes, i changed the Uh, labels to just, okay, and okay, instead of six different ones for the other side, i just kept at the same So this is the kind of a general visualization for all the different Different metrics and the models, for example, in the top row we can see the svm results and the corresponding matrix Here we can see the neural network resource.
+
+
+So this time i also use the neural network. Just to see a how, the model accuracies would change. And yeah, i also in the next flight. It's i interpret these results, but Just a general comment that Even a random function KNN were used and i tried to keep all the hyper parameter same throughout.
+
+
+All the data sets because i didn't want to specifically tune a machine learning model on one data set because it would kind of Defeat, the general purpose of having a A common mechanism to test. All the data sets. So, I kept the neuronto architecture. Same random forest, i kept the number of estimators like 100 trees, for example.
+
+
+And, Right of the word, we can see that in the current ski. This is the currency hear about score. And each each point represents like a data set that i have to study on. And i've also fit a line through these data sets just to get a kind of understanding of whether Whether these are correlated with the SVM accuracy.
+
+
+So for example, here we can see the more greater, the slope means that the metric was more corresponding to the more corrugated to the final model accuracy. So, let's have a More closer look at this. So here, general observation throughout was that svm models performed the best and i think this is because SEM kind of works by fitting the hyperplane, but between the data points, right?
+
+
+So Yeah, and here, we are concerned with having a good separate ability. So good subtractability. Separatability, wise hdm would perform better than Other models. So, here we have plotted, just the svm versus the A different metrics that we have. And yeah for this currency arabash index it is. Notice that At the start, it is very like non-linear but Oh, yeah, at the end, we can also see some two outliers which have a really high Score of currency arabash and really great accuracy as well.
+
+
+And if we have a closer look at this, these two data sets are the matron distance, and the asq and data set, which is a Kind of of the most good separatability between classes, for example, more white space in the Between the classes, for example, i can show Yeah, here in the top part, we can see the martin digital and the ASQM which have the most separatability between the classes.
+
+
+All the other data sets, have a very, uh, Small distance between the two clusters or Are mostly over laptop, something like that. So yeah. Go over that on the on the right? Yeah. But right there on the top, on the right. There is a lot of yellow points in the like purple cloud, right?
+
+
+Uh, yeah, i would say minimal overlapping, rather than no overlap, because even in this, uh, in this mattention distance one, there's a small, uh, Uh kind of overlap of the outlier classes here. So i think the correct term to use would be a Minimal overlap, or More appropriate would be that.
+
+
+There is a lot of white space between the two big. The majority biggest clusters for example, here there is no Even though there is overup, there is no like a huge piece, separating the two clusters. So it was it. This kind of notice that. The classes which have visually the best separation or the most high wide space between them.
+
+
+The colors here about gives a really high score to them. For example, all these course, for the other eight data sets are between like 100 to 100 to 150. I mean, zero to 150. Whereas the ones which have really good. Separations, have thousand plus core such as 1900 2000, etc.
+
+
+Just a first observation i made. Uh, when how did you get the lines that you're plotting here? Did you manually? Put them or is this a result of likely squares or something? Oh, it's so, uh, i finished the number polypherd function for this to For the lines here. So it's not manual.
+
+
+Exactly. Just to get an idea of trend that is it really like correlating or how good is the correlation for example. No slope or like a straight line would mean that it is not really correlated, right? And if the slope is very high, it would mean that there is a higher correlation.
+
+
+So this was just to get a general trend of the Um, x and y axis. Okay. Uh, yeah. And uh, Again. As observed with most of the metrics it, we can't say that. For example, if we input a data set and we get a currency hear about score of, let's say 1000 plus Uh that only then it would mean 99 percent plus accuracy or something like that.
+
+
+Because for example here we can also see that a lower score has a good accuracy. So for example, here in the, this is the catch versus dogs data set. But even 100 200 has a really high accuracy. And here in the bottom, we can see the screw data set which was the worst visually the worst data set.
+
+
+Uh, data set that we had, had a really low currency, had about score and lowest accuracy as well. So but this the score is not, is it aware of the labels or is it only on the geometry of the points? So, no, it is a hour of the neighbors.
+
+
+Like, even though these are intrinsic labels though, we have to provide them the true cluster label. Because they work on the basis of Uh, least inter cluster distance and high intra. Least in intracrustrations and high intercostal distance and for it to say that to calculate let's say uh distance between two clusters, it needs to note that this is one cluster.
+
+
+This is another so for which we have to provide a cluster labels Some cluster labels, but not the labels that the user provided. Oh no. I have a experiment where i have done came in square. I have also calculated predicted clusters and then applied matrix on those. But here we have only given the it, the geometry.
+
+
+And the i mean, the data points and the true cluster labels. What do you mean with true cluster labels like cluster as in like sorry truly labels hasn't the ones which are in the data set. For example, n, okay. Folder would be A true label for example. Because there is Sorry.
+
+
+So because i'm still struggling. If you go back to this other slide, This one, yes. Like the number of yellow samples in the perfect cloud on the top, right? I think as much higher than the overlap on the middle image, Uh, you mean here? Yes.
+
+
+I mean just visually it looks like there is more overlap here but i mean, The point i was trying to see here, is that whenever there is a Good separation between the two clusters. Let's say let's I wouldn't say no overlap again that the kalinski hair was score is like really really high.
+
+
+So for example, if we had a Um, even even if we didn't have any uh, yellow points in this purple flower, we would still have a really high, uh, Uh, c. H score. Is what i'm trying to say. So you're saying that, uh, since here, there is also more overlap than this, it should have.
+
+
+Less score, more score, or I didn't really get your So if we think about the classification task like on the upper right, this data set actually doesn't look good because there's so much Like, i see that there is this white space between two clusters. Yes, The first on both sides of the white space there are both classes essentially.
+
+
+Yeah, to do not like it's not nicely separated because if you separate there you will make a lot of mistakes still. Uh yeah, true. But that is assuming that the boundary would be somewhere here, right? But again here, we can see that the cluster, the points are really dense.
+
+
+So for example, the boundary could go something like this for example, and even Like, if you see, The yellow points inside the purple clusters. There's only a few for example. Here it is still near to the that cluster, but it is still separate or even here. The ones the points are Kind of still outside the boundary, which the SVM would plot.
+
+
+And again, these are all. What do we say? About 2d representations of really higher dimensional data. For example, Preachers, etc. So maybe even though It does look really close here in higher dimensions. It could be far away, right?
+
+
+Yes. But i mean it's still if you look at them it does make sense. Then for the middle one you still it's achieve high model accuracy, right? I mean, just by looking at 2d Disney plot, you might say that, but The numbers i got were actually. For for me when i say hi, i i mean like 99 plus Not like 99.99 or something like that.
+
+
+So if we train svn model on this cat top model, we did get a accuracy of 99 plus So that would mean that even though, There is some cluster overlap, we still get a high accuracy. Like this is what i Found in the after training the model, right? So, Yeah, which makes sense by looking at it.
+
+
+Okay. I mean your assumptions that we wouldn't get a high accuracy here because of the overlap. No, it makes sense that this is is as good as the one on top. That's what i'm pointing out. Oh, okay. Okay. Okay. I see, i see. Like the upper one. Does not look like a much better separation than it is.
+
+
+Yes, but the classes are mixed on both sides. So, It would be that this is equally easy or hard to distinguish from the one on the bottom. Okay. Okay. Yeah. I mean i seen your point now and we did get Good accuracies for these compared to the ones that didn't have.
+
+
+Were really worse. So It makes sense that these three are kind of similar and have a Have good accuracies as well. That's why i inferred that when there's a really big white space, that's when the currents here about score, like really Goes really high. Okay. Yeah. Uh, yeah. And uh, Yeah, i also Like, Compared the Correlations between the scores and the Uh, scores and the SCM accuracies, and i found that the stbw and Had the least correlation among amongst the other.
+
+
+Metrics. And davis, buldon and salute index were like, Had the highest correlation and our can be said to have the highest. Said to be the best indicators of model accuracy, which is again an indicator of feature space quality. For example, here i have plotted all the We have given the correlations between all of the metrics as well as the models.
+
+
+Uh we can see that solar score has most correlations the highest correlations between all of the all of the models. It can it's also noticed that like metrics suitability depends on which model we are going to use. For example, uh, When using davis burden index, when using model such as svm, it makes sense to use a davis bullet index to calculate the metric.
+
+
+Because it would it has the highest correlation with the SVM accuracy. So for example, if you are planning to let's say, use trainer SVM model, then a davis bulletin would be a better indicator of the feature quality, rather than let's say sdbw. Uh, Yeah. And for, uh, Random version K&N both.
+
+
+Sorry. Yeah. Both silhouette and divis boldon have a Are. Uh, let's say. Have similar performance and are better than the other metrics. Uh, now talking about the clustering part that is extensive metric parts. So i use k means and http clustering to perform the s clustering algorithm to perform the clustering.
+
+
+And it was generally observed, that kings performed better than hdb scan, whereas hdb, scan gave Many times more outliers in correct number of classes, etc. So, this might be because we have to provide K. That is the number of classes to k means algorithm. Um, which hdb scan had to guess on its own?
+
+
+And that's why sometimes, even when they're only two classes, it predicts that there are let's say three classes in the data set, for example, in the image, we can see that But i'll just quickly go through this points. Uh, yeah, http scan also has a Feature where it labels most of the, which it also labels the points as noise points or outlier points in addition to class labels as well.
+
+
+But sometimes this resulted in most of the points getting classified as outlier points or noise points, instead of The class labels. Which is understandable, because as we increase the dimensionality, everything starts to look like outlier in the data set. But again. These points being labeled as outliers. Is not really useful in extrinsic in extrinsic metrics, because we don't It is treated as a different class in extrinsic matrix.
+
+
+Uh, and again extensive matrix will kind of evaluate the clustering algorithm more than the feature space quality. But generally a better clustering, also indicates a better feature space quality so it makes sense to use them. So my previous assumption was that they would only evaluate the clustering algorithm so it doesn't make sense.
+
+
+But they can be used for future space quality. Because they also i found out that they have correlation with the final SVM accuracy. So, for example, here we can see the Again, the cat dog data set. Here we have the hdb scan clustering and here we have the kings clustering.
+
+
+So as we can see the purple points, by the way, are the outliers in the hdb scan clustering, where it labels, these points has outliers are noise points. So here we can see. We have obtained, a really bad clustering compared to k means. Same with the other data sets such as pg but here we can observe that.
+
+
+Even k means has a bad clustering so it's not like a Uh, gay means was always good. For example, here in hdb scan, we can see it. Has plotted three classes, which are not even present in the original data set. And in k means it's also a bad uh, clustering.
+
+
+Because It is nowhere related to the original clustering. Meaning that? The clusterings. Will not always be. Good and it wouldn't make sense to apply apply intrinsic matrix because for intrinsic matrix, we give the true labels as well as the clustering labels to get some final score, right? So if the kings frustrating is or any questioning algorithm is kind of Uh, clustering, the points, wrongly, it would mean that the intrinsic metric is wrong, which would again, not make sense to judge the Original feature space quality on the clustering algorithm.
+
+
+Okay. So i actually feel like we're still having an issue there in the, so it does make sense because see, the reason why these metrics get bad is because you cannot find good clusters, which is because The data set looks massive. So it doesn't mean something. Yeah. I mean, that's what i Kind of realized.
+
+
+Because it doesn't mean that. They can't just be used even though the clusterings are bad, it makes sense to be. It makes sense to kind of use the Questions. But here, for example, it has a bad clustering rate, but still the accuracy was like 19 percent. Plus, for the pc data set, Yeah, i mean that's the kind of Uh, discrepancy here, but i do agree that it still makes sense to use the intrinsic matrix because i even found a correlation between the STM accuracy, and the intrinsic metrics.
+
+
+And sometimes hdb hdb scan, totally failed, because it labeled all the points has outliers. And again, uh, So this could be solved by going to each and every data set and tweaking, the hdb scan clustering parameters so that it kind of gets the best clustering results. But again, i said that.
+
+
+It was kind of defeating the purpose of. Just a common mechanism to yeah. So here we can see the extrinsic matrix. We can see the hdb, scan, clusterings, and the Mmmings questions. For example, the former extrinsic matrix have tested, are ARI, adjusted and index, nmi fm and vm fms folks mellows and VMS V measure.
+
+
+So here we can see that there is still a correlation between hdb between extrane sigmatrix and svm. Accuracies And we can see that. Yeah, it's k means has a better. Clusterings, have a better results than Hdb scan, for example here we can see that there is many outliers that don't kind of fit in the In the diagonal line.
+
+
+So, i also plotted again, the correlations of the hdb scan, metrics hb, scan and extrinsic matrix, and the k means matrix and we can see the k means has the better correlation with the metrics. Because as a square earlier came is produced better. A better clustering than hdb scan hdb, scans had many problems such as more classes than were present or more outlier points, etc.
+
+
+So yeah, if we are going to use gaming symmetrics, it makes sense extrinsic matrix. It makes sense to use them on a better clustering and it was found that k means met came means was a better clustering algorithm in this case, And second. So, Why do you compare the metrics to each other now?
+
+
+Wouldn't you want to compare still to svmcuracy? Uh, yes. I mean here we are still plotting the matrix against the hdm, accuracy, just as a kind of a Um, to see if How clustering algorithm affects the accuracy? I wanted to see hdb scan versus k means, but i mean, if we ignore the let's say top part, i still have the compared with the SUV, accuracy and the On the y axis.
+
+
+That makes sense. Yes. But in the table, Uh, yeah, in the table here. I just wanted to Kind of represent that k means has better clusterings than the hdb scan. But i think it makes more sense to plot the accuracies here than the Correlations between these. Okay. Uh, and
+
+
+Yeah, so these four were the tested metrics and it was found that the full smell of score. Gave a high numbers even When the other other matrix had like zero values so it for every data set basically however bad the clustering was it always gave a good score. So i would not recommend that we use this full smellers metric.
+
+
+Instead we should rather go for ARI and MI or v measure and it was seen that all three metrics had the similar values for any. Kind of all the data sets, all the different kind of clusterings So i couldn't couldn't really say that ARI is better than nmi or anything like that.
+
+
+Just that folks, mothers should not be used. And i have also like tried to. So i wanted to kind of get everything in one place. For example, a silhouette metric. How does it? Uh, Kind of create a complex visualization just to get some. Insights just at a glance. For example, here we have the silhouette metric chart.
+
+
+Where i have used resonant 50 and efficient net as to feature extractors. And each on the x-axis, we have the data set. And here, we have plotted, the silhouette score, and on the right, y axis, we can see the SPM accuracy. So for example, just to give an idea, Uh, let's say we are talking about the phd data set.
+
+
+We would first see the Blue line, corresponds to the resonant data set. So, for example, uh, For the pg. Silage score for the resnet was lower than the slurred score for the efficient net. And we can also in the same And you can see that. Okay. Which of blue corresponds to the SVM accuracy.
+
+
+So for example. Here it would say that efficient, net had greater accuracy than the A blue does not. So, for example, Just as an example for the bottle data set. The efficient net had a higher silhouette score and it did result in a better performance for the Assume accuracy as well.
+
+
+So this was just two kind of compared two different feature extractors also and the effect on the solar score. So, for example, Out, take seven out of 10 times. Solar score was able to predict for example. Greater solid score should mean greater accuracy. So, this was a Out of 10 times.
+
+
+It was seven times, it was seen that it was seen to be true. So in this way, we can also compare feature extractors and See if we. User different feature. Extractor that would produce it better. Uh, better feature space. But again, we cannot say that. Always when we have a 0.1 greater than 0.1 score, silhouette score that we would get let's say really high accuracy.
+
+
+And this was observed through all the metrics that. Not always, you can see that once you get this number, that would mean only. Then it would mean 99 percent plus accuracy because even with lower numbers sometimes we did get really high accuracy. So, Yeah, so this is just for all the matrix i have kind of Uh did the same visualization.
+
+
+So divisible to index eight of the eight of the 10 times. It Kind of predicted the accuracy of the feature extractor. And for divis building, uh, lower is better. So for example, For example, lower score for efficient net, should mean it is a better feature space and it can be seen in the accuracy that lower green.
+
+
+Efficient. Net is actually Getting lower score, as well as getting a better score as well as getting the better accuracy, for example. Same for current, it was seven out of 10. And score range again as discussed earlier. Kind of where is widely, for example, in these data sets, we have Really low score.
+
+
+So not really low, but compared to these two we have a Scores, which are kind of very less whereas these are in the order of 13000 etc. Same for sgbw. It had the lowest Correspondence with the feature acceptors. For example, even though let's say hdw is again, lower is better.
+
+
+So for example, even though it is lower, we have not seen the same reflection in the scum accuracy. So now, let's talk about the miserables and how the effect accuracy So for example, let's say we receive a faulty data set that we kind of know that has money mislabels and mis labels will, obviously affect our matrix.
+
+
+So, for example, if we know that we have many misciples and we calculate the solid score etc, it would say that. Okay, this has a bad feature space quality. But, you know that the bad feature is quality is due to the matrix and if we remove the matrix it is actually Trainable data set.
+
+
+So how can we kind of ignore these mis labels to kind of get the Approximate quality of the feature space. Meaning that even though there are miserables present, we just want to see that. What the quality of the feature spaces and ignore that. There are mis labors present. So, for this, i kind of Uh, applied misleables to different percentages of the data set.
+
+
+For example, i applied 80 percent, mis labels. I tested with 50 percent miserables, 30 percent mislibs, 25, etc, So uh expectation was that the matrix would go down? As the misstables, increase. Both incident intrinsic as and extrinsic as well. And that is what was observed. So, For example, here we can see with zero percent.
+
+
+Mis labels that is the data set given as it is. So this is for the davis burden, which means lower is better. So, for example, here, we see the lowest Score for the no mis labels. And as we add misleables, the score kind of versions. Uh, same for the dbw, which means Lower is better.
+
+
+So the best score is for the lowest amount of mis labels. And as we add, keep adding these labels, the score kind of versions. Another enchant our current for them higher score means a better better metric or a better feature space quality. So again, we can notice the same thing, same trend that without any mis labels, like we have the highest score and as we keep adding miserables, uh, the score kind of Goes down or decreases.
+
+
+So, Yeah, so let's say we have a data set with 50 percent mis labels, we would see that, okay? It's not really a good data set as it does a low alert score, but what if we want to Kind of ignore the misstables. So one thing that we could do Is kind of we can.
+
+
+Calculate intrinsic metric metrics after performing clustering. So for example, uh, Yeah, here we can see again the Original silver score in the green here, but if we apply the kamins clustering and calculate The metrics on the cluster labels, it is kind of invariant to the miserable. So for example, even though there are in the blue, we can see the After applying key means and calculating camins on the cluster labels.
+
+
+We can see that. It is kind of invariant to the Mislibble percentage, for example, even though there are mis labels. The feature space quality remains constant so this could be useful. When we know that there are many mis labels, but we still want to get the idea of we.
+
+
+Can we still want to get the Feature space quality. Uh, yeah. However this technique would not work when The data set is really hard and even the feature extractor cannot differentiate between classes. So in this case, even the k means would kind of give us the wrong clusterings. Now, let's talk about the yeah.
+
+
+But then again, it's like What do you mean with doesn't work? I mean, if the data set is so bad but not even the feature extractor can differentiate, then it's eight to produce bad. Like bad scores, right? Like that's the purpose of the thing, basically. Uh yeah, true. No i'm saying that let's say, uh, we have a really good, really easy data set.
+
+
+We have two clusters which are like really far away, right? Then we could apply, even though there are misleables, we could apply k means and be, we would get two separate clusters from kings, as well, right? But let's say if Let's see if the clusters are really bad there, like Really overlapping or something like that.
+
+
+Gamings could would not be able to differentiate. It has two clusters, it would maybe label it as a Uh, let's say the question algorithm labels, it has one cluster even though when the two clusters overlap Then it wouldn't make sense to kind of apply the Silhouette on that. Wrong clustering, right?
+
+
+That's what? No. But it does make sense because the point is the reason why it Doesn't work in your opinion because each of space is actually bad. Like k names does not work if your features are so entangled that you cannot perform just like clustering on top. Or if deserves to get bad metrics out.
+
+
+You know, so if this ends up with like all your scores are really bad like silhouette score will go down and all That makes sense. Actually, it just makes sense. Oh yeah, but let's say, let's say if it is a bad feature space, we apply gaming sword, it just uh, label set as something we calculate the We calculate the intrinsic matrixide.
+
+
+Yeah. Uh, Yeah, i think i think this this i need to like kind of oops. This i need to kind of revisit because i do agree that it makes sense. But i Add an icon, recall what i was like thinking when i kind of came up to this conclusion,
+
+
+So i mean the score does not measure what like what you would expect it would measure in the sense. I can like i can see how you would come to the conclusion that the method doesn't work. And the imagery side like just looking at the metric is still the interpretation.
+
+
+In the sense of it's a bad feature, space is still correct.
+
+
+Yeah. So, uh, i mean, Yeah, this is kind of really. Revisit, i really can't remember right now, uh, What was my motive behan writing this? But yeah. Just, They're just to reiterate. Yeah, if we apply the metrics after performing key means, even though they are mis labels, we can kind of get the true quality of the feature space.
+
+
+Uh, now let's talk about the class imbalance. So i kind of simulated class imbalance by Removing some of the classes. For example, in the pg data set, i kind of removed again, zero percent of the anarchy classes, then removed some 10 percent of the anokay classes just to 20 percent.
+
+
+40 percent, just to simulate like a class imbalance. So at first, i did this, uh, like, uh, i took the pg data set, remove 10, then i took again the PC dresser to move 20 but this Seem to be a problem because Yeah, it needs to be done consecutively, for example.
+
+
+Once i remove 10 percent, then in the for the 20 percent, Out of those removed 10 percent, i remove again, 20 percent another so that makes sense. But Yeah, i did this consecutively. Uh, but yeah, i also notice that the shape of teesni was sometimes flipped or even changed minimally when the data set was altered, And uh, yeah, at some stages it was observed that Additional crossover lap was created.
+
+
+One imbalance was introduced for example, i'll just show you in the image. Again, this suggest that more data is always better.
+
+
+Uh so for example, here we can see the original piece editor data set with the class distributions and as we go. Further, we can see that the anoki class kind of keeps decreasing. Just kind of this simulates. The class imbalance. So, when i said that the we sometimes introduce class imbalance class overlap.
+
+
+So for example, here we can see that even though we have reduced the number of annoy classes here, suddenly we see a an overlap of classes, which was not seen earlier. I mean, there was still overlap but not this specific overlap. Again, also what i mean by the changing, Disney shapes.
+
+
+For example, here, in the original data set. Everything is kind of flipped for example, if we remove some energy instances we can see that this kind of triangular shape has flipped onto the right side or even we sometimes introduce Imbalance, when class level upon this imbalance. So, this would suggest that when we have more data samples, we can get a better separation.
+
+
+So just to just to, i also kind of plotted the matrix. So for example, yeah, one side note. So the thing that your Disney projection changes so it's active Um, but you remember that? At some point i pointed out the pca could be a cool alternative. So, because with pca, So if you recompute pca every time, it's the same thing, it will change, okay?
+
+
+But you compute, the principal components on the phone data set and then apply the same dimensions for all of your plots. They would not change. Okay. And Experiments. I think even, uh, umap Like from what i have read, i haven't tested this but i think even you map would not change but i was also going to test with umapons of but just to Make sure i don't introduce many variables.
+
+
+I just plan to use a teasing for now. And, Yeah, so interesting effect. That was observed is that, for example here let's just look at the Uh, silhouette silhouette scores higher salute. Score is better. So, as we introduce class overlap, Sorry. Class imbalance. We can see that the feature space quality goes down.
+
+
+For till a certain accent, but Then later it kind of shoots up which kind of makes sense. If we look at this for example. The feature space quality would increase as we kind of Our class imbalance, kind of decrease as we are platformance. But when we had too much of a class imbalance, The clusters are kind of become automatically.
+
+
+Well, separated, for example, Highest class imbalance. You can see here lowest, we can see here and it makes sense that at a certain point, it would get easier to Separate these. So it would first decrease as we introduce class imbalance, but then again, at the end, it's like very easy to classify.
+
+
+So this was seen across all the, all of them that it kind of the metric kind of decreases for the feature space quality decreases for first, then it kind of shoots up. Seem if it was observed with. With the davis burden for Davis, Bolton lover is better. So, We have a good feature space quality and as we add imbalances, it kind of The metric was once it says that the future space is getting bad.
+
+
+But then i'll at the end it kind of says, it's really good because Yeah, it had really better clustering when Kind of everything was removed. There was less cluster overlap in the when we remove when we have too much of a class data set imbalance, Uh, but again, adjusted random index.
+
+
+I also tested the extensive metric to see its behavior and has the same behavior that it's good. At first starts, miss starts going down, then just shoots up again. Same with Sdbw score. Oh sorry. So sdbw score is the one that Kind of had a weird. Uh, weird. Weird performance.
+
+
+So for example, again, sdbw lower is better. So we should have seen something like a Davis, Bolden index where The feature space quality should kind of decrease in the start and then increase at the end. But here we see the opposite that the feature space quality can of Sdbw says, that the features face quality is increasing as we add the A custom balancing and then it Decreases.
+
+
+So yeah, i would recommend Davis burden index and silhouette score over something like stbw. Even kolinski had abortion index. We can see actually that it kind of goes all the way down as we keep increasing the Class imbalance. Which is kind of an interesting observation since everything, kind of increased at the final 80 percent 90 percent class imbalance.
+
+
+But currently state the same
+
+
+So yeah, just some of you takeaways that All these intrinsic extensions because trusting matrix are kind of heuristic devices. We should use them to compare to Clustering obtained on the same data set. Even though they do give us an idea. Of how the cluster, how the feature spaces, just by looking at one single observation, it makes more sense to kind of compare two clusterings or two.
+
+
+Uh, two different. Clusterings on the same data set. One drawback of the Extensive matrix is that. Yeah, they can produce two matrix for the same data depending on which algorithm or the setting was used. So for example, as i mentioned i tested out hdb scanner came ins. So Even on the, on the same data set.
+
+
+I got two different extrinsic metric measures. Which, again, comes back to the point, which i was saying that we should be careful when looking at extrane sigmatics since We are getting two different extrinsic matrix for the same features space. We aren't changing anything. Still, we get two different extensive metrics.
+
+
+Yeah, and when we have a lot of kind of misleables, you know, data set, if you want to ignore miserables and just look at the feature space quality, we can just apply kami's, clustering to them and then use those cluster labels to calculate the Um, calculate the matrix instead of using the miserable matrix to calculate the all the mislibs to calculate all the metrics And it's actually a point where i think your deviate a bit from the origin setting that we had.
+
+
+Okay. Um your like the way you're framing your thesis is this like how to evaluate a features space and there it may be makes sense. If you remember in this original setting, the idea is that we actually You have one pre-trained feature space and then we want to judge algorithm.
+
+
+The data set is. And in that case, we do not want to ignore them. As labeled actually, we would rather want to detect them. Uh, yeah. When i say ignore, i mean like Talking with tmo, etc. I got the idea that sometimes we may have many miserables in the data set, right?
+
+
+So i wanted to kind of Even though there are mis labels. I wanted to get a feature space quality. Regardless of the mislibles being present, So that is what i was kind of trying to say here. Yes, understood but that's not what we want because we want to say this is a it's a bad sign for the data set.
+
+
+And so we want to, you know, issue a warning and say like we detected something weird, maybe. Or better. Check your labeling, maybe. Yeah. So, it's more for us, it's more about actually detecting that this is the case. Okay, actually, i see yeah this is more for solution to that.
+
+
+More of not about detecting, but kind of Still getting ignoring. And yeah, i get your points now. Yeah. So Yeah, and i just think that you could check on your On the metrics. I mean one way as you suggest is like how to how to ignore it, that also makes sense.
+
+
+But the other thing is how sensitive are the metrics. So because in some sense, we would like to have a metric which is very sensitive to mis labels. And as soon as there are, too many mislaves something that immediately drops. Useful. Okay, okay. Yeah. See I mean, i can.
+
+
+Yeah, just by looking at the Mis labels. I can't like really comment on which is the most sensitive. So i try thought about doing an experiment where i just plot. 2d clusters with kind of again synthetic 2d clusters and see which was most sensitive to mislabels. But then again, i wasn't sure if the higher dimension on the lower dimensional, would Correspond for example, if i just make 2d blobs and kind of see which is more sensitive to outliers, Would it be reflected in the higher dimensional space also but i think i can still find some kind of correlation about the sensitivity to the mis labels.
+
+
+From all the resource that i have, and i can maybe comment on that. Also, in the final Final results. That, which is the most sensitive. Yeah, but general my gut instant right now is that no one Uh, no one metric is kind of. Just feature, just focuses on the mis labels, or just focuses on.
+
+
+The outlets effect or just focuses on one effects. Most of the matrix that they just work based on the inter cluster and intercostal distance. But again. I can't really comment on that right now. Silhouette and DBI are kind of found to have good correlations and can be used to analyze the Feature space quality.
+
+
+Uh, As escocellular when we have. Really good interclass separation, it kind of really shoots up. So it makes sense to first. Apply the CH and see if you are getting really high values, that would mean that. Okay, we have a really good class operation And again, interpreting matrix is not very Is a nontrivial task just by looking at those.
+
+
+Especially from a person who is like non-technical. Could have a hard time just looking at those numbers and kind of knowing what they mean. And so this was kind of the Mint takeaways. And uh yeah so right now i'm working for Let's say we have class overlap rate. I'm currently working on testing the effects by removing the class auto overlap automatically.
+
+
+For example, if there is overlap, i kind of see from the cluster center, I remove the farthest away points from this cluster center, remove the further surface. Making the cluster overlap less. And this is how i plan to kind of test the class overlap and how it affects the metrics.
+
+
+And form implementation. I really wanted to Kind of test it out but i wish it too much time. More than i should admit on. Kind of implementing. It was really recent paper and no other implementations were found. So i kind of just said, okay, i will not waste time on it anymore and rather just perform experiments.
+
+
+But i'm still We're working on this, but i connect my professors that i would be able to implement it in the few days that are remaining like three or four days. Uh, yeah, this is also experiments. I'm running right now that I wanted to see if transfer learning would increase the class separatability.
+
+
+But again this might not be the highest priority and might not be even something that bosses interested in. And yeah, any kind of what i should focus on right now, because since it's only a few days remaining, and i want to kind of give the most Value as i can possible.
+
+
+Yes, um so you're right. I think you can leave the transfer learning out. Okay, i mean i agree with the hypothesis problem. We don't need to test that. That's yeah. Yeah. Um what you could work on what i would be interested in a small egg combination, of course. So because for all of this course you had this like in seven out of 10 cases, it works or like Also many out of these cases, it correlates well with the end result.
+
+
+And i'm wondering if there is Um, so if you can find in which cases, it does not work but then maybe whichever metric would work. So that's more like thinking about what exactly makes the result. Uh so like i noticed i don't remember like i've seen too many plots i don't remember.
+
+
+Which is that one. I was one where it worked. Nice on the like wash data sets and it did not. So not did not work so well on the mp tips. Yeah, yeah. Error, like the immediate conclusion will be, maybe it's because for the mbtech, we do not have this proper and okay class, but it's more like outliers and multiple different ways.
+
+
+Yeah. Yeah. True. So like this could be something to look into. Like maybe there is one score which is Like very reliable for. Multiple proper classes and there is another score, which maybe deals better with these just outliers and all sorts of directions. Or maybe there's other things like systematic differences between the data sets.
+
+
+And so, um, like eventually maybe there is something you can say that. There's at least a very high probability than a classifier will work. Well, if all of these three scores are high, That's one of them drops. It probably means that one aspect. Maybe we can't even point it out, precisely.
+
+
+But like, if one of them drops somehow, there's some sort of issue in the data set, okay? If you see I think i can, i can definitely test this out. See if Yeah, what exactly? Which exact metric would kind of indicate if there's outliers or something in the mbted data set, And again, i also get that maybe for the three matrix.
+
+
+If we have always these three matrix code, it would mean that we have good feature space quality. But if one of those goes down it See, if it might mean. X thing or x hypothesis. Yeah. Okay, okay. The past is one plot where you had like the predict well or it correlates well with the The outcome in seven out of, yeah, like One of 10 times.
+
+
+So like what's Especially about the other two. But that would be the case where i would try to dig in. Okay. Okay, actually famous old and not work for.
+
+
+Okay. Okay. I'll definitely look into that more than And, That's the interesting part. I mean, we already share the intuition that i mean the scores where, you know, suggested by good papers and like the people thought about it so they all make sense in some Yeah. Like what does it mean for us?
+
+
+What's, what's wrong with the cases where it doesn't work? Okay, i see i see. We'll definitely take a deeper look into that kind of see how it works.
+
+
+And you know, that's the same thing that with this CH index when we looked at the parts and like it. And it, mainly looks at whether there is the margin, but if the margin is, like, just somewhere in your latent space and it's not so well correlated with the classes on both sides, then maybe that's not such a useful thing.
+
+
+So, Like ideally, if the if they are no. Like if there's only one class on the one side, end only the other class and the other side and there is this big margin. Then it's a very good for your classifier like that. But if it's only the margin and the class labels are mixed and actually it doesn't help us so much.
+
+
+Oh yeah actually actually So, you know, maybe there is this a second metric which would take this label. This placement basically, if you something which measures whether the labels are mixed, And you combine that with the margin, maybe this would be a very Powerful nitric then. Okay, i see it here.
+
+
+There, definitely explore that in the Yeah, and the Like a few days that are remaining. You know, any other like really high priority tasks that i should? The horizons that you. No. Okay, no. Okay, then Um, and so, we still have this meeting on Wednesday. I think, yes, yes, take some stuff to because you have to give back the laptop and stuff.
+
+
+So we should talk, but We're already running out of time now. So yeah sure. Yeah. And then i think after that you should really just focus on getting this pieces done because you're like working time for us basically it's over and that's okay. Yeah. Okay. Okay, then thanks for the feedback and this meeting.
+
+
+I think we'll see each other on when i satan. Exactly. Okay yeah. Thanks honesty.

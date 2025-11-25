@@ -1,0 +1,121 @@
+﻿So visualize matrix of teacher spaces, No, this is Your scholar. And then use the trust facilitation and then Data, you want to visualize it then look what's already there in the literature, okay. How visualizations already dealing with those? Um, Okay. Okay. Um, Network of the first thing so that you look for a references and Visit those papers.
+
+
+Okay, uh, then it would be best to Either find reasons why those visualizations. Cannot be for your data. Or participant. Should they have so that you have Needs to create something new and create a new visualization which then visualizes the things. For example, as you said, you've seen in the data and what's important in the data, okay?
+
+
+Therefore the first step is literature research. And then, After you. Kimos de frendisolizations and broke down the pros and thumbs. According to this, A disadvantages students, can then create your own civilizations, which for example can also be inspired by others and if you are then connecting different visualizations or different styles of this visualizations.
+
+
+Is when you then, Street and then our design phase. And after this design face, when we say okay that this organization now look promising, we implemented. And talk about it. Let's spend the developing stage after this developing stage, we make some evaluation. And then can we now have expertise how much the main knowledge be even have to know to To.
+
+
+To say that consolidation is better reproduce or something. Then we can pick a search evaluation style and then comes the right support. Okay. Of susceptible. So, for the first, Two to three weeks. I would now really focused on this differences, search on the word, sorry. And I'll look for this literary, okay.
+
+
+And really, Um, Uh, maybe Best would be. Um, that you use for example, sotero or top rep or something. Uh, citation, okay. Okay. And, When you're reading those papers, it would be best that you A concurrently made some notes. What? Food was bad for of this visualization so that you can in the end has an overview.
+
+
+What you have? Because also distribution, research, does Uh, Not just for the timing face important but also game for your thesis writing because we have a we will have a related work chapter where you describe all of this related words and what's the disadvantages of them. And so that it comes through the reason why you build a new visualization, okay, driving your visualization is very Okay, i see i see.
+
+
+Uh okay, just a small thing, regarding visualization parts so maybe i'll just go to the next slide. Yet the prof ask me to create like a mock-up. Designs for visualizations for which i will have to do the literature review. First also find some kind of suitable candidate visualization. So i just wrote them as like two dudes or something.
+
+
+But i'll definitely do that. But the thing is, uh, Yeah, i'll just show you so i'll just go through my results and maybe Yeah. So for example these are the metrics that we tested for example, silhouette score, davis Bolden Herobos stbw and these were the ml models that we checked it against.
+
+
+For example, here, given a feature space. Let's say if we chose a silhouette score as a metric, there was only just one number. No one number that we have. So we say that the solar score of that feature space was let's say 0.08. And for that, the accuracy was 74 percent.
+
+
+Oh, so i was thinking that how can we visualize? Just one number, you know, like a Maybe i was thinking some kind of color coded chart, or Relation videos and usually need some relation comparators. Okay. Remember, such singing. Values it maybe enough to really show just the value and that's just an overview and Then we can think in the visualization for the action we can fit different for example just Select some.
+
+
+Substitute space and then compute distribute score again and then compare it, for example, since depending on the data. I'm not dead familiar. Yeah. So fun for sure. That's just um over few metrics with one value is difficult to visualize even responsible if you don't have relation. Okay, okay. Yeah.
+
+
+Yeah. For the religion thing, i was thinking Maybe we have a feature space, right? Then i apply something, like, add a mist labels or add a class imbalance or add a blur, then we would get, you know, kind of two, two things to compare for the same feature space.
+
+
+And maybe like the tool has those feature where we automatically add a class imbalance or automatically add, but i don't know if that's the correct direction for the And if the most important thing is, It will be the visualization because that's our field. And, Uh, one question through the data.
+
+
+Are you a lot to use them? Oh no. So Yeah, one problem with the thing is they, since it was a private It was a company private work. They did give me the access to just the feature spaces, but the original data sets after my contract under they said, uh, yeah, i couldn't use that.
+
+
+So but i did have the feature spaces But i think, I could just use any kind of open source data set. So there is something called yeah. Perfectly fine. And even in my experiments, i did use a three or four company boss data sets and four or five m v tech 80 which is like open source hardware or anomaly detection database here.
+
+
+And i do have like a so, I don't have any kind of i haven't started writing the thesis which is kind of i have a whole notebook filled with you Not all the way to go first, okay? Uh, literature review, first things, and we're in the mock-up phase where you brought this this different books and we're going to one final decision, okay?
+
+
+Implement this. And then you write, yeah. The most did you write, maybe beforehand is, if you're currently doing this literature research, you can already sum up the papers and then use it for the related work chapter, but otherwise, you do not have resulted to you, so you cannot stop.
+
+
+Okay, i'll make sense, makes sense. Yeah, and uh, yeah, just a matrix part. So i already did the Also right. Even more important. Um, You could. Make a list or something or you are familiar with your data, you know what you're looking for and that should be a Record for the digitalization.
+
+
+What to look for and why you have to take in this deep into the dates? That should be visible to visualization as a graph Okay, okay. So, Also, the first step otherwise of the literature research is really. Finding very precisely defined in the data. You have, what? What do we want to see in the data?
+
+
+Okay, okay. It's also very important. Uh, yeah. So Can we make this? Like from a perspective of like any end user who wants to like 300 data set? Like, as i said before, we don't have access to the final end users of that tool which was like bosch some team in boss.
+
+
+So can we say this tool is like for any data ml scientist who wants to train a okay? Okay. Special we can do. Okay. Now we want to target from there. Like very good point. Yes, okay. I see. Okay, huh, yeah. And uh, yeah, i have a whole bunch of notes, ideas drafts.
+
+
+This is all related to the metrics part. So i added the whole literature review, the everything for the matrix part, but nothing for the visualization parts, i'll just do the Alliteration view part and all for the visualization techniques and stuff. Uh, Yeah. And so this was just um, in the results i presented i just tried to create a visualization thing but i think i also showed it to dr.
+
+
+Heinzel and he did mention that it's kind of confusing since it's two axis. So, for example, Here, the green line is a resonant. Sorry, green line is the efficient net, which is a neural network and the blue line is the resin it. So, for example, On the data set, let's say bottle.
+
+
+Uh, So here we are, firstly comparing silver score. So higher. Solid score means a better feature space. So here in the bottle one, we can see that the green one which is efficient. Net has a better solid score than the resinet. Should be reflected in the ml in the model accuracy as well.
+
+
+Because if a good feature space, that would mean the SVM accuracy of the green one should be more, which is more here. But it's kind of everything is like very dense and maybe confusing because maybe people don't know how to read this. Like, every time i had to explain someone Drop on and off the excess.
+
+
+For example, then it can become easier to view through interaction. Can Um, Uh, is it a little bit, okay? Yeah, i mean, yeah for sure that's that's the first step and that's so that's also that our progress. Uh, you come up with ideas and Then we just pass the pros and cons and what's good.
+
+
+And if we can even further developers or something, Okay. Okay, perfect. So For such statistically values, it's always Difficult to go away from such line or bar charts. So, therefore, i think we will use them. You can also incorporate them into the solution framework. But then, because we need something new, we have to connect them with other visualization statements, let me get some interactive to the station framework.
+
+
+And then we have some Yeah, it makes sense. And uh, yeah, maybe i just Yeah, for the comparative or the relationship visualization. We talked about Maybe we could also do. Let's say for silhouette score, i am trying to come up with a visualization, we could use two data sets and plot the silhouette scores.
+
+
+Uh, you know, just as Then we would have to read upon should do some kind of visualization. Like, i don't know. I mean, it's some So, i mean, For example, with this visualization, you are here. And you were showing a different data sets. Important friends. Um, models. Yeah. Yeah.
+
+
+Okay, for different feature. Extractors let's say and this model is SM here. Um, Okay. Yeah, so let's say the Would be the question here. What you would like to also with this chart Specific goal. Would it be? For example? Um, For those days to sets, why can't we compare the silhouette spores of of them?
+
+
+Are they do they have something in common that we can say? It's important that for those data set secrets for should be high end for the other situation below or something. Okay, so cool for this visualization was basically just to get an overview of let's say silver score and how silver score.
+
+
+Yeah. Basically responds to. So, for the my manager told me to Have some kind of thing or some kind of End results where you can see like a detailed overview. So my thinking was for silver score, i'll make a chart. I have done this for a different scores but my thing was I do silver score for All of the data sets, just so that you can see results at a glance.
+
+
+There was no like Goal. Other than that, i would say, but But i understand the question. Yeah, yeah. That you can implement to create your visualization. What would i like to see? What's very interesting where i do. Not just use a usual line charter. Yeah. All inside this visualization and what people?
+
+
+Yeah, actually. Yeah, so i guess i'll get to start with the literature review. Then, uh, see what visualization methods are currently available or like, which would be suitable here. Then we can maybe again, make click mock-up candidates and then we can have like maybe another meeting. Different. So i would definitely, um, Uh, to meet things in a one or two weeks sector.
+
+
+Yeah. Okay. So that we That when you're, for example, literature research, space has discuss, what papers you rent, that we know where you're on the right. Track is not treating any unnecessary papers or something. Yeah. Okay. Oh As you like one or two weeks, actually, we can also various And, Yes.
+
+
+Uh, when after this Literature review cycle. And when you come up within the first walk-ups, we will also incorporate professor high school a little bit more. So then To look at our progress. Yeah. Yeah for sure for sure. Year of them. Oh yeah, yeah. Yeah, i just wanted to have a meeting with you first before talking to Dr.
+
+
+Hinesville, because it's been a super long time and All right. And we're sure we're on. Yeah. For sure. Um, now the question is, would you like to spend now one or two weeks for this initial? Um reading stuff. Uh yeah so my plan now is like completely focused my attention on the thesis like i don't have anything else.
+
+
+I just have job interviews and stuff like that. So i was thinking if you have the time we do the first meeting in one week. Just so that, you know, that i'm going in the right direction or something. And maybe after that, we could do two weeks. Let's say.
+
+
+Yeah, every two weeks. Okay? So maybe i'll just mail you for the next week or something we can study the meeting as well. Okay. Yeah. I don't think i have anything else to show. Okay, no problem. Yeah. Yeah. And yes. So, um, Yeah, wear them. Them. See you next time.
+
+
+Oh yeah. See you next time. Thank you so much. Have a nice day. Director. Five Ben.

@@ -1,12 +1,42 @@
-// Color scheme for clusters
-const colors = d3.schemeTableau10;
+// Color scheme for clusters - Sleek Monochrome/Slate Palette
+const colors = [
+    '#111827', // Obsidian (Black)
+    '#4b5563', // Dark Gray
+    '#9ca3af', // Medium Gray
+    '#cbd5e1', // Light Slate
+    '#64748b', // Slate
+    '#374151', // Charcoal
+    '#94a3b8', // Cool Gray
+    '#1f2937', // Midnight
+    '#e2e8f0', // Very Light Slate
+    '#000000'  // Pure Black
+];
 
 // Add this at the top of the file with other constants
-const metricColors = {
-    'Silhouette': '#ff6b6b',  // Red
-    'Calinski': '#4ecdc4',    // Teal
-    'Davies': '#ffd93d',      // Yellow
-    'S-Dbw': '#95a5a6'        // Gray (was Dunn)
+const dimMetricColors = {
+    'Silhouette': '#111827',  // Black
+    'Calinski': '#4b5563',    // Dark Gray
+    'Davies': '#9ca3af',      // Medium Gray
+    'S-Dbw': '#d1d5db'        // Light Gray
+};
+
+const palettes = {
+    'monochrome': {
+        metrics: dimMetricColors,
+        clusters: ['#111827', '#4b5563', '#9ca3af', '#cbd5e1', '#64748b', '#374151', '#94a3b8', '#1f2937', '#e2e8f0', '#000000']
+    },
+    'blue-orange': {
+        metrics: dimMetricColors,
+        clusters: ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf']
+    },
+    'viridis': {
+        metrics: dimMetricColors,
+        clusters: ['#440154', '#482878', '#3e4989', '#31688e', '#26828e', '#1f9e89', '#35b779', '#6ece58', '#b5de2b', '#fde725']
+    },
+    'plasma': {
+        metrics: dimMetricColors,
+        clusters: ['#0d0887', '#46039f', '#7201a8', '#9c179e', '#bd3786', '#d8576b', '#ed7953', '#fb9f3a', '#fdca26', '#f0f921']
+    }
 };
 
 // Main visualization class
@@ -15,13 +45,21 @@ class DimCompare {
     constructor(container, controlsPrefix) {
         this.container = d3.select(container);
         this.controlsPrefix = controlsPrefix; // '1' or '2'
+        this.container = d3.select(container);
+        this.controlsPrefix = controlsPrefix; // '1' or '2'
+        this.currentPalette = palettes['monochrome']; // Default palette
+        this.clusterColors = this.currentPalette.clusters;
+
+        // Make instance available globally for palette updates
+        if (!window.dimCompareInstances) window.dimCompareInstances = {};
+        window.dimCompareInstances[controlsPrefix] = this;
         // Get the container dimensions
         const bbox = this.container.node().getBoundingClientRect();
         this.width = Math.max(bbox.width, 800);  // Minimum width
         this.height = Math.max(bbox.height, 600); // Minimum height
-        
-        this.margin = {top: 10, right: 10, bottom: 30, left: 40};  // Reduced margins
-        
+
+        this.margin = { top: 10, right: 10, bottom: 30, left: 40 };  // Reduced margins
+
         // Initialize scales
         this.xScale = d3.scaleLinear()
             .range([this.margin.left, this.width - this.margin.right])
@@ -34,7 +72,7 @@ class DimCompare {
         // Initialize axes
         this.xAxis = d3.axisBottom(this.xScale);
         this.yAxis = d3.axisLeft(this.yScale);
-        
+
         this.initZoom();
         this.initSVG();
         this.initTooltip();
@@ -58,6 +96,16 @@ class DimCompare {
         this.initMetricsViz();
     }
 
+    setPalette(paletteName) {
+        if (palettes[paletteName]) {
+            this.currentPalette = palettes[paletteName];
+            this.clusterColors = this.currentPalette.clusters;
+            if (this.data) {
+                this.render(); // Re-render clusters with new colors
+            }
+        }
+    }
+
     initAxes() {
         // Add x-axis
         this.gx = this.svg.append('g')
@@ -71,7 +119,7 @@ class DimCompare {
             .attr('transform', `translate(${this.margin.left},0)`)
             .call(this.yAxis);
     }
-    
+
     initZoom() {
         this.zoom = d3.zoom()
             .scaleExtent([0.5, 20])
@@ -79,7 +127,7 @@ class DimCompare {
                 this.g.attr('transform', event.transform);
                 this.gx.call(this.xAxis.scale(event.transform.rescaleX(this.xScale)));
                 this.gy.call(this.yAxis.scale(event.transform.rescaleY(this.yScale)));
-                
+
                 // Call the new method to update scaled elements
                 this.updateScaledElements(event.transform);
             });
@@ -87,7 +135,7 @@ class DimCompare {
     initSVG() {
         // Clear any existing SVG
         this.container.selectAll('svg').remove();
-        
+
         // Create new SVG with responsive sizing
         this.svg = this.container.append('svg')
             .style('width', '100%')
@@ -109,7 +157,7 @@ class DimCompare {
         this.g = this.svg.append('g')
             .attr('clip-path', `url(#clip-${this.controlsPrefix})`);
     }
-    
+
     // Update the zoom handling to properly transform glyphs
     updateScaledElements(transform) {
         // Update points size based on zoom level
@@ -124,31 +172,31 @@ class DimCompare {
 
         // Update glyphs size and visibility based on zoom level
         const glyphs = this.g.selectAll('.glyph');
-        
+
         // Base dimensions
         const baseGlyphWidth = 100;
         const baseGlyphHeight = 130;
-        
+
         // Store reference to scales for use in the each function
         const xScale = this.xScale;
         const yScale = this.yScale;
-        
-        glyphs.each(function(d) {
+
+        glyphs.each(function (d) {
             const glyph = d3.select(this);
-            
+
             // Calculate scaled dimensions - inverse to zoom level
             // As zoom increases, glyph size decreases
             const scaleFactor = 1 / Math.sqrt(transform.k);
             const glyphWidth = baseGlyphWidth * scaleFactor;
             const glyphHeight = baseGlyphHeight * scaleFactor;
-            
+
             // Get the transformed position of the centroid
             const centroidX = xScale(d.x);
             const centroidY = yScale(d.y);
-            
+
             // Center the glyph on the centroid
-            glyph.attr('transform', `translate(${centroidX - (glyphWidth/2)}, ${centroidY - (glyphHeight/2)}) scale(${scaleFactor})`);
-            
+            glyph.attr('transform', `translate(${centroidX - (glyphWidth / 2)}, ${centroidY - (glyphHeight / 2)}) scale(${scaleFactor})`);
+
             // Adjust visibility based on zoom level
             if (transform.k < 0.7) {
                 // When zoomed out too far, hide feature labels but keep bars and headers
@@ -172,22 +220,22 @@ class DimCompare {
                 glyph.selectAll('text, .bar')
                     .style('visibility', 'visible');
             }
-            
+
             // Adjust background opacity based on zoom, but keep a minimum opacity
             glyph.select('rect')
                 .attr('opacity', Math.max(0.3, Math.min(0.85, 1.5 / transform.k)));
         });
-        
+
         // Update hull stroke width
         this.g.selectAll('.density-hull path')
             .attr('stroke-width', 0.5 / transform.k);
     }
-                        
-    
+
+
     initTooltip() {
         // Remove any existing tooltip
         d3.select(`#tooltip-${this.controlsPrefix}`).remove();
-        
+
         // Create new tooltip
         this.tooltip = d3.select('body').append('div')
             .attr('id', `tooltip-${this.controlsPrefix}`)
@@ -233,18 +281,18 @@ class DimCompare {
         }
 
         this.data = data;
-        
+
         // Update scales with new data
         const xExtent = d3.extent(data.points, d => d.x);
         const yExtent = d3.extent(data.points, d => d.y);
-        
+
         // Add padding to the extents
         const xPadding = (xExtent[1] - xExtent[0]) * 0.05;
         const yPadding = (yExtent[1] - yExtent[0]) * 0.05;
-        
+
         this.xScale.domain([xExtent[0] - xPadding, xExtent[1] + xPadding]);
         this.yScale.domain([yExtent[0] - yPadding, yExtent[1] + yPadding]);
-        
+
         this.render();
 
         // Update metrics if they're included in the response
@@ -252,29 +300,29 @@ class DimCompare {
             this.updateMetrics(data.metrics);
         }
     }
-    
+
     render() {
         if (!this.data) return;
-        
+
         // Clear previous rendering
         this.g.selectAll('*').remove();
-        
+
         // Add axes
         this.gx.call(this.xAxis);
         this.gy.call(this.yAxis);
-        
+
         // Draw hulls first if enabled
         const showHulls = document.querySelector(`#showHulls${this.controlsPrefix}`).checked;
         if (showHulls) {
             this.renderHulls();
         }
-        
+
         // Render scatter points if enabled
         const showPoints = document.querySelector(`#showPoints${this.controlsPrefix}`).checked;
         if (showPoints) {
             this.renderScatter();
         }
-        
+
         // Render glyphs if enabled
         const showGlyphs = document.querySelector(`#showGlyphs${this.controlsPrefix}`).checked;
         if (showGlyphs) {
@@ -285,7 +333,7 @@ class DimCompare {
     renderHulls() {
         // Group points by cluster
         const clusters = d3.group(this.data.points, d => d.cluster);
-        
+
         clusters.forEach((points, cluster) => {
             // Create density data for the cluster
             const densityData = d3.contourDensity()
@@ -298,15 +346,15 @@ class DimCompare {
                 .bandwidth(22)  // Adjust this value to control smoothing
                 .thresholds(20)  // Number of density levels
                 (points);
-            
+
             // Create color scale for this cluster's density levels
             const colorScale = d3.scaleLinear()
                 .domain([0, d3.max(densityData, d => d.value)])
                 .range([
-                    d3.color(colors[cluster]).copy({opacity: 0.0}),  // Transparent
-                    d3.color(colors[cluster]).copy({opacity: 0.4})   // Semi-opaque
+                    d3.color(this.clusterColors[cluster % this.clusterColors.length]).copy({ opacity: 0.0 }),  // Transparent
+                    d3.color(this.clusterColors[cluster % this.clusterColors.length]).copy({ opacity: 0.4 })   // Semi-opaque
                 ]);
-            
+
             // Draw density contours
             this.g.append('g')
                 .attr('class', 'density-hull')
@@ -316,7 +364,7 @@ class DimCompare {
                 .append('path')
                 .attr('d', d3.geoPath())
                 .attr('fill', d => colorScale(d.value))
-                .attr('stroke', colors[cluster])
+                .attr('stroke', this.clusterColors[cluster % this.clusterColors.length])
                 .attr('stroke-opacity', 0.3)
                 .attr('stroke-width', 0.5);
         });
@@ -378,7 +426,7 @@ class DimCompare {
         const arrowSize = 4;
 
         const centroids = this.calculateCentroids();
-        const colors = d3.schemeTableau10;
+        // const colors = d3.schemeTableau10; // Removed to use global colors
 
         const glyphs = this.g.selectAll('.glyph')
             .data(centroids)
@@ -386,8 +434,8 @@ class DimCompare {
             .append('g')
             .attr('class', 'glyph')
             .attr('transform', d => {
-                const x = this.xScale(d.x) - glyphWidth/2;
-                const y = this.yScale(d.y) - glyphHeight/2;
+                const x = this.xScale(d.x) - glyphWidth / 2;
+                const y = this.yScale(d.y) - glyphHeight / 2;
                 return `translate(${x},${y})`;
             });
 
@@ -398,14 +446,14 @@ class DimCompare {
             .attr('fill', 'white')
             .attr('opacity', 0.85)
             .attr('rx', 4)
-            .attr('stroke', d => colors[d.cluster])
+            .attr('stroke', d => this.clusterColors[d.cluster % this.clusterColors.length])
             .attr('stroke-opacity', 0.3)
             .attr('stroke-width', 1);
 
         // Add cluster size label at the top
         glyphs.append('text')
             .attr('class', 'glyph-text size-label')
-            .attr('x', glyphWidth/2)
+            .attr('x', glyphWidth / 2)
             .attr('y', 15)
             .attr('text-anchor', 'middle')
             .attr('font-size', '8px')
@@ -433,8 +481,11 @@ class DimCompare {
             .attr('fill', '#666')
             .text('avg');
 
+        // Store reference to clusterColors for use in the each function
+        const clusterColors = this.clusterColors;
+
         // Add feature bars and labels
-        glyphs.each(function(d) {
+        glyphs.each(function (d) {
             const g = d3.select(this);
 
             // Draw feature bars
@@ -445,27 +496,27 @@ class DimCompare {
                 const barLength = exceedsLimit ? maxBarLength : rawBarLength;
 
                 const centerX = glyphWidth * (0.25 + (i * 0.13));
-                
+
                 // Draw bar
                 const bar = g.append('rect')
-                    .attr('x', centerX - barWidth/2)
+                    .attr('x', centerX - barWidth / 2)
                     .attr('y', isPositive ? centerY - barLength : centerY)
                     .attr('width', barWidth)
                     .attr('height', barLength)
-                    .attr('fill', colors[d.cluster])
+                    .attr('fill', clusterColors[d.cluster % clusterColors.length])
                     .attr('opacity', 0.8)
                     .style('cursor', 'pointer');
 
                 // Add arrow cap if value exceeds limit
                 if (exceedsLimit) {
                     const arrowY = isPositive ? centerY - barLength - arrowSize : centerY + barLength + arrowSize;
-                    const arrowPoints = isPositive ? 
-                        `${centerX-arrowSize},${arrowY + arrowSize} ${centerX},${arrowY} ${centerX+arrowSize},${arrowY + arrowSize}` :
-                        `${centerX-arrowSize},${arrowY - arrowSize} ${centerX},${arrowY} ${centerX+arrowSize},${arrowY - arrowSize}`;
-                    
+                    const arrowPoints = isPositive ?
+                        `${centerX - arrowSize},${arrowY + arrowSize} ${centerX},${arrowY} ${centerX + arrowSize},${arrowY + arrowSize}` :
+                        `${centerX - arrowSize},${arrowY - arrowSize} ${centerX},${arrowY} ${centerX + arrowSize},${arrowY - arrowSize}`;
+
                     g.append('polygon')
                         .attr('points', arrowPoints)
-                        .attr('fill', colors[d.cluster])
+                        .attr('fill', clusterColors[d.cluster % clusterColors.length])
                         .attr('opacity', 0.8);
                 }
 
@@ -484,8 +535,8 @@ class DimCompare {
                 const tooltip = g.append('text')
                     .attr('class', 'glyph-text value-tooltip')
                     .attr('x', centerX)
-                    .attr('y', isPositive ? 
-                        centerY - barLength - (exceedsLimit ? arrowSize * 3 : 3) : 
+                    .attr('y', isPositive ?
+                        centerY - barLength - (exceedsLimit ? arrowSize * 3 : 3) :
                         centerY + barLength + (exceedsLimit ? arrowSize * 3 : 10))
                     .attr('text-anchor', 'middle')
                     .attr('font-size', '8px')
@@ -499,10 +550,10 @@ class DimCompare {
                     tooltip.style('opacity', 1);
                     bar.attr('opacity', 1);
                 })
-                .on('mouseout', () => {
-                    tooltip.style('opacity', 0);
-                    bar.attr('opacity', 0.8);
-                });
+                    .on('mouseout', () => {
+                        tooltip.style('opacity', 0);
+                        bar.attr('opacity', 0.8);
+                    });
             });
         });
 
@@ -517,9 +568,9 @@ class DimCompare {
 
     toggleDetailedGlyph(glyphData) {
         console.log('Toggling glyph:', glyphData);
-        
+
         const detailSection = document.getElementById('detailedGlyphsContainer');
-        
+
         if (this.selectedGlyphs.has(glyphData.cluster)) {
             this.selectedGlyphs.delete(glyphData.cluster);
             if (this.selectedGlyphs.size === 0) {
@@ -529,16 +580,16 @@ class DimCompare {
             this.selectedGlyphs.add(glyphData.cluster);
             detailSection.classList.remove('hidden');
         }
-        
+
         this.renderDetailedGlyphs();
     }
 
     renderDetailedGlyphs() {
         console.log('Rendering detailed glyphs. Selected:', Array.from(this.selectedGlyphs));
-        
+
         const detailContent = document.getElementById('detailedGlyphsContent');
         detailContent.innerHTML = '';
-        
+
         if (this.selectedGlyphs.size === 0) return;
 
         // Define constants for detailed glyphs
@@ -548,11 +599,11 @@ class DimCompare {
         const maxBarLength = 40;
         const barWidth = 10;
         const arrowSize = 6;
-        const centerY = height/2;
+        const centerY = height / 2;
 
         Array.from(this.selectedGlyphs).forEach(clusterId => {
             console.log('Processing cluster:', clusterId);
-            
+
             // Get cluster data
             const cluster = this.data.points.filter(p => p.cluster === clusterId);
             const glyphData = {
@@ -587,7 +638,7 @@ class DimCompare {
             rect.setAttribute('width', (width - 2 * margin).toString());
             rect.setAttribute('height', (height - 2 * margin).toString());
             rect.setAttribute('fill', 'white');
-            rect.setAttribute('stroke', colors[glyphData.cluster]);
+            rect.setAttribute('stroke', this.clusterColors[glyphData.cluster % this.clusterColors.length]);
             rect.setAttribute('stroke-width', '2');
             rect.setAttribute('rx', '8');
             g.appendChild(rect);
@@ -627,24 +678,24 @@ class DimCompare {
 
                 // Bar
                 const bar = document.createElementNS(svgNS, "rect");
-                bar.setAttribute('x', x - barWidth/2);
+                bar.setAttribute('x', x - barWidth / 2);
                 bar.setAttribute('y', isPositive ? centerY - barLength : centerY);
                 bar.setAttribute('width', barWidth);
                 bar.setAttribute('height', barLength);
-                bar.setAttribute('fill', colors[glyphData.cluster]);
+                bar.setAttribute('fill', this.clusterColors[glyphData.cluster % this.clusterColors.length]);
                 bar.setAttribute('opacity', '0.8');
                 g.appendChild(bar);
 
                 // Add arrow cap if value exceeds limit
                 if (exceedsLimit) {
                     const arrowY = isPositive ? centerY - barLength - arrowSize : centerY + barLength + arrowSize;
-                    const arrowPoints = isPositive ? 
-                        `${x-arrowSize},${arrowY + arrowSize} ${x},${arrowY} ${x+arrowSize},${arrowY + arrowSize}` :
-                        `${x-arrowSize},${arrowY - arrowSize} ${x},${arrowY} ${x+arrowSize},${arrowY - arrowSize}`;
-                    
+                    const arrowPoints = isPositive ?
+                        `${x - arrowSize},${arrowY + arrowSize} ${x},${arrowY} ${x + arrowSize},${arrowY + arrowSize}` :
+                        `${x - arrowSize},${arrowY - arrowSize} ${x},${arrowY} ${x + arrowSize},${arrowY - arrowSize}`;
+
                     const arrow = document.createElementNS(svgNS, "polygon");
                     arrow.setAttribute('points', arrowPoints);
-                    arrow.setAttribute('fill', colors[glyphData.cluster]);
+                    arrow.setAttribute('fill', this.clusterColors[glyphData.cluster % this.clusterColors.length]);
                     arrow.setAttribute('opacity', '0.8');
                     g.appendChild(arrow);
                 }
@@ -682,14 +733,14 @@ class DimCompare {
 
     calculateClusterFeatures(clusterPoints) {
         const features = Object.keys(clusterPoints[0].features);
-        const otherPoints = this.data.points.filter(p => 
+        const otherPoints = this.data.points.filter(p =>
             !clusterPoints.includes(p));
 
         const differences = {};
         features.forEach(feature => {
             const clusterMean = d3.mean(clusterPoints, d => d.features[feature]);
             const otherMean = d3.mean(otherPoints, d => d.features[feature]);
-            
+
             if (otherMean !== 0) {
                 differences[feature] = ((clusterMean - otherMean) / Math.abs(otherMean)) * 100;
             } else {
@@ -710,12 +761,12 @@ class DimCompare {
             .attr('cx', d => this.xScale(d.x))
             .attr('cy', d => this.yScale(d.y))
             .attr('r', 3)
-            .attr('fill', d => d3.schemeTableau10[d.cluster % 10])
+            .attr('fill', d => this.clusterColors[d.cluster % this.clusterColors.length])
             .style('opacity', 0.7)
             .on('mouseover', (event, d) => {
                 // Get the current zoom transform
                 const transform = d3.zoomTransform(this.svg.node());
-                
+
                 // Highlight the point with a size relative to the zoom level
                 d3.select(event.target)
                     .classed('highlighted', true)
@@ -732,7 +783,7 @@ class DimCompare {
             .on('mouseout', (event, d) => {
                 // Get the current zoom transform
                 const transform = d3.zoomTransform(this.svg.node());
-                
+
                 // Reset to normal size based on current zoom level
                 d3.select(event.target)
                     .classed('highlighted', false)
@@ -746,7 +797,7 @@ class DimCompare {
 
     formatTooltipContent(d) {
         let content = `<div class="font-bold mb-1">Cluster ${d.cluster}</div>`;
-        
+
         // Add feature values if available
         if (d.features) {
             content += '<div class="space-y-1">';
@@ -759,24 +810,24 @@ class DimCompare {
             });
             content += '</div>';
         }
-        
+
         return content;
     }
-    
+
     renderDensity() {
         // Create density data
         const densityData = d3.contourDensity()
             .x(d => this.xScale(d.x))
             .y(d => this.yScale(d.y))
-            .size([this.width - this.margin.left - this.margin.right, 
-                   this.height - this.margin.top - this.margin.bottom])
+            .size([this.width - this.margin.left - this.margin.right,
+            this.height - this.margin.top - this.margin.bottom])
             .bandwidth(30)
             (this.data.points);
-            
+
         // Color scale for density
         const densityColor = d3.scaleSequential(d3.interpolateBlues)
             .domain([0, d3.max(densityData, d => d.value)]);
-            
+
         // Render density contours
         this.g.append('g')
             .selectAll('path')
@@ -792,15 +843,15 @@ class DimCompare {
 
         // Group points by cluster
         const clusters = d3.group(this.data.points, d => d.cluster);
-        
+
         // Calculate centroids for each cluster
         const centroids = Array.from(clusters, ([cluster, points]) => {
             const x = d3.mean(points, d => d.x);
             const y = d3.mean(points, d => d.y);
-            
+
             // Calculate features for the cluster
             const features = this.calculateClusterFeatures(points);
-            
+
             return {
                 cluster: parseInt(cluster),
                 x: x,
@@ -816,7 +867,7 @@ class DimCompare {
     initMetricsViz() {
         // Clear any existing content
         this.metricsContainer.selectAll('*').remove();
-        
+
         // Get the container width from the parent container
         const containerWidth = this.metricsContainer.node().parentNode.getBoundingClientRect().width;
         const metricsHeight = 250;
@@ -829,13 +880,6 @@ class DimCompare {
 
     updateMetrics(metrics) {
         if (!metrics) return;
-
-        // Accept unified metrics structure { raw, normalized, score }
-        const normalized = metrics.normalized || metrics;
-        const silhouette = normalized.silhouette ?? 0;
-        const calinski = normalized.calinski ?? 0;
-        const davies = normalized.davies ?? 0;
-        const sdbw = normalized.sdbw ?? 0;
 
         // Clear existing content
         this.metricsSvg.selectAll('*').remove();
@@ -881,10 +925,30 @@ class DimCompare {
 
         // Prepare data with both raw and normalized values
         const metricData = [
-            { name: 'Silhouette', raw: metrics.raw?.silhouette ?? 0, value: silhouette, description: 'Cluster separation' },
-            { name: 'Calinski', raw: metrics.raw?.calinski ?? 0, value: calinski, description: 'Variance ratio (log-normalized)' },
-            { name: 'Davies', raw: metrics.raw?.davies ?? 0, value: davies, description: 'Cluster similarity (inverted)' },
-            { name: 'S-Dbw', raw: metrics.raw?.sdbw ?? 0, value: sdbw, description: 'Density & separation (inverted)' }
+            {
+                name: 'Silhouette',
+                raw: metrics.silhouette || 0,
+                value: (metrics.silhouette + 1) / 2,
+                description: 'Measures how similar points are to their own cluster compared to other clusters'
+            },
+            {
+                name: 'Calinski',
+                raw: metrics.calinski_normalized * 10000,
+                value: metrics.calinski_normalized || 0,
+                description: 'Ratio of between-cluster to within-cluster dispersion'
+            },
+            {
+                name: 'Davies',
+                raw: metrics.davies_normalized * 2,
+                value: 1 - (metrics.davies_normalized || 0),
+                description: 'Average similarity ratio of each cluster to its most similar cluster'
+            },
+            {
+                name: 'S-Dbw',
+                raw: (1 - metrics.sdbw_normalized) * 2,
+                value: metrics.sdbw_normalized || 0,
+                description: 'Measures both compactness and separation of clusters'
+            }
         ];
 
         // Add bars
@@ -899,7 +963,7 @@ class DimCompare {
             .attr('y', d => yScale(d.value))
             .attr('width', xScale.bandwidth())
             .attr('height', d => height + margin.top - yScale(d.value))
-            .attr('fill', d => metricColors[d.name])
+            .attr('fill', d => dimMetricColors[d.name]) // Reverted to static dimMetricColors
             .attr('opacity', 0.8);
 
         // Add value labels
@@ -946,9 +1010,9 @@ class DimCompare {
             .attr('y', d => yScale(d.value))
             .attr('width', xScale.bandwidth())
             .attr('height', d => height + margin.top - yScale(d.value))
-            .attr('fill', d => metricColors[d.name])
+            .attr('fill', d => this.currentPalette[d.name]) // Changed to use currentPalette
             .attr('opacity', 0.8)
-            .on('mouseover', function(event, d) {
+            .on('mouseover', function (event, d) {
                 const tooltip = d3.select('body').append('div')
                     .attr('class', 'metric-tooltip')
                     .style('position', 'absolute')
@@ -973,7 +1037,7 @@ class DimCompare {
                     .style('left', (event.pageX + 10) + 'px')
                     .style('top', (event.pageY - 28) + 'px');
             })
-            .on('mouseout', function(event, d) {
+            .on('mouseout', function (event, d) {
                 // Remove all tooltips when mouse leaves the bar
                 d3.selectAll('.metric-tooltip').remove();
             });
@@ -986,178 +1050,16 @@ class DimCompare {
             .on('zoom', (event) => {
                 // Apply transform to main group
                 this.g.attr('transform', event.transform);
-                
+
                 // Update axes
                 this.gx.call(this.xAxis.scale(event.transform.rescaleX(this.xScale)));
                 this.gy.call(this.yAxis.scale(event.transform.rescaleY(this.yScale)));
-                
+
                 // Update scaled elements (points, glyphs, etc.)
                 this.updateScaledElements(event.transform);
             });
-        
+
         // Apply the updated zoom behavior
         this.svg.call(this.zoom);
     }
-}
-
-function initDimCompare(datasetId) {
-    const viz = new DimCompare('#vizContainer');
-    let isInitialVisualization = true;
-
-    
-    // Auto-detect clusters checkbox handler
-    d3.select('#autoDetectClusters').on('change', function() {
-        const isAutoDetect = d3.select(this).property('checked');
-        const clusterInput = d3.select('#nClusters');
-        
-        if (isAutoDetect) {
-            // Temporarily disable the input while detecting
-            clusterInput.property('disabled', true);
-            if (!isInitialVisualization) {
-                updateVisualization(false);
-            }
-        } else {
-            clusterInput.property('disabled', false);
-        }
-    });
-
-    d3.select('#showGlyphs').on('change', () => {
-        if (!isInitialVisualization) {
-            viz.render();
-        }
-    });
-    
-    // Number of clusters input handler
-    d3.select('#nClusters').on('change', () => {
-        if (!isInitialVisualization) {
-            updateVisualization(false);
-        }
-    });
-    
-    // View mode handler
-    d3.select('#viewMode').on('change', () => {
-        if (!isInitialVisualization) {
-            viz.render();
-        }
-    });
-    
-    // Feature selection handler
-    const featureCheckboxes = document.querySelectorAll('input[name="features"]');
-    featureCheckboxes.forEach(checkbox => {
-        checkbox.addEventListener('change', () => {
-            if (!isInitialVisualization) {
-                const selectedCount = document.querySelectorAll('input[name="features"]:checked').length;
-                // Update button state based on selection
-                const vizButton = document.getElementById('vizButton');
-                vizButton.disabled = selectedCount < 3 || selectedCount > 5;
-                vizButton.classList.toggle('opacity-50', vizButton.disabled);
-            }
-        });
-    });
-
-    viz.addZoomControls();  
-
-
-    // Visualization button handler
-    document.getElementById('vizButton').addEventListener('click', () => {
-        const result = updateVisualization(true);
-        if (result) {
-            isInitialVisualization = false;
-            updateButtonText();
-        }
-    });
-    
-    function updateButtonText() {
-        const button = document.getElementById('vizButton');
-        button.textContent = isInitialVisualization ? 'Visualize Data' : 'Update Visualization';
-    }
-
-    let dimcompareViz1 = null;
-let dimcompareViz2 = null;
-
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize both visualizations
-    dimcompareViz1 = new DimCompare('#vizContainer1');
-    dimcompareViz2 = new DimCompare('#vizContainer2');
-
-    // Initialize with different methods
-    initDimCompare(datasetId, dimcompareViz1, '#dimMethod1');
-    initDimCompare(datasetId, dimcompareViz2, '#dimMethod2');
-
-    // Add event listeners for method changes
-    document.getElementById('dimMethod1').addEventListener('change', function() {
-        updateVisualization(dimcompareViz1, this.value);
-    });
-
-    document.getElementById('dimMethod2').addEventListener('change', function() {
-        updateVisualization(dimcompareViz2, this.value);
-    });
-
-    // Link cluster selections between views
-    dimcompareViz1.onClusterSelect = (cluster) => {
-        dimcompareViz2.highlightCluster(cluster);
-    };
-
-    dimcompareViz2.onClusterSelect = (cluster) => {
-        dimcompareViz1.highlightCluster(cluster);
-    };
-});
-    
-    function updateVisualization(viz, method) {
-        const selectedFeatures = Array.from(document.querySelectorAll('input[name="features"]:checked'))
-            .map(cb => cb.value);
-        
-        if (selectedFeatures.length < 3 || selectedFeatures.length > 5) {
-            alert('Please select 3-5 features for the visualization');
-            return false;
-        }
-    
-        const nClusters = parseInt(document.getElementById('nClusters').value);
-        const autoDetect = document.getElementById('autoDetectClusters').checked;
-    
-        // Show loading indicator
-        document.getElementById('loadingIndicator').classList.remove('hidden');
-    
-        // Make API request
-        fetch(`/api/dimcompare/${datasetId}/`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': getCookie('csrftoken')
-            },
-            body: JSON.stringify({
-                method: method,
-                features: selectedFeatures,
-                n_clusters: nClusters,
-                auto_detect: autoDetect
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            viz.updateData(data);
-            document.getElementById('loadingIndicator').classList.add('hidden');
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            document.getElementById('loadingIndicator').classList.add('hidden');
-            alert('An error occurred while updating the visualization');
-        });
-    }
-
-}
-
-// CSRF token helper
-function getCookie(name) {
-    let cookieValue = null;
-    if (document.cookie && document.cookie !== '') {
-        const cookies = document.cookie.split(';');
-        for (let i = 0; i < cookies.length; i++) {
-            const cookie = cookies[i].trim();
-            if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                break;
-            }
-        }
-    }
-    return cookieValue;
 }

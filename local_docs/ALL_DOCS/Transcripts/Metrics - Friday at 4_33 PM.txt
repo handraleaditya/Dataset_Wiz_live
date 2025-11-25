@@ -1,0 +1,451 @@
+﻿Yeah. Okay, so, uh, i think this time i can show you the presentation i made for tmo and subrina. I did some changes to that, like, added new results and all maybe we could go through that like quickly and i will add the end. We could discuss things and a few questions so that i have Yeah, and it's okay.
+
+
+You can just a sec.
+
+
+Okay, so uh, i started with making some kind of hypothesis such as a misleblings in the data. Set should affect our chosen matrix and see how they affect our chosen metrics. Then again blurry images result in a low quality feature space, which again should affect our matrix. Uh, and yeah.
+
+
+Things such as mis labels artifacts such as blood rotation, etc, calls, class overlaps, which again should affect our matrix and outliers in higher dimensions. May not correspond to a clarin lower dimensions, which is also i wanted to test in the hypothesis. So first, i started with the mis labels where i took all of the Uh, to the maternization data set and manually went through the labels visual kind of in the wrong place.
+
+
+For example, in the blue cloud, you can see some of the orange clouds and same with the Uh, blue ones in the orange etc. I kind of deleted them all and kind of calculated metrics for both of them and to see if they would change or not. And i have also this time used the bouquet cluster so we can actually if i click on it you can actually see Uh, The class names and stuff like that.
+
+
+So these are kind of the matrix and as expected, you would see some kind of change some improvement in the final metrics as well as the scores for them. So, i have also done. Okay, fold cross validation like a 10 split for the For training the models. For example, here, all the scores that are here are the accuracies for when we do k4, cross validation, for 10 folds, so that they are more statistically accurate i would say, or even scientifically accurate.
+
+
+And as you can see, there is a slight increase in the All of our matrix. And at the end, i have also created a small table which shows how much percent change was there in the matrix. So this was for the miss labels.
+
+
+And the second hypothesis was that blurry images will cause a low 30 feature space. And to test this, we i kind of use the Laplation filter from the open, cb Library and i just applied a threshold and every image that was about the threshold which kind of looked blurry like this, i just kind of deleted it.
+
+
+So, for example, here we can see that. The this proclusion in this red. Uh cluster is kind of blurry images. For example, we can even Have a look into that. Here, you can see it's a blurry image, it's kind of hard to see in the small screen but uh for example clear image would be very Very crystal clear compared to something like this.
+
+
+And i, Also saw that there were some sometimes, Kind of a slight rotations which i assume were due to, like, some kind of camera shake, which also causes the causes the blur. So, i A kind of removed all the images which were above the threshold and after removing them suddenly the the cloud was kind of gone.
+
+
+So most of them were like blurry images there. Now, yeah. And after calculating the Matrix for both of them. So, on the left is Just a mis labels removed and on the right is Uh, miss labels and the blur, both of them removed. And then we can also observe that all the metrics again.
+
+
+Improve improved vibrate for example. 322 becomes 332 and all Uh, yeah. And even we can see that in the left column we could see that in the high dimensions sometimes so we don't get like 100% accuracy but after doing this the accuracy also improves. Also, calculated the low dimensional matrix.
+
+
+Yeah. Question to this point, for the right side. It's the data sets without misplacable data and with our flow image. Yeah yeah. Did you also look individually. So what will happen or what the effect be if you leave the mislabeled images but you just need the blowing metric to compare like each and positive by itself not in combination with the others.
+
+
+Okay. Okay. Maybe based on that. Identify But, Forwarding on the specific data set, you will have type the best effect. Okay, so i i haven't done that yet but i could like uh quickly do that and get the results. Yeah, because right now it is the mix of both blurry and a misleable.
+
+
+So, Yeah, because i think That would be something interesting to look at definitely like the effect. Um like individually and then you can also i mean probably i've already done this to like bond data set where you apply like all the people processing stuff. They have said, one complete clean data set.
+
+
+And it worked also be interesting to see if the complete clean data set is better in all metrics, compared to like, all the individual Um, Thanks modification. Okay, okay, i will definitely do that and just one question regarding that. So, uh, let's say i do that, right? Uh, the metrics should definitely change, but one problem i'm having with like, Kind of telling, uh, I mean, we would see the matrix, maybe our Maybe change a little bit for each of the modification and change a lot for the totally clean data set, right?
+
+
+But what is the kind of thing that we can extract from it? Maybe we one thing that comes from end is we see how much percent changes for like small things such as mis labels, how much percent, the metric exchange or something? Is that the They could result of this.
+
+
+Small experiment. Or is there anything else we could learn from it? Yeah i mean so what we could learn on that like base, of course like on the data 7 feature space to see like what Like effect that it's like a like in the data set as like the biggest effect.
+
+
+Maybe deleting blowy images will improve the accuracy of The metrics and modules. Like significantly, not just deleting a couple of mislative data. I mean, of course at also Um, improve the metrics and equity but i'm not that much. Okay. Okay, so just seeing how Effects against each other. Yeah.
+
+
+Okay, okay. Okay. I'll definitely also do that thing where i check each of the modification individual. You do. I mean, uh, i have kind of Innovated that where i have? Like seeing if mis labels removed, how much is the effect? So from then i have selected like uh miss labels but then remove the blur.
+
+
+But i think i also do something, where it's the normal data set, plus just blur remove without the while keeping the mis labels, or something like that. Yeah. Oh yeah. So this was for the blood thing. And hypothesis are sorry outliers. I also did the thing where i applied hdb scan to these And i applied the scan in the higher dimension and then i plotted the things in the lower dimension.
+
+
+Yeah, so on the left we can see the math condition original. However, i applied the hdb scan and we can see the most of the The bloody images are like kind of, uh, seen as outliers and even the extremities of the clusters are kind of seen as outliers. Uh, but one thing like i was expecting that maybe, uh, the mislable threat, for example, in the blue cloud, this would be considered as outliers, but then again, it doesn't have the data.
+
+
+It's not supervised, right? So it doesn't have the labels for this. Which is again a problem when Let's say, i want to remove all miserables from our data set, right? So do you know of a method where i can do that? Without manually, like kind of going through the points because it any outlier algorithm would never classify these as outlash, right?
+
+
+It would always say they belong to the cluster. Yeah, at least not like i'm supervised approach like something you could look at quite easily. It's for example, the mahala novus dispute of each point to the okay, plus the center. Of course, for that, you would need the class label, but then, you can just compare Like the Coined.
+
+
+The distance from from the center like of all the orange points to the orange center and then you can also define their like, Kind of the threshold, okay, that would be something you could look into. Um but also what you could look into if you, that might probably be either because then you don't have to define like Um, synthetic fresh fine.
+
+
+Um, you could just maybe see Or compare all the data points to all the club center, And spend. Change the labor. It's like they are. Like that. The distance is close to like the different cluster. Okay, okay. So i thought of something like this where i do some kind of distances.
+
+
+For example, this distance is like too far away but i observed in some clusters for example, in other data sets, it might not be that the Orange or clusters. Just here, for example, it might be here but some points might be like very far away. For example, here are there might be a small cluster of the orange ones.
+
+
+So it would like kind of not work in some data sets, but maybe i'll try and At least in some, it should work the distance method. Maybe in the next it i can show you in the next figures maybe if it comes, but yeah. Yeah, i mean Probably like the two because Um, got them, you have and you work with normal data compared like non-normal data.
+
+
+Okay. Um, just metric. Also, for example, about the system adjusters fumes that you have like normal distributed data, and then, for example, if you already have like, two different clusters with the same class, that's already non normally distributed and then, Um, you know, this method made too big of payouts because the method things like the cluster center will be in between the two clusters buttons within the cluster.
+
+
+Yeah. Okay, okay, yeah and is it always the case when there's two close subclusters, it's not a normal. Normal data, or Um, Yeah, it's like most normal distributed. Okay. And you also probably have the type of multiple other shapes. For example, if you do have like, At the typical synthetic data sets of the two moons, they're also probably the Enter, that's not line up very well.
+
+
+But actually the center of the data set. Okay, actually, i see. Yeah, and Yeah, i also in here for example, i plotted i calculated the high dimension outliers and i also just to see what the effect was also help related outlets in the lower dimensions, but i mean, i don't think there's like much to learn from that, but yeah.
+
+
+And many times here. For example. Okay. Uh, Yeah, you go like one side back like this. Like what i also meant Invited by. It might also be very interesting to look at the different effects like happened, late. Because like, if you correctly showed here, there is like overlap and then it is also.
+
+
+Um, Prone to like watch people setting your fly first because i can this case, you deleted, all the blurry images beforehand and like for some reason they're like Um overlap between the outlayer and the glowy images. Yeah. And if you delete the blurry images beforehand and then computate the outside on the clean data set, that's going to change like the outside.
+
+
+I want to speak out, and that's an outline. They are true. And, Uh yeah, how to remove outlets. I think we already talked about this for the distance thing. Yeah, currently, so this is another data set where Yeah, outlet detection always like looks at some outer extremes of the clusters instead of a.
+
+
+Yeah it won't calculate the miserables. For example here like the mis labels are on the right as they truly labels for the data set where there are mis labels inside the clusters. But as i said again, outlier detection can doesn't like really look inside the clusters. It always looks at some Streams or something, since it is unsupervised.
+
+
+Uh yeah, this is just 30 gap. Okay, so for pg. Uh so both of these are So the left side is using the feature extractor resonant and the right would be efficient net. I just wanted to see. So this is the 2d representation of resonant and this is efficient net.
+
+
+So just by looking at it it looks like efficient net is better. So i wanted to perform this exponent to kind of see how the matrix should be affected and will it be reflected now metric set, this cluster is better. So i as you can see, all the matrix that i have are kind of for this for efficient net are better than the Oh, once for the resonant.
+
+
+Uh, surprisingly, the stbw for I mean in the lower dimensions calculating it isn't really that important. But yeah, this was a discrepancy where in the lower dimensions. The stbw score actually got worse because it increased And i double checked it and it was still like high there. But yeah, then i assume that it's not something that we want that.
+
+
+Uh, Yeah, for example, this might not be the best metric. I mean we can't say that outright right now but still just a small hypothesis. And here we can see again the scores for the For the models, also improve So this was for the pg data set. And then i, again there were some kind of quote, unquote outliers Which were not misleables, for example.
+
+
+Here we can see that. We can see that there's many of the orange dots that is okay in the n. Okay, cloud. So what i wanted to do was remove all the orange clouds, orange dots, i see. And then calculate the metrics, for example, to remove all the hard cases or the outliers.
+
+
+So to say, So, i just manually kind of Saw the part of each of them and deleted them from the cloud. Did the same for the anokay images in the orange cloud, And after doing that, Yeah. So on the left, we see the efficient net, the one that we saw earlier and on the right is the efficient net.
+
+
+But with the outlier of the hard cases removed I mean, in in production, i would say we can't like removed outlets or remove, the hard cases because that doesn't make sense. But this wasn't just to check the metrics and how they are again affected. So again same. So let's course increase all the scores increase and even we go from 98 percent or something to 99 percent.
+
+
+Like there is a not significant, but at least a slight improvement in the matrix and all of them were kind of done with a k-fold cross validation, just so that to minimize the chance effect, or randomness effect, And same was, Maybe you maybe stay on the side a little bit.
+
+
+For me, what? It's like the interesting. And that maybe would be something you can elaborate, or would be important. Collaborating, like your master TV that like, based on, looking at the 2d representation of the feature space, like my initial feeling will tell me, okay? It would be an easy task to learn from machine learning models because you do As like like almost a spring, boundary between the two different classes.
+
+
+They're then when you look at the moderate, For example, specialized attack and end but also the random for us, they are not like very good performance and compared to like the high standard economy in the manufacturing environment and that would also be something very interesting. To explore a little bit more.
+
+
+Like what the reason behind it when i kind of like Imagine right now is that their sex? The like too big of overlap between the two classes and like especially after letting the data and like train or test test, i did what happens that um for example is like one out which is like Very, very far within the blue cluster and just like accidentally happened to end in the test data set.
+
+
+And then, of course the decision bound, we will probably will be cut like before that and then this would probably be like one of the faults me classified data point. And like so one effect, i think, um, I at least i did not see the few looked at it.
+
+
+But maybe the still like in your PowerPoint. Um, is to see like how The overlap of. It's classes. Like, detect the metrics. Um, so Probably how about metrics and also the accuracy of the models look like. If you clean up the boundary a little bit, okay, okay. Like kind of like cut the curry dua like usual line where they are like no points.
+
+
+So it's like easier to distinguish between the two classes. Okay, okay. I see. Yeah, a thing, i mean, two two things to say here. So i will try the thing where i will just I think the best case to Remove class. Overlap is to just delete the like a corridori side, right?
+
+
+Maybe if i do that, we get like zero class overlap. Then i compare it with the current overlap that there is right. Because uh yeah because to create a class overlap or synthetically in 2d is easier just by doing some make blobs or something like that but again to do it in 3d in a higher dimension.
+
+
+Since kind of hard like to synthetically create it, maybe some data sets, do have a class overlap. So i saw that pg has some class overlap And here, i've chosen efficient net but in the resonet there was even more Like on the left side, you can see resonant where there is a huge class overlap already.
+
+
+Maybe i can also use this data set to kind of test the hypothesis on class overlap Yeah, an ultra pink here but also be interesting. To see if they're like any quantitative ways. Um, on how to clean up the overlap of classes. Okay. And that of course, would need to work and to dimensions but also like and Thousand or ten thousand dimensions.
+
+
+So it should not matter in this case to find like an kind of quantitative, Way. I would like similar to identifying blurry images. That. Let's find the overlapping point. I mean, And you think of it as like began coming back to like the normal distributed data set. Of course this is like began the very very, very easily approach.
+
+
+But therefore example, you could look at the standard deviation, okay? If you calculate the standard deviation and compare them with each other based on the center of the class. Then you should probably see if the standard deviations overlap of the two classes. And probably there's like an overlap Um, that would be of course something easy to do, but Of course.
+
+
+Duck networks for like, Non-normal distributed data. Okay, be interesting to see all that. Look at Um, if yes, i could be To. Also have like a message to do this kind of operation in the For non-normal distributed data in 3d or like, I dimensions. Okay, i see. And one, one just small comment about the percentages.
+
+
+So i observed like this was general observation between most of the data sets that SVM was the best performing data sets for a date. A model, for example, uh, In the most of the cases svm accuracy is always like 99 percent, plus 98 percent like never went below. 98.4 at least in the few experience that i have done.
+
+
+So, i might thinking was that, uh, Can and random forest are giving us accuracy. But svm is like kind of the best accuracy. And maybe if we tweak the hyper parameters for cannon or random forest, Maybe we get a little bit better accuracy. So, right now, this i only use the few parameter hyper parameters which i did not tweak for each and individual data set.
+
+
+But i believe you could get a little bit more efficient can and runner for a etc. But i think as svm on all of these is like kind of 99.x percent or something, which again would be. Would it be okay for industrial application? Or does it have to be like 100%?
+
+
+Yeah. I mean of positive depends on the use case on the part of always. But if you say okay, the pg data set, i'm not sure but maybe it's like a critical use case. Then you can look at the classification matrix. And then if you see that if there's like only one and okay, data point and within the test set that was classified, if okay, data point, then this will not be okay production.
+
+
+Okay, okay, so yeah, i, i will focus on that thing, where there should no be not be like, And okay should not be. Predicted, as okay. Yeah. And i also Maybe also, but That would be interesting to maybe our team when you can also justify something like to click team's message because i think proposed it is like The kind of guideline.
+
+
+And as i said, i think for like the type of arrow where you classify an okay at the okay, i think there you have like And, You need to have like a echo as a performance of your percent so we will errors of the type are allowed to happen, which is like of course.
+
+
+And, Yeah, probably not very, very available, be realistic. But this is like the current status and then for the other type of arrow, there's all from, i think. Um, Number but i can't remember exactly what it is.
+
+
+Something like this was. Very low. This number, of course. Um, it's depends on how Um, expensive productive, because if you imagine your currently working in a vapor path of Porsche, you produce like an entire or beta of like a lot of teachers, and this cost a lot of money and then if you model save the case, this is an okay.
+
+
+But actually it was okay, then you just go away like a couple thousands of euros when it even more. Yeah, i see. And i also, Trained neural network model, which i kind of Had to modify for each of the data sets. For example, change the number of layers, they come with dense layers or the ad dropouts and all that.
+
+
+So i didn't kind of include that maybe like in the next one i have included. The neural network which also was getting like 98 percent or here. It got 90 9 but sometimes like 97 or something like that. So i think like it's also there's also a factor of like hyper parameter optimization for all of these models where We have to, like, do some modifications to increase score, even more.
+
+
+Yeah, Yeah. I mean probably sometimes i would definitely agree. Maybe for decay and you will probably get like a little bit better results. I think for the random powers Um, if they'd be kind of difficult because i think one of their advantages of the random forests that we do not have, like, a lot of hypo parameters to play around two of your cars.
+
+
+You can like change the number of trees, but i'm not sure if that the increase your accuracy a lot. And so, like, especially in the case of the random forest, i mean, without looking into more details into, like, the result, but i would assume that all the mistatified. Um, point i like write.
+
+
+At the decision boundary like at the top price where you do have like a little bit over this orange and blue point. Yeah, and here. Make depending on how Um, the train on test platform was done. Of course, this is like randomly. But if you, you can imagine that.
+
+
+There's like a couple of data points that are like, right at the decision boundary and then they are end up in the test case. The model does not perfectly learned. The decision boundary around that which is of course, fine. Because the decision country is not one and percent clear, at least that what's looked like and At least for the random powers, i don't think like saying around, but the number of treats used for that problem.
+
+
+It's going to change a lot. Um, Yeah, because then that's like what i said would be interesting to see like how Um, Like reducing the overlap of the clusters will affect. Um, the performance of the remnant flowers and then, If you eat a manually, but like in the best case with like Quantitative.
+
+
+And Be producer. The Um, The message like, Make the decision, boundary more clear that i'm 100, that the random followers is going to achieve their 100 100% ecstasy. Okay, so definitely do some experiments around class overlap and decision boundaries try to get like see what effects the random for us.
+
+
+How is under 300 right now? Yeah. And this was another, uh, so I wanted like some other boss data set, also just to kind of do these experiments because the Uh, the anomaly detection ad. Example, had a Like only if some images only had a few examples, for example, 20 per class or something like that.
+
+
+So i just wanted to do these like just take another boss data set so i found the ASQMM data certain the In the repository. So i just kind of took it and Here it has like some, maybe what is not like, especially be interesting to look at the ade data sets.
+
+
+Um, because you will introduce like more of a variety and to understand, like if you have more data points, these products they look for pretty and the top of classification gets easier and stuff like this. And i mean, like for like some specific edge cases to maybe only have like a couple of images.
+
+
+Unfortunately, there are two people, it would be the like, especially interesting to look at the data set like this and then to maybe also see like, how different effects, Change the performance of metric and model. For like the data sets like only English very few images. I mean i i do agree and Oh yeah i'm not completely like eliminating them from the my testings.
+
+
+I still have those data sets with the different classes and all yeah but just for this ppd i kind of chose to Include the other data set as well, but i will definitely look into the other ones where there's like less number of classes per class, or this like a huge distribution like class imbalance.
+
+
+Yeah. And that would be definitely. Yeah, interesting to see. So, for the esq, remember one, i I only took like, Hydraulic four classes. So i took two out of them and, uh, Again, did the same thing with like, Used resonant and an efficient net to kind of see if they were better.
+
+
+So, not much difference here, maybe some small cluster adjustments like here are the Yeah, but again, as As usual we kind of see more changes in the high dimensional space. Sorry. Yeah we change. We see changes in the matrix and Yeah, again, i try to do the neural network training here which after changing hypo parameters, had a two, three percent increase.
+
+
+Again, we see svms like kind of even still the best performer i would say. And, Yeah, there was a decrease from between resonant and efficient, but it was really low right now. But yeah, there was a small decrease. Yeah, and perfection clustering. Yeah. So this i asked teamo about like what are some other effects are like things that i should consider?
+
+
+So, you also mentioned where the enoki class might have, uh, Even though it might have a lot of images, there might be a case where one type of NOK defect is like very less Yeah, so i was maybe thinking of Just slipping the n, okay, cluster and finding like subclusters in that.
+
+
+And maybe then we can kind of know that. Uh, okay, this subcluster word the, for example, in the pg has a really small gap on the left side has only like three instances maybe then we can kind of boost that or kind of reported back in some kind of metric.
+
+
+This is what i was thinking that Have it as some kind of metric for example, percentage of NOK like exact defect, Because this seems like a, Like a relevant thing but yeah, i don't know if it comes under the matrix which i am Doing the thesis for would you say something like the that?
+
+
+Would satisfy like apply as a metric or Should i like not? Yeah, totally agree. That would be at least like very interesting. Um, To report and of course, like Maybe you could see. Offset like similar to the number of outliers should take off. I mean, at least we regarded also like at the matrix but i mean, it probably like more a property of the future space.
+
+
+But yeah, that would be probably very interesting and maybe For that, you could just use like the Um, Class labels from the http scan clustering, then like compare them with the Yorkshire VA South labored and maybe find okay. I do have like multiple classes stuffs within one labor and like one of Them on one of the tasks that when you have like very, very true data points or something like that, okay.
+
+
+And it would be interesting to see. Also, the Effect of matrix like how they change that but yeah. Uh, so Oh, this was just like i wanted to see the percentage change so it was general, observation that Was like, Change the most whenever small things were changed. But again like, It makes sense because Yeah, the scale is like it varies very much for example.
+
+
+All the scores are in the thousands and something. But yeah, we can say that columns here about this kind of e sensitive to small tweaks. And maybe if we want to see the If you want to see, if you want to do some changes in the data set and we want to see like a effect of those changes that would be the score to kind of look at because it gives the biggest changes.
+
+
+But it doesn't perform well in synthetic data sets as a scene in a study that i That, uh, i looked at That shorty said the solar score and db had like the best performance on this performances on the synthetic data sets. But again, this is a problem because those studies use very low number of dimensions.
+
+
+And here we are talking in like thousands of dimensions and all. So, i don't know if it, like, kind of Really applies, but i Even in some other studies here. Wasn't like kind of chosen as the best metric. And, but again, David Bowden As in the earlier said silhouette and dB are like kind of the best performances but again in another paper they say that it is not robust among like a poor quality partitions or like real life.
+
+
+Real world application scenarios where it has like nice cluster overlaping, high, dimensionality among others. Yeah, but it does say slow it is better than Davis wooden and done index, as well. So silver is a kind of Even in most of the people are silver to index was kind of chosen as a metric.
+
+
+And uh, Most studies were conducted on low dimensions. As i said earlier. Uh, here and some matrix like dB silver. Underage. Have like biased words, spherical or hypospel spherical questions. For example, spherical clusterings are kind of said to be a better score, but it might not be the exactly mean exactly translated to better accuracy or something like that and even not just spherical even hyper spherical.
+
+
+For example, have higher dimensions, some type of spherical shapes will be Biased for these metrics. Uh yeah, ndb scan. Db scanner, sdb scan. Kind of like detects Noise in the data set but that might not actually be true noise. For example, we might see that at the extremities of the cluster, it labels them as like noise points but doesn't have doesn't mean that they are actually uh, A nice point.
+
+
+It might, it might not always mean that it's like nice points. Then again, dbcb was a major That i came across, which kind of is density based And has arranged like silhouette, which would make it easier to interpret. Yeah, another problem with all of these matrix is that they are like, not very interpretable.
+
+
+I also talked with this about about this with teamo. For example, like he wanted to know if there was a kind of a final metric or a score, which Any non-technical person could look at and they would say, okay this data set is trainable But unfortunately, like i haven't kind of found such such a metric which applies to all data sets or give similar results across all data sets.
+
+
+For example, i have a slightlytor which i talked more about this But i was hoping for something like that but till now i haven't found any such thing. I even wanted to make a compound Like make my own formula giving them weightageous and all but then again to scale them into a same scale.
+
+
+And i don't think that would be like, mathematically accurate to do that, but i will. However, Try to make a compound score and see if it if it like applies across all data sets. Uh, yeah. And uh, but maybe i have to ask Tim more because like one thing you might look into to maybe answer the question.
+
+
+Um it's my current feature space trainable or not. This stuff may be to train like a very basic model. Like, Either like one of the models you have currently implemented on IB like just like a combination like in a sample out of this model. And then to use like the accuracy or a fun scrap, probably will be in more interesting.
+
+
+Like at like the Ultimately automated metric to indicate. Um, how well like a classification problem can be trained on the current feature space. Okay. So like On someone ensemble, i applied to data certain, get the mean or something and save it strainable or not. Yeah, i mean that was maybe maybe the like something interesting tool to ask him more.
+
+
+I mean because of course, i get the beginning our like initial like homes where that there might be like an unsupervised. I'm supervised quantitative metric that kind of is able to capture like a lot of different problems. Quite at least like a good head of different quantitative metrics that do feel like a good indication, but If they're currently a snow approach available similar to this and like the individual.
+
+
+Metrics. They also like of for example, explainability and stuff, you'll ever waited. Then it might be Beneficial. To maybe then just use like a very very easy basic machine learning model to train that additional V. And then Um, based on that you should already have like looking at image because of that model has like aquacy of 99.
+
+
+0.9 something percent. And yeah, the probably already be a good start. And then if you model only have like a A fun scrap like 60% or something like this. Then this might be like a good indication of i probably do have like a problem over here. Hmm. Yeah, and my personal i got engine would be that uh, ensemble model results.
+
+
+Would be better. Knowing the quality of the feature space or the trainability of a data set. Oh yeah, metrics are definitely useful. But i think when we want to, like compare them with like, for example, do some tweaks, or compare them with some other metrics of the same data, sets, it becomes useful, then, For example, to compare versions of the metric or to see how many epochs to train it for.
+
+
+But yeah. Because at the end, i have a slide where i have Three data's data sets where the matrix do not like, Quote, unquote match. I mean, they are very, very different but in the end they all have a good trainability score. And yeah. Uh, So uh currently i also think that firm which i still haven't implemented but which i am going to look kind of very promising regarding to this but again i don't do not know if it will be scalable across.
+
+
+All the data sets or will it give the same score across all the retesters? But this was the closest thing i found that Was the recent in the literature and also talked about the same thing that is, uh, To evaluate a feature space, just by looking at the feature space without actually training a model on it.
+
+
+I said this, it would be interesting to kind of see the form effects. And yeah, again, i need to do this on more data sets to kind of gain more information. So, And yeah, some data sets like pg they don't have any mis labels or blurry images. So i might have to do some tweaks.
+
+
+Like we discussed like the call or thing where i remove the class separation. I mean uh Make the classes more separate and see how it is. The differences are between overlapping. Uh, yeah. But maybe yeah. And i sit at the pg, i mean, that supposed to be done like one, like additional point, like I would be interesting to find like a Quantitative approach of finding this labor data because that's then like, reproducible all the time.
+
+
+Because currently, if you do it like manually, it's like adjustment call or what you think of as being misflavored or not. Yeah, and then if you would have like an And repeatable, reproducible quantitative approach of reducing or deleting misstable data points. Then in this case it should have like no effect at all on the phd data set.
+
+
+Like not only based on how the data set looks like but Also on the metrics face because it's the phd data set, has like no misstable data points, then also the Um, Like, Quantitative metrics should not change after applying to. Methods into it, right? Yeah, i mean quantitative thing i can think of is outlier detection, some kind of outlet detection, but again, that was what i was hoping for.
+
+
+But as we saw outlier detection, doesn't get the mislabels. It gets like the extreme points or like far away points. So, i will look into it but i right now, i do not know if anything that would Gonna have to see the Mis labels, maybe in the normal data sets.
+
+
+The distance thing could Help us find the miserables. But yeah, but i mean, still, that would be an interesting to maybe implement something base. For the normal distributed data points, like the mahala Nobis system because i would assume distribute, we're pretty well on the normal distributed data set. And, Either this, i can easy calculated the way for our non-nomod, distributed data sets.
+
+
+Or i mean Fun other option would be to adjust train. Like the anti-provised. Aftering approach. I mean something similar to this and then, Um, Based on that. Um, You can identify because for example, if you just the HP skin classes, the labels Of http scanner than compare them with the true labels.
+
+
+Then at least if the ATB scan performs efficiently on your data path, then this should tell you, your Misdeable data points, right? Yeah. I mean another thing like not always would that be that uh Um, Not always it would mean that in in the blue cholesterol let's say there orange points in the middle not always they are misleables right?
+
+
+Sometimes they are like visually similar so similar but still they are correctly label. So yeah you went. So in that case, even the normal distributed like the distance method wouldn't work, right? For telling mis labels Yeah, i mean yeah do agree that maybe they're like still very similar to the other pictures.
+
+
+But in the case of the classification problem, they The type in the one class because then when you train the machine learning either working on it and the machine learning i grew in the paint that The data plan, the orange data points, in the blue class, they belong to the Um look fast probably which is a wrong thing rate.
+
+
+I mean because it is actually an orange clause not a blue class even though it is spatially closer to the or inside the blue class. Yeah, yeah. So i don't know any like Automated technique or like quantifying like to remove miserables and i mean in mutton it was easy but sometimes in the ASQM or pg even i can't tell what the mis labels are even if there are any mis labels.
+
+
+Now. Okay, so i think one thing i could do is like, just do it on more data sets and maybe i Stumble across something like find some interesting observation or something like that.
+
+
+And finally, like here, we can just see the results of the small experiment of mutton dusting on the left. Pg, in the middle, ASM on the right. Where i have plotted like i've only taken the svm scores since that was the best score out of all of the models.
+
+
+And as you can see, all of them are like greater than 99 which i made an assumption would be counted as trainable data sets. For example you could say that okay pg has a stream of 99.26 so let's say it's like trainable or it's a good feature space. That is been extracted.
+
+
+As we can see that, let's see. Let's let's look at solar score, for example, in the first, it's 0.3. Next we get like 0.1 and the next we have like 0.4, but still all of them have a good. Final result, right? So so what i observed from this and same applies to all of the cases.
+
+
+Like It's not like index of 100 would mean that we can't train this, or we'll get like 50% accuracy or something like that, because the individual metric varies across data sets even clusters or something like that. Yeah, so my current hypothesis is that Yeah, we can't like, uh, Just look at the metric, just one matrix like list and tell if the data set is good or bad, like we would have to have some kind of comparable thing.
+
+
+Yeah, matrix differ from data set to data set like they don't carry over. For example, you can't say solid score of 0.4 is always good. Yeah, and yeah, i will definitely need to Root numbers. Um, like what you mentioned is that it's like not possible to say if the data set is good or not, right?
+
+
+But then, the question would be And here, the like, dealing with the types of effects, like you're moving outside. Yes. Really moving, prairie images that are come in like, At least, if i remember correctly that improve, for example, the silhouette score and it also improves the ecosity of the model.
+
+
+Yes. So i mean, yeah, it's like not maybe not possible to say, like, on on absolute level, that the silhouette School will lead to that performance, but at least you can say, okay, if you will be able to improve the silhouette Goa and this will improve the model occurs.
+
+
+Now, Yeah, and i'm not sure what the correlation between like these is, but like, i would just assume that if you like, use, like a lot of different data sets. And then of course, i'll selected features factors to do an end up with like move to the different feature spacer.
+
+
+And then, Then you, for example, look into Like i now i remove all the outliers. Then just like improve us maxilla, score a little bit and then it might also improve my model accuracy a little bit. Maybe that could be plotted in some way that you have like, aggregated all the different data sets in feature space for the human.
+
+
+And like one plot and then you look at the correlation, okay? If my silhouette go improves us by five percent, like how much that my Model legacy, improve. Yeah, okay, definitely do that since i need to also like do this experience on many data sets to kind of make this claim, But yeah, i agree that As absolute, it's not not very useful.
+
+
+I mean it still useful but it would be best when we compare it with some other like because even a small increase in the solar scholar, let's say 0.1 Becomes like 0.15 or something that affects accuracy like percentage, right? And yeah, i think so. I could maybe do something like, um, Let me just quickly, look at some graph, for example.
+
+
+Okay, maybe i'll send it to you, but it I have a kind of visualization in mind that could do something like this where i Blood, accuracy. And i mean, so the model performance and the solute score Like a line chart with many points like different lines or something. Yeah, right now i can't find it but i'll Yeah, them to look at the correlation and then like it would also be interesting if that will be like true for all the experiences but at least based on that it should be like easy to see.
+
+
+Um, like it's like for one k. Improved through at Goa like decrease the accuracy. Then this would be like being very easily in the job. Okay, i see. Yeah. Okay, yeah, then definitely like do this experiments on more data sets. Yeah, so right now i was And i think it will be like very important to look at each different effects separately individually.
+
+
+So do not like change the different. Dealing with defects together because then you also run into the problem of what Like precoceting to apply first and what is to replace second and what supplies first. And so i would for now, look at all the different pre-processing steps happenly, okay?
+
+
+And then of course you can also look because that will be interesting as well to do to apply all of them and maybe here You can just apply them by the order on The. On how much they improve. Data preposcept, we step that improves the model, the best. Um, As a first step and then, As the second step, i would take the next Data free for setting stepdad.
+
+
+Improves the model accuracy, the best of some factor, okay? Here. Okay. Yeah, so the next step should be to. Yeah, as you said play with this effects like individually blur, mis labelings outliers and class overlap. And also to do it on more data sets and get a like more data to compare the matrix or whatever.
+
+
+Okay, and anything. You have one fun step that would be diarrhea important and i know it's like not easy to achieve. Um but at least i would try for that, you are able to deal with all the different effects in. Um like non-manuel manual from the automatic way because then it will be reproducible.
+
+
+Because if you just believe some data points, Based on. Okay i looked at the city plot and these plug type misplay, the data points, of course this is fine. And especially like for the mutton dictionary data set that's like easy and possible to do because it's so it's such an clear data set, but it's still like a judgment call because if i would do it, i would probably do it like a little bit differently because, you know, perspective, if i did this labored and i say, okay this is mistable, but this other one is not mislated and that's like a little bit of problem.
+
+
+If you do it, like manually,
+
+
+Um, automate all stuff they have like the way on. That's like we producer. Okay. Because then it's also like otherwise like different difficult to compare the stuff. Then calculate all the effects. For the metrics. And Model performances. But like each individual data processing stuff. And then, like one other thing.
+
+
+Um, because that would be very, very important because currently the results you have them on individual slides and of course, that's nice for presentation. You can fix for that but it would be important to have like the desired from all the experiences, all the data sets or the feature spaces aggregated in like one, Comprehensive.
+
+
+Um, Space and i don't want to. I want to leave it open to you and how this logo looks like. But but i mean, as a pet would be interesting, probably to maybe But a different metrics, for example, like the silhouette Goa against like the modern performance, And then you can kind of compare like, how if the fluid score improvises doesn't always mean the modeling process.
+
+
+This is kind of the Um, the qualitative comparison, it's improves that the other one improves and that should be easily easily readable. If this is like true for all of the experiences and their site one experience is where this is not true. That could be should be like very, very clear.
+
+
+Based on the visualization you're going to choose. And the other thing that should come out of the representative of the visualization you do, Um, quantitative. Difficult and so not on the okay, if my silhouette Goa, incluses my model access the improvements as well. But Like my select square improve us by x percent and my model improvements by x percent, because maybe just maybe.
+
+
+But maybe if the silverware score, improves it by five percent, that's always means my model performance to improve by one percent. I'm not sure if this is true, but this would be something interesting to see and that will be like, Be on the. Be able to understand all of those visualization.
+
+
+Yeah, okay, i got it. So i'll definitely do all the aggregation visualization experiments. Till the next meeting. We have Like try to come up with something that represents everything like, you know, Yeah, yeah. Now what's 32 only have like two weeks left? I would really encourage you. To if you do have like any questions or you do have like some initial trust for the results for the result, validation of whatever.
+
+
+Than just like, write me a cheese message and so i can get your feedback quickly on it because Like on the weekly schedule, i think we will only have like one meeting left where we can kind of Try to influence the results you're going to achieve because like the next meeting will probably just be the last and presentation and then your time will already be finished.
+
+
+So, i would be encourage you. Um, if you do have something to show, if you do, have some questions that pop up, By the team's method immediately, okay? To eat. I'm able to just be perform teams to you and if that's not possible even find like the time to stop that we can hop on a call quickly, okay, by To give you like pit expertise.
+
+
+We do have like a little bit more opportunity to now. Planet. Just the last, like, couple of steps. Yeah, makes sense makes sense. Yeah, i'll just ping you what? I come up with. Yeah, before the material. Okay. Yeah. And then after the things i would ask you, It's maybe reached out to the prena on how to approach the topic.
+
+
+Offending in your laptop and not doing all the off-boarding stuff, okay? And like maybe Katrina like gives you like a document like or documentation and then Um, we could also do this together that will be fine. Um, and then also, I would ask you to schedule like a meeting.
+
+
+One on one of us, like, Um, almost to the end. Of your time. Um for like a feedback meeting to have like one hour, just 52 of Australia. Can go through some. Um, feedback. Okay. And then And that would also maybe be interesting to other pina about Um, to have like some sort of final presentation of your results.
+
+
+Um, And, Maybe after pina, who you shouldn't buy. Typewaps but important stakeholders for that. Be i mean of course it will probably be. These are cleaner. That's probably the team mode that building here as well. But maybe as a penis, has some more names that might be interested in your results, okay.
+
+
+And then you can do it like, some final presentation. Yeah. Okay. Perfect. Sounds good. You have contacts have been about all this. Yeah. Perfect. Okay. Then i think we don't have anything else to talk about, right? Yeah. Then yeah, thanks for the results. I mean, it does look really promising another Do things that they are like a good contribution.
+
+
+I think we just might need some My tweaks to really make them. Or we need condensed information. You're going to get out of there. Okay, sure. Okay. Then thanks for the feedback as well. Yeah. For the appreciate it. Okay. And then looking forward to results. Yep. Okay. Then have a nice day.
+
+
+Bye.
+
+
+Oh my

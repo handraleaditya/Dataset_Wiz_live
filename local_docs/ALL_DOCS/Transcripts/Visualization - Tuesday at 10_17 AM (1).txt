@@ -1,0 +1,136 @@
+﻿Exceptions before you to familiarize yourself with, with the d3 and yeah, come up with, with mockups or how you want to be this. Yeah. Exploration of the of the different metrics of how to do the comparison because as i if i remember correctly we said we wanted to also go for a comparative reservation where we Good, you are involved.
+
+
+Like spatial domain was like the airstrip domain and digital a little bit in that area. So to my understanding the first step will be Um to come up with respective mocha so how to visualize that for doing. So you can also have another meeting with with Anya who is active especially in this abstract data and discuss with her since nothing.
+
+
+You had already meeting with her discussing a little bit. Of all cops about what could be done. And now the Yeah, the right appropriate would be to continue this discussion. That's one year will be available. Let's start next monday. As far as i remember in the HK30 building, there are monthly ships should be on today's And maybe if you can blend meeting so that you can discuss with her and then young integrate me to discuss the findings.
+
+
+Um, and ideally come up with trying to plan All time how to proceed now for your thesis. Because, um, i think we have invested already quite some time in exploring, the different metrics. We have invested products, sometime in pre-processing. Um, now the question is how we can visualize or what his data now, Um, and we, we should I'm up to a comment of understanding of how we visualize that.
+
+
+Um, i just takes a little bit of time because we have to do some, some people prototyping, you to figure out how you can represent the data. I don't know how fast we can do, so Um, but there are There's integer on information visualization, which you can have a look at There's information also books on v3 or how to learn it.
+
+
+It's it's not that difficult to to use, there are a lot of examples. There are a lot of Um, the scripts available already, we can just apply to demo data and available data. Um and then figure out with your kind of data, how you would recially represent this data.
+
+
+How great percent this data is. Research. Now, you can have a look at what size already out there. Of how to represent your data from. This is part of your research and this should go into the thesis. The whole design process should go into the thesis. For example, just the design studying methodology of cytomya ADI.
+
+
+This is a paper describing of how you address such You're such a prototypes design, study methodology in CDMI, and stale author. I'm also. Important in a different activity that we are. Uh, investigates official parameter space, analysis pipelines. So, also in that direction, we could go. Yeah, we explore like inputs and see all the other side, which kind of outputs we generate.
+
+
+And to compare differentialization now and there's various strategies, i'm doing this. Comparatively so usualization. So, basically, you would have, like everything sampled before. Yeah. And just explore what it data. It could also be in a way that you have a first, all of our first people, if you want one of these numbers and then dig deeper into the direction of the best possible candidates.
+
+
+Now, um, or this can also end up in a way of visuals during that you say, okay, you start with the intermediate set of results and then if you figure out how to key, this is not available result. I want to degener a little bit deeper
+
+
+Yeah, maybe have a look at this parameter space analysis tools. There is a food book. He's green. Um this one. Learning the d3.js. I guess the library has it available as well. Okay, gives a reasonable overview with samples and respective outputs which gives you a head start with that direction.
+
+
+Um, i'm from that i would like to ask you or to have a look at from interactive visualization techniques. So yeah for example this kind of Um, Uh, folks. But also the age, there should be in the in the library. So for example, the interactive visual analysis. By Tominski and Schumann.
+
+
+This is a recorded infamous, starting a book where you can see. Um and getting inspired with ideas RV and called data. Yeah. Because this is what we will move. For example, you see You can figure out, okay. Hey, this could be usable for my problem on as well. And with that, you can create your ideas, your mockups.
+
+
+Um discuss them with with us and then we can lead down the problem further. So, In a way that we have them a candidate, which we want to go for in terms of implementation now. Okay, um, Also, helpful could be that book. Yeah. Introduction to Uh, more information theory to this focus organization.
+
+
+Also, that is of interest. Um this is more in terms of the outcome series data. A lot is very abstract data not necessary on the Which you are dealing with the also have a lot of different visual we have us, which you can explore. Read this, this book's completely but the issue if you inspirational, for example, i mean, like here the scatterplot matrices.
+
+
+Or if you're more interested, for example, in a set pipe, usualization techniques that here And this is just inspiring you. Yeah, so also, for example, that's very interesting, fundamentals, database organization, I would. Um, give you the advice to get this books. Just browse through them. Um, and figure out how your Uh, all your data, for example, in terms of metric, matrix can be visualized in terms of metrics for shortly scattered, probably trips will be the first candidate to explore about, maybe there's something that are wrong.
+
+
+And maybe there's a combination of techniques which could be of interest now. Without knowing these visual representations, you're going to have a hard time finding out all these all this reason that we Have a look at these. This books also in terms of e3, what is already implemented in there?
+
+
+Um, because scatter plot matrices, they have already in those who was able to get the products like this radio chart, so whatsoever, which is also basically a visual analysis tool on high dimensional data now. Okay, um,
+
+
+This possibly thought of, with Anya, And maybe think about some. Yeah. Application perfect techniques or Um, extension authority techniques in order to come up with. That's his address, you different candidate, which river that implemented your masterpieces. Okay. Okay, sure. Uses. Everything. Should go in. For example, the discussion of the matrix while you ended up in the metrics you propose, while you're superior against others, the machine learning techniques.
+
+
+And finally, the visualization, we have a nice Well-rounded image. For the complete thesis, the focus. However, should be on the visualization chapter because this is Um, s's where i can value most. Okay, so uh, what should be the approximately like a percentage in my thesis like the company work versus the visualization work like 2018 or like, As i said, some parts of the company work we can see, as part of the visualization pipeline.
+
+
+Yeah. So this is basically, All the pre-processing data requisition and Yeah. Um, beaker announcement for whatsoever going out. Okay? Now the second part is coming. Yeah. The Visualization, leveling this means How do you represent this data and find leader. Rendering these two parts are now missing. So consider them as 50.50.
+
+
+Yeah. Okay i'll just consider the understood 50 in the thesis. Yeah, i don't know how much this will be time wise. And in deficiences, as i said, Visualization. And this is the visual impactless in the rendering. Should be the largest part now. Okay, got it gutter. Okay, then That's pretty clear to me.
+
+
+Uh, Since we only have like five minutes left, i'll quickly go through whatever questions i had maybe. Uh so this tool i am planning to build, a will be a GUI based in python since so Indigent python, the interruptive plots with the visualizations are in bouquet, which is again in python, and i think d3gs can be used in with combination with Django because i have already used it once to plot something.
+
+
+Now this one is like really old visualization mock-up channel. I will definitely redo them because Are just added for reference. Uh, But yeah, so this is why i said you should have a focus on the sale my update by app because this Is you to go through these? Such as let me just build our a little bit about Power because i need to you already.
+
+
+Oh i did look at some people that you already sent. I don't know if the settled my or paper was in the in it though. Um, So you don't mind, people open it so that you have it and this is basically just Guiding through the different steps of such a design study up.
+
+
+Okay, asks, yeah, what you need to actually accomplisha? Do that now in in your slide with the different first? Visualization candidates. On overview is nice necessary, for example, a decent use necessary. If you can be on an abstract level data that you can be also on a special level, This is this needs to be sorted out in the beginning very concisely.
+
+
+Yeah yeah one of the research questions. You are attacking one of the tasks you want to solve. Um as soon as we have that, yeah. Always refer to that and argue why we selected, one specific visualization technique, And uh break orbit of another okay? Yeah yeah i remember this paper i definitely did have a look at it and i was already into many pitfalls that they mentioned if you stick to that people.
+
+
+I think this will be very helpful to all the project and this will also very very low speed very helpful for i think the fees because you can Refer to that. For example, he did. We are Or the implementation phase of all approaches. We use this and that tools.
+
+
+Yeah. Or the design phase we use Is on candidates. Now in Jesus, it won't be required that you. Are you? Which technique you prefer over others and why question? Okay. Because it is research, you have a distinct application area. You have Selected subset of visualization techniques, which you deem to be interesting and you evaluate those techniques of us Those are the deployment and basically, the evolution will be part of that now because we have to lay down Why these techniques are really superior.
+
+
+I also for example we have to set up a questionnaire with tasks. Yeah, the targeted users have to achieve. Now this can be people approach, this can be fellow students, can be people of micro board whatsoever, but we should have specific Studies, which we carry out. And I don't know, a number of let's say 10 questions, which they have to Uh, answer.
+
+
+And with us we get for example okay visualization analytechnic A is nice but it's Completely. Uh, Not understandable without any additional help and that's why it's useless. Yeah, this kind of things we should evaluate. Yeah. So, i This will be one chapter of Of the pieces as well. Be evaluation.
+
+
+Yeah. So It despite it's pretty hard to give you. Pages. Now, because you have to be metrics you have the machine learning techniques. Yeah, we need to be generated and this will be fed into some designs of visualization which we implement and then evaluate. So this will be the on Story.
+
+
+Begin behind your uses guarantee. The regulation will be some pages. Also, offline, the implementation, you will show your findings in terms of performance of to say. Um, these kind of things. Yeah, okay. Okay, i got it. Got it. Uh, starts note down already now. Um, which Uh, things were explored, all of them, how the benefits one of their caveats model that disadvantages.
+
+
+Again, write this down in a notebook because all this information goes into your pieces. Okay. Okay. Understood Uh yes well have a look at the books for some ideas. I'll talk have a meeting with Anya also and kind of formalize the whole Thing using that paper as well, like write down the formal edge requirements and stuff like that.
+
+
+And then, i think we can. That's how we should proceed it. Yeah. Okay. Okay.
+
+
+I think we're able to go for the thesis. Yeah. And Once we have the First candidates visualization, which We are satisfied with which do not yet have to be evaluated, then we can officially apply for your thesis. Now. Okay, okay. Earlier, i don't know how fast you are encoding.
+
+
+I'm going to start already now and we could run into trouble. Yeah. Understood. So um recording part, i mean, um, i built the whole implementation phase with the framework in mind. I modernized everything so that Most of it is reusable and i would say i'm faster coding. But let's say, after i submit the visualizations or How realistic is it to be done by the end of this year?
+
+
+Would you say it's like realisticon, of course? Okay, okay, Um, because i mean, it's called the design study, we will implement a lot of techniques. Some of these will not be usually how we're going to verify why they are not using them. Yeah, If now basically, you did decrease the print process and you did not do any research at the moment.
+
+
+Yeah. So and We cannot do that in two months. Okay, okay. Okay. So, they're still. And you have to set him now that if it's work at a posh, Um, this was Boschberg and not university. So, Uh basically it was work on the state of the art, but not not much going beyond that.
+
+
+Now, we have to go beyond and we will do that. With visualization. Okay, okay. Understood understood, i don't know asking you answering your question. I don't know how long you take. We will see Of my Um, Idea of his work is. Uh, once we have results where we say, okay, these are enough novel so that they can go into your masterpieces then we can say, We submitted.
+
+
+Okay, okay. Understood. Um, and then the time is running. The time is running. We have fixed headline. And we have to deliver Okay, okay. Yeah, just to get a general. I want to make sure that you are making to the end of the direct enough material. So that again, at the moment we don't have anything in terms of visualization.
+
+
+And to i understanding if you're really proficient in these three, if you're really proficient with your data, People work on. Um, but i think there's a lot of things you have to learn about visualization, which you don't get known, and this takes time and i don't know how much time you dedicate to your masterpieces and Weather.
+
+
+This will be a couple of hours or whether this will be 40 hours of plus. Yeah. Um, and this will be The variable. Towards your final guideline. Okay. Okay. I'm understood. Uh, yeah, apart from there. I don't have any questions right now. I mean, it's particular what i have to do now, so, But probably just get to it recommendation.
+
+
+He pushing now. Okay. It's in your interest to finish. Yeah. Um I personally did not make a difference for me if you're finished within the next three months or the next year. Um, it's just on you to define this this scope of time. Yeah, okay. I I have to say, okay, this is enough or it's not enough now.
+
+
+Okay. Okay, then perfect. Yeah defined and yeah, let's keep going. Okay, then Yeah, i'll just schedule the meeting with Anya and then maybe update you if anything. I have something to show. I'm also in hp 30 building. Okay. So once you finish your um your discussion with annual just pass by my office and we would recap okay um you give you get my goal or maybe some some additional hints
+
+
+By step refining your methods and yeah, Okay, then perfect. Okay. Yeah. Thanks for the meeting today. Yeah, thank you to bring this project to us, and yeah, yeah, perfect. Have a nice day. Okay. Yeah, thank you. Bye.

@@ -1,0 +1,457 @@
+﻿Hello. Hello. My chick.
+
+
+Hello. Hi. Hey, good afternoon. I hope it's going well. Yes, thank you. Okay, so I did work on the implementation part this time and this time, I'll quickly go through the recap of what we discussed last time and walk you through the implementation, I guess. And let's wait for Professor Hans left for any second.
+
+
+Yeah, yeah.
+
+
+I think it's Yeah, perfect. Hello Professor. Good afternoon. Hello. Hello sorry. All right. Yeah. No worries. Uh so yeah, as I was just saying uh for today uh the plan is that I walk you through the implementation part of the thesis and maybe I'll start with a quick uh two minute recap slides, which also has some updated research questions.
+
+
+My screen.
+
+
+Yeah, you can see the screen, right? Yep. Okay so last time we had I had proposed some options for the novel visual encodings. So out of these three we decided to go with this encoding. Now calling a cluster glyph which is basically a glyph that is assigned to a cluster in a dimensionality reduced space.
+
+
+For example, this is a PC reduced space and here we have different glyphs for all the Clusters so I'll walk you through the demo again but just for a recap. And the second novel visualization was the bar down chart It's just running but no attack. Hello. Oh, hello sorry.
+
+
+I didn't hear you. Can you hear me? Yeah, yeah, I do now. No. Um, I'm just asking whether my Chrome is doing things because just see you around here, you're interrupted. Me too. Uh, sorry I didn't understand what Maybe it gets better. If you turn off the cameras. Oh, okay.
+
+
+Is my video stopped or something? Uh, no. Okay. Uh, Maybe, is it clear? Now, I've turned off the camera. Let's give it a prayer. Uh, okay, okay, just let me know if it's not, I'll stop for a bit maybe. Hello. Hello. Okay. Is it also lagging for you? Anya?
+
+
+Yeah, it's good. Okay, okay, okay. Uh, just let me know if you want me to repeat something. I'll just repeat that. Uh, so I was saying that, uh, in the last meeting, I proposed a few different visual encodings and uh, out of the proposed option, we chose that we should move on forward with this one.
+
+
+So this is what I call a cluster glyph. So basically it's a glyph. That's assigned to a cluster. Which gives us more information about the Um, About the data set rather than just a scatter plot. And the second, uh, visual encoding that I proposed was the Barda chart which was basically Chart, a radar chart of clustering metrics for a data set.
+
+
+For example, different metrics like silhouette score DVS built-in calendar. A radar chart and because it is really hard to tell which which plot or which color has the most area, I included a bar chart, which gives the basically the area of this Area of this radar chart so that it's easy to say, okay, TC performs the best as it has the best uh, Best metrics Matrix score.
+
+
+Uh, so now, uh, Just a small motivation. So that We know that we are on the car track. So high dimensional data data sets are increasingly common, but they are very difficult to visualize for us humans, as we can only perceive 2D data better. Also, a challenge of feature relationships.
+
+
+So for example, when we reduce the dimensionality Of a data set. It loses all the context of what features were there in the data set, or which feature does this point have or things like that? And there exists. Many dimensional deduction methods, which each have their own pros and cons And there is, there is a need for like some kind of comparison method or evaluation of dimensionary reduction methods.
+
+
+So, for example, I uh, the work I did in Bosch was To select. Let's say you have a data set and you want to see if it's viable for machine learning training or not. So if you just do a dimensional deduction of it and see how well it is clustered.
+
+
+So for example, if we have cats and dogs and we see that they are clustered very well Correlation with the machine learning model accuracy, which is what I founded through my experiments. And here I have some updated research questions. Again, these are subject to change if you guys think so.
+
+
+But the main research question is that, uh, how can interactive visualization support, the comparative analysis and evaluation of dimension rate, deduction methods, and cluster characteristics, Not sure if I should include this part that is while maintaining a global context and local feature interpretability Uh, but yeah, this is the main use question and the sub research questions.
+
+
+I have come up with are, uh, how can we design a visual? Encodings, how can we design visual encodings that are that effectively communicate, cluster, characteristics characteristics, or feature relationships in reduced dimensional spaces. So usually reduce dimensional spaces. Destroyed information, but other than that, it doesn't provide much insight into the data set or the feature relationships of the data set.
+
+
+And how can we visualize the quality Matrix visual encodings? It's rather which visual encodings Can effectively communicate this cluster characteristics, right? Okay, interested in the design. We have interest in which designs are suitable. Okay, so I'll change that to which designs would be suitable for this from how we can design.
+
+
+And, How can we visualize quality metrics? So again, my work at Bosch was to come up with these clustering quality metrics, which would let us evaluate the feature space of a data set. So how can we visualize these kind of quality metrics across different demonstrate reduction techniques? And finally we have how can we compare different dimensionality reduction results?
+
+
+Just a basic feedback. What do you guys think about the research questions? Do you think they are fine or does any any changes except this one?
+
+
+Time for me. Okay, okay. Okay, so now I'll just start with the implementation demo that I have. Uh so this is the main screen of the visualization tool that uh we have built. So here You can either upload a data set or once you've uploaded the data set, it just comes here so we can just start from here and as you can see, I've tested it with different Dimensions, basically high dimensional data set.
+
+
+So let's take this air pollution data set. So this is the main screen of the visualization tool and here you can see the data set name and the two visual encodings that we have. And uh, just for a demo. Let's uh, Let's try to visualize this data. So here you can see which dimensionality reduction method you want to use.
+
+
+So PCAT C MDS or whatever. And the view mode is one thing that I've added, which is basically also shows you the density view. Not just a scatter plot, which is useful, and I'll demonstrate that also. And here you can change the number of clusters. So for example, in some data sets, we don't know how many clusters are present or if you want to kind of experiment with if, if you want three clusters, how would this plot?
+
+
+Look etcetera, the user can change it here or Auto detect F. So the glyphs can We last time decided to have around three to five different glyphs. Uh sorry features included in the glyph. So for example, uh here if we say visualize, it says to choose some features. So let's just choose random.
+
+
+And let's visualize the data. Uh, so this is a basic first view of the data uh, How do you do the outfit detection of the Clusters? The word detection? Yeah, the word detection. The auto detection of the number of clusters. Uh, so right now it is a work in progress.
+
+
+It kind of breaks the code right now but Yeah, I mean there is algorithm available for the order detection of the number of clusters, right? Yeah, so right now it kind of doesn't work but this week tell us what you're using here in this regard. Okay. So this feature honestly isn't complete yet so I can demonstrate you using this one.
+
+
+So yeah, I'm still working on this. But yeah, I think Right now. But there are definitely Auto detection. Um, flashing algorithms, right? I think k means doesn't give you. That three means you have to specify the number of clusters. Ah, can't really remember right now, but Yeah, I think there's a elbow method where uh I can't remember the name where it shows the you choose the elbow Point as the optimal amount of clusters.
+
+
+Um, but I'll make sure I clarify that to you next time. Uh, so yeah, let's let's have a look at the basic view first. So, for example here, this is a normal scatter plot. So here you can't really get any information about the features of the data set. So for example, this is a basic uh, Plot and I tried to follow the Schneider man's Mantra which is firstly, you have the overview.
+
+
+So here, I just showed them the full scatter plot which is a high level overview of the data. Second Mantra was that you allow some kind of zooming and filtering. So for example here we have zooming and filtering in terms of Selecting the number of selecting, which features are to be displayed which clusters number of clusters and Also, displaying the glyphs or hiding the glyphs and thirdly is the details from demand, which is basically, I implemented using tooltips.
+
+
+So, for example, here you can However, each point and you can see the actual connection to the real world data. So, Does that. And now let's have a look at how it looks with the glyphs. So here you can see that, there's basically five clusters that we have assigned.
+
+
+And you can see each each cluster has its own glyph assigned to it, and we have made it so that you can hide or show them at any time or even create a cluster hulls. See how this was useful to us or adds value to us. So, for example, here, Immediately just by looking at the glyphs, I can see that there's something going on in the red cluster that the PM 2.5 value is really high compared to others.
+
+
+So what I can do is I can just hover over it so that it shows us The actual value that was assigned to this bar. So for example, here we see it's 488 percent so let's try to uh, cross check. So Here. PM 2.5 is 169. 160 170, basically 100 plus.
+
+
+And if I want to compare it, let's say here. I see that the PM 2.5 value is really low. So, just to verify that I'll hover over some and as you can see, is less than 50. I guess 11, 12 14. So this is the first basic use that.
+
+
+It gives you Immediately the characteristics of the cluster. So I can assume that here in this cluster all the points have a really high PM 2.5 whereas here it has a negative 2.5. Yeah, so whenever the bars are going below the Below the Baseline, it indicates a negative value.
+
+
+At first, I was thinking of doing a green for a positive value and red for negative. But instead, I just chose to have a normal bar graphs without any kind of arrows just to make it keep it simple. Um, there's one more information available in the glyph. Uh that is the number of points included right now.
+
+
+So for example here you can see in this cluster, it's only 342 points, whereas in this cluster, there's around 2000 points, so Say that, okay. Only around 300 points, have a really high, abnormal PM 2.5 value. And I've also included another feature. What is that? So it is currently checking for all the points.
+
+
+What the value of that specific feature is so for example, here compared to the average of all the points, it was lower than that. So this is what the negative value would denote. So, for example, CEO is like really low compared to the average of all the points. And also, one more feature is that So, just to reduce Just to reduce the Clutter.
+
+
+Uh, I thought that once you zoom in after a point, the glyph should kind of disappear. So that you you are able to see the points beneath those beneath those gloves in addition to just hiding or showing them But this was just a feature that I thought of And one more thing, how this cluster glyph would help us is that since it has a density We can just switch to that.
+
+
+Not show the house, maybe so here. So here, it's also helpful for us. So, for example, let's say that. You see the red cluster here? Uh, show like really high values, which was kind of alarming at first. But then I, when I look at the density view, I can see that the most of the points were actually consisted here.
+
+
+So that most of the points usually have this kind of distribution of the features. So this is also kind of a advantage of using a density plot Uh, other than that I've also included a feature where uh let's switch back to scattered plot. If you want to, let's say compare two clusters.
+
+
+Now, I want to see what's going on in the blue cluster versus let's say this one. So when you click on a cluster, It shows it here. And if you click on another cluster, you can now English during the information of the complete cluster or not. Uh, sorry. Nathan in the graph.
+
+
+The green one. Yeah. Uh the green one. What um, what does this label show me? This one. Yeah. So, it tells you that the all the points in this cluster, What their feature values are like, real world. Feature values are in comparison with all the other points or all the other clusters.
+
+
+So, just by looking at this cluster, I can say that. Okay, compared to all these others, these features are low in this green specific cluster.
+
+
+That. I hope that's what's uh, that's what you asked. Uh,
+
+
+Um, yeah. Sorry, did you understand that? So, See, this individual parts are the features we selected. Of the bar, is the Um, Is the percent. Um, compared to the average of the individual features. Is correct. Yeah. Yeah, that's the. That was the idea that Compared to all the other points.
+
+
+Yeah. What? What basically what makes this cluster differently unclear to me in the current Vision representation? Yeah. You just create humility. Humidity. Can never be. And negative um and in this regarded the visualization is merely misleading. Yeah. So, what you encode here is a difference. Of a selected item.
+
+
+Which is select. I don't see the selected item. Um, in contrast to the um, Complete one. Or is the green cluster being Computed here in reference to all of the data points. Oh yeah, it's computed in reference to all of the other data points. So for example, let's take this value.
+
+
+So So this means that the average value of PM 2.5, in this cluster only the red cluster. Let's have a look at the actual values. So it says The PM 2.5 is 106. About 135 or 139, which is comparatively higher values, compared to other clusters. So let's look at this cluster.
+
+
+So now just by looking, I can tell okay, this cluster has PM 2.5 high but this should be lower. Let's now verify that. So now you can see PM 2.5 is under 150 47 67. I don't think that we can say it's higher than the other clusters but it's higher than the average of all.
+
+
+Yeah, yeah, exactly. Yeah. But which would mean it's higher than most of the all of the clusters has to be seen that the this Baseline is an average of all And so it's not the Baseline directly. Yeah, and this has to be accounted for the visual representation, I've found the gray lines is average.
+
+
+Um, then it becomes more clear. Yeah. And, um, somewhere. You should also indicate that we are dealing here with, uh, percent. Yeah. Okay. Okay. Um, the maximum value should not exceed, Unbelable. Yeah. So as for PM 2.5, this is just going way above the The annotation. Yeah. Or the yeah.
+
+
+Yeah. These labels, by the way. Uh, do I want these labels? This bar chart. Do we have a name for it? Uh, yeah. So I I called it like cluster glyph. So basically, it's a glyph assigned to this cluster, so it would give information about this cluster in comparison to the others.
+
+
+Okay. Is an individual, which is mapped to a specific data point. Yeah. So this is not a gif. Um, what is it is is some yeah. Could be a magic language, and it could also be an annotation to Uh, clustered data, yeah. So, we have To use correct terminology email when the when we are discussing.
+
+
+So I would call it an annotation with the, with the cluster. Yeah. So Intel How do you do the placement? Of The annotation. So these, where do you put the anchor? So these are in the centroid of this cluster. I just pinned it to the center so that it It won't move from.
+
+
+Ascended to the center of the cluster, basically centroid. Yeah. And I think like you said, I will change the name. So the red one is not in the center. Uh, the centroid.
+
+
+So, I don't know the exact centroid of this will be, but yeah, I had problems. The, in the, in the Center of gravity of all the points or is it in the center of the red marked area. This is something different. Okay, I had some problems where if I move this, uh, Annotations were kind of moving in Parallax.
+
+
+So I kind of fixed it like this, but So you think it's best if I show it exactly in Center or
+
+
+I mean, it depends. It depends what we, what you want to to visualize now, you are Uh, like Yeah. Computing these clusters, by, in a way that you connect the
+
+
+Points, right? Um, so you have an indication of this cluster in a line, which is a very strong indication. Yeah. In addition you have this area label, which is this transparent region. So if I were to, um, yeah, to place this label, I would place it in the center of gravity of the region.
+
+
+This encode it visually encoded now yeah otherwise you would have to differently encoded and fade out the region um towards the more sparsely covered areas. Okay. So work on releasing the position of these mode to the center of gravity of the cluster I think or to the sparser area then One more problem, like you said, like, You observed, Having is.
+
+
+Like the Clusters. Yeah uh circumference which you are blocking is basically you just connect data points which are available. How do you do it?
+
+
+I don't know the exact calculations around your cluster. So I think we are taking the, like, the farthest away points from the centroid and just connecting them.
+
+
+Yeah, so beyond this point. So for example, uh, Beyond this point, there is no other point. So yeah, that's considered as the border of Yeah, for example, this executive miles is currently at. Yeah. Um, Why do you draw a straight line at most point and not, uh, draw a line through the next How do you improve this cluster?
+
+
+I mean, good question because I kind of had In creating the algorithm. So I did use gbd to create the algorithm. And I didn't exactly investigate which exact points are being. Selected like that. But yeah, I just generally looked at okay, you are rendering the line. Um, or whether you let the cluster fade out.
+
+
+Yeah. With some transparency. This has a meaning. Yeah, also the placement of the Uh, off the annotation. He says meaning. Yeah.
+
+
+How do you think I should tackle? I mean, if I I want to to design such a visualization where I'm like facing those clusters. Yeah then I would expect, for example, in the transition region between red and blue are rather sharp order. Off the area. Encoding. So basically I would work here with transparencies.
+
+
+Yeah. As we actually don't know where the cluster border is. Yeah, this is just any arbitrary linking of points. Um, and does not really indicate what, uh, what we are after, right. Uh, so I mean, especially when you are going to the upper and the other where the points are getting more sparse, this is not, this is currently not reflected in this.
+
+
+Red region or light red region. Yeah. Uh, what do you mean like, for example? Is this a wrong point to have a cluster Hull? This is not a wrong point, but actually, um, to just to render this class, like cluster, I would work here with, um, with a representation of the color.
+
+
+Yeah. So for example, where I have a lot of points, Uh, similarly as in a, in a heat map. So to see I have a lot. Of Allah. So for example you have a solid right in towards the outer edge. It edges, it fades out. Okay, okay uh I see so add some like um, transparency to this hybrid fades, where there's less data points.
+
+
+That would mean. We cannot talk about your uh, yeah, because we are connecting like a set of points. Um, Some certain Um, Arrangements. Uh, especially when you go through close Five Points which are not connected then in the region. Um, it's unclear how this is defined. Yeah. Okay, okay.
+
+
+And to me, it does not make too much sense. More like a solid line here around it. Yeah. Because And some uh some um yeah I'm kind of fussy border, isn't it? Okay. I'm not sure how to address the more objects I have in the proximity. Yeah. Um, but we can never see that at a specific point.
+
+
+We do have to, sort of border doing so, for example, for the right cluster, I mean, Yes, for sure. We can just draw the border around the objects we have and actually The red cluster could go even beyond the indicated line. And this is simply not reflected in the data, we have for sharp transition here and we assume with this line that on the cluster ends, especially here in this time, begin problem.
+
+
+Uh, but if we connect, Representation, just for the clusters. Representation for the cloud says, yes. Yeah, it's similar to this density representation. We saw earlier just for the Clusters. Do you mean something similar? Thanks to representation. Help me, uh, what Aditya showed, I think, uh, in contrast to those how that's the density view.
+
+
+And I think this density thing, So this for the Clusters, so that the density, where the red cluster, where the most points are, is there the reddest and then it's fading out the less points there are. Yeah, exactly. Okay. Okay, I see, but one thing I noticed with this one, is that can you go back to the other representation?
+
+
+Yeah. Yeah.
+
+
+And, but what? What I doubt is that this representation makes any sense at all. So what do these lines say is uh, is the cluster really that big. Again, uh, We just connected the outermost points in the cluster, right? So all the points that fall inside would be uh belonging to the cluster but if we let's say plotted it from here we would be excluding these two points which might have some relevant info, right?
+
+
+Increase the number of clusters, these might get clustered as Like, for example here, if we do a density view, what I found was kind of weird in this. Is that here? There's no representation of the points here. Someone that just seeing this graph, might think that it overall Global shape looks like this, but we actually have some points here as well, right?
+
+
+Um not sure how to tackle this, maybe this density um of the different classes. Make much more sense. Okay. Okay. Maybe I should take just eliminate the cluster hulls in, in together. You can assign each individual element a cluster. This is straightforward, you can do that. Yeah, this is already done here.
+
+
+So for example, this is in this pass region at the top, we don't have any data. So why should there be the cluster? Because these points were assigned to this cluster, right? That means that these points like every point should have one cluster. So This would be assigned to the red cluster and the way to see that, and this is how I interpreted the way to see that is To see, you know, which points are exactly in which that cluster.
+
+
+Yeah, but you assuming that there is A well-Defined region in this in the state asset. Yeah. Which is corresponding. Into the cluster. Yeah. And what I'm saying is we cannot Define a region. Um, by the points only. Yeah, because we are simply lacking the data. What we can give is a density map.
+
+
+Yeah you can say okay here we have a lot of data here. We don't have uh too much data. Yeah. Okay. Which your density map is giving. Yeah. Growing here. A line does not make too much sense for me. Okay, okay. Got it. So, maybe I just removed the hull.
+
+
+One, like problem with density is that here? Without any glyphs or anything, I'll just see the density of the whole data set, but I can't exactly see. Okay, I have selected five clusters, but where are the five clusters, you know? That's also kind of a problem with. Yeah, I mean the density block.
+
+
+You have to do. Trust the data. Not only complete. Okay. Okay, uh, so maybe different colors for different and hold it and I don't see this uh, this glass Okay, okay.
+
+
+And also, I was separate of basically the granularity of this density. Map is rather coarse at the moment. Uh yeah, maybe Yeah, if I assign each cluster a color, maybe I'll be able to make it more smoother. I think. Hmm. Okay, so this was like the basic idea of the Cluster Leaf again, I'll change the name to not cluster glyph but to Cluster.
+
+
+Annotation may be. And, uh, so yeah, one more comparison aspect here would be that, uh, if you want to compare two different clusters, what you could easily do is just click it. And And see compare like here side by side. It would be easier to Kind of see if it's leveled or not, if it's more or higher.
+
+
+But yeah, one more problem with this. I found out was that how would I tackle this kind of thing where one value is like really high. Maybe if I did, I Part of having this enclosing the whole bars but then again, that would mean each cluster kind of looks different each Annotation looks different.
+
+
+So that's also Something I couldn't figure out. So, for example, here in the proposal This wasn't apparent. I just thought this could work, but there's no contrast between the The annotation and the cluster itself. So I added a white kind of a square that kind of works. But yeah, I think There's some trade-off I think here or do you think there's a better way to um, for the visibility of these?
+
+
+Yeah, I mean you have the issues that for the density plot. You will have the different colors. Yeah. Through these labels. Um, or these annotations. Um, they already have like uh as a as the the frame already the color of the respective class, right? Um, so And also the powers.
+
+
+Yeah. Um I think for to be fine. What I'm still missing is the details visualization step. So basically When I? To have often individual object in terms of humidity, in terms of zero radius, pn10 values whatsoever. That we can also explore the individual items. So, What what does what what does that mean?
+
+
+Exactly. I'm sorry, I'm kind of confused here. As we did before, when you switch back to the previous With the Call it. You could select one element. However you get the label for each element to see that in in contrast. Yeah, we have the problem that we have a different data values here.
+
+
+Yeah, for the humidity real values, not percent values. And these are then no more comparable in the way. Yeah. So yeah, that's why I I was I was struggling with the storyline a little bit. Yeah. So um, now you told me, okay, you have here the gray line as an average, everything else
+
+
+Rendering as percent values, how people can? The individual item with this information. Hmm, yeah, so I I think there was no plan that I had that I would Kind of correlate. The initial my idea was that okay? Just seeing clusters is one thing but I want to also know why that cluster?
+
+
+Uh represents like, what? Exactly are the attributes of this cluster. So for example, Without any glyphs I can, I can't really deduce anything from the scatter plot, because after damage reduction, we lose a lot of context. So my idea was okay, let's see what makes this cluster special, so that's why I thought, okay?
+
+
+Maybe we add a kind of annotation to this cluster where I could say, okay, this cluster, what's the specialty? It has a high pm 2.5 value which could help a domain expert, you know. To the data set or something like this, so I can see here. Okay. Most of the items.
+
+
+Have this kind of a value compared to the others, or if there. Basically, the characteristics of the cluster, I wanted to kind of display to the user as it was not apparent just by looking at a scatter plot, right? Wasn't the overall goal to compare different clusters as The outcomes of different an introduction techniques.
+
+
+So that we say For example, there are two red, clusters clusters both produced by PSNA and MDS. And we want to see the difference or so something, wasn't this, the main goal? Of your work. And therefore, there were
+
+
+Those statistics of those clusters and then compare the different clusters. Yeah, that makes more sense. Yeah. But then I don't need to need the individually because this is kind of confusing. Yeah. Okay, so I I thought of the more I wanted to bring more of the comparative aspect in the bar dot shot and Like the clustering Matrix.
+
+
+I didn't think of like the These annotations would also compare different reduction techniques. So what you are saying is that let's say I should compare a red cluster in Disney versus a red cluster in PCA. That's correct, right? For example. Yeah. Okay. Okay. So I'm now I'm thinking how do I link that tattoo?
+
+
+Sorry. No, I'm just thinking how do I link? Uh these two for example is really really bad. It's really hard to understand you after all. Yeah. So don't you have a better internet connection somewhere? Because I mean we're losing a lot of details here. Uh, I mean, I for me, for me, I can hear you and Anya, uh, like really clear, uh, really clearly about your voices, sometimes breaking.
+
+
+So I'm not sure if it's my connection or yours. I'm not sure either. Oh is my voice breaking for you as well? Anya maybe to come back. What I meant is that we can Sorry. Oh no. I said is my voice also breaking for you so that we see uh, Two reason.
+
+
+Uh yes. I also just hear yours. Barely Hello. Let me let me try switching my connection. Maybe real quick. Really sorry about that. I I wasn't aware that. My voice is breaking.
+
+
+Uh, can you hear me? Hello.
+
+
+Hello, hello, hello, yes. I can hear you very well. Uh, can you hear me? Uh, yeah, sorry. Can you hear me now? No, right. And yeah let's let's give it a try. Okay, let me just switch one more time.
+
+
+Hello, hello. Oh yeah, I changed the connection. I'm so sorry. I wasn't Aware that my voice was breaking. Is it better now? I have switched the connection. Now, Uh, until now it's better, okay? Okay, so sorry about that. Uh, Oh yeah, sorry. Uh What I meant is that we can see two results of different damage reduction techniques and then I want to compare the clustering outcome.
+
+
+And, Maybe somehow I can do this. And that would be the goal to visualize the different features of the cluster. So you can compare if the after if the cluster outcomes are Uh, Similar or something. So and then you can say the clustering is robust or not. When similar points are clustered in both reduction techniques in a similar way.
+
+
+That would be, I think the overall goal. And these annotations are, I think a first step to easily grasp if Clusters have similar features. So if one feature is very high in one, clustering, and also in the other, do you know what I mean? Yeah. In this case we would also need the average in this level.
+
+
+Yeah. Um, because then you have the individual item, um, which is which is nice. You have these labels for the clusters, but what what would be required is the individual item how it compares to all uh, points and then you have the stance from the different clusters Which gives you another level of detail.
+
+
+Yeah. And but uh, again, uh, one more thing that I So when we are talking about comparing different, annotations from different production techniques, since the annotations are based on the real data, right? It would be same for all the techniques. Yeah, right. Therefore you can compare them. Uh, no.
+
+
+I mean, for example, uh, here now the red cluster again has the same uh, Uh, what do you say? Same characteristics in TC as it does in PCA because these characteristics are based on the real world data, right? So we can't say, we can compare to because right now you see, uh, this is Disney, but if I go in TCA, it would still have
+
+
+Yeah, you see it still has the same uh Same values. Yep, the That should only be possible if the same. Uh, features are all clustered together. And when we want, when we compare the two dementia reduction techniques, the positioning of the clustering cannot be the same because they're in different spaces.
+
+
+Yeah, the position isn't same. I'm seeing the yeah, but the annotations, you can compare. Therefore, these annotations are good. For a comparison. Oh, no, I'm saying that the annotations would remain the same across MD MDS across. PCA in Disney, the annotations would remain same. The positioning would change. Sure.
+
+
+I don't think that the annotations will definitely stay the same because if the clustering is a little bit different at other points, Are. Take, uh, taking to the other clusters. And the statistics should change. Therefore only, if really all points are always, Uh clustered in the same cluster. Then these annotations are the same, otherwise they should vary a little bit.
+
+
+Depending on the clustering. No, it definitely changes the um the the clustered elements and therefore if this is really computed, as you said, with the center of gravity of the different points, And then for sure, it will also change the positioning. Yeah. However, what also is not not yet.
+
+
+Clear to me? What we, what we can compare now is basically the characteristics of this individual clustering with the Baseline. Which is, uh, the um, yeah. Overall number of elements, which we have Yet compare the different. Clusterings, how we, how will we do that? Uh so to compare the different uh, clusterings made by different dimensional deduction methods.
+
+
+I was proposing. The bar dot chart. So in here I didn't have the I wasn't really planning to kind of Compared to annotations across different. Clustering technique, a different dimensional reduction techniques because what I'm trying to say is that these, this annotation is purely. Calculated on the original feature set.
+
+
+So this is a dimensional deductions reduced set rate. So even if I do, Dimensional reduction method. The positioning of the points will change the Uh, The annotation will be positioned somewhere else as we can see here if we do for Disney. But what I'm saying is that this exact values of the bar charts will remain the same because they are, they are being taken from the original data set.
+
+
+Duh, but just for from this cluster, the these are the original data but just of the points of the cluster, So therefore, it will change if the Clusters are not exactly the same.
+
+
+Yeah.
+
+
+So maybe there's some implementation error here. Because to me, even in my mind, I
+
+
+I think that would be really, uh, If all three-time introduction methods, always have exactly the same clusters with exactly the same points in it. Then there will be an error in it. I think because I don't think that this is possible. Yeah, I I get what you mean. Now I think this is a big mistake here.
+
+
+Hmm. Okay, so if we want to, if we want the annotation once more, can you go back to the to the research questions? Um yeah. Whether did you have that? Yeah, so we want to compare and evaluate dimensionality reduction methods. Where do I see this comparison? Uh, so that was in the second bada chart where you see Three different dimensional deduction methods which each.
+
+
+So for example, Disney is orange and orange. For orange. I have Computed, four different clustering metrics. So that silhouette score callings TV's. Bolden done index. Disney. I have calculated addition plotted it on a radar shot and I've done the same for PC and MDS. So, just by looking at this chart, I can see that TC clustering.
+
+
+Quality is great. So I can say that demonstrate reduction method Disney is better than the other dimensional reduction methods, hence according to this quality metric. But you cannot, you do not get any information about the clustering themselves. That's just information. You get from this Matrix. Metrics. Tell us about the individual data items and not to the to the generated.
+
+
+Clusterings. Yeah. That one. So that's a real. That's the I think the highest overview you can give the user. Yeah. So this is as an overview. What is the? Yeah, based on these metrics. Yeah. What is the best technique? Seems to be MDS but this may not be always the case.
+
+
+Sorry. No, no, from this. The best technique would be Disney since it covers the most areas, that means it's scored. Best on all the metrics. That means the Clusters were really separate, you know. So, that's why we would say, TC did the best job at separating these. Uh, Irregardless of that.
+
+
+Um, you may end up in a situation that you have like, uh, controversy results. Yeah. And one one index is better than the other one. Yeah. And this might be, um, yeah. The index which is suitable to your problem. Yeah. And typically module 2 is into a visual exploration of the underlying data and see beyond which metric, fits your data best.
+
+
+Yeah. This course they are good for giving an all of you. Yeah but not always in overview is the best way of characterizing and characterizing the data A data set. Yeah.
+
+
+So I'll just quickly, like, tell you what my thinking was so that maybe you can point out where I am wrong because I really want to kind of see what I can improve here, you know. So basic idea was To compare clustering metrics right to compare dimensional reduction methods.
+
+
+So how do we do that? We just see clustering metrics which clustering metric perform better. So this is not any index. This is just the area covered by this. Trader chart. That would mean, which method has the best score would have the greatest area, right? And the greatest area.
+
+
+Uh, the the highest score. So these questioning metrics refer to the bet better separation of clusters. These metrics are good when the Clusters are. Quite tightly knit together, their intercluster distance is Higher. So that would mean, it is easier for uh machine learning algorithm to kind of separate those data points, right?
+
+
+So yeah, I would say this is a good chart and I would leave it as it is and it gives you an overview. But let's say you just want to compare PSN, PSA and MDS then. They are very, very similar. So you need a visualization to dig deeper into the result of the clustering and therefore, this is the overview and then yes, the next step is then with your annotations to compare the different clustering outcomes.
+
+
+That would be the workflow. Okay. Okay. So we require them with each other. Yeah. Okay. So uh Should first show them the the bada chart and then Show the cluster annotation. Would that be correct? Answering. Okay. Okay, got it. Got it. Uh, okay. Now let's look at the bada chart.
+
+
+And again, I'm so sorry, but I'm still kind of confused of what I should do here now, you know, so this I'll do Kind of look at the code again. And this I agree with you that these shouldn't be same. But I still think. You know, as disgusting, um, for me just the density makes sense.
+
+
+Yeah, because this uh, describes the data best. Um, the circumference which you are Doesn't attempt to make too much sense to me. Yeah. Because this is, this can be more or less arbitrarily set, right? So, density plot. Resembling the coloring of the different classes are not just the overall data, but the different classes.
+
+
+Is what I would expected. What would, what I would expect here. Yeah, okay, okay, then we have the annotations. Yeah. Um, which have to be, uh, extended and made make, uh, made more clear. So that they are understandable. Because average even for us here, which we, uh, should be Happening.
+
+
+It's hard to understand because only by hovering all with the different bars, you get a percent value. And this indicates that this must be in some relation to yeah. Something, which is not yet obvious, and it should become obvious immediately. Yeah. So what is what is the gray line?
+
+
+Yeah. Yeah, I would expect here some annotation saying okay, this is average EBT or whatever. And some annotation with, uh, with percent here. Yeah, but I would also expect is, um, as I said instead of the solid Green area. I would expect here like this. Density visualization. To get immediately.
+
+
+A feeling where you have more data points where you have less data points. Yeah, because we don't, we don't yet see here in this kind of visualization. If we have maybe at the center 100 000 elements which are exactly on the same or exactly blocked over each other. Yeah.
+
+
+And this makes a difference. Yeah. You would immediately see that in the density Cloud. Yeah. Okay. Okay. And but also would expect in such a detailed visualization is that I can select at least two different clustering techniques, which can simply compare with each other. Yeah, And then it becomes tricky, because then the number of clusters may not be constant, may be constant.
+
+
+Yeah, we may have two green classes to compare against each other. How do we do that? Yeah, because it's, uh, Um, but we should work on strategies to do so that we Can tell in that story. Um, for solving that kind of problem, right? And one way into, um, just show that Is you have to have the second class, the second green class, maybe also, Um, plotted in the, in the bar chart, for example.
+
+
+Yeah, I understand not animated bar chart. Yeah. But yeah, these will be the issues which we have to deal with. Okay, okay, got it. So, uh, firstly, I'll fix the density. I'll show represent density in different colors. I'll maybe add annotations here, like average, and this bar is zero.
+
+
+Also, maybe. For the different techniques foreign the average the average of all? Yeah, yeah, sorry average of all the points and I'll also uh I'm thinking of adding like a side by side view for comparing. Reduction methods then would that be fine at least side by side. Yeah we discussed we can go also for juxtaposition.
+
+
+We can also go for an explicit encoding. We need to check and explore which kind of visualization makes sense here. Yeah. Uh, okay. Okay. Got it. Uh so Let me. Maybe show you. A simpler data set and show you what a badass chart could look like. Uh, so this was the idea for the, uh, Which kind of tells you, which cluster, which dimensional deduction method, this is showing exactly what it means.
+
+
+Yeah. For example. Done index. Yeah. Types easily looking better for all the other values that don't index is inferior or the result of the time indexes here in Korea, but this could be exactly what I need in my application. Yeah, so how do I progress from here? So the overview is simply not enough.
+
+
+We have to explain to go into more detail.
+
+
+So again, thinking Could we do that? Yeah, we start with the bargo charts, giving an overview of the clustering techniques and then we go for the cluster chart. To explore the different. Clustering techniques in more detail. Okay. Okay, got it. So I'll start with the bada chart first and have that as a workflow, I'll Implement all the things that we discussed right now.
+
+
+Oh yeah. Yeah and I think this, I also added like a dragon functionality, but I think it's of, um, I mean, it kind of Isn't of any use right now. So for example, oops, Yeah, it is helpful. Um, but um yeah, I mean typically to get an impression It's not too important which is on top of which.
+
+
+Yeah, exactly because everything is already transparent. Uh, okay, so I think I'll remove that. But yeah, and apart from me. Yes it is because so it's nice and if you have more than three then you can pick those. What's interesting? You most and displayed on top of his other.
+
+
+So I don't think you have to remove it. It's a nice feature. Okay. Okay. Yeah. It's not enough. That the detailed visualization is not obsolete because of these Okay. Okay, got it. Got it. Uh, so I focus on this, doing these changes for the next name. Any any anything else that I should add here?
+
+
+Not from my size. I think that's already quite some work so I would just go for it and then Discuss. Recording to the.
+
+
+Uh, hello. Yeah, again, apologies for that. I didn't realize the meeting had ended. And I think for the next time we better use Skype um okay okay because there you have unlimited uh meetings Um, yeah. Um, I I All now I think we are so far. Clear I have to answer that one.
+
+
+Yeah, okay. Sure sure. Yeah, thank you so much sir. Bye.

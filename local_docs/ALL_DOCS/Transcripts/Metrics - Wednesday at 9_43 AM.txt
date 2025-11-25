@@ -1,0 +1,256 @@
+﻿Redefined percentage probably from the images. So this was what i thought, what makes sense, because, yeah, if you put all blurry, ones in the training set, it doesn't make sense. So that's, that's true. But, It could be done automatically because If not. It's user. It's it depends on the use of what he's doing and that is what we didn't want.
+
+
+Yes.
+
+
+I think this should be a function of the data gateway. That is done automatically and in which way, i think both you described are Possible way. So, but Oh yeah. One of them should be integrated.
+
+
+Um, Is when what's your current estimate? When could we have these, like interactive plots where we see which images and which part and or was detected as an outlier? So i try here the call. Uh yes, i'm here. Yeah, so But we have. So that's why we have a meeting.
+
+
+Also after this meeting with Timo, we would like go through our mockups and UIs to really say, what do you will interact and whatnot and then, we have to build it. So it could be anything between what RJ said more. Because the team we have to wrap up. What do you need as minimal actions?
+
+
+Right, so we have a proposal And we have different technologies to render it and then other please, you can comment on how long it would take in the middle of fashion. Okay.
+
+
+Yeah. Okay. I want to say now, let's let's do the requirement engine in search with teamwork first and then we confuse the number. Yeah, i think that would make sense out because like, we had a brief discussion or something yesterday, and we have some idea on how how things we want to do it but some open questions to it.
+
+
+Um, i think after today's discretionary tomorrow, we can come up with her sorry number for that day. Okay, so, but you already had the expectation of sabrina for new skills. Okay, perfect. Yeah. Because i think probably i have another look on the, on the On this part, shouldn't Uh, Yeah.
+
+
+Um, Be a better decision for. For subrina because we've deepen the technology. But i can have a look at the Uh, UI like a User. I think because those views are necessary on the UI. Yeah, so basically we have the c35 from a red so it contains also information.
+
+
+But the question is, especially when do you want to see the labels of the clusters? And when the NOK labels, well, do we want to see the together or do we want to filter them out? According to test validation train set. So all those implications we have to implement it or an elements and if you say you don't need it we will not do it now.
+
+
+Okay? Yeah i can have a look afterwards then. Okay, so but then the the As i understand sabrina, right? We also would be able to work on the Not UI interface. To to make the test. But are these already available dysfunction or Um so the back end function, which computes the things that we described so far like we detect outliers, we put all of them into the test.
+
+
+Set this exists. Yes. And are you able to to do the tests with this? The standard stand off the technology, or I mean so able in the sense of it would be it's feasible. Yes but of course it's a bit more work because also for us it's nicer to head to have this visualization already to see which ones other outliers for example.
+
+
+So That's why. I mean we definitely will do some evaluations at least on this. I think it's like four data sets we shared or so. In this project Um, but it would save us time if we could somehow use the user interface already, So that's why i'm a bit hesitant but maybe which is wait after this next meeting how long it or how long the estimate change it will take out to be at the interface.
+
+
+Okay if there's any chance we Already have it like end of november we could still say okay and then we do our evaluation in december maybe. Yeah, we could array on the back end side, if you make the splits, run it through the auto modeling and see the results, right?
+
+
+Yes. There, we have to discuss maybe a bit, how we would. So because our result files, also contain the paths to the images so we would have to, i don't know, adapt probably a bit. Yeah, right. Correct me. It's a little point. If you make the mock test that you say we build a UI, it takes six weeks or so.
+
+
+Right? And then we could take the results from the CSV file from either fix and then That we could directly prepare and run through the auto modeling to see how the results are according to the test set. And i understand the point if you have 20 outliers or so.
+
+
+The outliers you need to tasty plot to see where they belong to. That is what you mentioned, right? Yes. And also, for us, it's this visual impression which immediately tells me, if the outlier detection, like somehow makes sense, or if something is wrong, and we have to tune more, so that's easier to get from interface, okay?
+
+
+Making aesthetic. A lot of few. Is also a lot of effort or acid doable from your side as an intermediate step. So we will work on the UI. That is not the point. It's just like in the meantime is it low or high effort to generate like a single image plot?
+
+
+No, that's okay. I just takes a bit of time to do it, but yeah. At the time or or effort. Boats. Okay, because so obviously running the pipeline and only writing the CSV file as faster. And definitely for large data sets, it's much faster than actually doing the plot.
+
+
+And additionally. So in the ui, there is the super nice feature that you click on a point in your point plot and then you see the image, right? Oh yeah instead and that is statically. Like it's basically impossible. So we would have to create folders and put the images into the folders to be able to inspect them, but then we still have to manually, click through them and we don't see which point exactly it was no.
+
+
+Yeah, so if you have so the point cloud will just see how good the clustering is working. In terms of two-dimensional plotting. So, if the cluster could separate it or not, if you highlight the outlayers, it would just see, is there any outliers? But you could not if you have 50 outlayer say, which of the 50 images that we now pull out are the 50 points right there, that will be missing but the class ring already would show like an indication.
+
+
+Of the separation, right? So even the justice Yes. So till do you know when, when the Presentation meeting for the stratic project of this year's are I did not plan so far that the open task for me. That's a so-called pit stop for the COC. Yeah. And you're right.
+
+
+I should definitely do this because we're already in october.
+
+
+But do you think it does know them? No, no, no, no. I have to do it this year. Yeah. Okay. So i would guess a bit of november. Okay. Oh yeah. Then mid of november we we're not able to show the final Uh, ui i think but Yeah, at least Kind of screenshots and Um, Probably do the final.
+
+
+Live demonstration. Then beginning of next year, i think or? And yeah, because everybody knows in December it's Kind of crazy. Normally. So i think the final presentation should be in general. Generally. Um, and on middle of november, Doing some. Um, screenshots are stuff like this and Showing the final final date of the life demonstration when we can do a live demo or stuff like this.
+
+
+Um, this is i think the timeline we should focus on So, And then, i think you have to To decide what makes sense to wait. Before the, for the UI and do down the test. Because the final results we definitely should have it at beginning of next year. Because i think it's made of november is not realistic to We have final results of I mean, so there are two things.
+
+
+One of the back end part that i would love to answer. And the fondant part, i think i drive. When we later have this meeting for the request engineering, then we would know what we can push into next year. Or what is the middle feature set? We need to show something, right?
+
+
+The future does not needed. We can still develop the next year anyway, but then we focus on the minimal, one to show a good end, to end use the entire. Okay, that would be cool. Yeah. And we tried out already rendering, so that's why i meaning I told the teams before we build our rendering system for 1 million images, which end up anyway in the dense cloud where you don't can click anything anymore.
+
+
+Let's talk his table first. Yeah. Okay. Then i think it makes sense that we make the meeting. At 11 and Verify the points. And With this information, we can Inform you subrina and then you must decide if it makes sense to wait on. On the ui or do it.
+
+
+And the second manually the test. Yes, exactly. Just just to verify. What those three interesting things you would like to see more, so please correct, me wrong. So one thing was Interesting to see if the data clusters nicely. Yeah. Then the outlayers are detected. Then you want to see if you go on an outlayer, what is image of the out there?
+
+
+So you know, for me to my expertise are the SS oil film, it makes sense or not, And then i'm you know what you mentioned, once you have now the test set defined you train the model and you see the model is working and the test set. Is meaningful.
+
+
+And this meaningful could also mean, the performance is not good because the test second contains outlayer that are very hard to train, right? So, There is a last part, i'm not sure. What, if we expectation? To see how good the model is working. Because the model, let's say it's just an average model.
+
+
+But how then you look back and say the test set is good or not good. And i think that the model is working, you wasn't the expert expectation to see into the application where No. But what i said, and i think that's what's been down and mentions is that we would still like to try it, because i'm wondering if the training set is somehow licking images, because we detect too many outliers and then they are all in the test set.
+
+
+Yeah, and then obviously it's a training set is too small. Your model will actually be worse than if we somehow split some of the outliers. Yeah, but this is thing. What the data, gateway, as you said before, f2 ensure that the patent is not using all outliers. If there are more than probably one or two, three probably in the class.
+
+
+So then it shouldn't put all in the test set and what What i think what makes sense to be shown to the user is in the cloud. Uh, in the in the disney plot. The, the picked images for the test set. So i think this is also very easy to visualize.
+
+
+Um for the user, okay, make them bright green or whatever. And you see, okay? They are spread it all over my data distribution and Also okay to outliers or some of them are picked, so i think it's also quite easy to see for the user. Okay. The picked out images.
+
+
+Represent the data set, Okay. That was also one of the features we want to ask you if we should have a few where you say, show me the final test set that is the green and everything else is great. But the classes are still there that you would see how it spreads across the clusters.
+
+
+Yeah, i think it makes sense just to to see overall there because the test set should be a Output over all clusters. So, Yeah. And and since then, so, okay then answers my last question so that is would be where you say you are happy to see that you have a good test set and then Like, like i mentioned to run the model would be like more like a bonus, but that would be the end of the flow workflow from data gateway.
+
+
+When you have this test set and say, now i start my AI work, is that, that is a possible. If you go into a cognize, how can or automoting that is might not work. Okay. Then you might have to collect more training data. Yeah. What works. And then you say, okay looks good, but that will be the next workflow already.
+
+
+Yeah, so the from the data gateway i i think the end is to see which pictures are picked out for the test set and get a output, the segmented folders. Afterwards is. Future work, or Nice to have, but Yeah. I'll try, i'm writing it down already for you. Um, later.
+
+
+Okay then actually maybe i have one more topic which is the invention report. I sent this email on Monday i think i had the time to write it down. Um Did you guys have a look? And the more important thing is actually organizational. So, i have to put the names and then also the project and at least for us, it's one of the KPIs, which is counted but i assume also at least for swim Do you have a project number for me?
+
+
+Or so if you want to be included or who should be named as authors? Point. Wasn't only, i am on the Email one seconds. I think so. Yes. So i send it to Timo to traumas. Uh, right. I will Lock. I will add a sky and young on it.
+
+
+I think. Then. They will decide, okay. Um, what? So i can give you a project number. That is not the problem. But i think, I will forward to young pascal. So in our back end, i think click the new mainly worked on it from data science for a few.
+
+
+Okay. Okay. Thanks. Roselle, reminder. Of, i didn't have a time to have a look on it, but i will do it today. Probably. Okay, great. So it's like in cr, it's a relatively standard process that we just do to start a put possible pattern and it's so called inventional report and some of it is just like you will see, it's a default form where it's just Check some boxes.
+
+
+But then in the end there's also a bit of text describing what the system can do and how it differs from the state of the art. So yeah. There, if you have a look at any comments, Don't be happy about it. Okay, i think normally i will say, okay, everyone was involved.
+
+
+In the regular meetings or the normal. World. Like, Better. Massage me. You send and, you know, Who's doing the work on your side? As well, should be named there because i always find find it fair. If If the person who really do the work also are involved into something like this.
+
+
+And i think it doesn't. Yeah. It's it's no problem. If there's then some Presence into Where this document, because Now. I think everyone who put Good work into this project should be. Named also. Yes, definitely.
+
+
+So but for you, there is nobody like in the background that i don't know, right? So would be till in you. And then spend forwards it and Thomas already wrote me. So it's him at least. Yeah, right. Yeah, i'll see on our side. It's But let's review as you can see, at least noon so you must during the AI integration work and testing on our side.
+
+
+And then i also wrote this. Another battery report the glitter is working on. I'm not sure if he aligned with you already, also using data gateway and then foundation models, it's a outlook of the future. But i also take it, so he should align with you, that they're not.
+
+
+Competing or at least separated well enough. Yeah. Okay.
+
+
+But i think from coc side. Tell and i will be. The only one. So yeah. I'm just thinking if you should mention me because the main work, have you been doing teamo? So, i maybe pushed the project at the beginning. Uh, but i did not really contribute to the invention, so, I leave it to you decision if you want to mention me or not, Okay.
+
+
+I can give you some more time team or maybe you read the report first and then you let me know.
+
+
+The original thing. We also read it and then Let me let you know our contribution list. Okay good. Thanks a lot. Multiple reminding, i have not rented yet. Sorry. Okay. Um okay. So actually i think that's the main project status. Nothing's arty is here. We could probably look a bit at if he has any updates um or like when Ajay if you have anything else, maybe not would be good time.
+
+
+Yeah, that's why i would leave it to address to ask the username ask more questions. I have to unfortunately leave my parents repeating sorry, but people for the for the meeting, i will join again. Okay, perfect. Thanks a lot. You later see fine. Okay. Actually then i would ask any do you have any updates since like last time we talked?
+
+
+No, it's not too long ago that we meant. We met with teamwork. Yeah, yeah. So i did test out on a few couple other data sets as well and i also this time included, some extrinsic metrics and yeah because before i only included the extrinsic intrinsic matrix and i did make a small like five page PPT right now.
+
+
+So, uh, Should i share it? Or is it like Not the characters. Okay. Okay sure. I mean i guess we don't need all the details but then people have some impression of what we're doing. Oh yeah, yeah sure. I mean, i kept it pretty high level since i wasn't sure if Oh yeah.
+
+
+Who was the audience for this? Uh so here for those who don't know, i'm currently working on the metrics part for the data gateway, which is So what what i'm doing this to? Try to like quantitative, quantitatively, evaluate the quality of a data set to see if it's suitable for further.
+
+
+Ml training task suggest classification etc. And how we do it is we take a pre-trained feature image acceptor and we Use it on a data set to create a feature space and then we can kind of apply matrix so that's future space to see if the data set is good or not.
+
+
+So for example here you can see on the left you have one data set on the right. We have another data set. And so, here are some example matrix for now. Which are quite low and which correspond to a low model. Accuracy of like 92 percent but something with the some good features space would have a better metric such as better solid score etc.
+
+
+And so the corresponding accuracy would obviously be more And how are these metrics being selected? So the methodology is that i we have gone through like the literature and selected the most appropriate matrix and then we also have selected some data sets, both Bosch internal data sets as well as other industrial and non-industrial data sets.
+
+
+We use the creating image extractors to generate feature spaces, then we calculate metrics on these feature spaces. And we also apply a different tweaks on these data sets such as a removing, the outliers adding removing the bloody images, uh, decreasing class overlap or looking at the class, imbalance, etc, and see how the metrics will react if we Apply these kind of effects to the data set.
+
+
+And finally, we kind of make observations and gather insights. And here you can see a small Visualization of what the method is. So at the end, we apply quantitative matrix to the space and also train ml model and compare the results. So these are some of the metrics that are currently being tested out and so the extrinsic ones are the new ones.
+
+
+And from this Nmi and v major were found to be like best of the extrinsic metrics because other actions of metrics were kind of a giving high numbers to even the data sets or even the feature spaces which did not look good. And uh, yeah, these are some of the data sets that are being tested.
+
+
+Many of them are bosch mbtech ads, another industrial data set, Here, which has an in itself five or six more data sets, such as a screws bottle, stuff like that. And these are the feature extractors that we use. And, Again, ml models. That are being tested as a benchmark.
+
+
+Are these where i also included a neural networks now, which Will kind of give us an idea. If we train a neural network, on the data set, would it be better on these metrics? So, Some challenges with the metrics that. We will be using. First one, is that sometimes they are like difficult to interpret especially for someone who is from a non-technical background or who is not a domain expert in a clustering techniques or something like that.
+
+
+So for example uh ch or kalencia about score of 1386, what does it mean? Is it good? Is it bad? Like you wouldn't know without having a look at previous? Previous benchmarks for example 1386 would not be a good score but it's not apparent. Just by looking at the score.
+
+
+Yeah, next, is that it is they are comparative in nature, for example, you need something to compare the current metrics against, surely, you can just look at the matrix and have a general idea of, if the feature space is good or bad but to really get into it, you need to compare it to either a different version of the data set, for example, without outliers or Without mis labels or something like that or compare training epox for example.
+
+
+After training the data set for 5 box, the matrix for this. If we train for one or two more epochs, will they be better or will the features space? Kind of not increase in quality. Another one is the non-uniformity across data sets for example. Does a solid score of x always mean that the accuracy is 99 percent across different data sets.
+
+
+So there is a general relationship between the Score and the accuracy. But uh, Sometimes it might be that the same the same. Score on the same metric. Might mean a different accuracy. When the model is finally trained. Other does not mean that. It is not very correlated. And finally, the literature is kind of lacking right now because most of the studies are done for the clustering.
+
+
+In low dimensions, like two dimensions, graphs or something and even the effects that the metrics capture for example, Um, Open up the effects could be that. Uh, the shape of the cluster that is formed is non-uniform or non-convex or something, but those effects are only tested in 2d. Whereas we work with higher dimensions such as a thousand two thousand dimensions.
+
+
+And it's not always that we can just uh, Extract the same inserts and apply to the higher dimensions. And finally, the current status is and also what i'm working on right now is, uh, Uh so some effects like mis labels etc while testing and doing the experiment i removed them myself.
+
+
+But again this realized on judgment of the user so i am kind of working for some kind of reproducibility method. Where for example like blur i automated the method with some kind of threshold but miserable success is hard to Kind of automate that. Procedure. And, Then again, i'm also interested in looking at, Transfer learning and no, no target in target domain training.
+
+
+For example, if we find tune the image extractor on that small data set that, we have how different will the 2d visualizations. Kind of look, it might be that we see less class overlap etc. And again, firm is a state of the art technique for which Which is like the closest one to what we are currently doing.
+
+
+Unfortunately, i couldn't find any implementation for that, but i am working on implementing it myself, which shouldn't take much time. And because Yeah, this is kind of looking at just the features space, whereas the other metrics are were built for looking at clustering, algorithms analyzing the clustering space, etc.
+
+
+And whereas form is built for a image featured, extractors, and gazing their quality without training. Training the model. And finally, i want to create visualizations where No, by testing these metrics on multiple data sets where kind of we see the metric for example, if we see the Davis bolton index versus accuracy.
+
+
+And if it is some kind of linear or non-linear relationship, Or something like how the metric changes with data quality, for example, with image blur then mis label, removing or something like that. So kind of create visualizations, which will give an idea of A mattered throughout many data sets.
+
+
+And finally, finally i want to bring all the results for all the data sets on, all those scores into a single kind of document with maybe pros cons of each of them. To kind of understand everything how each metric is behaving at a glance. Yeah, so this was the current status right now.
+
+
+And yeah, if you have any questions or something, This feel free to ask them.
+
+
+Did you already do some experiments with these tweaks? As you said like, removing the labels and see how the metrics perform and this stuff? Uh, yes i did some experiments with those uh, Uh i think only for the matte condition one, i shared those the last time but Yeah, the same.
+
+
+I also done those with the pg and the esquim were again the Data quality, where the matrix increase with? When i removed some things like mis labels, that etc.
+
+
+Okay. Oh yeah. And maybe i can share the technical lake results. In the next meeting that we have or something. Because right now, i don't have them. Prepared. Yeah, all right. Well then, thank you for the update. Yeah, thanks a lot.
+
+
+Okay, so i guess that's all the updates we have on CR side or like, no PRS side. Sorry for the business. I didn't want to speak. So agile, do you have any do you have any other points?
+
+
+Is ready for the next meeting to consolidate the requirements and then we can start working on you. The next steps from there. Yeah, that's it for myself. Okay, thanks. Thanks a lot for all the information. If tells a send me the date for the presentation, i will forward it to you.
+
+
+Then we have the Some kind of first deadline where we want to show. Probably. Some kind of life team with it possible with a reduced. Functionality of stuff like that, and Afterwards, if we decided the features, we need at the It's mind. And Subrina we sent you the information then.
+
+
+And decide how you want to do, the tests. Yes, i'm actually also invited for this next meeting. So, okay, probably get the updates. Yeah, perfect. Common thank also for my side for the information and i'm really looking for some live demo. To see it working. Yes. Thank you. Okay, thank you guys.
+
+
+Nice day.
