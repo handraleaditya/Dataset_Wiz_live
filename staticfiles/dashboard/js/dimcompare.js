@@ -830,6 +830,13 @@ class DimCompare {
     updateMetrics(metrics) {
         if (!metrics) return;
 
+        // Accept unified metrics structure { raw, normalized, score }
+        const normalized = metrics.normalized || metrics;
+        const silhouette = normalized.silhouette ?? 0;
+        const calinski = normalized.calinski ?? 0;
+        const davies = normalized.davies ?? 0;
+        const sdbw = normalized.sdbw ?? 0;
+
         // Clear existing content
         this.metricsSvg.selectAll('*').remove();
 
@@ -874,30 +881,10 @@ class DimCompare {
 
         // Prepare data with both raw and normalized values
         const metricData = [
-            { 
-                name: 'Silhouette', 
-                raw: metrics.silhouette || 0,
-                value: (metrics.silhouette + 1) / 2,
-                description: 'Measures how similar points are to their own cluster compared to other clusters'
-            },
-            { 
-                name: 'Calinski', 
-                raw: metrics.calinski_normalized * 10000,
-                value: metrics.calinski_normalized || 0,
-                description: 'Ratio of between-cluster to within-cluster dispersion'
-            },
-            { 
-                name: 'Davies', 
-                raw: metrics.davies_normalized * 2,
-                value: 1 - (metrics.davies_normalized || 0),
-                description: 'Average similarity ratio of each cluster to its most similar cluster'
-            },
-            { 
-                name: 'S-Dbw', 
-                raw: (1 - metrics.sdbw_normalized) * 2,
-                value: metrics.sdbw_normalized || 0,
-                description: 'Measures both compactness and separation of clusters'
-            }
+            { name: 'Silhouette', raw: metrics.raw?.silhouette ?? 0, value: silhouette, description: 'Cluster separation' },
+            { name: 'Calinski', raw: metrics.raw?.calinski ?? 0, value: calinski, description: 'Variance ratio (log-normalized)' },
+            { name: 'Davies', raw: metrics.raw?.davies ?? 0, value: davies, description: 'Cluster similarity (inverted)' },
+            { name: 'S-Dbw', raw: metrics.raw?.sdbw ?? 0, value: sdbw, description: 'Density & separation (inverted)' }
         ];
 
         // Add bars

@@ -136,7 +136,7 @@ class BarDar {
 
     drawRadarChart() {
         // Get the methods and metrics from the data
-        const methods = this.methodOrder || this.data.methods || ['pca', 'tsne', 'umap'];
+        const methods = this.methodOrder || this.data.methods || ['pca', 'tsne', 'umap', 'mds'];
         const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
         
         // Define method colors
@@ -245,12 +245,12 @@ class BarDar {
         // Draw radar areas in reverse order (last method on top)
         [...methods].reverse().forEach((method, index) => {
             const methodData = this.data.metrics[method];
-            if (!methodData || !methodData.raw_metrics) return;
+            if (!methodData || !methodData.normalized_metrics) return;
             
             const points = metricNames.map((metric, i) => {
                 const angle = angleSlice * i - Math.PI/2;
-                const rawValue = methodData.raw_metrics[metric];
-                const normalizedValue = this.normalizeMetric(rawValue, metric);
+                // Use backend's min-max normalized values (0=worst, 1=best across techniques)
+                const normalizedValue = methodData.normalized_metrics[metric] ?? 0;
                 return {
                     x: Math.cos(angle) * rScale(normalizedValue),
                     y: Math.sin(angle) * rScale(normalizedValue)
@@ -304,7 +304,7 @@ class BarDar {
         return specialNames[name] || name.charAt(0).toUpperCase() + name.slice(1);
     }
     calculateArea(methodData) {
-        if (!methodData || !methodData.raw_metrics) {
+        if (!methodData || !methodData.normalized_metrics) {
             return 0;
         }
         
@@ -312,9 +312,9 @@ class BarDar {
         const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
         
         // Calculate the actual area of the polygon in the radar chart
+        // Use backend's min-max normalized values (0=worst, 1=best across techniques)
         const points = metricNames.map(metric => {
-            const rawValue = methodData.raw_metrics[metric];
-            return this.normalizeMetric(rawValue, metric);
+            return methodData.normalized_metrics[metric] ?? 0;
         });
         
         // Calculate the area using the shoelace formula
@@ -367,15 +367,14 @@ class BarDar {
         const barHeight = 30;
         const barSpacing = 15;
         
-        // Calculate area scores for each method
+        // Use backend-provided unified score when available; fallback to local area calc
         const areaScores = {};
         let maxArea = 0;
         
         methods.forEach(method => {
             const methodData = this.data.metrics[method];
             if (methodData) {
-                // Always recalculate the area to ensure consistency
-                const area = this.calculateArea(methodData);
+                const area = (methodData.area !== undefined) ? methodData.area : this.calculateArea(methodData);
                 areaScores[method] = area;
                 maxArea = Math.max(maxArea, area);
             } else {

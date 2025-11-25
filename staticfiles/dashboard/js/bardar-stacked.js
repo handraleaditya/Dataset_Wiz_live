@@ -265,12 +265,12 @@ class BarDarStacked {
         // Draw radar areas in reverse order (last method on top)
         [...methods].reverse().forEach((method, index) => {
             const methodData = this.data.metrics[method];
-            if (!methodData || !methodData.raw_metrics) return;
+            if (!methodData || !methodData.normalized_metrics) return;
             
             const points = metricNames.map((metric, i) => {
                 const angle = angleSlice * i - Math.PI/2;
-                const rawValue = methodData.raw_metrics[metric];
-                const normalizedValue = this.normalizeMetric(rawValue, metric);
+                // Use backend's min-max normalized values (0=worst, 1=best across techniques)
+                const normalizedValue = methodData.normalized_metrics[metric] ?? 0;
                 return {
                     x: Math.cos(angle) * rScale(normalizedValue),
                     y: Math.sin(angle) * rScale(normalizedValue)
@@ -358,18 +358,17 @@ class BarDarStacked {
         // Allocate generous width to bars while reserving space on the right for the Sum column
         const availableWidth = Math.max(280, Math.min(460, columnWidth - 140));
         
-        // Prepare data for stacked bars
+        // Prepare data for stacked bars (use backend normalized metrics if available)
         const stackedData = methods.map(method => {
             const methodData = this.data.metrics[method];
             const metrics = {};
             let sum = 0;
             
             metricNames.forEach(metric => {
-                if (methodData && methodData.raw_metrics) {
-                    const rawValue = methodData.raw_metrics[metric];
-                    const normalizedValue = this.normalizeMetric(rawValue, metric);
-                    metrics[metric] = normalizedValue;
-                    sum += normalizedValue;
+                if (methodData && methodData.normalized_metrics) {
+                    const normalizedValue = methodData.normalized_metrics[metric];
+                    metrics[metric] = normalizedValue ?? 0;
+                    sum += normalizedValue ?? 0;
                 } else {
                     metrics[metric] = 0;
                 }

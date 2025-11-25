@@ -136,7 +136,7 @@ class BarDar {
 
     drawRadarChart() {
         // Get the methods and metrics from the data
-        const methods = this.methodOrder || this.data.methods || ['pca', 'tsne', 'umap'];
+        const methods = this.methodOrder || this.data.methods || ['pca', 'tsne', 'umap', 'mds'];
         const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
         
         // Define method colors
@@ -245,12 +245,12 @@ class BarDar {
         // Draw radar areas in reverse order (last method on top)
         [...methods].reverse().forEach((method, index) => {
             const methodData = this.data.metrics[method];
-            if (!methodData || !methodData.raw_metrics) return;
+            if (!methodData || !methodData.normalized_metrics) return;
             
             const points = metricNames.map((metric, i) => {
                 const angle = angleSlice * i - Math.PI/2;
-                const rawValue = methodData.raw_metrics[metric];
-                const normalizedValue = this.normalizeMetric(rawValue, metric);
+                // Use backend's min-max normalized values (0 to 1, best technique gets 1)
+                const normalizedValue = methodData.normalized_metrics[metric] || 0;
                 return {
                     x: Math.cos(angle) * rScale(normalizedValue),
                     y: Math.sin(angle) * rScale(normalizedValue)
@@ -303,39 +303,23 @@ class BarDar {
         };
         return specialNames[name] || name.charAt(0).toUpperCase() + name.slice(1);
     }
-    calculateArea(methodData) {
-        if (!methodData || !methodData.raw_metrics) {
+    calculateAggregateScore(methodData) {
+        if (!methodData) {
             return 0;
         }
         
-        // Get the metrics from the data
-        const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
-        
-        // Calculate the actual area of the polygon in the radar chart
-        const points = metricNames.map(metric => {
-            const rawValue = methodData.raw_metrics[metric];
-            return this.normalizeMetric(rawValue, metric);
-        });
-        
-        // Calculate the area using the shoelace formula
-        let area = 0;
-        for (let i = 0; i < points.length; i++) {
-            const j = (i + 1) % points.length;
-            const angleI = (2 * Math.PI * i) / points.length;
-            const angleJ = (2 * Math.PI * j) / points.length;
-            
-            // Convert to cartesian coordinates
-            const xi = points[i] * Math.cos(angleI);
-            const yi = points[i] * Math.sin(angleI);
-            const xj = points[j] * Math.cos(angleJ);
-            const yj = points[j] * Math.sin(angleJ);
-            
-            // Add to area
-            area += (xi * yj) - (xj * yi);
+        // Use backend's pre-calculated aggregate score (mean of normalized metrics)
+        if (methodData.aggregate_score !== undefined) {
+            return methodData.aggregate_score;
         }
         
-        // Take absolute value and divide by 2 to get the actual area
-        return Math.abs(area) / 2;
+        // Fallback: calculate mean from normalized metrics
+        if (methodData.normalized_metrics) {
+            const values = Object.values(methodData.normalized_metrics);
+            return values.reduce((sum, val) => sum + val, 0) / values.length;
+        }
+        
+        return 0;
     }
 
     drawBarChart() {
@@ -367,26 +351,28 @@ class BarDar {
         const barHeight = 30;
         const barSpacing = 15;
         
-        // Calculate area scores for each method
-        const areaScores = {};
-        let maxArea = 0;
+        // Use backend's aggregate score (mean of normalized metrics)
+        const aggregateScores = {};
+        let maxScore = 0;
         
         methods.forEach(method => {
             const methodData = this.data.metrics[method];
             if (methodData) {
-                // Always recalculate the area to ensure consistency
-                const area = this.calculateArea(methodData);
-                areaScores[method] = area;
-                maxArea = Math.max(maxArea, area);
+                // Use aggregate_score, fallback to area (backward compatibility), then calculate
+                const score = methodData.aggregate_score !== undefined 
+                    ? methodData.aggregate_score 
+                    : (methodData.area !== undefined ? methodData.area : this.calculateAggregateScore(methodData));
+                aggregateScores[method] = score;
+                maxScore = Math.max(maxScore, score);
             } else {
-                areaScores[method] = 0;
+                aggregateScores[method] = 0;
             }
         });
         
-        // Create x scale based on the maximum area - adjust for narrower column
+        // Create x scale based on the maximum score - adjust for narrower column
         const availableWidth = this.width * 0.4; // Adjust for right column
         const xScale = d3.scaleLinear()
-            .domain([0, maxArea * 1.1]) // Add 10% padding
+            .domain([0, maxScore * 1.1]) // Add 10% padding
             .range([0, availableWidth - 60]); // Adjust for narrower space
         
         // Draw bars
@@ -411,13 +397,13 @@ class BarDar {
             barGroup.append('rect')
                 .attr('x', 0)
                 .attr('y', 0)
-                .attr('width', xScale(areaScores[method]))
+                .attr('width', xScale(aggregateScores[method]))
                 .attr('height', barHeight)
                 .attr('fill', methodColors[method])
                 .attr('rx', 4);
             
             // Determine if bar is wide enough for white text inside
-            const barWidth = xScale(areaScores[method]);
+            const barWidth = xScale(aggregateScores[method]);
             const minWidthForInternalText = 80; // Minimum width for readable internal text
             
             if (barWidth > minWidthForInternalText) {
@@ -451,7 +437,7 @@ class BarDar {
                 .attr('fill', '#374151')
                 .style('font-weight', 'bold')
                 .style('font-size', '12px')
-                .text(`${areaScores[method].toFixed(3)}`);
+                .text(`${aggregateScores[method].toFixed(3)}`);
         });
         
 

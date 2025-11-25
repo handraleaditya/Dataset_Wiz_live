@@ -26,3 +26,7 @@ npm-debug.log
 # Project specific
 uploads/*
 !uploads/.gitkeep
+
+thesis_notes/
+thesis_knowledge_base/
+local_docs/
