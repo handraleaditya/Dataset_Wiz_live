@@ -143,3 +143,7 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10MB
 UPLOAD_ROOT = os.path.join(MEDIA_ROOT, 'datasets')
 if not os.path.exists(UPLOAD_ROOT):
     os.makedirs(UPLOAD_ROOT)
+
+# Numba Configuration (Fix for UMAP concurrency crash)
+# Force OpenMP threading layer to avoid "workqueue" issues in Django
+os.environ['NUMBA_THREADING_LAYER'] = 'omp'

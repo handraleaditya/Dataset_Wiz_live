@@ -26,257 +26,311 @@
         </nav>
     </div>
 
-    <!-- DimCompare Section -->
-    <div id="dimcompareSection" class="animate-fade-in">
+    <!-- Main Content -->
+    <main class="flex-1 pt-20 pb-12 px-4 sm:px-6 lg:px-8 max-w-[98%] mx-auto">
+        <!-- DimCompare Section -->
+        <div id="dimcompareSection" class="animate-fade-in">
 
-        <!-- Controls Panel -->
-        <div class="bg-white rounded-2xl border border-gray-200 p-6 mb-8">
-            <div class="flex flex-col gap-6">
+            <!-- Dataset Info & Controls -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 mb-8 shadow-sm">
+                <div class="flex flex-col gap-6">
 
-                <!-- Row 1: Clusters -->
-                <div class="space-y-2">
-                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Clusters</label>
-                    <div class="flex items-center gap-3 max-w-md">
-                        <div class="flex-1">
+                    <!-- Row 1: Clusters & Auto Detect -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Number of Clusters -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Number of Clusters</label>
                             <input type="number" id="nClusters" value="5" min="2" max="10"
-                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-gray-50 focus:bg-white focus:border-black focus:ring-1 focus:ring-black outline-none transition-all">
+                                class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-gray-50 text-sm focus:bg-white focus:border-black outline-none transition-all">
                         </div>
-                        <label class="flex items-center gap-2 cursor-pointer whitespace-nowrap">
-                            <input type="checkbox" id="autoDetectClusters"
-                                class="w-5 h-5 rounded border-gray-300 text-black focus:ring-black">
-                            <span class="text-sm text-gray-600">Auto</span>
+
+                        <!-- Auto Detect -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Auto Detect</label>
+                            <div class="flex items-center h-[42px]">
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="autoDetectClusters" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-gray-100 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-black">
+                                    </div>
+                                    <span class="ml-3 text-sm font-medium text-gray-500">Enable</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Feature Selection -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                            Features (3-5)
+                            <span class="text-gray-400 font-normal normal-case ml-1">Sorted by variance</span>
                         </label>
+                        <div id="featureSelection"
+                            class="w-full overflow-y-auto max-h-[120px] border border-gray-200 rounded-xl p-3 bg-gray-50 custom-scrollbar grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
+                            <!-- Features will be injected here -->
+                            {% for feature in dataset.columns.numeric %}
+                            <label
+                                class="flex items-center p-2 bg-white rounded-lg border border-gray-100 shadow-sm hover:border-gray-300 transition-all cursor-pointer">
+                                <input type="checkbox" name="features" value="{{ feature }}"
+                                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black mr-3">
+                                <span class="text-sm text-gray-700 truncate flex-1">{{ feature }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Views & Palette -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- View 1 -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">View 1</label>
+                            <select id="dimMethod1"
+                                class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-gray-50 text-sm focus:bg-white focus:border-black outline-none transition-all">
+                                <option value="pca">PCA</option>
+                                <option value="tsne">t-SNE</option>
+                                <option value="umap">UMAP</option>
+                                <option value="mds">MDS</option>
+                            </select>
+                        </div>
+
+                        <!-- View 2 -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">View 2</label>
+                            <select id="dimMethod2"
+                                class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-gray-50 text-sm focus:bg-white focus:border-black outline-none transition-all">
+                                <option value="tsne">t-SNE</option>
+                                <option value="pca">PCA</option>
+                                <option value="umap">UMAP</option>
+                                <option value="mds">MDS</option>
+                            </select>
+                        </div>
+
+                        <!-- Palette -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Palette</label>
+                            <select id="colorPalette"
+                                class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-gray-50 text-sm focus:bg-white focus:border-black outline-none transition-all">
+                                <option value="monochrome">Monochrome</option>
+                                <option value="blue-orange">Blue/Orange</option>
+                                <option value="viridis">Viridis</option>
+                                <option value="plasma">Plasma</option>
+                                <option value="magma">Magma</option>
+                                <option value="inferno">Inferno</option>
+                                <option value="cividis">Cividis</option>
+                                <option value="turbo">Turbo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Update Button -->
+                    <div class="flex justify-end pt-2">
+                        <button id="vizButton"
+                            class="inline-flex items-center px-8 py-3 border border-transparent text-sm font-medium rounded-full shadow-lg text-white bg-black hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-all disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-0.5">
+                            Update Visualization
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="hidden flex items-center justify-center p-12">
+                <div class="flex flex-col items-center gap-3">
+                    <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-black"></div>
+                    <span class="text-sm font-medium text-gray-500">Processing data...</span>
+                </div>
+            </div>
+
+            <!-- Split Visualization Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Left View -->
+                <div class="flex flex-col gap-6">
+                    <!-- Main Visualization Container -->
+                    <div
+                        class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <!-- Header & Controls -->
+                        <div
+                            class="px-6 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gray-50/50">
+                            <h3 class="text-base font-semibold text-gray-900" id="method1Header">
+                                PCA
+                            </h3>
+                            <!-- Row 3: Visualization Toggles -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Show</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" id="showGlyphs1"
+                                            class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
+                                        <span class="text-sm text-gray-600">Glyphs</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" id="showHulls1"
+                                            class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
+                                        <span class="text-sm text-gray-600">Density</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" id="showPoints1" checked
+                                            class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
+                                        <span class="text-sm text-gray-600">Points</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visualization Area -->
+                        <div id="vizContainer1" class="relative w-full h-[700px] bg-white cursor-move">
+                            <!-- D3 Visualization will be injected here -->
+
+                            <!-- t-SNE Distortion Warning -->
+                            <div id="tsneWarning1" class="hidden absolute top-4 right-4 z-10">
+                                <div
+                                    class="flex items-center gap-3 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-lg px-3 py-2 shadow-sm">
+                                    <span class="text-xs text-gray-500 font-medium">t-SNE distances are not
+                                        metric</span>
+                                    <button onclick="document.getElementById('tsneWarning1').classList.add('hidden')"
+                                        class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Container -->
+                    <div id="metricsContainer1" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+                        <h4 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Clustering Quality
+                            Metrics</h4>
+                        <div id="metricsViz1" class="h-[200px]"></div>
                     </div>
                 </div>
 
-                <!-- Row 2: Feature Selection (Vertical List) -->
-                <div class="space-y-2">
-                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                        Features (3-5)
-                        <span class="text-gray-400 font-normal normal-case ml-1">Sorted by variance</span>
-                    </label>
-                    <div id="featureSelection"
-                        class="w-full overflow-y-auto max-h-[200px] border border-gray-200 rounded-xl p-3 bg-gray-50 custom-scrollbar grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-                        <!-- Features will be injected here -->
-                        {% for feature in dataset.columns.numeric %}
-                        <label
-                            class="flex items-center p-2 bg-white rounded-lg border border-gray-100 shadow-sm hover:border-gray-300 transition-all cursor-pointer">
-                            <input type="checkbox" name="features" value="{{ feature }}"
-                                class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black mr-3">
-                            <span class="text-sm text-gray-700 truncate flex-1">{{ feature }}</span>
-                        </label>
-                        {% endfor %}
+                <!-- Right View -->
+                <div class="flex flex-col gap-6">
+                    <!-- Main Visualization Container -->
+                    <div
+                        class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <!-- Header & Controls -->
+                        <div
+                            class="px-6 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gray-50/50">
+                            <h3 class="text-base font-semibold text-gray-900" id="method2Header">
+                                t-SNE
+                            </h3>
+
+                            <div class="space-y-2">
+                                <label
+                                    class="text-xs font-semibold text-gray-500 uppercase tracking-wider invisible">Show</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="checkbox" id="showGlyphs2"
+                                            class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
+                                        <span class="text-gray-600 group-hover:text-black">Glyphs</span>
+                                    </label>
+
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="checkbox" id="showHulls2"
+                                            class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
+                                        <span class="text-gray-600 group-hover:text-black">Density</span>
+                                    </label>
+
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="checkbox" id="showPoints2" checked
+                                            class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
+                                        <span class="text-gray-600 group-hover:text-black">Points</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visualization Area -->
+                        <div id="vizContainer2" class="relative w-full h-[700px] bg-white cursor-move">
+                            <!-- D3 Visualization will be injected here -->
+
+                            <!-- t-SNE Distortion Warning -->
+                            <div id="tsneWarning2" class="hidden absolute top-4 right-4 z-10">
+                                <div
+                                    class="flex items-center gap-3 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-lg px-3 py-2 shadow-sm">
+                                    <span class="text-xs text-gray-500 font-medium">t-SNE distances are not
+                                        metric</span>
+                                    <button onclick="document.getElementById('tsneWarning2').classList.add('hidden')"
+                                        class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Container -->
+                    <div id="metricsContainer2" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+                        <h4 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Clustering Quality
+                            Metrics</h4>
+                        <div id="metricsViz2" class="h-[200px]"></div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <!-- Row 3: View Settings & Palette -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="space-y-2">
-                        <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">View 1</label>
-                        <select id="dimMethod1"
-                            class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-gray-50 text-sm focus:bg-white focus:border-black outline-none transition-all">
-                            <option value="pca">PCA</option>
-                            <option value="tsne">t-SNE</option>
-                            <option value="umap">UMAP</option>
-                            <option value="mds">MDS</option>
-                        </select>
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">View 2</label>
-                        <select id="dimMethod2"
-                            class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-gray-50 text-sm focus:bg-white focus:border-black outline-none transition-all">
-                            <option value="tsne">t-SNE</option>
-                            <option value="pca">PCA</option>
-                            <option value="umap">UMAP</option>
-                            <option value="mds">MDS</option>
-                        </select>
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Palette</label>
-                        <select id="colorPalette"
-                            class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-gray-50 text-sm focus:bg-white focus:border-black outline-none transition-all">
-                            <option value="monochrome">Monochrome</option>
-                            <option value="blue-orange">Blue/Orange</option>
-                            <option value="viridis">Viridis</option>
-                            <option value="plasma">Plasma</option>
-                            <option value="magma">Magma</option>
-                            <option value="inferno">Inferno</option>
-                            <option value="cividis">Cividis</option>
-                            <option value="turbo">Turbo</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Update Button -->
-                <div class="flex justify-end pt-4 border-t border-gray-100">
-                    <button id="vizButton"
-                        class="inline-flex items-center px-8 py-3 border border-transparent text-sm font-medium rounded-full shadow-lg text-white bg-black hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-all disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-0.5">
-                        Update Visualization
+        <!-- BarDar Section -->
+        <div id="bardarSection" class="hidden animate-fade-in">
+            <!-- BarDar Sub-tabs -->
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex bg-gray-100 p-1 rounded-xl">
+                    <button id="bardarStandardSubTab"
+                        class="px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-white text-black shadow-sm"
+                        onclick="switchBardarSubTab('standard')">
+                        Standard View
+                    </button>
+                    <button id="bardarStackedSubTab"
+                        class="px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-gray-900"
+                        onclick="switchBardarSubTab('stacked')">
+                        Stacked View
                     </button>
                 </div>
             </div>
-        </div>
 
-        <!-- Loading Indicator -->
-        <div id="loadingIndicator" class="hidden flex items-center justify-center p-12">
-            <div class="flex flex-col items-center gap-3">
-                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-black"></div>
-                <span class="text-sm font-medium text-gray-500">Processing data...</span>
-            </div>
-        </div>
-
-        <!-- Split Visualization Container -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Left View -->
-            <div class="flex flex-col gap-6">
-                <!-- Main Visualization Container -->
-                <div
-                    class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <!-- Header & Controls -->
-                    <div
-                        class="px-6 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gray-50/50">
-                        <h3 class="text-base font-semibold text-gray-900" id="method1Header">
-                            PCA
-                        </h3>
-
-                        <div class="flex items-center gap-4 text-sm">
-                            <label class="flex items-center gap-2 cursor-pointer group">
-                                <input type="checkbox" id="showGlyphs1" checked
-                                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
-                                <span class="text-gray-600 group-hover:text-black">Glyphs</span>
-                            </label>
-
-                            <label class="flex items-center gap-2 cursor-pointer group">
-                                <input type="checkbox" id="showHulls1" checked
-                                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
-                                <span class="text-gray-600 group-hover:text-black">Density</span>
-                            </label>
-
-                            <label class="flex items-center gap-2 cursor-pointer group">
-                                <input type="checkbox" id="showPoints1" checked
-                                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
-                                <span class="text-gray-600 group-hover:text-black">Points</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Visualization Area -->
-                    <div id="vizContainer1" class="relative w-full h-[700px] bg-white cursor-move">
-                        <!-- D3 Visualization will be injected here -->
-                    </div>
-                </div>
-
-                <!-- Metrics Container -->
-                <div id="metricsContainer1" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                    <h4 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Clustering Quality
-                        Metrics</h4>
-                    <div id="metricsViz1" class="h-[200px]"></div>
+            <!-- Loading Indicator for BarDar -->
+            <div id="bardarLoadingIndicator" class="hidden flex items-center justify-center p-12">
+                <div class="flex flex-col items-center gap-3">
+                    <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-black"></div>
+                    <span class="text-sm font-medium text-gray-500">Calculating metrics...</span>
                 </div>
             </div>
 
-            <!-- Right View -->
-            <div class="flex flex-col gap-6">
-                <!-- Main Visualization Container -->
-                <div
-                    class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <!-- Header & Controls -->
-                    <div
-                        class="px-6 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gray-50/50">
-                        <h3 class="text-base font-semibold text-gray-900" id="method2Header">
-                            t-SNE
-                        </h3>
-
-                        <div class="flex items-center gap-4 text-sm">
-                            <label class="flex items-center gap-2 cursor-pointer group">
-                                <input type="checkbox" id="showGlyphs2" checked
-                                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
-                                <span class="text-gray-600 group-hover:text-black">Glyphs</span>
-                            </label>
-
-                            <label class="flex items-center gap-2 cursor-pointer group">
-                                <input type="checkbox" id="showHulls2" checked
-                                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
-                                <span class="text-gray-600 group-hover:text-black">Density</span>
-                            </label>
-
-                            <label class="flex items-center gap-2 cursor-pointer group">
-                                <input type="checkbox" id="showPoints2" checked
-                                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black">
-                                <span class="text-gray-600 group-hover:text-black">Points</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Visualization Area -->
-                    <div id="vizContainer2" class="relative w-full h-[700px] bg-white cursor-move">
-                        <!-- D3 Visualization will be injected here -->
-                    </div>
+            <!-- BarDar Containers -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm min-h-[600px]">
+                <div id="bardarStandardContainer" class="viz-container h-[700px] w-full" style="position: relative;">
                 </div>
+                <div id="bardarStackedContainer" class="viz-container h-[700px] w-full hidden"
+                    style="position: relative; overflow: hidden;"></div>
+            </div>
+        </div>
 
-                <!-- Metrics Container -->
-                <div id="metricsContainer2" class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                    <h4 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Clustering Quality
-                        Metrics</h4>
-                    <div id="metricsViz2" class="h-[200px]"></div>
+        <!-- Detailed Glyphs Container (Hidden by default) -->
+        <div id="detailedGlyphsContainer"
+            class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col">
+                <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-900">Cluster Details</h3>
+                    <button onclick="document.getElementById('detailedGlyphsContainer').classList.add('hidden')"
+                        class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="detailedGlyphsContent"
+                    class="p-6 overflow-y-auto flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50">
+                    <!-- Content injected by JS -->
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- BarDar Section -->
-    <div id="bardarSection" class="hidden animate-fade-in">
-        <!-- BarDar Sub-tabs -->
-        <div class="flex justify-center mb-8">
-            <div class="inline-flex bg-gray-100 p-1 rounded-xl">
-                <button id="bardarStandardSubTab"
-                    class="px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-white text-black shadow-sm"
-                    onclick="switchBardarSubTab('standard')">
-                    Standard View
-                </button>
-                <button id="bardarStackedSubTab"
-                    class="px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-600 hover:text-gray-900"
-                    onclick="switchBardarSubTab('stacked')">
-                    Stacked View
-                </button>
-            </div>
-        </div>
-
-        <!-- Loading Indicator for BarDar -->
-        <div id="bardarLoadingIndicator" class="hidden flex items-center justify-center p-12">
-            <div class="flex flex-col items-center gap-3">
-                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-black"></div>
-                <span class="text-sm font-medium text-gray-500">Calculating metrics...</span>
-            </div>
-        </div>
-
-        <!-- BarDar Containers -->
-        <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm min-h-[600px]">
-            <div id="bardarStandardContainer" class="viz-container h-[700px] w-full" style="position: relative;"></div>
-            <div id="bardarStackedContainer" class="viz-container h-[700px] w-full hidden"
-                style="position: relative; overflow: hidden;"></div>
-        </div>
-    </div>
-
-    <!-- Detailed Glyphs Container (Hidden by default) -->
-    <div id="detailedGlyphsContainer"
-        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col">
-            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
-                <h3 class="text-lg font-semibold text-gray-900">Cluster Details</h3>
-                <button onclick="document.getElementById('detailedGlyphsContainer').classList.add('hidden')"
-                    class="p-2 hover:bg-gray-100 rounded-full transition-colors">
-                    <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
-                        </path>
-                    </svg>
-                </button>
-            </div>
-            <div id="detailedGlyphsContent"
-                class="p-6 overflow-y-auto flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50">
-                <!-- Content injected by JS -->
-            </div>
-        </div>
-    </div>
 
 </div>
 </div>
@@ -350,7 +404,7 @@
         window.dispatchEvent(new Event('resize'));
     }
 
-    // Helper to update header text
+    // Helper to update header text and show warnings
     function updateMethodHeader(selectElement, headerId) {
         const methodMap = {
             'pca': 'PCA',
@@ -358,7 +412,22 @@
             'umap': 'UMAP',
             'mds': 'MDS'
         };
-        document.getElementById(headerId).textContent = methodMap[selectElement.value];
+        const method = selectElement.value;
+        document.getElementById(headerId).textContent = methodMap[method];
+
+        // Toggle t-SNE Warning
+        // headerId is 'method1Header' or 'method2Header'
+        // warningId should be 'tsneWarning1' or 'tsneWarning2'
+        const warningId = headerId.replace('method', 'tsneWarning').replace('Header', '');
+        const warningEl = document.getElementById(warningId);
+
+        if (warningEl) {
+            if (method === 'tsne') {
+                warningEl.classList.remove('hidden');
+            } else {
+                warningEl.classList.add('hidden');
+            }
+        }
     }
 
     // Helper to get cookie
@@ -662,21 +731,18 @@
         return true;
     }
 
-    function initializeBardarData() {
-        if (typeof BarDar === 'undefined') {
-            setTimeout(initializeBardarData, 100);
-            return;
-        }
-
-        const nClusters = parseInt(document.getElementById('nClusters').value || 5);
-        const cacheKey = `n_clusters_${nClusters}`;
+    function initializeBardarData(isBackground = false) {
+        const nClusters = parseInt(document.getElementById('nClusters').value);
+        const cacheKey = nClusters;
 
         if (bardarDataCache[cacheKey]) {
             updateBardarVisualizationsWithData(bardarDataCache[cacheKey]);
             return;
         }
 
-        document.getElementById('bardarLoadingIndicator').classList.remove('hidden');
+        if (!isBackground) {
+            document.getElementById('bardarLoadingIndicator').classList.remove('hidden');
+        }
 
         fetch(`/api/bardar/${datasetId}/`, {
             method: 'POST',
@@ -690,7 +756,9 @@
         })
             .then(response => response.json())
             .then(data => {
-                document.getElementById('bardarLoadingIndicator').classList.add('hidden');
+                if (!isBackground) {
+                    document.getElementById('bardarLoadingIndicator').classList.add('hidden');
+                }
                 if (data.error) {
                     console.error('Error:', data.error);
                     return;

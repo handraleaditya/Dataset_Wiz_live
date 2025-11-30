@@ -69,6 +69,13 @@ class DimCompare {
         // Make instance available globally for palette updates
         if (!window.dimCompareInstances) window.dimCompareInstances = {};
         window.dimCompareInstances[controlsPrefix] = this;
+
+        // Selection state
+        this.selectionMode = false;
+        this.selectedPoints = new Set();
+        this.brush = null;
+        this.brushGroup = null;
+
         // Get the container dimensions
         const bbox = this.container.node().getBoundingClientRect();
         this.width = Math.max(bbox.width, 800);  // Minimum width
@@ -93,6 +100,7 @@ class DimCompare {
         this.initSVG();
         this.initTooltip();
         this.initAxes();
+        this.initBrush();
         this.addZoomControls();
 
         this.selectedGlyphs = new Set();
@@ -102,6 +110,10 @@ class DimCompare {
         const glyphsCheckbox = document.querySelector(`#showGlyphs${this.controlsPrefix}`);
         const hullsCheckbox = document.querySelector(`#showHulls${this.controlsPrefix}`);
         const pointsCheckbox = document.querySelector(`#showPoints${this.controlsPrefix}`);
+
+        if (glyphsCheckbox) glyphsCheckbox.addEventListener('change', () => this.render());
+        if (hullsCheckbox) hullsCheckbox.addEventListener('change', () => this.render());
+        if (pointsCheckbox) pointsCheckbox.addEventListener('change', () => this.render());
 
         if (glyphsCheckbox) glyphsCheckbox.addEventListener('change', () => this.render());
         if (hullsCheckbox) hullsCheckbox.addEventListener('change', () => this.render());
@@ -172,6 +184,127 @@ class DimCompare {
         // Create main group element
         this.g = this.svg.append('g')
             .attr('clip-path', `url(#clip-${this.controlsPrefix})`);
+    }
+
+    initBrush() {
+        const self = this;
+
+        // Create brush behavior
+        this.brush = d3.brush()
+            .extent([[this.margin.left, this.margin.top],
+            [this.width - this.margin.right, this.height - this.margin.bottom]])
+            .on('start', function () {
+                if (!self.selectionMode) return;
+                self.selectedPoints.clear();
+            })
+            .on('brush', function (event) {
+                if (!self.selectionMode || !event.selection) return;
+
+                const [[x0, y0], [x1, y1]] = event.selection;
+                const transform = d3.zoomTransform(self.svg.node());
+
+                // Find points within brush rectangle
+                // We need to account for the zoom transform
+                // The points are rendered at transform.apply(scale(value))
+                // The brush selection is in screen coordinates (relative to SVG)
+
+                self.selectedPoints.clear();
+                self.data.points.forEach((d, i) => {
+                    // Calculate the actual screen position of the point
+                    const screenX = transform.applyX(self.xScale(d.x));
+                    const screenY = transform.applyY(self.yScale(d.y));
+
+                    if (screenX >= x0 && screenX <= x1 && screenY >= y0 && screenY <= y1) {
+                        self.selectedPoints.add(i);
+                    }
+                });
+
+                // Update visual feedback
+                self.updateSelectionFeedback();
+            })
+            .on('end', function (event) {
+                if (!self.selectionMode) return;
+
+                if (self.selectedPoints.size > 0) {
+                    // Re-render to show custom glyph
+                    self.render();
+
+                    // Auto-exit selection mode
+                    self.toggleSelectionMode();
+
+                    // Clear the brush overlay immediately
+                    self.brushGroup.call(self.brush.move, null);
+                } else {
+                    // If no points selected, just clear the brush overlay
+                    self.brushGroup.call(self.brush.move, null);
+                }
+            });
+
+        // Create brush group (initially hidden)
+        this.brushGroup = this.svg.append('g')
+            .attr('class', 'brush')
+            .style('display', 'none');
+    }
+
+    toggleSelectionMode() {
+        this.selectionMode = !this.selectionMode;
+
+        // Update button UI
+        if (this.selectionBtn) {
+            if (this.selectionMode) {
+                this.selectionBtn
+                    .style('background-color', '#e5e7eb')
+                    .style('border-color', '#000')
+                    .html('<span style="font-size: 14px;">⛝</span> Cancel');
+            } else {
+                this.selectionBtn
+                    .style('background-color', null)
+                    .style('border-color', null)
+                    .html('<span style="font-size: 14px;">⛝</span> Select');
+            }
+        }
+
+        if (this.selectionMode) {
+            // Enable brush
+            this.brushGroup.style('display', null).call(this.brush);
+
+            // Disable zoom while selecting
+            this.svg.on('.zoom', null);
+
+            // Change cursor
+            this.svg.style('cursor', 'crosshair');
+        } else {
+            // Disable brush
+            this.brushGroup.style('display', 'none');
+            this.brushGroup.call(this.brush.move, null);
+
+            // Re-enable zoom
+            this.svg.call(this.zoom);
+
+            // Reset cursor
+            this.svg.style('cursor', 'default');
+        }
+    }
+
+    updateSelectionFeedback() {
+        const transform = d3.zoomTransform(this.svg.node());
+
+        this.g.selectAll('.point')
+            .attr('stroke', (d, i) => this.selectedPoints.has(i) ? '#f59e0b' : 'none')
+            .attr('stroke-width', (d, i) => this.selectedPoints.has(i) ? 2 / transform.k : 0)
+            .attr('opacity', (d, i) => this.selectedPoints.has(i) ? 1 : 0.5);
+    }
+
+    clearSelection() {
+        this.selectedPoints.clear();
+
+        // Clear brush
+        if (this.brushGroup) {
+            this.brushGroup.call(this.brush.move, null);
+        }
+
+        // Re-render
+        this.render();
     }
 
     // Update the zoom handling to properly transform glyphs
@@ -438,6 +571,17 @@ class DimCompare {
                 this.svg.transition()
                     .duration(300)
                     .call(this.zoom.transform, d3.zoomIdentity);
+
+                // Also clear selection on reset
+                this.clearSelection();
+            });
+
+        // Selection Toggle Button (New)
+        this.selectionBtn = controlsContainer.append('button')
+            .attr('class', 'selection-toggle px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded-md border border-gray-300 flex items-center gap-1')
+            .html('<span style="font-size: 14px;">⛝</span> Select')
+            .on('click', () => {
+                this.toggleSelectionMode();
             });
     }
 
@@ -464,7 +608,8 @@ class DimCompare {
             });
 
         // Add sleek background (fully opaque for better visibility when zoomed)
-        glyphs.append('rect')
+        const backgrounds = glyphs.append('rect')
+            .attr('class', 'glyph-bg')
             .attr('width', glyphWidth)
             .attr('height', glyphHeight)
             .attr('fill', 'rgba(255, 255, 255, 1.0)')
@@ -473,6 +618,22 @@ class DimCompare {
             .attr('stroke-opacity', 0.5)
             .attr('stroke-width', 2)
             .style('filter', 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))');
+
+        // Add hover effect for glyph backgrounds
+        // Add hover effect for glyph backgrounds
+        glyphs.on('mouseenter', function () {
+            d3.select(this).select('.glyph-bg')
+                .transition()
+                .duration(150)
+                .attr('fill', 'rgba(255, 255, 255, 1.0)')
+                .style('fill-opacity', 1.0);
+        }).on('mouseleave', function () {
+            d3.select(this).select('.glyph-bg')
+                .transition()
+                .duration(150)
+                .attr('fill', 'rgba(255, 255, 255, 0.75)')
+                .style('fill-opacity', 0.75);
+        });
 
         // Add cluster header
         glyphs.append('text')
@@ -510,24 +671,52 @@ class DimCompare {
                 .attr('x2', glyphWidth - margin.right)
                 .attr('y1', baselineY)
                 .attr('y2', baselineY)
-                .attr('stroke', '#9ca3af')
-                .attr('stroke-width', 1.5);
+                .attr('stroke', '#374151') // Darker gray (gray-700)
+                .attr('stroke-width', 1.5); // Thinner line as requested
 
-            // "0" label on baseline
-            g.append('text')
+            // "avg" label on baseline with tooltip
+            const avgLabel = g.append('text')
                 .attr('x', margin.left - 3)
                 .attr('y', baselineY)
                 .attr('text-anchor', 'end')
                 .attr('dominant-baseline', 'middle')
                 .attr('font-size', '8px')
-                .attr('font-weight', '600')
-                .attr('fill', '#6b7280')
-                .text('0');
+                .attr('font-weight', '700') // Bolder text
+                .attr('fill', '#374151') // Darker text
+                .style('cursor', 'help')
+                .text('avg');
+
+            avgLabel.append('title')
+                .text('0 line = Global Average. Bars show % difference.');
+
+            // Log scale label
+            g.append('text')
+                .attr('x', glyphWidth - margin.right)
+                .attr('y', baselineY - 4)
+                .attr('text-anchor', 'end')
+                .attr('font-size', '6px')
+                .attr('fill', '#9ca3af')
+                .style('font-style', 'italic')
+                .text('(log scale)');
 
             features.forEach(([feature, value], i) => {
                 const x = startX + (i * (barWidth + barSpacing));
                 const isPositive = value >= 0;
-                const barLength = Math.min(Math.abs(value) / 100 * maxBarLength, maxBarLength);
+
+                // Logarithmic Scale Implementation
+                // Use log10(|value| + 1) to compress range
+                // Domain max set to ~2000% (log10(2001) ≈ 3.3)
+                const logValue = Math.log10(Math.abs(value) + 1);
+                const maxLogValue = Math.log10(2001); // Cap at 2000%
+
+                // Calculate bar length based on log scale
+                let barLength = Math.min((logValue / maxLogValue) * maxBarLength, maxBarLength);
+
+                // Safeguard against negative lengths
+                if (barLength < 0 || isNaN(barLength)) {
+                    // console.warn('Invalid bar length:', barLength, 'Value:', value);
+                    barLength = 0;
+                }
 
                 // Bar group
                 const barGroup = g.append('g')
@@ -581,6 +770,177 @@ class DimCompare {
                 event.stopPropagation();
                 this.toggleDetailedGlyph(d);
             });
+
+        // Render custom selection glyph if points are selected
+        if (this.selectedPoints.size > 0) {
+            this.renderCustomSelectionGlyph();
+        }
+    }
+
+    renderCustomSelectionGlyph() {
+        // Get selected points data
+        const selectedData = Array.from(this.selectedPoints).map(i => this.data.points[i]);
+
+        // Calculate centroid
+        const centroidX = d3.mean(selectedData, d => d.x);
+        const centroidY = d3.mean(selectedData, d => d.y);
+
+        // Calculate feature differences
+        const features = this.calculateCustomClusterFeatures(selectedData);
+
+        const glyphWidth = 120;
+        const glyphHeight = 150;
+        const margin = { top: 22, right: 10, bottom: 48, left: 15 };
+        const contentWidth = glyphWidth - margin.left - margin.right;
+        const contentHeight = glyphHeight - margin.top - margin.bottom;
+
+        const customGlyph = this.g.append('g')
+            .attr('class', 'custom-glyph')
+            .attr('transform', `translate(${this.xScale(centroidX) - glyphWidth / 2}, ${this.yScale(centroidY) - glyphHeight / 2})`);
+
+        // Distinct background styling
+        customGlyph.append('rect')
+            .attr('width', glyphWidth)
+            .attr('height', glyphHeight)
+            .attr('fill', 'rgba(255, 255, 255, 0.95)')
+            .attr('rx', 8)
+            .attr('stroke', '#f59e0b')
+            .attr('stroke-opacity', 0.8)
+            .attr('stroke-width', 2.5)
+            .attr('stroke-dasharray', '5,5')
+            .style('filter', 'drop-shadow(0 2px 4px rgba(245, 158, 11, 0.3))');
+
+        // Close button (X)
+        const closeBtn = customGlyph.append('g')
+            .attr('class', 'close-btn')
+            .style('cursor', 'pointer')
+            .on('click', (e) => {
+                e.stopPropagation();
+                this.clearSelection();
+            });
+
+        closeBtn.append('circle')
+            .attr('cx', glyphWidth - 12)
+            .attr('cy', 12)
+            .attr('r', 8)
+            .attr('fill', '#fff')
+            .attr('stroke', '#f59e0b')
+            .attr('stroke-width', 1);
+
+        closeBtn.append('text')
+            .attr('x', glyphWidth - 12)
+            .attr('y', 12)
+            .attr('text-anchor', 'middle')
+            .attr('dominant-baseline', 'central')
+            .attr('font-size', '10px')
+            .attr('font-weight', 'bold')
+            .attr('fill', '#f59e0b')
+            .text('✕');
+
+        // Header
+        customGlyph.append('text')
+            .attr('x', 10)
+            .attr('y', 12)
+            .attr('font-size', '10px')
+            .attr('font-weight', '600')
+            .attr('fill', '#f59e0b')
+            .text(`Custom Selection (n=${selectedData.length})`);
+
+        // Subtitle
+        customGlyph.append('text')
+            .attr('x', 10)
+            .attr('y', 20)
+            .attr('font-size', '7px')
+            .attr('fill', '#92400e')
+            .text('vs. other points');
+
+        // Render bars (similar to regular glyphs)
+        const featureEntries = Object.entries(features).slice(0, 4);
+        const barWidth = 14;
+        const barSpacing = 8;
+        const startX = margin.left + (contentWidth - (featureEntries.length * barWidth + (featureEntries.length - 1) * barSpacing)) / 2;
+        const baselineY = margin.top + contentHeight / 2;
+        const maxBarLength = (contentHeight / 2) - 8;
+
+        // Baseline
+        customGlyph.append('line')
+            .attr('x1', margin.left)
+            .attr('x2', glyphWidth - margin.right)
+            .attr('y1', baselineY)
+            .attr('y2', baselineY)
+            .attr('stroke', '#f59e0b')
+            .attr('stroke-width', 1.5) // Thinner
+            .attr('stroke-opacity', 0.8); // More opaque
+
+        // "0" label
+        customGlyph.append('text')
+            .attr('x', margin.left - 3)
+            .attr('y', baselineY)
+            .attr('text-anchor', 'end')
+            .attr('dominant-baseline', 'middle')
+            .attr('font-size', '8px')
+            .attr('font-weight', '700')
+            .attr('fill', '#92400e')
+            .style('cursor', 'help')
+            .text('avg')
+            .append('title')
+            .text('0 line = Global Average. Bars show % difference.');
+
+        // Log scale label
+        customGlyph.append('text')
+            .attr('x', glyphWidth - margin.right)
+            .attr('y', baselineY - 4)
+            .attr('text-anchor', 'end')
+            .attr('font-size', '6px')
+            .attr('fill', '#9ca3af')
+            .style('font-style', 'italic')
+            .text('(log scale)');
+
+        featureEntries.forEach(([feature, value], i) => {
+            const x = startX + (i * (barWidth + barSpacing));
+            const isPositive = value >= 0;
+            let barLength = Math.min(Math.abs(value) / 100 * maxBarLength, maxBarLength);
+
+            if (barLength < 0 || isNaN(barLength)) barLength = 0;
+
+            // Bar
+            customGlyph.append('rect')
+                .attr('x', x)
+                .attr('y', isPositive ? baselineY - barLength : baselineY)
+                .attr('width', barWidth)
+                .attr('height', barLength)
+                .attr('fill', '#f59e0b')
+                .attr('opacity', 0.8);
+
+            // Feature label (vertical)
+            customGlyph.append('text')
+                .attr('x', x + barWidth / 2)
+                .attr('y', glyphHeight - margin.bottom + 4)
+                .attr('text-anchor', 'start')
+                .attr('font-size', '8px')
+                .attr('fill', '#92400e')
+                .style('writing-mode', 'vertical-rl')
+                .text(feature);
+        });
+    }
+
+    calculateCustomClusterFeatures(selectedData) {
+        const features = Object.keys(selectedData[0].features);
+        const otherPoints = this.data.points.filter((p, i) => !this.selectedPoints.has(i));
+
+        const differences = {};
+        features.forEach(feature => {
+            const selectedMean = d3.mean(selectedData, d => d.features[feature]);
+            const otherMean = d3.mean(otherPoints, d => d.features[feature]);
+
+            if (otherMean !== 0) {
+                differences[feature] = ((selectedMean - otherMean) / Math.abs(otherMean)) * 100;
+            } else {
+                differences[feature] = selectedMean === 0 ? 0 : 100;
+            }
+        });
+
+        return differences;
     }
 
     toggleDetailedGlyph(glyphData) {
@@ -901,7 +1261,7 @@ class DimCompare {
             .enter().append('path')
             .attr('d', d3.geoPath())
             .attr('fill', d => densityColor(d.value))
-            .attr('opacity', 0.7);
+            .attr('opacity', 0.15);
     }
 
     calculateCentroids() {

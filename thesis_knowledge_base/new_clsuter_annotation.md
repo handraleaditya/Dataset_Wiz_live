@@ -130,3 +130,161 @@ Maximizing the proportion of ink devoted to data representation:
 - Assumes roughly equal variance across features for fair comparison
 ## Conclusion
 The cluster annotation glyph design represents a careful balance between information density, visual clarity, and theoretical soundness. By grounding design decisions in established visualization principles (Munzner, Shneiderman, Tufte), we create a tool that is both academically rigorous and practically effective for exploratory data analysis in industrial quality assessment contexts.
+
+---
+
+## Recent Enhancements (November 2025)
+
+### Cross-View Linked Highlighting
+
+**Feature**: When hovering over a data point in one 2D projection view, the corresponding point in the other view is automatically highlighted with a red circle.
+
+**Rationale**:
+- **Multiple Views Coordination** (Munzner): Enables comparison across different dimensionality reduction methods (PCA, t-SNE, UMAP, MDS)
+- **Visual Linking**: Helps users understand how the same data point is positioned in different projections
+- **Cognitive Load Reduction**: Eliminates mental effort of manually finding corresponding points
+
+**Implementation**:
+- Points are indexed consistently across both views
+- `highlightInOtherView(pointIndex, highlight)` method coordinates highlighting
+- Red stroke (#ff0000, 2px) with enlarged radius (6px) for clear visibility
+- Zoom-aware scaling ensures highlights remain visible at all zoom levels
+
+**Benefits**:
+- Users can immediately see if a point that's an outlier in one method is also unusual in another
+- Facilitates understanding of projection artifacts vs. genuine data patterns
+- Supports "linking and brushing" interaction paradigm from coordinated multiple views (CMV) literature
+
+### Vertical Feature Labels
+
+**Evolution**: Rotated 45° labels → Vertical (top-to-bottom) labels
+
+**Problem Solved**: 
+- 45° rotation was difficult to read, especially at small sizes
+- Truncation with ".." eliminated critical identifying information
+
+**Current Solution**:
+- CSS `writing-mode: vertical-rl` for full feature names
+- Glyph height increased to 150px (bottom margin: 48px) to accommodate vertical text
+- No information loss, improved readability
+
+**Trade-off**: Slightly larger glyph footprint, but maintains compact width (120px)
+
+### Zoom State Preservation
+
+**Problem**: Toggling visualization controls (show/hide glyphs, density, points) reset the zoom level, requiring users to re-navigate to their area of interest.
+
+**Solution**: 
+```javascript
+render() {
+    // Capture current zoom before clearing
+    const currentTransform = d3.zoomTransform(this.svg.node());
+    
+    // Re-render visualization
+    this.g.selectAll('*').remove();
+    // ... rendering code ...
+    
+    // Restore zoom after rendering
+    if (currentTransform && (currentTransform.k !== 1 || ...)) {
+        this.g.attr('transform', currentTransform);
+        this.updateScaledElements(currentTransform);
+    }
+}
+```
+
+**Impact**: Seamless interaction, maintains user's spatial reference frame
+
+### Sample ID Tracking for Data Traceability
+
+**Feature**: Each data point displays its original CSV row index in the tooltip.
+
+**Format**: 
+```
+Cluster 3
+Sample ID: 47  ← Original row number from CSV
+feature1: 12.5
+feature2: -8.3
+```
+
+**Value Proposition**:
+- **Traceability**: Users can identify interesting points in the visualization and look them up in the source dataset (Excel, CSV, etc.)
+- **Quality Investigation**: Enables detailed inspection of outliers or cluster-boundary samples
+- **Debugging**: Helps validate that data transformations preserve point identity
+
+**Implementation**: Backend passes `numeric_df.index[i]` as `id` field, frontend displays in tooltip
+
+### Enhanced Glyph Visibility
+
+**Progressive Improvements**:
+
+| Iteration | Background Opacity | Border Opacity | Border Width | Height | Bottom Margin |
+|-----------|-------------------|----------------|--------------|--------|---------------|
+| Initial | 0.85 | 0.3 | 1px | 100px | 15px |
+| Round 4 | 0.95 | 0.2 | 1px | 110px | 26px |
+| Round 6 | 1.0 | 0.3 | 1.5px | 130px | 38px |
+| **Current** | **1.0** | **0.5** | **2px** | **150px** | **48px** |
+
+**Rationale for Full Opacity**:
+- When zoomed in, semi-transparent backgrounds blend with density hulls, reducing readability
+- Fully opaque background ensures glyphs remain legible at all zoom levels
+- Stronger border (0.5 opacity, 2px width) provides clear figure-ground separation
+
+**Shadow Enhancement**:
+- Increased drop shadow opacity (0.1 → 0.2) for better depth perception
+- Helps glyphs "pop" from the scatter plot background
+
+### Interactive Feedback Improvements
+
+**Point Highlighting**:
+- Hover radius: 3px → 6px (zoom-adjusted)
+- Red stroke on hover for immediate visual feedback
+- Cross-view highlighting reinforces point identity
+
+**Tooltip Enhancements**:
+- Sample ID added for traceability
+- Cluster number prominently displayed
+- Feature values with 2 decimal precision
+- Styled with Tailwind CSS classes for consistency
+
+### Design Validation: Updated Metrics
+
+**Perceptual Accuracy**:
+- ✅ Position/length encoding (rank 1-2 in Cleveland & McGill)
+- ✅ Common baseline for accurate comparison
+- ✅ Zoom-invariant highlighting (scales with transform)
+
+**Interaction Design**:
+- ✅ Coordinated multiple views (linking across projections)
+- ✅ Progressive disclosure (details on demand via hover)
+- ✅ Direct manipulation (zoom/pan preserved across state changes)
+
+**Information Density**:
+- 4 quantitative feature comparisons + cluster identity + sample ID
+- ~18,000 pixels (120×150) = ~0.28 bits/pixel
+- Efficient encoding within compact footprint
+
+### Known Limitations and Future Work
+
+**Current Limitations**:
+1. **Cross-view highlighting** requires both views to be rendered; doesn't work if one view is hidden
+2. **Sample ID** assumes CSV index is meaningful; if data is re-sorted, indices may not match original file
+3. **Vertical labels** may clip if feature names exceed ~40 characters
+
+**Potential Future Enhancements**:
+1. **Persistent sample selection**: Click to "pin" a sample, keeping it highlighted across interactions
+2. **Multi-sample comparison**: Select 2-3 samples to compare side-by-side in detail view
+3. **Export to CSV**: Generate a list of selected sample IDs for further analysis
+4. **Brushing**: Click-and-drag to select multiple points and see their IDs
+5. **Animation**: Smooth transitions when toggling visualization elements
+
+### Updated Academic References
+
+5. **Roberts, J. C.** (2007). "State of the art: Coordinated & multiple views in exploratory visualization." *Fifth International Conference on Coordinated and Multiple Views in Exploratory Visualization (CMV 2007)*. IEEE.
+   - Theoretical foundation for cross-view highlighting
+
+6. **Becker, R. A., & Cleveland, W. S.** (1987). "Brushing scatterplots." *Technometrics*, 29(2), 127-142.
+   - Linking and brushing interaction paradigm
+
+## Conclusion (Updated)
+
+The DatasetWiz cluster annotation system has evolved through iterative design refinement based on user feedback and visualization best practices. The current implementation balances theoretical rigor (Munzner, Shneiderman, Tufte) with practical usability (cross-view linking, traceability, zoom preservation). By maintaining a disciplined focus on data-ink ratio and perceptual effectiveness while adding powerful interactive features, the tool serves both exploratory analysis and quality investigation workflows in industrial settings.

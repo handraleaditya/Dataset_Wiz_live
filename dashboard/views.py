@@ -25,6 +25,7 @@ from .sdbw import S_Dbw  # Add this import at the top
 
 # Import UMAP
 from umap import UMAP
+import time
 
 
 
@@ -50,7 +51,19 @@ def upload_dataset(request):
             messages.error(request, f'Error uploading dataset: {str(e)}')
     
     datasets = Dataset.objects.all().order_by('-uploaded_at')
+    datasets = Dataset.objects.all().order_by('-uploaded_at')
     return render(request, 'dashboard/upload.html', {'datasets': datasets})
+
+
+def delete_dataset(request, dataset_id):
+    if request.method == 'POST':
+        try:
+            dataset = get_object_or_404(Dataset, pk=dataset_id)
+            dataset.delete()
+            messages.success(request, 'Dataset deleted successfully!')
+        except Exception as e:
+            messages.error(request, f'Error deleting dataset: {str(e)}')
+    return redirect('upload')
 
 
 def visualize(request, dataset_id):
@@ -77,7 +90,7 @@ def compute_dimcompare(request, dataset_id):
         selected_features = data.get('features', [])
         
         # Process and standardize data
-        numeric_df = df[dataset.columns['numeric']]
+        numeric_df = df[dataset.columns['numeric']].copy()
         
         # Handle missing values
         # First, fill NaN with mean for each column
@@ -108,8 +121,7 @@ def compute_dimcompare(request, dataset_id):
         
         # Handle clustering
         if auto_detect:
-            cluster_info = find_optimal_clusters(scaled_data)
-            n_clusters = cluster_info['optimal_k']
+            n_clusters = find_optimal_clusters(scaled_data)
         else:
             n_clusters = int(data.get('n_clusters', 5))
             
@@ -168,6 +180,7 @@ def compute_dimcompare(request, dataset_id):
                     point_features[feature] = float(val)
             
             points.append({
+                'id': int(numeric_df.index[i]),  # Original row index from CSV
                 'x': float(reduced_data[i, 0]),
                 'y': float(reduced_data[i, 1]),
                 'cluster': int(clusters[i]),
@@ -254,58 +267,101 @@ def compute_bardar(request, dataset_id):
             'sdbw': []
         }
         
-        # First pass to collect all scores
+        # Single pass to compute all metrics
+        computed_metrics = {}
+        
+        start_total = time.time()
+        print(f"Starting Bardar computation for dataset {dataset_id} with {n_clusters} clusters")
+
         for method_name, reducer in methods.items():
+            method_start = time.time()
+            print(f"Processing {method_name}...")
+            
             reduced_data = reducer.fit_transform(scaled_data)
+            fit_time = time.time()
+            print(f"  {method_name} fit_transform: {fit_time - method_start:.4f}s")
+            
             kmeans = KMeans(n_clusters=n_clusters, random_state=42)
             clusters = kmeans.fit_predict(reduced_data)
+            cluster_time = time.time()
+            print(f"  {method_name} clustering: {cluster_time - fit_time:.4f}s")
             
-            silhouette = silhouette_score(reduced_data, clusters)
-            calinski = calinski_harabasz_score(reduced_data, clusters)
-            davies = davies_bouldin_score(reduced_data, clusters)
-            sdbw = calculate_sdbw(reduced_data, clusters)
+            silhouette = float(silhouette_score(reduced_data, clusters))
+            calinski = float(calinski_harabasz_score(reduced_data, clusters))
+            davies = float(davies_bouldin_score(reduced_data, clusters))
+            sdbw = float(calculate_sdbw(reduced_data, clusters))
+            metrics_time = time.time()
+            print(f"  {method_name} metrics calculation: {metrics_time - cluster_time:.4f}s")
+            
+            # Store raw metrics
+            computed_metrics[method_name] = {
+                'silhouette': silhouette,
+                'calinski': calinski,
+                'davies': davies,
+                'sdbw': sdbw
+            }
             
             all_scores['silhouette'].append(silhouette)
             all_scores['calinski'].append(calinski)
             all_scores['davies'].append(davies)
             all_scores['sdbw'].append(sdbw)
+            
+            print(f"Finished {method_name} in {time.time() - method_start:.4f}s")
         
-        # Second pass to normalize scores
-        for method_name, reducer in methods.items():
-            reduced_data = reducer.fit_transform(scaled_data)
-            kmeans = KMeans(n_clusters=n_clusters, random_state=42)
-            clusters = kmeans.fit_predict(reduced_data)
+        print(f"Total computation time: {time.time() - start_total:.4f}s")
+
+        # Normalize scores
+        # Normalize scores
+        # We need to normalize across all methods to ensure fair comparison
+        # For Davies-Bouldin and S-Dbw, lower is better, so we invert them: 1 - normalized_value
+        
+        for method_name, metrics in computed_metrics.items():
+            normalized_metrics = {}
             
-            silhouette = silhouette_score(reduced_data, clusters)
-            calinski = calinski_harabasz_score(reduced_data, clusters)
-            davies = davies_bouldin_score(reduced_data, clusters)
-            sdbw = calculate_sdbw(reduced_data, clusters)
-            
-            # Store raw metrics
-            raw_metrics = {
-                'silhouette': float(silhouette),
-                'calinski': float(calinski),
-                'davies': float(davies),
-                'sdbw': float(sdbw)
-            }
-            
-            # Normalize scores between 0 and 1
-            normalized_metrics = {
-                'silhouette': (silhouette - min(all_scores['silhouette'])) / 
-                             (max(all_scores['silhouette']) - min(all_scores['silhouette'])),
-                'calinski': (calinski - min(all_scores['calinski'])) / 
-                           (max(all_scores['calinski']) - min(all_scores['calinski'])),
-                'davies': 1 - (davies - min(all_scores['davies'])) /
-                         (max(all_scores['davies']) - min(all_scores['davies'])),
-                'sdbw': 1 - (sdbw - min(all_scores['sdbw'])) /  # Invert sdbw as lower is better
-                       (max(all_scores['sdbw']) - min(all_scores['sdbw']))
-            }
+            # Silhouette: Higher is better [-1, 1]
+            # We normalize to [0, 1] based on min/max of all methods
+            min_sil = min(all_scores['silhouette'])
+            max_sil = max(all_scores['silhouette'])
+            if max_sil == min_sil:
+                normalized_metrics['silhouette'] = 1.0 if metrics['silhouette'] > 0 else 0.0
+            else:
+                normalized_metrics['silhouette'] = (metrics['silhouette'] - min_sil) / (max_sil - min_sil)
+                
+            # Calinski-Harabasz: Higher is better [0, inf]
+            min_cal = min(all_scores['calinski'])
+            max_cal = max(all_scores['calinski'])
+            if max_cal == min_cal:
+                normalized_metrics['calinski'] = 1.0
+            else:
+                normalized_metrics['calinski'] = (metrics['calinski'] - min_cal) / (max_cal - min_cal)
+                
+            # Davies-Bouldin: Lower is better [0, inf]
+            # We invert so higher is better
+            min_dav = min(all_scores['davies'])
+            max_dav = max(all_scores['davies'])
+            if max_dav == min_dav:
+                normalized_metrics['davies'] = 1.0
+            else:
+                # Standard normalization (0=min, 1=max)
+                norm_dav = (metrics['davies'] - min_dav) / (max_dav - min_dav)
+                # Invert: 1 means best (lowest score), 0 means worst (highest score)
+                normalized_metrics['davies'] = 1.0 - norm_dav
+                
+            # S-Dbw: Lower is better [0, inf]
+            min_sdbw = min(all_scores['sdbw'])
+            max_sdbw = max(all_scores['sdbw'])
+            if max_sdbw == min_sdbw:
+                normalized_metrics['sdbw'] = 1.0
+            else:
+                norm_sdbw = (metrics['sdbw'] - min_sdbw) / (max_sdbw - min_sdbw)
+                normalized_metrics['sdbw'] = 1.0 - norm_sdbw
             
             # Calculate area (average of normalized scores)
+            # This ensures the ranking matches the visual "goodness" of the metrics
             area = float(np.mean(list(normalized_metrics.values())))
             
             results[method_name] = {
-                'raw_metrics': raw_metrics,
+                'raw_metrics': metrics,
                 'normalized_metrics': normalized_metrics,
                 'area': area
             }

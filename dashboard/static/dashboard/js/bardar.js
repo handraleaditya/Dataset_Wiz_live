@@ -16,10 +16,10 @@ class BarDar {
         this.chartHeight = this.height - this.margin.top - this.margin.bottom;
 
         this.colors = {
-            'pca': '#111827',   // Black
-            'tsne': '#6b7280',  // Medium Gray
-            'umap': '#9ca3af',  // Light Gray
-            'mds': '#d1d5db'    // Very Light Gray
+            'pca': '#4e79a7',   // Blue
+            'tsne': '#f28e2c',  // Orange
+            'umap': '#59a14f',  // Green
+            'mds': '#e15759'    // Red
         };
 
         // Initialize with data if provided
@@ -29,6 +29,9 @@ class BarDar {
         } else {
             this.methodOrder = ['pca', 'tsne', 'umap'];
         }
+
+        // Initialize visibility state (all enabled by default)
+        this.visibleMethods = new Set(['pca', 'tsne', 'umap', 'mds']);
 
         // Initialize drag behavior
         this.drag = d3.drag()
@@ -122,7 +125,7 @@ class BarDar {
             .attr('height', 'calc(100% - 30px)')
             .style('background-color', 'white')
             .append('g')
-            .attr('transform', `translate(${this.margin.left},${this.margin.top + 50})`);
+            .attr('transform', `translate(${this.margin.left + 20},${this.margin.top + 50})`); // Added 20px for checkboxes
     }
 
     updateData(data) {
@@ -131,6 +134,11 @@ class BarDar {
             return;
         }
         this.data = data;
+
+        // Reset visibility to include all new methods
+        const methods = this.data.methods || ['pca', 'tsne', 'umap', 'mds'];
+        this.visibleMethods = new Set(methods);
+
         this.drawRadarChart();
         this.drawBarChart();
     }
@@ -141,12 +149,8 @@ class BarDar {
         const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
 
         // Define method colors
-        const methodColors = {
-            'pca': '#111827',   // Black
-            'tsne': '#6b7280',  // Medium Gray
-            'umap': '#9ca3af',  // Light Gray
-            'mds': '#d1d5db'    // Very Light Gray
-        };
+        // Define method colors
+        const methodColors = this.colors;
 
         // Define method names for display
         const methodDisplayNames = {
@@ -245,6 +249,9 @@ class BarDar {
 
         // Draw radar areas in reverse order (last method on top)
         [...methods].reverse().forEach((method, index) => {
+            // Skip if method is hidden
+            if (!this.visibleMethods.has(method)) return;
+
             const methodData = this.data.metrics[method];
             if (!methodData || !methodData.raw_metrics) return;
 
@@ -275,11 +282,13 @@ class BarDar {
                     const tooltip = d3.select('body').append('div')
                         .attr('class', 'bardar-tooltip')
                         .style('position', 'absolute')
-                        .style('background', 'rgba(0,0,0,0.8)')
-                        .style('color', 'white')
-                        .style('padding', '8px')
-                        .style('border-radius', '4px')
+                        .style('background', 'white')
+                        .style('color', '#374151')
+                        .style('padding', '8px 12px')
+                        .style('border-radius', '8px')
                         .style('font-size', '12px')
+                        .style('box-shadow', '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)')
+                        .style('border', '1px solid #e5e7eb')
                         .style('pointer-events', 'none')
                         .style('z-index', 1000);
 
@@ -416,17 +425,14 @@ class BarDar {
         const methods = this.methodOrder || this.data.methods || ['pca', 'tsne', 'umap'];
 
         // Define method colors
-        const methodColors = {
-            'pca': '#4e79a7',
-            'tsne': '#f28e2c',
-            'umap': '#59a14f'
-        };
+        const methodColors = this.colors;
 
         // Define method names for display
         const methodDisplayNames = {
             'pca': 'PCA',
             'tsne': 't-SNE',
-            'umap': 'UMAP'
+            'umap': 'UMAP',
+            'mds': 'MDS'
         };
 
         const barHeight = 30;
@@ -460,8 +466,53 @@ class BarDar {
                 .attr('class', 'bar-group')
                 .attr('transform', `translate(0,${i * (barHeight + barSpacing)})`)
                 .datum(method)
+                .datum(method)
                 .style('cursor', 'grab')
                 .call(this.drag);
+
+            // Add Checkbox
+            const isVisible = this.visibleMethods.has(method);
+            const checkboxGroup = barGroup.append('g')
+                .attr('class', 'checkbox')
+                .attr('transform', 'translate(-25, 0)')
+                .style('cursor', 'pointer')
+                .on('click', (event) => {
+                    // Toggle visibility
+                    if (this.visibleMethods.has(method)) {
+                        this.visibleMethods.delete(method);
+                    } else {
+                        this.visibleMethods.add(method);
+                    }
+
+                    // Re-render
+                    this.drawRadarChart();
+                    this.drawBarChart();
+
+                    // Prevent drag
+                    event.stopPropagation();
+                });
+
+            // Checkbox box
+            checkboxGroup.append('rect')
+                .attr('width', 16)
+                .attr('height', 16)
+                .attr('y', (barHeight - 16) / 2)
+                .attr('rx', 4)
+                .attr('fill', isVisible ? methodColors[method] : 'white')
+                .attr('stroke', isVisible ? methodColors[method] : '#d1d5db')
+                .attr('stroke-width', 2);
+
+            // Checkbox checkmark
+            if (isVisible) {
+                checkboxGroup.append('path')
+                    .attr('d', 'M4 8 L7 11 L12 5')
+                    .attr('transform', `translate(0, ${(barHeight - 16) / 2})`)
+                    .attr('fill', 'none')
+                    .attr('stroke', 'white')
+                    .attr('stroke-width', 2)
+                    .attr('stroke-linecap', 'round')
+                    .attr('stroke-linejoin', 'round');
+            }
 
             // Draw bar background
             barGroup.append('rect')
@@ -579,11 +630,12 @@ function updateBarDar() {
     console.log('Fetching BarDar data with nClusters:', nClusters);
 
     // Define the methods we're using now
-    const methods = ['pca', 'tsne', 'umap'];
+    const methods = ['pca', 'tsne', 'umap', 'mds'];
     const methodNames = {
         'pca': 'PCA',
         'tsne': 't-SNE',
-        'umap': 'UMAP'
+        'umap': 'UMAP',
+        'mds': 'MDS'
     };
 
     fetch(`/api/bardar/${datasetId}/`, {

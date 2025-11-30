@@ -7,6 +7,7 @@ from dashboard import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.upload_dataset, name='upload'),
+    path('delete/<int:dataset_id>/', views.delete_dataset, name='delete_dataset'),
     path('visualize/<int:dataset_id>/', views.visualize, name='visualize'),
     path('api/dimcompare/<int:dataset_id>/', views.compute_dimcompare, name='compute_dimcompare'),
     path('api/bardar/<int:dataset_id>/', views.compute_bardar, name='compute_bardar'),
