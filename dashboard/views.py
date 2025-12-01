@@ -5,7 +5,7 @@ from sklearn.manifold import TSNE, MDS
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.http import JsonResponse
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -92,11 +92,20 @@ def compute_dimcompare(request, dataset_id):
         # Process and standardize data
         numeric_df = df[dataset.columns['numeric']].copy()
         
-        # Handle missing values
-        # First, fill NaN with mean for each column
+        # Drop columns that are entirely NaN
+        numeric_df = numeric_df.dropna(axis=1, how='all')
+        
+        # Handle missing values - fill NaN with mean for each column
         for column in numeric_df.columns:
             column_mean = numeric_df[column].mean()
-            numeric_df[column] = numeric_df[column].fillna(column_mean)
+            # If mean is NaN (column has no valid values), fill with 0
+            if pd.isna(column_mean):
+                numeric_df[column] = 0
+            else:
+                numeric_df[column] = numeric_df[column].fillna(column_mean)
+        
+        # Drop any rows that still have NaN (safety check)
+        numeric_df = numeric_df.dropna()
         
         # Now standardize the data
         scaler = StandardScaler()
@@ -135,11 +144,11 @@ def compute_dimcompare(request, dataset_id):
         davies = davies_bouldin_score(reduced_data, clusters)
         sdbw = calculate_sdbw(reduced_data, clusters)
 
-        # Normalize metrics
+        # Normalize metrics - SAME formulas used in BarDar for consistency
         metrics = {
-            'silhouette': float(silhouette),  # Already in [-1, 1]
-            'calinski_normalized': float(calinski / 10000.0),
-            'davies_normalized': float(davies / 2.0),
+            'silhouette': float((silhouette + 1) / 2.0),  # Map [-1, 1] to [0, 1]
+            'calinski_normalized': float(min(calinski / 10000.0, 1.0)),  # Cap at 1.0
+            'davies_normalized': float(1 - min(davies / 3.0, 1.0)), # Invert DB (lower is better). Cap at 3.0 for scaling.
             'sdbw_normalized': float(1 - min(sdbw / 2.0, 1.0))  # Invert and normalize S_Dbw (lower is better)
         }
         
@@ -219,7 +228,9 @@ def calculate_sdbw(data, labels):
     n_clusters = len(unique_clusters)
     
     if n_clusters <= 1:
-        return 0
+        # S_Dbw is undefined for 1 cluster. Since lower is better, 
+        # return a high penalty value (1.0) instead of 0 (perfect).
+        return 1.0
     
     # Find centers (using the first point of each cluster as the center index)
     centers_index = []
@@ -243,13 +254,39 @@ def compute_bardar(request, dataset_id):
         
         # Get numeric data and handle NaN values
         numeric_df = df[dataset.columns['numeric']].copy()
+        
+        # Drop columns that are entirely NaN
+        numeric_df = numeric_df.dropna(axis=1, how='all')
+        
+        # Fill remaining NaN values with column mean
         for column in numeric_df.columns:
-            numeric_df.loc[:, column] = numeric_df[column].fillna(numeric_df[column].mean())
+            column_mean = numeric_df[column].mean()
+            # If mean is NaN (column has no valid values), fill with 0
+            if pd.isna(column_mean):
+                numeric_df.loc[:, column] = 0
+            else:
+                numeric_df.loc[:, column] = numeric_df[column].fillna(column_mean)
+        
+        # Drop any rows that still have NaN (shouldn't happen, but safety check)
+        numeric_df = numeric_df.dropna()
+        
+        # Final check - ensure no NaN values remain
+        if numeric_df.isna().any().any():
+            raise ValueError("Data still contains NaN values after preprocessing")
         
         # Standardize the data
         scaled_data = StandardScaler().fit_transform(numeric_df)
         
         n_clusters = int(request.data.get('n_clusters', 5))
+        
+        # IMPORTANT: Cluster ONCE on scaled_data (high-dimensional) for fair comparison
+        # This matches how DimCompare works - same clusters, different projections
+        print(f"Starting Bardar computation for dataset {dataset_id} with {n_clusters} clusters")
+        start_total = time.time()
+        
+        kmeans = KMeans(n_clusters=n_clusters, random_state=42)
+        clusters = kmeans.fit_predict(scaled_data)  # Cluster on original features, not 2D
+        print(f"  K-Means clustering completed on scaled_data")
         
         # Calculate metrics for each method
         methods = {
@@ -269,9 +306,6 @@ def compute_bardar(request, dataset_id):
         
         # Single pass to compute all metrics
         computed_metrics = {}
-        
-        start_total = time.time()
-        print(f"Starting Bardar computation for dataset {dataset_id} with {n_clusters} clusters")
 
         for method_name, reducer in methods.items():
             method_start = time.time()
@@ -281,17 +315,14 @@ def compute_bardar(request, dataset_id):
             fit_time = time.time()
             print(f"  {method_name} fit_transform: {fit_time - method_start:.4f}s")
             
-            kmeans = KMeans(n_clusters=n_clusters, random_state=42)
-            clusters = kmeans.fit_predict(reduced_data)
-            cluster_time = time.time()
-            print(f"  {method_name} clustering: {cluster_time - fit_time:.4f}s")
-            
+            # Use the SAME clusters for all methods (clustered on scaled_data above)
+            # This measures how well each DR method preserves the original clusters
             silhouette = float(silhouette_score(reduced_data, clusters))
             calinski = float(calinski_harabasz_score(reduced_data, clusters))
             davies = float(davies_bouldin_score(reduced_data, clusters))
             sdbw = float(calculate_sdbw(reduced_data, clusters))
             metrics_time = time.time()
-            print(f"  {method_name} metrics calculation: {metrics_time - cluster_time:.4f}s")
+            print(f"  {method_name} metrics calculation: {metrics_time - fit_time:.4f}s")
             
             # Store raw metrics
             computed_metrics[method_name] = {
@@ -310,51 +341,30 @@ def compute_bardar(request, dataset_id):
         
         print(f"Total computation time: {time.time() - start_total:.4f}s")
 
-        # Normalize scores
-        # Normalize scores
-        # We need to normalize across all methods to ensure fair comparison
-        # For Davies-Bouldin and S-Dbw, lower is better, so we invert them: 1 - normalized_value
+        # Normalize scores using the SAME FIXED formulas as DimCompare
+        # This ensures consistency between the two visualizations
+        # For Davies-Bouldin and S-Dbw, lower is better, so we invert them
         
         for method_name, metrics in computed_metrics.items():
             normalized_metrics = {}
             
-            # Silhouette: Higher is better [-1, 1]
-            # We normalize to [0, 1] based on min/max of all methods
-            min_sil = min(all_scores['silhouette'])
-            max_sil = max(all_scores['silhouette'])
-            if max_sil == min_sil:
-                normalized_metrics['silhouette'] = 1.0 if metrics['silhouette'] > 0 else 0.0
-            else:
-                normalized_metrics['silhouette'] = (metrics['silhouette'] - min_sil) / (max_sil - min_sil)
-                
+            # Use the SAME normalization as DimCompare for consistency:
+            
+            # Silhouette: Already in [-1, 1], scale to [0, 1]
+            # Map -1 to 0 and 1 to 1
+            normalized_metrics['silhouette'] = float((metrics['silhouette'] + 1) / 2.0)
+            
             # Calinski-Harabasz: Higher is better [0, inf]
-            min_cal = min(all_scores['calinski'])
-            max_cal = max(all_scores['calinski'])
-            if max_cal == min_cal:
-                normalized_metrics['calinski'] = 1.0
-            else:
-                normalized_metrics['calinski'] = (metrics['calinski'] - min_cal) / (max_cal - min_cal)
-                
+            # Cap at 10000 for normalization (same as DimCompare)
+            normalized_metrics['calinski'] = float(min(metrics['calinski'] / 10000.0, 1.0))
+            
             # Davies-Bouldin: Lower is better [0, inf]
-            # We invert so higher is better
-            min_dav = min(all_scores['davies'])
-            max_dav = max(all_scores['davies'])
-            if max_dav == min_dav:
-                normalized_metrics['davies'] = 1.0
-            else:
-                # Standard normalization (0=min, 1=max)
-                norm_dav = (metrics['davies'] - min_dav) / (max_dav - min_dav)
-                # Invert: 1 means best (lowest score), 0 means worst (highest score)
-                normalized_metrics['davies'] = 1.0 - norm_dav
-                
+            # Invert and cap at 3.0 (same as DimCompare)
+            normalized_metrics['davies'] = float(1 - min(metrics['davies'] / 3.0, 1.0))
+            
             # S-Dbw: Lower is better [0, inf]
-            min_sdbw = min(all_scores['sdbw'])
-            max_sdbw = max(all_scores['sdbw'])
-            if max_sdbw == min_sdbw:
-                normalized_metrics['sdbw'] = 1.0
-            else:
-                norm_sdbw = (metrics['sdbw'] - min_sdbw) / (max_sdbw - min_sdbw)
-                normalized_metrics['sdbw'] = 1.0 - norm_sdbw
+            # Invert and cap at 2.0 (same as DimCompare)
+            normalized_metrics['sdbw'] = float(1 - min(metrics['sdbw'] / 2.0, 1.0))
             
             # Calculate area (average of normalized scores)
             # This ensures the ranking matches the visual "goodness" of the metrics
@@ -369,7 +379,8 @@ def compute_bardar(request, dataset_id):
         return JsonResponse({
             'metrics': results,
             'methods': list(methods.keys()),
-            'metric_names': ['silhouette', 'calinski', 'davies', 'sdbw']
+            'metric_names': ['silhouette', 'calinski', 'davies', 'sdbw'],
+            'n_clusters': n_clusters  # Include K value in response
         })
         
     except Exception as e:

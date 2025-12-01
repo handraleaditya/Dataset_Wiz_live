@@ -7,6 +7,13 @@
     <!-- Header with dataset name and tabs -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
+            <a href="{% url 'upload' %}" 
+               class="inline-flex items-center text-sm text-gray-500 hover:text-black mb-2 transition-colors">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Back to Datasets
+            </a>
             <h2 class="text-3xl font-medium text-gray-900">{{ dataset.name }}</h2>
             <p class="text-gray-500 text-sm mt-1">{{ dataset.n_rows }} rows • {{ dataset.n_columns }} columns</p>
         </div>
@@ -277,8 +284,8 @@
 
         <!-- BarDar Section -->
         <div id="bardarSection" class="hidden animate-fade-in">
-            <!-- BarDar Sub-tabs -->
-            <div class="flex justify-center mb-8">
+            <!-- BarDar Sub-tabs and K display -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
                 <div class="inline-flex bg-gray-100 p-1 rounded-xl">
                     <button id="bardarStandardSubTab"
                         class="px-6 py-2 rounded-lg text-sm font-medium transition-all duration-200 bg-white text-black shadow-sm"
@@ -290,6 +297,9 @@
                         onclick="switchBardarSubTab('stacked')">
                         Stacked View
                     </button>
+                </div>
+                <div id="bardarKDisplay" class="bg-gray-100 px-4 py-2 rounded-lg text-sm font-medium text-gray-700">
+                    K = <span id="bardarKValue">5</span> clusters
                 </div>
             </div>
 
@@ -596,7 +606,8 @@
                         if (points[i].features && points[i].features[feature] !== undefined) {
                             values.push(points[i].features[feature]);
                         }
-                    } const mean = values.reduce((sum, val) => sum + val, 0) / values.length;
+                    }
+                    const mean = values.reduce((sum, val) => sum + val, 0) / values.length;
                     const variance = values.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / values.length;
                     featureVariances[feature] = variance;
                 });
@@ -607,17 +618,21 @@
 
                 featureSelectionContainer.innerHTML = '';
 
-                const variances = Object.values(featureVariances);
-                const maxVariance = Math.max(...variances);
-                const minVariance = Math.min(...variances);
-                const logMaxVariance = Math.log10(maxVariance + 1);
-                const logMinVariance = Math.log10(minVariance + 1);
+                // Use rank-based normalization for better visual distribution
+                // This ensures bars are evenly distributed regardless of actual variance values
+                const numFeatures = sortedFeatures.length;
+                // Get max variance for tooltip display
+                const maxVariance = sortedFeatures.length > 0 ? featureVariances[sortedFeatures[0]] : 0;
 
                 sortedFeatures.forEach((feature, index) => {
                     const variance = featureVariances[feature];
-                    const logVariance = Math.log10(variance + 1);
-                    const normalizedVariance = (logVariance - logMinVariance) / (logMaxVariance - logMinVariance);
-                    const displayVariance = Math.max(normalizedVariance, variance > 0 ? 0.05 : 0);
+                    // Rank-based: top feature gets 1.0, last gets minimum
+                    // This handles extreme variance differences (like id column in breast cancer)
+                    const rankBasedVariance = numFeatures > 1 
+                        ? 1 - (index / (numFeatures - 1)) 
+                        : 1;
+                    // Ensure minimum bar width for non-zero variance
+                    const displayVariance = variance > 0 ? Math.max(rankBasedVariance, 0.08) : 0;
 
                     const featureElement = document.createElement('div');
                     featureElement.className = 'flex items-center p-2 bg-white rounded-lg border border-gray-100 shadow-sm hover:border-gray-300 transition-all cursor-pointer';
@@ -719,6 +734,14 @@
                     alert(`Error: ${data.error}`);
                     return;
                 }
+                
+                // Update K input if auto-detect was used
+                if (data.detected_clusters) {
+                    document.getElementById('nClusters').value = data.detected_clusters;
+                    // Clear BarDar cache since K changed
+                    bardarDataCache = {};
+                }
+                
                 viz.updateData(data);
                 return true;
             })
@@ -781,6 +804,12 @@
         if (bardarStackedViz && (window.BarDarStacked || typeof BarDarStacked !== 'undefined')) {
             bardarStackedViz.updateData(data);
         }
+        
+        // Update K display in BarDar
+        if (data.n_clusters) {
+            document.getElementById('bardarKValue').textContent = data.n_clusters;
+        }
+        
         switchBardarSubTab(currentBardarView);
     }
 

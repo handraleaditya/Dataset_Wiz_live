@@ -903,8 +903,13 @@ class DimCompare {
 
             if (barLength < 0 || isNaN(barLength)) barLength = 0;
 
+            // Bar group for hover effects
+            const barGroup = customGlyph.append('g')
+                .attr('class', 'bar-group')
+                .style('cursor', 'pointer');
+
             // Bar
-            customGlyph.append('rect')
+            barGroup.append('rect')
                 .attr('x', x)
                 .attr('y', isPositive ? baselineY - barLength : baselineY)
                 .attr('width', barWidth)
@@ -913,7 +918,7 @@ class DimCompare {
                 .attr('opacity', 0.8);
 
             // Feature label (vertical)
-            customGlyph.append('text')
+            barGroup.append('text')
                 .attr('x', x + barWidth / 2)
                 .attr('y', glyphHeight - margin.bottom + 4)
                 .attr('text-anchor', 'start')
@@ -921,6 +926,26 @@ class DimCompare {
                 .attr('fill', '#92400e')
                 .style('writing-mode', 'vertical-rl')
                 .text(feature);
+
+            // Value Tooltip (visible on hover)
+            const tooltip = customGlyph.append('text')
+                .attr('x', x + barWidth / 2)
+                .attr('y', isPositive ? baselineY - barLength - 4 : baselineY + barLength + 10)
+                .attr('text-anchor', 'middle')
+                .attr('font-size', '9px')
+                .attr('font-weight', 'bold')
+                .attr('fill', '#92400e')
+                .text(`${value > 0 ? '+' : ''}${value.toFixed(1)}%`)
+                .attr('opacity', 0);
+
+            // Hover effects
+            barGroup.on('mouseover', function () {
+                d3.select(this).select('rect').attr('opacity', 1);
+                tooltip.attr('opacity', 1);
+            }).on('mouseout', function () {
+                d3.select(this).select('rect').attr('opacity', 0.8);
+                tooltip.attr('opacity', 0);
+            });
         });
     }
 
@@ -1350,30 +1375,32 @@ class DimCompare {
             .call(d3.axisLeft(yScale).ticks(5).tickFormat(d3.format('.2f')));
 
         // Prepare data with both raw and normalized values
+        // Note: Backend normalizes all metrics to [0, 1] where higher = better
+        // Same formulas are used in BarDar for consistency
         const metricData = [
             {
                 name: 'Silhouette',
-                raw: metrics.silhouette || 0,
-                value: (metrics.silhouette + 1) / 2,
+                raw: (metrics.silhouette || 0) * 2 - 1,  // Recover from [0,1] to [-1,1]
+                value: metrics.silhouette || 0,  // Already normalized by backend
                 description: 'Measures how similar points are to their own cluster compared to other clusters'
             },
             {
                 name: 'Calinski',
-                raw: metrics.calinski_normalized * 10000,
+                raw: (metrics.calinski_normalized || 0) * 10000,  // Recover approximate raw value
                 value: metrics.calinski_normalized || 0,
                 description: 'Ratio of between-cluster to within-cluster dispersion'
             },
             {
                 name: 'Davies',
-                raw: metrics.davies_normalized * 2,
-                value: 1 - (metrics.davies_normalized || 0),
-                description: 'Average similarity ratio of each cluster to its most similar cluster'
+                raw: (1 - (metrics.davies_normalized || 0)) * 3,  // Recover approximate raw value (lower = better)
+                value: metrics.davies_normalized || 0,  // Already inverted by backend: higher = better
+                description: 'Average similarity ratio of each cluster to its most similar cluster (lower raw = better)'
             },
             {
                 name: 'S-Dbw',
-                raw: (1 - metrics.sdbw_normalized) * 2,
-                value: metrics.sdbw_normalized || 0,
-                description: 'Measures both compactness and separation of clusters'
+                raw: (1 - (metrics.sdbw_normalized || 0)) * 2,  // Recover approximate raw value (lower = better)
+                value: metrics.sdbw_normalized || 0,  // Already inverted by backend: higher = better
+                description: 'Measures both compactness and separation of clusters (lower raw = better)'
             }
         ];
 
@@ -1428,7 +1455,7 @@ class DimCompare {
             .attr('text-anchor', 'middle')
             .style('font-size', '10px')
             .style('fill', '#666')
-            .text('Higher values indicate better clustering (Davies-Bouldin and S-Dbw inverted)');
+            .text('Higher normalized values indicate better clustering quality');
 
         // Update tooltip to show both raw and normalized values
         bars.append('rect')

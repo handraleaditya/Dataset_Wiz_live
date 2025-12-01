@@ -1,66 +1,52 @@
 # Presentation Script: DatasetWiz
 
-## Slide 1: Title & Introduction
-**Speaker:** "Good morning, Professor Heinzl. Today I want to present the final evolution of my master's thesis: 'DatasetWiz'. It has evolved significantly from my initial work at Bosch."
+## Slide 1: Introduction
+**Speaker:** "Good morning, Professor. Today I'd like to present the current state of my thesis: 'DatasetWiz: A Visual Analytics Framework for Feature Space Quality Assessment'."
 
-## Slide 2: The Pivot (The "Why")
-**Speaker:** "As you know, I started this journey at Bosch focusing on *quantitative metrics* for AI feature spaces. We wanted to answer: 'Is this dataset good enough to train a model?'"
+**Speaker:** "The motivation comes from a critical problem in industrial ML: 'Garbage In, Garbage Out'. We often have high-dimensional data—like sensor logs from a factory—that is completely opaque. We don't know if it's good quality until we train a model and it fails."
 
-**Speaker:** "But we hit a wall. A metric might say 'Quality: Low', but it doesn't tell us *why*. Is it noise? Is it a data collection error? Or is it just a complex manifold?"
+**Speaker:** "We need a 'Data Gateway'—a way to assess quality *before* training. But current tools are black boxes. We see clusters in t-SNE, but we don't know *what* they mean or if we can *trust* them."
 
-**Speaker:** "I realized that metrics are blind without visualization. We needed a *Human-in-the-Loop* approach. We needed to see the data to trust it. That's why I pivoted to building **DatasetWiz**: a framework to give the 'Data Gateway' eyes."
+## Slide 2: Research Questions
+**Speaker:** "My work tackles four key questions to solve this:"
 
-## Slide 3: The Problem with High-Dimensional Data
-**Speaker:** "The core challenge is that high-dimensional CSV data—whether it's sensor readings or financial logs—is abstract. We use dimensionality reduction like t-SNE, but that introduces new problems:
-1.  **Loss of Meaning:** We see blobs, but we don't know *what* they represent.
-2.  **Distortion:** We don't know if a cluster is real or just a t-SNE artifact.
-3.  **Selection:** We don't know which method (PCA, UMAP, t-SNE) is telling the truth."
+1.  "**RQ1: Feature Relationship Understanding.** How can interactive visualization reveal which features drive cluster formation? (Addressing the interpretability challenge)."
+2.  "**RQ2: Comparative Analysis of Dimensionality Reduction.** How can we effectively enable side-by-side comparison to support algorithm selection? (Addressing the practical need for validation)."
+3.  "**RQ3: Clustering Quality Evaluation and Visualization.** How can multiple clustering quality metrics be visualized simultaneously for a balanced assessment? (Addressing conflicting metrics)."
+4.  "**RQ4: Pattern Identification Across DR Techniques.** How can visualization tools help identify meaningful patterns and outliers that are persistent across techniques? (Addressing robustness and artifacts)."
 
-## Slide 4: DatasetWiz - Novel Contributions
-**Speaker:** "To solve this, I developed three novel visualization components, grounded in the principles of Munzner and Shneiderman."
+## Slide 3: Methodology (The "Why")
+**Speaker:** "To answer these, I implemented three specific visualization techniques. Here is *why* I chose them:"
 
-### 1. Cluster Annotation Glyphs
-**Speaker:** "First, to solve 'Loss of Meaning', I created **Cluster Annotation Glyphs**. Instead of just coloring points, I place a glyph at the centroid.
-- **Design:** It uses vertical bars to show the top 4 features that make this cluster unique.
-- **Why this design?** I chose position and length over color because, as Munzner states, they are the most accurate channels for quantitative data.
-- **Value:** Now, a user can instantly see: 'Ah, this cluster is defined by High Pressure and Low Temperature'."
+1.  **Cluster Annotation Glyphs (for RQ1):**
+    *   "I chose **Glyphs** with vertical bars because, according to Munzner, *Position on a common scale* is the most accurate channel for comparison. This allows users to instantly see 'This cluster has High Temperature'."
+2.  **DimCompare (for RQ2 & RQ4):**
+    *   "I chose a **Dual-View (CMV)** design with *Linked Highlighting*. This allows users to 'triangulate' the truth. If an outlier appears in both PCA (linear) and t-SNE (non-linear), it's real."
+3.  **BarDar (for RQ3):**
+    *   "I chose a **Bar+Radar** chart to visualize the trade-off between Shape metrics (Radar) and Density metrics (Bar), helping users make evidence-based decisions."
 
-### 2. DimCompare (Dual-View)
-**Speaker:** "Second, to solve 'Distortion', I built **DimCompare**.
-- **Concept:** It's a side-by-side view of two different projections (e.g., PCA vs. t-SNE).
-- **Interaction:** I implemented *linked highlighting*. If you hover over an outlier in t-SNE, it lights up in PCA.
-- **Why?** If a point is an outlier in *both* views, it's likely a real anomaly. If only in one, it's an artifact. This builds trust."
+## Slide 4: Use Cases (Live Demo)
+**Speaker:** "Let me demonstrate this with three diverse datasets."
 
-### 3. BarDar (Metric Visualization)
-**Speaker:** "Third, to solve 'Selection', I created **BarDar**.
-- **Concept:** It combines a Radar chart (for shape comparison) and a Bar chart (for area/magnitude).
-- **Why?** Calculating the 'area' of a radar chart mentally is hard. The bar chart makes the ranking explicit. It tells you objectively: 'UMAP is the best representation for this specific dataset'."
-
-## Slide 5: Live Demo (The Story)
-**Speaker:** "I'd like to demonstrate this with three new datasets that highlight different aspects of the tool."
-
-**(Transition to Demo)**
+**(Switch to Live Demo)**
 
 ### Case 1: Material Science (Superconductivity)
-**Speaker:** "Here we have a dataset of superconductors.
-- **Glyphs:** Notice this cluster. The glyph shows a huge positive bar for 'Critical Temperature'. This immediately identifies the high-performance materials without looking at a single row of data."
+**Speaker:** "First, Superconductivity data.
+*   **Goal:** Semantic Interpretation (RQ1).
+*   **Action:** Look at this cluster. The Glyph shows a huge bar for 'Critical Temp'. We've instantly identified the high-performance materials without looking at a table."
 
-### Case 2: Industrial (Semiconductor Manufacturing)
-**Speaker:** "This is sensor data from a fab.
-- **DimCompare:** It looks messy in PCA. But in t-SNE, we see a small island.
-- **Validation:** Is it real? I hover over it. It highlights in PCA as a tight group too. It's a real anomaly, likely a machine fault.
-- **Traceability:** I check the tooltip. 'Sample ID: 402'. I can now go to the factory floor and check that specific wafer."
+### Case 2: Industrial Manufacturing (Semiconductor)
+**Speaker:** "Second, Semiconductor sensor data.
+*   **Goal:** Pattern Identification (RQ4).
+*   **Action:** We see a weird group in t-SNE. Is it an artifact? I hover over it. It highlights in PCA too. It's a real fault. I check the tooltip: 'Wafer ID 502'. Now we can trace it."
 
 ### Case 3: Entertainment (Movies)
-**Speaker:** "Finally, a fun example: Movie data.
-- **Story:** Why are these movies grouped? The glyph shows 'High Budget' and 'Action'. It's the Blockbuster cluster.
-- **Contrast:** This other cluster has 'High Vote Average' but 'Low Budget'. These are the Indie darlings."
+**Speaker:** "Third, a Movie dataset to show generalizability.
+*   **Goal:** Domain Agnostic.
+*   **Action:** Here's a cluster. The Glyph shows 'High Budget' and 'High Revenue'. It's the Blockbusters. This shows the tool works for any high-dimensional tabular data."
 
-## Slide 6: Conclusion
-**Speaker:** "In conclusion, DatasetWiz is more than just a plotter. It's a *reasoning tool*. It allows data scientists to:
-1.  **Explain** clusters (Glyphs).
-2.  **Verify** structures (DimCompare).
-3.  **Rank** methods (BarDar).
-4.  **Trace** data (Tooltips).
-
-**Speaker:** "This fulfills the 'Data Gateway' vision: ensuring that only high-quality, understood data enters the AI training pipeline."
+## Slide 5: Evaluation Strategy (Discussion)
+**Speaker:** "Finally, for the evaluation, I propose a **Comparative User Study**."
+*   "We would ask users to perform tasks (e.g., 'Find the outlier') using DatasetWiz vs. a standard Python Notebook."
+*   "We measure **Time-to-Insight** and **Accuracy**."
+*   "I'd like to discuss with you: which specific tasks would be most convincing for the thesis?"

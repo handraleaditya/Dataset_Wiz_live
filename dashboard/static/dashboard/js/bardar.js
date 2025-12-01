@@ -49,16 +49,20 @@ class BarDar {
     }
 
 
-    normalizeMetric(value, metricName) {
+    normalizeMetric(value, metricName, useRaw = true) {
         if (value === undefined || value === null) return 0;
+
+        // If not using raw values (i.e., already normalized from backend), return as-is
+        if (!useRaw) {
+            return value;
+        }
 
         switch (metricName) {
             case 'silhouette':
                 // Silhouette ranges from -1 to 1, normalize to 0-1
                 return (value + 1) / 2;
             case 'calinski':
-                // Match the exact normalization from dimcompare.js
-                // This will ensure the value is around 0.085 as expected
+                // Calinski-Harabasz: higher is better, use log scale for large values
                 return Math.min(Math.log(value + 1) / Math.log(1000), 1);
             case 'davies':
                 // Davies-Bouldin: lower is better, invert and cap
@@ -247,21 +251,44 @@ class BarDar {
             textNode.raise();
         });
 
+        // Debug: Log all metric values
+        console.log('=== BarDar Radar Chart Debug ===');
+        methods.forEach(method => {
+            const methodData = this.data.metrics[method];
+            if (methodData && methodData.normalized_metrics) {
+                console.log(`${method}:`, methodData.normalized_metrics, 'area:', methodData.area);
+            }
+        });
+
         // Draw radar areas in reverse order (last method on top)
         [...methods].reverse().forEach((method, index) => {
             // Skip if method is hidden
             if (!this.visibleMethods.has(method)) return;
 
             const methodData = this.data.metrics[method];
-            if (!methodData || !methodData.raw_metrics) return;
+            if (!methodData) return;
 
             const points = metricNames.map((metric, i) => {
                 const angle = angleSlice * i - Math.PI / 2;
-                const rawValue = methodData.raw_metrics[metric];
-                const normalizedValue = this.normalizeMetric(rawValue, metric);
+                // Prefer backend's normalized_metrics for consistency with bar chart
+                let normalizedValue;
+                if (methodData.normalized_metrics && methodData.normalized_metrics[metric] !== undefined) {
+                    normalizedValue = methodData.normalized_metrics[metric];
+                } else if (methodData.raw_metrics) {
+                    const rawValue = methodData.raw_metrics[metric];
+                    normalizedValue = this.normalizeMetric(rawValue, metric);
+                } else {
+                    normalizedValue = 0;
+                }
+                
+                // Clamp values to valid range
+                normalizedValue = Math.max(0, Math.min(1, normalizedValue));
+                
                 return {
                     x: Math.cos(angle) * rScale(normalizedValue),
-                    y: Math.sin(angle) * rScale(normalizedValue)
+                    y: Math.sin(angle) * rScale(normalizedValue),
+                    value: normalizedValue,
+                    metric: metric
                 };
             });
 
@@ -378,11 +405,27 @@ class BarDar {
         return specialNames[name] || name.charAt(0).toUpperCase() + name.slice(1);
     }
     calculateArea(methodData) {
-        if (!methodData || !methodData.raw_metrics) {
+        if (!methodData) {
             return 0;
         }
 
-        // Get the metrics from the data
+        // Use the backend's pre-calculated area if available
+        // This ensures consistency with backend normalization (relative across all methods)
+        if (methodData.area !== undefined) {
+            return methodData.area;
+        }
+
+        // Fallback: calculate from normalized_metrics if available
+        if (methodData.normalized_metrics) {
+            const normalizedValues = Object.values(methodData.normalized_metrics);
+            return normalizedValues.reduce((sum, val) => sum + val, 0) / normalizedValues.length;
+        }
+
+        // Last resort: calculate from raw_metrics using local normalization
+        if (!methodData.raw_metrics) {
+            return 0;
+        }
+
         const metricNames = this.data.metric_names || ['silhouette', 'calinski', 'davies', 'sdbw'];
 
         // Calculate the actual area of the polygon in the radar chart
@@ -455,10 +498,10 @@ class BarDar {
         });
 
         // Create x scale based on the maximum area - adjust for narrower column
-        const availableWidth = this.width * 0.4; // Adjust for right column
+        const availableWidth = this.width * 0.38; // Slightly narrower to prevent overflow
         const xScale = d3.scaleLinear()
             .domain([0, maxArea * 1.1]) // Add 10% padding
-            .range([0, availableWidth - 60]); // Adjust for narrower space
+            .range([0, availableWidth - 80]); // More space for score labels
 
         // Draw bars
         methods.forEach((method, i) => {
@@ -514,23 +557,21 @@ class BarDar {
                     .attr('stroke-linejoin', 'round');
             }
 
-            // Draw bar background
+            // Draw bar background (no rounded corners for sharp edges)
             barGroup.append('rect')
                 .attr('x', 0)
                 .attr('y', 0)
-                .attr('width', availableWidth - 60)
+                .attr('width', availableWidth - 80)
                 .attr('height', barHeight)
-                .attr('fill', '#f3f4f6')
-                .attr('rx', 4);
+                .attr('fill', '#f3f4f6');
 
-            // Draw actual bar
+            // Draw actual bar (no rounded corners for sharp edges)
             barGroup.append('rect')
                 .attr('x', 0)
                 .attr('y', 0)
                 .attr('width', xScale(areaScores[method]))
                 .attr('height', barHeight)
-                .attr('fill', methodColors[method])
-                .attr('rx', 4);
+                .attr('fill', methodColors[method]);
 
             // Determine if bar is wide enough for white text inside
             const barWidth = xScale(areaScores[method]);
@@ -558,16 +599,57 @@ class BarDar {
                     .text(methodDisplayNames[method]);
             }
 
-            // Add area score label to the right
+            // Add area score label to the right of the bar (with padding)
             barGroup.append('text')
-                .attr('x', availableWidth - 40)
+                .attr('x', availableWidth - 75)
                 .attr('y', barHeight / 2)
                 .attr('dominant-baseline', 'middle')
-                .attr('text-anchor', 'end')
+                .attr('text-anchor', 'start')
                 .attr('fill', '#374151')
                 .style('font-weight', 'bold')
-                .style('font-size', '12px')
-                .text(`${areaScores[method].toFixed(3)}`);
+                .style('font-size', '13px')
+                .text(areaScores[method].toFixed(3));
+            
+            // Add tooltip on hover for bar
+            barGroup
+                .on('mouseover', (event) => {
+                    const methodData = this.data.metrics[method];
+                    if (!methodData || !methodData.normalized_metrics) return;
+                    
+                    const tooltip = d3.select('body').append('div')
+                        .attr('class', 'bardar-bar-tooltip')
+                        .style('position', 'absolute')
+                        .style('background', 'white')
+                        .style('color', '#374151')
+                        .style('padding', '10px 14px')
+                        .style('border-radius', '8px')
+                        .style('font-size', '12px')
+                        .style('box-shadow', '0 4px 12px rgba(0, 0, 0, 0.15)')
+                        .style('border', '1px solid #e5e7eb')
+                        .style('pointer-events', 'none')
+                        .style('z-index', 1000);
+                    
+                    const nm = methodData.normalized_metrics;
+                    tooltip.html(`
+                        <strong>${methodDisplayNames[method]}</strong><br/>
+                        <span style="color:#666">Silhouette:</span> ${nm.silhouette?.toFixed(3) || 'N/A'}<br/>
+                        <span style="color:#666">Calinski:</span> ${nm.calinski?.toFixed(3) || 'N/A'}<br/>
+                        <span style="color:#666">Davies:</span> ${nm.davies?.toFixed(3) || 'N/A'}<br/>
+                        <span style="color:#666">S-Dbw:</span> ${nm.sdbw?.toFixed(3) || 'N/A'}<br/>
+                        <hr style="margin:4px 0;border:none;border-top:1px solid #e5e7eb"/>
+                        <strong>Avg Score:</strong> ${areaScores[method].toFixed(3)}
+                    `)
+                        .style('left', (event.pageX + 15) + 'px')
+                        .style('top', (event.pageY - 10) + 'px');
+                })
+                .on('mouseout', () => {
+                    d3.selectAll('.bardar-bar-tooltip').remove();
+                })
+                .on('mousemove', (event) => {
+                    d3.select('.bardar-bar-tooltip')
+                        .style('left', (event.pageX + 15) + 'px')
+                        .style('top', (event.pageY - 10) + 'px');
+                });
         });
 
 

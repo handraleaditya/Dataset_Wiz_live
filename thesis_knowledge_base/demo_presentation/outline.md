@@ -1,56 +1,46 @@
 # Presentation Outline: DatasetWiz
 
-## 1. The Pivot: From "Blind" Metrics to Visual Insight
-- **Origin:** Started at Bosch with a focus on *quantitative* metrics for feature space quality (e.g., "Is this data good for training?").
-- **The Realization:** Metrics alone are insufficient. A score of "0.7" doesn't tell you *why* the data is problematic. Is it noise? Mislabeled data? Artifacts?
-- **The Shift:** We need a *Human-in-the-Loop* approach. We need to *see* the high-dimensional structure to understand it.
-- **Goal:** Transform the "Data Gateway" from a black-box filter into an exploratory visual analytics tool.
+## 1. Introduction
+*   **Topic:** "DatasetWiz: A Visual Analytics Framework for Feature Space Quality Assessment."
+*   **Motivation:**
+    *   Industrial ML pipelines suffer from "Garbage In, Garbage Out."
+    *   High-dimensional data (e.g., manufacturing sensors) is opaque.
+    *   Need for a "Data Gateway" to assess quality *before* training.
+*   **Problem:**
+    *   Current tools are "Black Boxes" (t-SNE blobs have no meaning).
+    *   Lack of trust (Is this cluster real or an artifact?).
+    *   Conflicting metrics (Silhouette vs. Density).
 
-## 2. Problem Statement & Research Gap
-- **The Challenge:** High-dimensional data (CSV/Tabular) is abstract.
-    - *Dimensionality Reduction (DR)* (t-SNE, UMAP) helps, but:
-        1.  **Loss of Meaning:** "What does this blob represent?" (Interpretation Gap).
-        2.  **Distortion:** "Is this cluster real or an artifact of t-SNE?" (Trust Gap).
-        3.  **Selection:** "Which DR method should I use?" (Selection Gap).
-- **Existing Tools:** TensorBoard, etc., show points but lack *explanation* (Why these points?) and *quantitative comparison* (Which view is better?).
+## 2. Research Questions
+*   **RQ1: Feature Relationship Understanding**
+    *   *Question:* How can interactive visualization reveal which features drive cluster formation across different dimensionality reduction techniques?
+    *   *Solution:* **Cluster Annotation Glyphs** (visualizing feature variance).
+*   **RQ2: Comparative Analysis of Dimensionality Reduction**
+    *   *Question:* How can we effectively enable side-by-side comparison of different dimensionality reduction results to support algorithm selection and validation?
+    *   *Solution:* **DimCompare** (Dual-view CMV with linked highlighting).
+*   **RQ3: Clustering Quality Evaluation and Visualization**
+    *   *Question:* How can multiple clustering quality metrics be visualized simultaneously to provide balanced assessment of each dimensionality reduction method’s effectiveness?
+    *   *Solution:* **BarDar** (Bar + Radar chart for metric trade-offs).
+*   **RQ4: Pattern Identification Across DR Techniques**
+    *   *Question:* How can visualization tools help identify meaningful patterns, outliers, and structural relationships that are persistent or different across multiple dimensionality reduction techniques?
+    *   *Solution:* **Verification Workflow** (using DimCompare to distinguish artifacts from anomalies).
 
-## 3. DatasetWiz: A Novel Framework
-*Introducing the framework that solves these gaps.*
+## 3. Methodology (Visualization Techniques)
+*   **Why these techniques?**
+    *   **Cluster Annotation Glyphs:** Chosen to solve RQ1 (Interpretability). Uses *Position/Length* (Munzner’s top channel) for precise feature comparison.
+    *   **DimCompare (CMV):** Chosen to solve RQ2 & RQ4 (Comparison & Verification). Uses *Linked Highlighting* to triangulate structure across linear (PCA) and non-linear (t-SNE) views.
+    *   **BarDar:** Chosen to solve RQ3 (Evaluation). Visualizes metric trade-offs (Shape vs. Density) to support evidence-based decisions.
 
-### A. Explaining Clusters: The "Cluster Annotation Glyph" (Novelty #1)
-- **Concept:** A visual summary placed *on top* of clusters.
-- **Design:** Vertical bars showing the top 4 diverging features.
-- **Value:** Instantly answers "Why is this cluster different?" without looking at raw tables.
-- **Theory:** Based on Munzner’s principles (Position/Length > Color).
+## 4. Use Cases (Live Demo)
+*   **Dataset 1: Material Science (Superconductivity)**
+    *   *Goal:* Show **Semantic Interpretation** (RQ1). Glyphs reveal "High Critical Temp" clusters instantly.
+*   **Dataset 2: Industrial Manufacturing (Semiconductor)**
+    *   *Goal:* Show **Pattern Identification** (RQ4). DimCompare proves a "fault" is real, not a t-SNE artifact. Traceability links to specific wafers.
+*   **Dataset 3: Entertainment (Movies)**
+    *   *Goal:* Show **Generalizability**. Framework handles diverse domains. Glyphs explain "Blockbuster" vs. "Indie" clusters.
 
-### B. Comparing Projections: "DimCompare" (Novelty #2)
-- **Concept:** Side-by-side comparison of two DR methods (e.g., PCA vs. t-SNE).
-- **Interaction:** Linked highlighting.
-    - *Scenario:* Select an outlier in t-SNE. See where it lands in PCA. If it's an outlier in both -> Real. If only in one -> Artifact.
-
-### C. Quantifying Quality: "BarDar" (Novelty #3)
-- **Concept:** "Bar + Radar" chart.
-- **Goal:** Objectively rank DR methods using metrics (Silhouette, S-Dbw).
-- **Visual:** Radar for shape comparison, Bar for area (overall quality).
-
-## 4. Academic & Industrial Value
-- **Academic:**
-    - Applies **Shneiderman’s Mantra**: Overview (Scatter), Zoom/Filter (Interactions), Details on Demand (Glyphs/Tooltips).
-    - Fixes issues in static plots (overplotting, lack of context).
-- **Industrial:**
-    - **"Data Gateway":** Acts as a quality gate before expensive model training.
-    - **Traceability:** Tooltips link back to original CSV Row IDs (crucial for debugging manufacturing data).
-
-## 5. Live Demo (The "Story" of Analysis)
-*Demonstrating the tool on diverse, high-dimensional datasets.*
-
-1.  **Material Science (Superconductivity):**
-    - *Goal:* Show how Glyphs reveal physical properties (e.g., "High Critical Temp" cluster vs. "Low").
-2.  **Industrial (Semiconductor/Sensor):**
-    - *Goal:* Spotting anomalies. Using DimCompare to validate if a "fault" is real or a projection error.
-3.  **Entertainment (Movies):**
-    - *Goal:* Fun/Relatable. "Why are these movies grouped?" -> Glyphs show "High Budget" + "Action Genre".
-
-## 6. Conclusion
-- **Summary:** DatasetWiz bridges the gap between *Automated Metrics* and *Human Intuition*.
-- **Impact:** Empowers data scientists to *trust* their data before training.
+## 5. Evaluation Strategy (Discussion)
+*   *Proposed Strategy:* Comparative User Study.
+    *   **Task:** Users identify outliers/clusters with and without DatasetWiz.
+    *   **Metrics:** Accuracy, Time-to-Insight, User Confidence.
+    *   **Discussion:** Which specific tasks should we focus on? (e.g., "Find the faulty batch" vs. "Select the best projection").

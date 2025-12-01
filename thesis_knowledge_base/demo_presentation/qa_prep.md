@@ -1,4 +1,4 @@
-# Q&A Preparation: Anticipating Prof. Heinzl
+# Q&A Preparation:  
 
 ## 1. "Why did you choose this Glyph design over a Radar chart or Pie chart?"
 **Answer:**
