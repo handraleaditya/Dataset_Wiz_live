@@ -663,8 +663,14 @@ class BarDar {
     }
 
     dragged(event) {
+        const barHeight = 30;
+        const barSpacing = 15;
         const draggedGroup = d3.select(event.sourceEvent.target.closest('.bar-group'));
-        draggedGroup.attr('transform', `translate(0,${event.y})`);
+        
+        // Constrain Y position to valid range (allows dragging both up and down)
+        const maxY = (this.methodOrder.length - 1) * (barHeight + barSpacing);
+        const newY = Math.max(0, Math.min(maxY, event.y));
+        draggedGroup.attr('transform', `translate(0,${newY})`);
     }
 
     dragEnded(event) {
@@ -675,7 +681,9 @@ class BarDar {
         const positions = [];
         this.barSvg.selectAll('.bar-group').each(function () {
             const transform = d3.select(this).attr('transform');
-            const y = parseFloat(transform.split(',')[1].slice(0, -1));
+            // Parse transform more robustly
+            const yMatch = transform.match(/translate\([^,]+,([^)]+)\)/);
+            const y = yMatch ? parseFloat(yMatch[1]) : 0;
             positions.push({
                 element: this,
                 y: y,

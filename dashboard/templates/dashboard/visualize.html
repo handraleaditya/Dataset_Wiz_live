@@ -501,8 +501,8 @@
             updateVisualization(dimcompareViz2, document.getElementById('dimMethod2').value);
         });
 
-        // Start with DimCompare tab active
-        switchTab('dimcompare');
+        // Start with BarDar tab active (overview first, then details)
+        switchTab('bardar');
 
         // Optional: Update when number of clusters changes
         document.getElementById('nClusters').addEventListener('change', function () {

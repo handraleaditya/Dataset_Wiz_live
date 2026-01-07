@@ -229,6 +229,9 @@ class DimCompare {
                     // Re-render to show custom glyph
                     self.render();
 
+                    // Sync selection to other view
+                    self.syncSelectionToOtherView();
+
                     // Auto-exit selection mode
                     self.toggleSelectionMode();
 
@@ -305,6 +308,22 @@ class DimCompare {
 
         // Re-render
         this.render();
+
+        // Also clear selection in other view
+        this.syncSelectionToOtherView();
+    }
+
+    syncSelectionToOtherView() {
+        // Get the other view's instance
+        const otherPrefix = this.controlsPrefix === '1' ? '2' : '1';
+        const otherInstance = window.dimCompareInstances[otherPrefix];
+
+        if (otherInstance && otherInstance.data) {
+            // Copy selection to other view
+            otherInstance.selectedPoints = new Set(this.selectedPoints);
+            // Re-render the other view to show the custom glyph
+            otherInstance.render();
+        }
     }
 
     // Update the zoom handling to properly transform glyphs
@@ -620,19 +639,22 @@ class DimCompare {
             .style('filter', 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))');
 
         // Add hover effect for glyph backgrounds
-        // Add hover effect for glyph backgrounds
+        // On hover, make fully opaque (override zoom-based opacity)
         glyphs.on('mouseenter', function () {
             d3.select(this).select('.glyph-bg')
                 .transition()
                 .duration(150)
                 .attr('fill', 'rgba(255, 255, 255, 1.0)')
-                .style('fill-opacity', 1.0);
+                .attr('opacity', 1.0);  // Override zoom opacity
         }).on('mouseleave', function () {
+            // On leave, restore zoom-based opacity
+            const transform = d3.zoomTransform(d3.select(this.closest('svg')).node());
+            const zoomOpacity = Math.max(0.3, Math.min(0.85, 1.5 / transform.k));
             d3.select(this).select('.glyph-bg')
                 .transition()
                 .duration(150)
-                .attr('fill', 'rgba(255, 255, 255, 0.75)')
-                .style('fill-opacity', 0.75);
+                .attr('fill', 'rgba(255, 255, 255, 0.95)')
+                .attr('opacity', zoomOpacity);
         });
 
         // Add cluster header

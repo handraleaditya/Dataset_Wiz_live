@@ -69,7 +69,7 @@ A great thesis demo isn't just a feature tour — it's a **story**. This guide h
 > "And this isn't just for medical data. Let me quickly show another dataset..."
 
 **Switch to TMDB Movies** (if time permits):
-> "Here's movie data. The glyph shows this cluster has 'High Budget' and 'High Revenue' — these are the blockbusters. Same tool, completely different domain."
+> "Here's movie data. The glyph shows this cluster has 'High Budget' and 'High Revenue' — these are t§he blockbusters. Same tool, completely different domain."
 
 ### Closing Statement
 > "DatasetWiz isn't about replacing your analysis — it's about **accelerating** your understanding. The goal is to answer the question 'Is this data learnable?' in minutes, not hours."
